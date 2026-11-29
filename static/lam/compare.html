@@ -79,7 +79,7 @@
   <div class="scroll"><table>
 <thead><tr><th scope="col"></th><th scope="col" class="us">LAM</th><th scope="col">Dazz Cam</th><th scope="col">Huji Cam</th><th scope="col">VSCO</th><th scope="col">Blackmagic Camera</th></tr></thead>
 <tbody>
-<tr><th scope="row">Where the look is made</th><td class="us">At capture, in one grading pass on the camera stream (photo and video)</td><td>At capture (&quot;no need for post-editing&quot;)</td><td class="ns">Not stated on the store page</td><td>After shooting, in the editor</td><td>Mostly later, in grading (Log / ProRes); LUTs can also be recorded in</td></tr>
+<tr><th scope="row">Where the look is made</th><td class="us">At capture, in one grading pass on the camera stream (photo and video). A photo can change film later from its kept original; LAM Lab develops photos from your library</td><td>At capture (&quot;no need for post-editing&quot;)</td><td class="ns">Not stated on the store page</td><td>After shooting, in the editor</td><td>Mostly later, in grading (Log / ProRes); LUTs can also be recorded in</td></tr>
 <tr><th scope="row">Look shown in the viewfinder</th><td class="us">Yes: film colour, grain and glow, as they will be saved</td><td class="ns">Not stated on the store page</td><td class="ns">Not stated on the store page</td><td>Not a camera; edits preview in real time in the editor</td><td>Record with an imported 3D LUT (v3.1 release notes)</td></tr>
 <tr><th scope="row">Video</th><td class="us">Yes, with the film look recorded in</td><td>Yes: 8mm, 16mm and VHS-style formats</td><td class="ns">Not stated on the store page</td><td>Edits video (trim, speed, colour); recording not stated</td><td>10-bit Apple ProRes up to 4K</td></tr>
 <tr><th scope="row">Manual control and monitoring</th><td class="us">ISO, shutter, white balance, exposure, focus; zebra, focus peaking, false colour, histogram</td><td>ISO, shutter, colour temperature and tint, exposure compensation</td><td class="ns">Not stated on the store page</td><td>Editing controls (exposure, contrast, white balance); camera controls not stated</td><td>Frame rate, shutter angle, white balance, ISO, focus peaking</td></tr>
@@ -91,17 +91,15 @@
 
   <h2>Technical trade-offs of LAM's approach</h2>
   <ul>
-    <li>LAM bakes the film look into the file at the shutter. That is the point, but it also means the colour is decided while you shoot. If you prefer to decide later, an editor such as VSCO, or a flat recording graded afterwards, fits better.</li>
+    <li>LAM bakes the film look into the file at the shutter. That is the point, but it also means the colour is decided while you shoot. Photos can still change film later from the kept original; video cannot. If you want to decide everything later, an editor such as VSCO, or a flat recording graded afterwards, fits better.</li>
     <li>LAM records Log video for grading, but not ProRes or ProRes RAW. For a full post-production pipeline, Blackmagic Camera records those formats.</li>
     <li>DNG raw files are saved on Android only.</li>
-    <li>LAM is a camera. It does not yet re-colour photos taken with other apps.</li>
+    <li>Changing the film after the shot, and LAM Lab for photos already in your library, work on photos only. A video keeps the film it was recorded with.</li>
   </ul>
 
   <h2>Where LAM is heading</h2>
   <p class="note">Directions the LAM team is working on. They are not promises with dates, and we cannot speak for the other apps' plans.</p>
   <ul>
-    <li>Change the film on a photo already taken with LAM, from the original kept at capture, so the colour matches shooting with that film directly.</li>
-    <li>Apply LAM films to photos from other apps, only if our measurements show the colour lands close enough to shooting in LAM; it will be named for what it is.</li>
     <li>A colour engine that reads each frame's colour information from the camera, so the same film looks the same under different light and on different phones.</li>
     <li>Faster RAW development on Android: more threads first, then the GPU.</li>
   </ul>
