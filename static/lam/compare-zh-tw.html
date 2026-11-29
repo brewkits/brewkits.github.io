@@ -79,7 +79,7 @@
   <div class="scroll"><table>
 <thead><tr><th scope="col"></th><th scope="col" class="us">LAM</th><th scope="col">Dazz Cam</th><th scope="col">Huji Cam</th><th scope="col">VSCO</th><th scope="col">Blackmagic Camera</th></tr></thead>
 <tbody>
-<tr><th scope="row">底片效果在哪裡產生</th><td class="us">拍攝當下，對相機影像只做一次調色（相片與影片皆是）</td><td>拍攝當下（「不需要後製」）</td><td class="ns">商店頁面未載明</td><td>拍攝後，在編修畫面</td><td>多半在之後調色（Log / ProRes）；也可套用 LUT 錄影</td></tr>
+<tr><th scope="row">底片效果在哪裡產生</th><td class="us">拍攝當下，對相機影像只做一次調色（相片與影片皆是）。相片之後可從保留的原始檔換底片，LAM Lab 也能替相簿裡的相片顯影</td><td>拍攝當下（「不需要後製」）</td><td class="ns">商店頁面未載明</td><td>拍攝後，在編修畫面</td><td>多半在之後調色（Log / ProRes）；也可套用 LUT 錄影</td></tr>
 <tr><th scope="row">觀景窗能否看到效果</th><td class="us">是：底片色彩、顆粒與光暈，和存下來的一樣</td><td class="ns">商店頁面未載明</td><td class="ns">商店頁面未載明</td><td>不是相機；在編修畫面即時預覽</td><td>套用匯入的 3D LUT 錄影（v3.1 更新說明）</td></tr>
 <tr><th scope="row">錄影</th><td class="us">可以，錄影時直接帶有底片效果</td><td>可以：8mm、16mm、VHS 風格格式</td><td class="ns">商店頁面未載明</td><td>可編修影片（剪輯、速度、調色）；未載明錄影</td><td>最高 4K 的 10-bit Apple ProRes</td></tr>
 <tr><th scope="row">手動控制與監看</th><td class="us">ISO、快門、白平衡、曝光、對焦；斑馬紋、峰值對焦、偽色、直方圖</td><td>ISO、快門、色溫與色調、曝光補償</td><td class="ns">商店頁面未載明</td><td>編修調整（曝光、對比、白平衡）；未載明拍攝時的控制</td><td>影格率、快門角度、白平衡、ISO、峰值對焦</td></tr>
@@ -91,17 +91,15 @@
 
   <h2>LAM 做法的技術取捨</h2>
   <ul>
-    <li>LAM 在按下快門時就把底片效果寫進檔案。這正是重點，但也代表色彩在拍攝時就決定了。如果你想之後再決定，VSCO 這類編修 App，或先平平地錄、之後再調色的做法會更適合。</li>
+    <li>LAM 在按下快門時就把底片效果寫進檔案。這正是重點，但也代表色彩在拍攝時就決定了。相片之後仍可從保留的原始檔更換底片，影片則不行。如果你想把一切都留到之後再決定，VSCO 這類編修 App，或先平平地錄、之後再調色的做法會更適合。</li>
     <li>LAM 可以錄製用於調色的 Log 影片，但不支援 ProRes 或 ProRes RAW。若是完整的後製流程，Blackmagic Camera 可以錄這些格式。</li>
     <li>DNG（RAW）只在 Android 上儲存。</li>
-    <li>LAM 是一台相機，目前還不能替其他 App 拍的相片換色。</li>
+    <li>拍完後更換底片，以及替相簿裡的相片顯影的 LAM Lab，都只適用於相片；影片會維持拍攝時的底片。</li>
   </ul>
 
   <h2>LAM 的發展方向</h2>
   <p class="note">以下是 LAM 團隊正在進行的方向，不是有日期的承諾；其他 App 的計畫我們也無從得知。</p>
   <ul>
-    <li>替用 LAM 拍好的相片更換底片：從拍攝時保留的原始檔重算，讓色彩和直接用那款底片拍的一樣。</li>
-    <li>把 LAM 的底片套用到其他 App 拍的相片：只有在量測證明色彩夠接近用 LAM 拍攝時才會推出，名稱也會照實取。</li>
     <li>讀取相機每一格畫面色彩資訊的調色引擎，讓同一款底片在不同光線、不同手機上看起來一致。</li>
     <li>加快 Android 上的 RAW 顯影：先多執行緒，再交給 GPU。</li>
   </ul>
