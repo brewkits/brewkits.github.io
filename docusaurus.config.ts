@@ -46,6 +46,8 @@ const config: Config = {
   themeConfig: {
     // Ảnh đại diện khi share link lên Facebook/Twitter
     image: 'img/banner.png',
+    // Bing Webmaster Tools site verification (29/11/2026). Keep it: removing the tag un-verifies the site.
+    metadata: [{ name: 'msvalidate.01', content: '04B3EC6718CDA589DCE447B04C22BFB6' }],
     navbar: {
       title: 'BrewKits',
       logo: {
