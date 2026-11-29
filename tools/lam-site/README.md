@@ -6,6 +6,13 @@
 > revert). The comparison pages come from `build_compare_pages.js`; refresh its data from the App Store pages and
 > the iTunes lookup API, with the date. `build.py` below is the stale pre-1.0.7 generator: do not run it.
 >
+> **Light / dark on the reading pages (29/11/2026):** guides, manual, privacy, terms, support and the comparison pages load
+> `static/lam/read-theme.js` + `read-theme.css` (saved choice in localStorage `lam_theme`, else the phone's setting; light =
+> the brand paper `#f3ecdf` with ink text and dark brass). The landing page and its generated ja / ko / zh-tw copies stay dark
+> on purpose: black and brass is the brand, and the film samples and simulator are made for it. A NEW reading page needs
+> `<script src="/lam/read-theme.js"></script><link rel="stylesheet" href="/lam/read-theme.css">` before `</head>`, and
+> any colour it hard-codes (instead of the page's variables) needs an `html[data-theme="light"]` rule in `read-theme.css`.
+>
 > **Telling search engines about new or changed pages:** Google — Search Console (domain property brewkits.dev) →
 > URL inspection → Request indexing. Bing, Naver and other IndexNow engines — POST the URLs with the key in
 > `static/<key>.txt` (32 hex chars) to `https://api.indexnow.org/indexnow` and `https://searchadvisor.naver.com/indexnow`:
