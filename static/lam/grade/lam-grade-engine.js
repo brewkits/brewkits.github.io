@@ -104,7 +104,7 @@
     { id: 'INSTANT_MINI',   name: 'Pocket Instant', fmt: 'Instant Print', pro: false, roll: 10, vig: 0.35, hal: 0.15, grainScale: 1.0, stamp: false, frame: 'POLAROID',     defStock: 'MINI_INSTANT', defSkin: 'WARM_SEA',     hud: 'POCKET INSTANT · 62×46MM',
       diffEn: 'Instant print card frame, 0.15 emulsion halation, 0.35 60mm lens falloff & 10-pack counter.',
       diffVi: 'Khung giấy in lấy liền, halation nhũ tương 0.15, tối góc ống 60mm (0.35) & hộp 10 tấm.' },
-    { id: 'LAM_CCD',        name: 'CCD Digicam',  fmt: 'Y2K Sensor',    pro: false, roll: 99, vig: 0.15, hal: 0.00, grainScale: 1.0, stamp: false, frame: 'NONE',         defStock: 'CCD_2000',     defSkin: 'COOL_NEUTRAL', hud: 'CCD DIGICAM · 2003',
+    { id: 'LAM_CCD',        name: 'CCD Digicam',  fmt: 'Y2K Sensor',    pro: false, roll: 36, vig: 0.15, hal: 0.00, grainScale: 1.0, stamp: false, frame: 'NONE',         defStock: 'CCD_2000',     defSkin: 'COOL_NEUTRAL', hud: 'CCD DIGICAM · 2003',
       diffEn: '2003 digital CCD sensor: flat 0.15 lens field and 0.00 film halation (no film base to scatter light).',
       diffVi: 'Cảm biến CCD kỹ thuật số 2003: tối góc rất phẳng (0.15) và halation = 0 (không có đế phim phản xạ).' },
     { id: 'DISPOSABLE',     name: 'Disposable',   fmt: '90s Stamp',     pro: false, roll: 27, vig: 0.43, hal: 0.15, grainScale: 1.0, stamp: true,  frame: 'KODAK_BORDER', defStock: 'DISPOSABLE',   defSkin: 'WARM_SEA',     hud: 'DISPOSABLE · 27 EXP',
