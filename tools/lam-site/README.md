@@ -1,5 +1,11 @@
 # LAM landing page generator (brewkits.dev/lam)
 
+> **Since 29/11/2026 `static/lam/index.html` is edited by hand and is the source for three generated pages.**
+> After ANY edit to `index.html` (copy, inline `PRICES`, scripts), run `node tools/lam-site/build_lang_pages.js`
+> from the repo root, or `ja.html` / `ko.html` / `zh-tw.html` silently keep the old version (e.g. the 02/12 price
+> revert). The comparison pages come from `build_compare_pages.js`; refresh its data from the App Store pages and
+> the iTunes lookup API, with the date. `build.py` below is the stale pre-1.0.7 generator: do not run it.
+
 Rebuilds `static/lam/index.html` for a release. `python3 build.py` from this folder.
 
 - `index.orig.html` — the pre-1.0.3 page; its I18N/PRICES dictionaries and language bootstrap are kept verbatim.
