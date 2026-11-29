@@ -127,10 +127,10 @@
   <p>LOG is a recording style that's <strong>deliberately flat and low-contrast</strong> — footage
   looks grey and unappealing straight out of the camera. That's not a bug: recording flat preserves
   more detail in both shadows and highlights than the camera would show if it applied full contrast
-  live — that detail only "appears" once you grade it afterward. That is what LOG means on a cinema camera. Where LAM stands today: the LOG switch makes the file look flatter, but it
-  does not capture extra shadow or highlight detail yet — the curve is applied after the image is already encoded, and it
-  is LAM's own, not a published log curve, so a standard S-Log or LogC LUT will not match it. A proper log curve, measured
-  on the file, is planned for a later version.</p>
+  live — that detail only "appears" once you grade it afterward. That is what LOG means on a cinema camera. Where LAM stands today: the LOG switch records a flatter, lower-contrast file for you to grade. It is an ordinary
+  8-bit video file, so it does not capture more shadow or highlight detail than your phone's camera already provides, and we have
+  not yet verified on files from real phones that its curve lines up with a standard Log LUT — so do not assume a published
+  Log-to-Rec.709 LUT will match it. Measuring it on real phone files is planned.</p>
 
   <div class="card">
     <p><strong>Why these four tools are free in LAM:</strong> they're measurement/monitoring tools,

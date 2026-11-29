@@ -127,9 +127,10 @@
   <p>LOG là một cách ghi hình <strong>cố tình phẳng, ít tương phản</strong> — nhìn lúc quay sẽ thấy
   xám, không đẹp. Đây không phải lỗi: ghi phẳng giữ lại nhiều chi tiết ở cả vùng tối và vùng sáng hơn
   mức máy sẽ hiển thị nếu áp tương phản ngay lúc quay — chi tiết đó chỉ "hiện ra" khi bạn chấm màu
-  sau. Đó là LOG trên máy quay điện ảnh. LAM hiện tại: công tắc LOG làm file trông phẳng hơn, nhưng chưa giữ thêm chi tiết ở
-  vùng tối hay vùng sáng — đường cong áp sau khi ảnh đã mã hoá, và là của riêng LAM, không phải một đường log đã công
-  bố, nên LUT S-Log hay LogC chuẩn sẽ không khớp. Một đường log chuẩn, đo trên file, đang được làm cho bản sau.</p>
+  sau. Đó là LOG trên máy quay điện ảnh. LAM hiện tại: công tắc LOG ghi ra file phẳng hơn, ít tương phản hơn để bạn chỉnh màu sau. Đây là file video 8-bit
+  thông thường, nên không giữ thêm chi tiết vùng tối hay vùng sáng so với những gì camera điện thoại đã cho, và chúng tôi chưa
+  kiểm chứng trên file từ máy thật xem đường cong có khớp với LUT Log chuẩn hay không — vì vậy đừng mặc định LUT
+  Log→Rec.709 đã công bố sẽ khớp. Việc đo trên file máy thật đang được lên kế hoạch.</p>
 
   <div class="card">
     <p><strong>Vì sao 4 công cụ này miễn phí trong LAM:</strong> đây là công cụ đo/kiểm tra, không
