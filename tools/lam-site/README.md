@@ -5,6 +5,12 @@
 > from the repo root, or `ja.html` / `ko.html` / `zh-tw.html` silently keep the old version (e.g. the 02/12 price
 > revert). The comparison pages come from `build_compare_pages.js`; refresh its data from the App Store pages and
 > the iTunes lookup API, with the date. `build.py` below is the stale pre-1.0.7 generator: do not run it.
+>
+> **Telling search engines about new or changed pages:** Google — Search Console (domain property brewkits.dev) →
+> URL inspection → Request indexing. Bing, Naver and other IndexNow engines — POST the URLs with the key in
+> `static/<key>.txt` (32 hex chars) to `https://api.indexnow.org/indexnow` and `https://searchadvisor.naver.com/indexnow`:
+> `{"host":"brewkits.dev","key":"<key>","keyLocation":"https://brewkits.dev/<key>.txt","urlList":[...]}`.
+> Bing Webmaster verification meta tag lives in `docusaurus.config.ts` (`msvalidate.01`); keep it.
 
 Rebuilds `static/lam/index.html` for a release. `python3 build.py` from this folder.
 
