@@ -3,7 +3,9 @@
  * Measurement ID: G-0CBSTBHS88 (Property: lam-camera 536768531 / Stream: LAM Website 16294022298)
  *
  * Privacy invariants (enforced before gtag.js loads):
- *  1. Zero browser cookies (`analytics_storage: 'denied'`, `ad_storage: 'denied'`, `client_storage: 'none'`).
+ *  1. Zero browser cookies UNLESS the visitor allows them (2026-12-01, founder): default `analytics_storage: 'denied'`,
+ *     `client_storage: 'none'`; only an explicit "Allow" in the consent bar (stored as `lam_stats_consent` = 'granted' in
+ *     localStorage) grants `analytics_storage` so GA4 may set its first-party _ga cookie. `ad_storage` stays denied always.
  *  2. Zero advertising / cross-site signals (`ad_user_data: 'denied'`, `ad_personalization: 'denied'`, `allow_google_signals: false`).
  *  3. Zero PII or user-uploaded image data ever transmitted; query strings on `/lam/r/` are stripped from `page_location`.
  *  4. Only loads network `gtag.js` on production `brewkits.dev` (or when `?debug_ga=1` is explicitly passed for verification).
@@ -32,6 +34,13 @@
     personalization_storage: 'denied',
     security_storage: 'granted'
   });
+  // A visitor who allowed analytics cookies earlier: grant storage BEFORE config so this page view counts the visitor.
+  var CONSENT_KEY = 'lam_stats_consent';
+  function storedConsent() {
+    try { return window.localStorage.getItem(CONSENT_KEY) || ''; } catch (e) { return ''; }
+  }
+  var statsGranted = storedConsent() === 'granted';
+  if (statsGranted) gtag('consent', 'update', { analytics_storage: 'granted' });
   gtag('set', 'ads_data_redaction', true);
   gtag('set', 'url_passthrough', false);
   gtag('js', new Date());
@@ -48,14 +57,20 @@
   } catch (e) {}
   var cleanLocation = cleanOrigin + cleanPath + (refGuide ? ('?from_guide=' + refGuide) : '');
 
-  gtag('config', MEASUREMENT_ID, {
-    anonymize_ip: true,
-    allow_google_signals: false,
-    allow_ad_personalization_signals: false,
-    client_storage: 'none',
-    page_location: cleanLocation,
-    page_path: cleanPath
-  });
+  function baseConfig(extra) {
+    var cfg = {
+      anonymize_ip: true,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      page_location: cleanLocation,
+      page_path: cleanPath
+    };
+    // Cookieless until the visitor allows analytics cookies.
+    if (!statsGranted) cfg.client_storage = 'none';
+    if (extra) for (var k in extra) if (Object.prototype.hasOwnProperty.call(extra, k)) cfg[k] = extra[k];
+    return cfg;
+  }
+  gtag('config', MEASUREMENT_ID, baseConfig());
 
   if (shouldLoadNetworkTag) {
     var gs = document.createElement('script');
@@ -317,14 +332,112 @@
     }
   }
 
+  // ── Consent bar (2026-12-01) ──────────────────────────────────────────────────────────────────────
+  // Asked once; until answered, and after "No thanks", the page keeps the cookieless pings above. A "Cookie settings" link is
+  // added to the page footer so the choice can be changed at any time. Copy in the 5 languages the site ships static pages in.
+  var CONSENT_COPY = {
+    en: { body: 'LAM uses analytics cookies only if you allow them, to count visits and returning readers. Without them we still count anonymous page views, with no cookies.', yes: 'Allow', no: 'No thanks', policy: 'Privacy', settings: 'Cookie settings' },
+    vi: { body: 'LAM chỉ dùng cookie thống kê khi bạn cho phép, để đếm lượt ghé và người quay lại. Nếu không, trang vẫn chỉ đếm lượt xem ẩn danh, không cookie.', yes: 'Cho phép', no: 'Không, cảm ơn', policy: 'Quyền riêng tư', settings: 'Cài đặt cookie' },
+    ja: { body: 'LAMは、許可された場合のみ分析用Cookieを使い、訪問数と再訪問を数えます。許可しない場合も、Cookieなしの匿名ページビューのみを計測します。', yes: '許可する', no: '許可しない', policy: 'プライバシー', settings: 'Cookie設定' },
+    ko: { body: 'LAM은 허용하신 경우에만 분석 쿠키를 사용해 방문 수와 재방문을 셉니다. 허용하지 않으면 쿠키 없이 익명 페이지 조회만 집계합니다.', yes: '허용', no: '허용 안 함', policy: '개인정보', settings: '쿠키 설정' },
+    zh: { body: 'LAM 僅在您允許時使用分析 Cookie，用來計算造訪次數與回訪讀者。若不允許，仍只會以無 Cookie 的匿名方式計算頁面瀏覽。', yes: '允許', no: '不允許', policy: '隱私權', settings: 'Cookie 設定' }
+  };
+  function consentCopy() {
+    var l = ((document.documentElement && document.documentElement.lang) || 'en').toLowerCase();
+    if (l.indexOf('vi') === 0) return CONSENT_COPY.vi;
+    if (l.indexOf('ja') === 0) return CONSENT_COPY.ja;
+    if (l.indexOf('ko') === 0) return CONSENT_COPY.ko;
+    if (l.indexOf('zh') === 0) return CONSENT_COPY.zh;
+    return CONSENT_COPY.en;
+  }
+  function privacyHref() {
+    var p = cleanPath;
+    var base = p.indexOf('/lam/') === 0 ? '/lam/' : '/';
+    var vi = ((document.documentElement && document.documentElement.lang) || '').toLowerCase().indexOf('vi') === 0;
+    return base + 'privacy.html#website' + (vi ? '-vi' : '');
+  }
+  function setConsent(granted) {
+    try { window.localStorage.setItem(CONSENT_KEY, granted ? 'granted' : 'denied'); } catch (e) {}
+    if (granted && !statsGranted) {
+      statsGranted = true;
+      gtag('consent', 'update', { analytics_storage: 'granted' });
+      // Re-apply config without client_storage:'none' so the cookie can be set; no second page_view.
+      gtag('config', MEASUREMENT_ID, baseConfig({ send_page_view: false }));
+    } else if (!granted && statsGranted) {
+      statsGranted = false;
+      gtag('consent', 'update', { analytics_storage: 'denied' });
+    }
+    track('cookie_consent', { choice: granted ? 'granted' : 'denied' });
+  }
+  function showConsentBar() {
+    if (document.getElementById('lam-consent')) return;
+    var c = consentCopy();
+    var bar = document.createElement('div');
+    bar.id = 'lam-consent';
+    bar.setAttribute('role', 'dialog');
+    bar.setAttribute('aria-live', 'polite');
+    bar.setAttribute('aria-label', c.settings);
+    bar.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147483000;' +
+      'width:calc(100% - 32px);max-width:560px;box-sizing:border-box;padding:14px 16px;border-radius:12px;' +
+      'background:#1A1712;border:1px solid #3C3424;color:#EDE6D8;font:14px/1.45 system-ui,-apple-system,sans-serif;' +
+      'box-shadow:0 8px 28px rgba(0,0,0,.45)';
+    var p = document.createElement('p');
+    // Explicit colour/size: page CSS (e.g. the light compare pages' `p{color:…}`) must not repaint the bar's text.
+    p.style.cssText = 'margin:0 0 10px;color:#EDE6D8;font-size:14px;line-height:1.45;text-align:left';
+    p.appendChild(document.createTextNode(c.body + ' '));
+    var a = document.createElement('a');
+    a.href = privacyHref();
+    a.textContent = c.policy;
+    a.style.cssText = 'color:#D9B65A;text-decoration:underline';
+    p.appendChild(a);
+    var row = document.createElement('div');
+    row.style.cssText = 'display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap';
+    function btn(label, primary, granted) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = label;
+      b.style.cssText = 'min-height:40px;padding:8px 16px;border-radius:8px;cursor:pointer;font:inherit;font-weight:600;' +
+        (primary ? 'background:#D9B65A;color:#14110C;border:1px solid #D9B65A' : 'background:transparent;color:#EDE6D8;border:1px solid #5A4F3C');
+      b.addEventListener('click', function () { setConsent(granted); if (bar.parentNode) bar.parentNode.removeChild(bar); });
+      return b;
+    }
+    row.appendChild(btn(c.no, false, false));
+    row.appendChild(btn(c.yes, true, true));
+    bar.appendChild(p);
+    bar.appendChild(row);
+    document.body.appendChild(bar);
+  }
+  function addSettingsLink() {
+    var foot = document.querySelector('footer');
+    if (!foot || document.getElementById('lam-consent-settings')) return;
+    var c = consentCopy();
+    var link = document.createElement('a');
+    link.id = 'lam-consent-settings';
+    link.href = '#';
+    link.textContent = c.settings;
+    link.style.cssText = 'display:inline-block;margin-top:8px;color:inherit;opacity:.8;text-decoration:underline;font-size:.9em';
+    link.addEventListener('click', function (e) { e.preventDefault(); showConsentBar(); });
+    var wrap = document.createElement('div');
+    wrap.appendChild(link);
+    foot.appendChild(wrap);
+  }
+  function initConsent() {
+    addSettingsLink();
+    var answer = storedConsent();
+    if (answer !== 'granted' && answer !== 'denied') showConsentBar();
+  }
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', wireAutoEvents);
+    document.addEventListener('DOMContentLoaded', initConsent);
   } else {
     wireAutoEvents();
+    initConsent();
   }
 
   window.LamTelemetry = {
     track: track,
+    showConsent: showConsentBar,
     updateContext: updateContext,
     markFlag: markFlag,
     refreshStoreLinks: refreshStoreLinks,

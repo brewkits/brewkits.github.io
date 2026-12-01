@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /*
- * "LAM vs other camera apps" pages (29/11/2026): static/lam/compare*.html in en / ja / ko / zh-TW.
+ * "LAM vs other camera apps" pages (29/11/2026): static/lam/compare*.html in en / ja / ko / zh-TW, and vi since 01/12/2026
+ * (founder: a Vietnamese page; same facts as the en column, translated, nothing added).
  *
  * Scope (founder 29/11): technology, the idea behind each app, and where LAM is heading. NOT ratings, prices,
  * download counts or other current-market numbers.
@@ -35,6 +36,7 @@ const PAGES = [
   { code: 'ja', file: 'compare-ja.html', hreflang: 'ja', tok: 'ja' },
   { code: 'ko', file: 'compare-ko.html', hreflang: 'ko', tok: 'ko' },
   { code: 'zh-TW', file: 'compare-zh-tw.html', hreflang: 'zh-Hant', tok: 'tw' },
+  { code: 'vi', file: 'compare-vi.html', hreflang: 'vi', tok: 'vi' },
 ];
 
 const NS = { en: 'Not stated on the store page', ja: 'ストアページに記載なし', ko: '스토어 페이지에 기재 없음', 'zh-TW': '商店頁面未載明' };
@@ -234,6 +236,71 @@ const DATA = {
     bm: { en: 'iPhone (iOS 18+, A12 chip or later) and Android', ja: 'iPhone（iOS 18 以降、A12 以降）と Android', ko: '아이폰(iOS 18 이상, A12 이상)과 안드로이드', 'zh-TW': 'iPhone（iOS 18 以上、A12 以上）與 Android' },
   },
 };
+// ── Vietnamese (01/12/2026). Translated from the en strings above, cell by cell; keep the two in step when refreshing. ──
+NS.vi = 'Trang cửa hàng không ghi';
+T.vi = {
+  title: 'LAM so với Dazz Cam, Huji Cam, VSCO và Blackmagic Camera — các app máy ảnh phim hoạt động thế nào',
+  desc: 'So sánh năm app máy ảnh về công nghệ và ý tưởng: màu phim được tạo ở đâu, khung ngắm hiện gì, quay video, chỉnh tay, LUT, Log và RAW, và LAM đang đi về đâu.',
+  h1: 'LAM so với Dazz Cam, Huji Cam, VSCO và Blackmagic Camera',
+  kicker: 'So sánh',
+  lead: 'Cả năm app đều chạm tới "chất phim", nhưng mỗi app dựa trên một ý tưởng khác: có app quyết định màu lúc chụp, có app sau khi chụp, có app để dành cho người chỉnh màu. Trang này so sánh cách chúng hoạt động, không so độ phổ biến. Chúng tôi làm ra LAM, nên với các app khác chúng tôi chỉ nhắc lại những gì trang App Store của chính họ ghi.',
+  meta: (d) => `Đã xem trang cửa hàng ngày ${d}`,
+  ideaH: 'Ý tưởng đằng sau mỗi app',
+  tableH: 'Chúng hoạt động thế nào',
+  colFeature: '',
+  rows: { where: 'Màu phim được tạo ở đâu', live: 'Khung ngắm hiện màu phim', video: 'Video', manual: 'Chỉnh tay và công cụ theo dõi', lut: 'LUT', pro: 'Log / RAW / ProRes', platform: 'Nền tảng' },
+  tradeH: 'Đánh đổi kỹ thuật trong cách làm của LAM',
+  trade: [
+    'LAM in màu phim vào file ngay lúc bấm chụp. Đó là mục đích, nhưng cũng có nghĩa màu được quyết định khi bạn chụp. Ảnh vẫn đổi phim được về sau từ bản gốc được giữ lại; video thì không. Nếu bạn muốn quyết định mọi thứ về sau, một app chỉnh ảnh như VSCO, hoặc quay phẳng rồi chỉnh màu sau, sẽ hợp hơn.',
+    'LAM quay video Log để chỉnh màu, nhưng không quay ProRes hay ProRes RAW. Cho một quy trình hậu kỳ đầy đủ, Blackmagic Camera quay được các định dạng đó.',
+    'File RAW DNG chỉ được lưu trên Android.',
+    'Đổi phim sau khi chụp, và LAM Lab cho ảnh đã có trong thư viện, chỉ dùng cho ảnh. Video giữ nguyên phim lúc quay.',
+  ],
+  futureH: 'LAM đang đi về đâu',
+  futureLead: 'Những hướng nhóm LAM đang làm. Đây không phải lời hứa có ngày cụ thể, và chúng tôi không nói thay kế hoạch của các app khác.',
+  future: [
+    'Một bộ máy màu đọc thông tin màu của từng khung hình từ camera, để cùng một phim cho màu giống nhau dưới ánh sáng khác nhau và trên các điện thoại khác nhau.',
+    'Tráng RAW trên Android nhanh hơn: trước hết dùng nhiều luồng hơn, sau đó tới GPU.',
+  ],
+  ctaH: 'Dùng thử LAM', ctaP: 'Tải miễn phí trên iPhone và Android.',
+  ios: 'Tải trên App Store', play: 'Tải trên Google Play',
+  notesH: 'Ghi chú và nguồn',
+  notes: [
+    'Mỗi ô của app khác nhắc lại những gì trang App Store (bản Mỹ) của app đó ghi trong phần mô tả hoặc ghi chú phiên bản vào ngày nêu ở trên. "Không ghi" nghĩa là trang không nhắc tới, không có nghĩa app không làm được.',
+    'Dazz Cam, Huji Cam, VSCO và Blackmagic Camera là nhãn hiệu của chủ sở hữu tương ứng. LAM không liên kết với họ.',
+    'Thấy chỗ nào đã cũ? Viết cho lam@brewkits.dev và chúng tôi sẽ sửa.',
+  ],
+  back: 'Về trang LAM', guides: 'Hướng dẫn',
+};
+IDEA.lam.vi = 'Quyết định màu trước khi bấm chụp. Đường cong, hạt và quầng sáng của phim chạy ngay trên luồng camera trực tiếp, nên khung ngắm đã hiện đúng file bạn sẽ nhận, và ảnh hay video chỉ qua một lần xử lý màu. File .cube bạn xuất ra cũng từ chính bộ máy màu đó.';
+IDEA.dazz.vi = '"Giữ đơn giản, không cần chỉnh sau": nhiều định dạng phim cổ (135, 120, máy đồ chơi, phim dương bản, nửa khung, chụp lấy liền, máy dùng một lần và hơn thế) chỉ với một chạm.';
+IDEA.huji.vi = 'Chụp ảnh "với cảm giác như năm 1998": một chất phim analog thay vì cả một danh mục.';
+IDEA.vsco.vi = 'Chụp trước, chỉnh sau: preset và công cụ chỉnh áp dụng sau khi chụp, thay đổi hiện theo thời gian thực khi chỉnh, cùng các công cụ cho người làm nghề chụp ảnh.';
+IDEA.bm.vi = '"Giống như dùng máy quay phim kỹ thuật số chuyên nghiệp": quay ProRes 10-bit chuẩn ngành và cùng làm việc với người dựng trong DaVinci Resolve qua Blackmagic Cloud.';
+DATA.where.lam.vi = 'Lúc chụp, một lần xử lý màu trên luồng camera (cả ảnh và video). Ảnh đổi phim được về sau từ bản gốc được giữ lại; LAM Lab tráng ảnh từ thư viện của bạn';
+DATA.where.dazz.vi = 'Lúc chụp ("không cần chỉnh sau")';
+DATA.where.vsco.vi = 'Sau khi chụp, trong phần chỉnh ảnh';
+DATA.where.bm.vi = 'Chủ yếu về sau, khi chỉnh màu (Log / ProRes); cũng có thể quay kèm LUT';
+DATA.live.lam.vi = 'Có: màu phim, hạt và quầng sáng, đúng như sẽ được lưu';
+DATA.live.vsco.vi = 'Không phải app chụp; bản chỉnh xem trước theo thời gian thực trong phần chỉnh';
+DATA.live.bm.vi = 'Quay kèm LUT 3D đã nhập (ghi chú bản v3.1)';
+DATA.video.lam.vi = 'Có, quay kèm màu phim';
+DATA.video.dazz.vi = 'Có: định dạng kiểu 8mm, 16mm và VHS';
+DATA.video.vsco.vi = 'Chỉnh video (cắt, tốc độ, màu); quay thì không ghi';
+DATA.video.bm.vi = 'Apple ProRes 10-bit tới 4K';
+DATA.manual.lam.vi = 'ISO, tốc độ, cân bằng trắng, phơi sáng, lấy nét; zebra, focus peaking, false colour, histogram';
+DATA.manual.dazz.vi = 'ISO, tốc độ, nhiệt độ màu và tint, bù phơi sáng';
+DATA.manual.vsco.vi = 'Nút chỉnh ảnh (phơi sáng, tương phản, cân bằng trắng); điều khiển lúc chụp thì không ghi';
+DATA.manual.bm.vi = 'Tốc độ khung hình, góc màn trập, cân bằng trắng, ISO, focus peaking';
+DATA.lut.lam.vi = 'Nhập và xuất .cube, từ chính bộ máy chỉnh màu lúc chụp';
+DATA.lut.bm.vi = 'Nhập LUT 3D; có sẵn LUT Apple Log và Rec.709';
+DATA.pro.lam.vi = 'Video Log; DNG trên Android; không có ProRes';
+DATA.pro.bm.vi = 'ProRes, ProRes RAW, Apple Log 2 (ghi chú phiên bản)';
+DATA.platform.lam.vi = 'iPhone (iOS 16 trở lên) và Android (11 trở lên)';
+DATA.platform.dazz.vi = 'iPhone (iOS 16 trở lên); không thấy app Google Play của cùng nhà phát triển';
+DATA.platform.huji.vi = 'iPhone (iOS 12 trở lên) và Android';
+DATA.platform.vsco.vi = 'iPhone (iOS 15 trở lên) và Android';
+DATA.platform.bm.vi = 'iPhone (iOS 18 trở lên, chip A12 trở lên) và Android';
 const ROWS = ['where', 'live', 'video', 'manual', 'lut', 'pro', 'platform'];
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -244,8 +311,8 @@ function render(p) {
   const playHref = `https://play.google.com/store/apps/details?id=dev.brewkits.lam&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dcompare%26utm_campaign%3Dcompare_${p.tok}`;
   const alt = PAGES.map((q) => `<link rel="alternate" hreflang="${q.hreflang}" href="${BASE + q.file}">`).join('\n') +
     `\n<link rel="alternate" hreflang="x-default" href="${BASE}compare.html">`;
-  const langLinks = PAGES.filter((q) => q.code !== L).map((q) => `<a href="${q.file}" hreflang="${q.hreflang}">${{ en: 'English', ja: '日本語', ko: '한국어', 'zh-TW': '繁體中文' }[q.code]}</a>`).join(' · ');
-  const home = { en: './', ja: 'ja.html', ko: 'ko.html', 'zh-TW': 'zh-tw.html' }[L];
+  const langLinks = PAGES.filter((q) => q.code !== L).map((q) => `<a href="${q.file}" hreflang="${q.hreflang}">${{ en: 'English', ja: '日本語', ko: '한국어', 'zh-TW': '繁體中文', vi: 'Tiếng Việt' }[q.code]}</a>`).join(' · ');
+  const home = { en: './', ja: 'ja.html', ko: 'ko.html', 'zh-TW': 'zh-tw.html', vi: './?lang=vi' }[L];
 
   const head = `<tr><th scope="col">${esc(t.colFeature)}</th>${APPS.map((a) => `<th scope="col"${a.id === 'lam' ? ' class="us"' : ''}>${esc(a.name)}</th>`).join('')}</tr>`;
   const body = ROWS.map((row) => {
@@ -366,7 +433,7 @@ ${t.notes.map((n) => `    <li>${esc(n)}</li>`).join('\n')}
     <li>${APPS.map((a) => `<a href="${a.store}" rel="nofollow">${esc(a.name)}</a>`).join(' · ')}</li>
   </ul>
 
-  <footer><a href="${home}">${esc(t.back)}</a> · <a href="guides/en/">${esc(t.guides)}</a> · ${langLinks}</footer>
+  <footer><a href="${home}">${esc(t.back)}</a> · <a href="${L === 'vi' ? 'guides/' : 'guides/en/'}">${esc(t.guides)}</a> · ${langLinks}</footer>
 </div>
 <script src="telemetry/lam-telemetry.js" defer></script>
 </body>
