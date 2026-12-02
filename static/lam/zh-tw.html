@@ -874,6 +874,24 @@ html[dir=rtl] .vf-stage,html[dir=rtl] .btq-phone{direction:ltr}
 .sim-b b,.sim-b small,.vf-sc-btn,.vf-split-toggle,.sim-sk span{overflow-wrap:anywhere}
 .sim-btns{flex-wrap:wrap}
 .vf-hud{flex-wrap:wrap}
+/* 2026-12-02 phones: shorter list cards. The page was ~25,600 px tall on an iPhone; the 17 body cards (152 px each), 9 lens cards (168 px)
+   and the pack tool cards are the longest lists. Same content, tighter padding/type and a smaller decorative lens. */
+@media (max-width:580px){
+  .bodies-grid{gap:10px}
+  .body{padding:13px 14px 12px}
+  .body .yrtag{margin-bottom:3px}
+  .body .nm{font-size:18px;padding-right:52px}
+  .body .tg{font-size:13px}
+  .body .ld{margin-top:7px}
+  .body .lens{width:60px;height:60px;right:-14px;bottom:-14px}
+  .body .badge{top:12px;right:12px}
+  .lgrid{gap:10px}
+  .lcard{padding:13px 14px 12px}
+  .lcard .badge{top:12px;right:12px}
+  .lcard h3{font-size:15px}
+  .lcard p{font-size:12.5px;line-height:1.45}
+  .lring{width:32px;height:32px}
+}
 /* 2026-12-02 QA: comfortable touch targets on touch screens (measured 22-30 px before), without changing desktop. */
 @media (pointer:coarse){
   .vf-sc-btn,.vf-split-toggle{min-height:40px;padding-top:9px;padding-bottom:9px}
@@ -882,6 +900,11 @@ html[dir=rtl] .vf-stage,html[dir=rtl] .btq-phone{direction:ltr}
   /* iOS Safari ignores min-height on a native-looking select (measured 20 px on an iPhone 16 simulator), so drop the native look here and draw the arrow */
   .sim-stock-select{min-height:40px;-webkit-appearance:none;appearance:none;padding-right:30px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23D9B65A' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:12px 8px}
   .sbrand,.snav-burger{min-height:40px;display:inline-flex;align-items:center}
+  /* measured on an iPhone 14 Pro Max (2026-12-02): skin chips 27 pt, code buttons / input 29 pt, menu button 30 pt wide */
+  .sim-sk,.rc-copy,.lang-btn{min-height:40px}
+  .rc-copy{display:inline-flex;align-items:center}
+  .rc-input{min-height:40px}
+  .snav-burger{min-width:40px;justify-content:center}
 }
 </style>
 </head>
