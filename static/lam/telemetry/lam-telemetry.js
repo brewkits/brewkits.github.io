@@ -356,8 +356,26 @@
     var vi = ((document.documentElement && document.documentElement.lang) || '').toLowerCase().indexOf('vi') === 0;
     return base + 'privacy.html#website' + (vi ? '-vi' : '');
   }
+  // Withdrawing consent must also remove what was already stored: GA4 keeps its first-party `_ga` / `_ga_<id>` cookies
+  // after `analytics_storage` flips to denied (2026-12-02, QA review). Expire them on every domain GA may have used
+  // (host, .host and each parent), the same way for a fresh "No" and for a visitor who said "No" before this existed.
+  function clearAnalyticsCookies() {
+    try {
+      var names = document.cookie.split(';').map(function (c) { return c.split('=')[0].trim(); })
+        .filter(function (n) { return n === '_ga' || n.indexOf('_ga_') === 0 || n === '_gid' || n.indexOf('_gat') === 0; });
+      if (!names.length) return;
+      var host = window.location.hostname, parts = host.split('.'), domains = ['', host, '.' + host];
+      for (var i = 1; i < parts.length - 1; i++) domains.push('.' + parts.slice(i).join('.'));
+      names.forEach(function (n) {
+        domains.forEach(function (d) {
+          document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (d ? '; domain=' + d : '');
+        });
+      });
+    } catch (e) {}
+  }
   function setConsent(granted) {
     try { window.localStorage.setItem(CONSENT_KEY, granted ? 'granted' : 'denied'); } catch (e) {}
+    if (!granted) clearAnalyticsCookies();
     if (granted && !statsGranted) {
       statsGranted = true;
       gtag('consent', 'update', { analytics_storage: 'granted' });
@@ -366,11 +384,34 @@
     } else if (!granted && statsGranted) {
       statsGranted = false;
       gtag('consent', 'update', { analytics_storage: 'denied' });
+      gtag('config', MEASUREMENT_ID, baseConfig({ send_page_view: false }));
     }
     track('cookie_consent', { choice: granted ? 'granted' : 'denied' });
   }
+  function updateConsentBarText(bar) {
+    if (!bar) return;
+    var c = consentCopy();
+    bar.setAttribute('aria-label', c.settings);
+    var textSpan = bar.querySelector('[data-lam-consent="body"]');
+    if (textSpan) textSpan.textContent = c.body + ' ';
+    var policyLink = bar.querySelector('[data-lam-consent="policy"]');
+    if (policyLink) {
+      policyLink.textContent = c.policy;
+      policyLink.href = privacyHref();
+    }
+    var noBtn = bar.querySelector('[data-lam-consent="no"]');
+    if (noBtn) noBtn.textContent = c.no;
+    var yesBtn = bar.querySelector('[data-lam-consent="yes"]');
+    if (yesBtn) yesBtn.textContent = c.yes;
+  }
+  function refreshConsentUi() {
+    var settingsLink = document.getElementById('lam-consent-settings');
+    if (settingsLink) settingsLink.textContent = consentCopy().settings;
+    updateConsentBarText(document.getElementById('lam-consent'));
+  }
   function showConsentBar() {
-    if (document.getElementById('lam-consent')) return;
+    var existing = document.getElementById('lam-consent');
+    if (existing) { updateConsentBarText(existing); return; }
     var c = consentCopy();
     var bar = document.createElement('div');
     bar.id = 'lam-consent';
@@ -384,25 +425,30 @@
     var p = document.createElement('p');
     // Explicit colour/size: page CSS (e.g. the light compare pages' `p{color:…}`) must not repaint the bar's text.
     p.style.cssText = 'margin:0 0 10px;color:#EDE6D8;font-size:14px;line-height:1.45;text-align:left';
-    p.appendChild(document.createTextNode(c.body + ' '));
+    var bodySpan = document.createElement('span');
+    bodySpan.setAttribute('data-lam-consent', 'body');
+    bodySpan.textContent = c.body + ' ';
+    p.appendChild(bodySpan);
     var a = document.createElement('a');
+    a.setAttribute('data-lam-consent', 'policy');
     a.href = privacyHref();
     a.textContent = c.policy;
     a.style.cssText = 'color:#D9B65A;text-decoration:underline';
     p.appendChild(a);
     var row = document.createElement('div');
     row.style.cssText = 'display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap';
-    function btn(label, primary, granted) {
+    function btn(label, primary, granted, roleKey) {
       var b = document.createElement('button');
       b.type = 'button';
+      b.setAttribute('data-lam-consent', roleKey);
       b.textContent = label;
       b.style.cssText = 'min-height:40px;padding:8px 16px;border-radius:8px;cursor:pointer;font:inherit;font-weight:600;' +
         (primary ? 'background:#D9B65A;color:#14110C;border:1px solid #D9B65A' : 'background:transparent;color:#EDE6D8;border:1px solid #5A4F3C');
       b.addEventListener('click', function () { setConsent(granted); if (bar.parentNode) bar.parentNode.removeChild(bar); });
       return b;
     }
-    row.appendChild(btn(c.no, false, false));
-    row.appendChild(btn(c.yes, true, true));
+    row.appendChild(btn(c.no, false, false, 'no'));
+    row.appendChild(btn(c.yes, true, true, 'yes'));
     bar.appendChild(p);
     bar.appendChild(row);
     document.body.appendChild(bar);
@@ -421,10 +467,19 @@
     wrap.appendChild(link);
     foot.appendChild(wrap);
   }
+  var langObserverBound = false;
   function initConsent() {
     addSettingsLink();
     var answer = storedConsent();
+    if (answer === 'denied') clearAnalyticsCookies();
     if (answer !== 'granted' && answer !== 'denied') showConsentBar();
+    if (!langObserverBound && typeof MutationObserver === 'function' && document.documentElement) {
+      langObserverBound = true;
+      new MutationObserver(function () { refreshConsentUi(); }).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['lang']
+      });
+    }
   }
 
   if (document.readyState === 'loading') {
@@ -438,6 +493,7 @@
   window.LamTelemetry = {
     track: track,
     showConsent: showConsentBar,
+    refreshConsent: refreshConsentUi,
     updateContext: updateContext,
     markFlag: markFlag,
     refreshStoreLinks: refreshStoreLinks,
