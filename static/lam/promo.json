@@ -1,6 +1,6 @@
 {
   "_readme": "Controls the web banner/price for LAM Pro only. Edit start/end/percent/sale and push; no code change. Outside [start,end] or if this file fails to load, the page shows the list price in PRICES (index.html). Web display only: the real price is whatever the App Store / Google Play charge.",
-  "enabled": true,
+  "enabled": false,
   "label": "Black Friday",
   "percent": 75,
   "start": "2026-11-27T00:00:00-08:00",
