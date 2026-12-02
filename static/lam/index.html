@@ -21,8 +21,8 @@
 <meta name="twitter:title" content="LAM · Film Camera &amp; Cinema">
 <meta name="twitter:description" content="Your phone, as a film camera. Colour, grain and glow live in the viewfinder, saved in every photo and video.">
 <meta name="twitter:image" content="https://brewkits.dev/lam/img/og.jpg">
-<link rel="icon" href="icon-1024.png">
-<link rel="apple-touch-icon" href="icon-1024.png">
+<link rel="icon" href="icon-256.png">
+<link rel="apple-touch-icon" href="icon-256.png">
 <link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/">
 <link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/">
 <link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/ja.html">
@@ -36,7 +36,7 @@
 :root{
   color-scheme:dark;
   --ink:#0b0907; --ink-2:#120f0b; --ink-3:#1a1510; --card:rgba(255,236,200,.035);
-  --paper:#f3ecdf; --muted:#bdb19c; --dim:#8a7f6c; --faint:#5d5446;
+  --paper:#f3ecdf; --muted:#bdb19c; --dim:#8a7f6c; --faint:#877c69;
   --brass:#d4af37; --brass-hi:#f6dc8f; --brass-lo:#8c6a1c; --amber:#ffc107;
   --line:rgba(212,175,55,.16); --line-hi:rgba(246,220,143,.42);
   --serif:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua','Hiragino Mincho ProN','Yu Mincho','Songti SC','Songti TC','Noto Serif CJK SC','Noto Serif KR',Georgia,serif;
@@ -866,6 +866,15 @@ html[dir=rtl] .vf-stage,html[dir=rtl] .btq-phone{direction:ltr}
   .btq-screen,.btq-top,.btq-deck,.btq-shutter,.btq-shutter i{transition:none!important}
 }
 
+
+/* 2026-12-02 QA: comfortable touch targets on touch screens (measured 22-30 px before), without changing desktop. */
+@media (pointer:coarse){
+  .vf-sc-btn,.vf-split-toggle{min-height:40px;padding-top:9px;padding-bottom:9px}
+  .sim-push-btn{min-height:36px;min-width:40px;padding:8px 12px}
+  .sim-srow input[type=range]{height:32px}
+  .sim-stock-select{min-height:40px}
+  .sbrand,.snav-burger{min-height:40px;display:inline-flex;align-items:center}
+}
 </style>
 </head>
 <body>
@@ -874,16 +883,16 @@ html[dir=rtl] .vf-stage,html[dir=rtl] .btq-phone{direction:ltr}
 <!-- Sticky 60px Darkroom Glass Navigation Bar -->
 <header class="snav" id="stickyNav">
   <div class="snav-in">
-    <a class="sbrand" href="#top"><img src="icon-1024.png" width="28" height="28" alt="LAM"><span>LAM.</span></a>
+    <a class="sbrand" href="#top"><img src="icon-256.png" width="28" height="28" alt="LAM"><span>LAM.</span></a>
     <nav class="snav-links" id="snavLinks" aria-label="Sections">
-      <a href="#simulator" data-i18n="navSim"></a>
-      <a href="#films" data-i18n="navFilms"></a>
-      <a href="#bodies" data-i18n="navBodies"></a>
-      <a href="#themes" data-i18n="navStudio"></a>
-      <a href="#pricing" data-i18n="navPricing"></a>
-      <a href="manual.html" data-i18n="navManual"></a>
-      <a id="navGuidesLink" href="guides/en/" data-i18n="navGuides"></a>
-      <a href="support.html" data-i18n="navSupport"></a>
+      <a href="#simulator" data-i18n="navSim">Simulator</a>
+      <a href="#films" data-i18n="navFilms">Films</a>
+      <a href="#bodies" data-i18n="navBodies">Bodies</a>
+      <a href="#themes" data-i18n="navStudio">Themes &amp; Skins</a>
+      <a href="#pricing" data-i18n="navPricing">Pricing</a>
+      <a href="manual.html" data-i18n="navManual">Manual</a>
+      <a id="navGuidesLink" href="guides/en/" data-i18n="navGuides">Guides</a>
+      <a href="support.html" data-i18n="navSupport">Support</a>
     </nav>
     <div class="snav-right">
       <div class="lang-dd" id="langDropdown">
@@ -896,7 +905,7 @@ html[dir=rtl] .vf-stage,html[dir=rtl] .btq-phone{direction:ltr}
       </div>
       <a class="snav-dl" id="navPrimaryCta" href="https://apps.apple.com/app/id6773256954?pt=127982276&amp;ct=website_nav_cta&amp;mt=8" target="_blank" rel="noopener">
         <span id="navPrimaryIcon"><svg class="store-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/></svg></span>
-        <span data-i18n="navDownload"></span>
+        <span data-i18n="navDownload">Download</span>
       </a>
       <button type="button" class="snav-burger" id="snavBurger" aria-label="Toggle menu" aria-expanded="false">☰</button>
     </div>
@@ -907,28 +916,28 @@ html[dir=rtl] .vf-stage,html[dir=rtl] .btq-phone{direction:ltr}
 <section class="hero" id="top">
   <div class="hero-grid">
     <div class="hero-copy">
-      <span class="pill" data-i18n="prelaunch"></span>
-      <div class="iris"><img src="icon-1024.png" width="72" height="72" alt="LAM — a brass aperture iris"></div>
+      <span class="pill" data-i18n="prelaunch">Available on Google Play &amp; the App Store</span>
+      <div class="iris"><img src="icon-256.png" width="72" height="72" alt="LAM — a brass aperture iris"></div>
       <h1 class="gold">LAM</h1>
-      <div class="app-name" data-i18n="appName"></div>
-      <div class="tag-main" data-i18n="tagMain"></div>
-      <p class="tag-sub" data-i18n="tagSub"></p>
+      <div class="app-name" data-i18n="appName">LAM · Film Camera &amp; Cinema</div>
+      <div class="tag-main" data-i18n="tagMain">Your phone, as a film camera.</div>
+      <p class="tag-sub" data-i18n="tagSub">Colour, grain and glow — live in the viewfinder, saved in every photo and video. Not a filter: nothing to export, nothing to edit. 17 cameras, 31 films, 49 recipes. Pay once.</p>
       <div class="cta store-cta-group">
-        <a class="btn btn-fill store-ios" href="https://apps.apple.com/app/id6773256954?pt=127982276&amp;ct=website_landing_hero&amp;mt=8" target="_blank" rel="noopener"><svg class="store-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/></svg><span data-i18n="dlAppStore"></span></a>
-        <a class="btn btn-out store-and" href="https://play.google.com/store/apps/details?id=dev.brewkits.lam&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dlanding%26utm_campaign%3Dhero_cta" target="_blank" rel="noopener"><svg class="store-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.61 1.814L13.793 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .61-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/></svg><span data-i18n="dlPlay"></span></a>
+        <a class="btn btn-fill store-ios" href="https://apps.apple.com/app/id6773256954?pt=127982276&amp;ct=website_landing_hero&amp;mt=8" target="_blank" rel="noopener"><svg class="store-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/></svg><span data-i18n="dlAppStore">Download on the App Store</span></a>
+        <a class="btn btn-out store-and" href="https://play.google.com/store/apps/details?id=dev.brewkits.lam&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dlanding%26utm_campaign%3Dhero_cta" target="_blank" rel="noopener"><svg class="store-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.61 1.814L13.793 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .61-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/></svg><span data-i18n="dlPlay">Get it on Google Play</span></a>
       </div>
       <div class="hero-trust">
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/></svg><b data-i18n="trust1" style="font-weight:500"></b></span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><b data-i18n="trust2" style="font-weight:500"></b></span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 6v12M17 6v12"/></svg><b data-i18n="trust3" style="font-weight:500"></b></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/></svg><b data-i18n="trust1" style="font-weight:500">On-device processing</b></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><b data-i18n="trust2" style="font-weight:500">Pay once · No subscriptions</b></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 6v12M17 6v12"/></svg><b data-i18n="trust3" style="font-weight:500">Photo &amp; 24 fps cinema</b></span>
       </div>
       <div class="plate">
-        <div><b>17</b><span data-i18n="statBodies"></span></div>
-        <div><b>31</b><span data-i18n="statStocks"></span></div>
-        <div><b>49</b><span data-i18n="statLooks"></span></div>
-        <div><b>5</b><span data-i18n="statTones"></span></div>
+        <div><b>17</b><span data-i18n="statBodies">camera bodies</span></div>
+        <div><b>31</b><span data-i18n="statStocks">films</span></div>
+        <div><b>49</b><span data-i18n="statLooks">recipes</span></div>
+        <div><b>5</b><span data-i18n="statTones">skin modes</span></div>
       </div>
-      <div class="forever"><b data-price="life"></b> · <span data-i18n="statForever"></span></div>
+      <div class="forever"><b data-price="life">$19.99</b> · <span data-i18n="statForever">forever</span></div>
     </div>
     <div class="hero-phones">
       <figure class="phone back"><img data-ui="boutique" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="560" height="1092" alt="LAM Boutique layout: camera, film and recipe strip"></figure>
@@ -941,27 +950,27 @@ html[dir=rtl] .vf-stage,html[dir=rtl] .btq-phone{direction:ltr}
 <section class="sec" id="simulator">
   <div class="wrap">
     <div class="head rv">
-      <span class="kicker" data-i18n="simPill"></span>
-      <h2 class="gold sm" data-i18n="simHead"></h2>
-      <p class="sub" data-i18n="simSub"></p>
+      <span class="kicker" data-i18n="simPill">Interactive 3-Layer Camera</span>
+      <h2 class="gold sm" data-i18n="simHead">Body vs. Film vs. Recipe — feel the difference.</h2>
+      <p class="sub" data-i18n="simSub">Switch the physical Camera Body, swap the Film Stock inside it, dial 1.0.7 Roll Push/Pull, or copy a saved 8-character Recipe code. Every layer is independent.</p>
     </div>
 
     <!-- 3-Layer Visual Mental Model Cards -->
     <div class="anatomy-bar rv" id="anatomyBar">
       <button type="button" class="ana-card focus" data-focus-group="body">
-        <span class="atag" data-i18n="ana1Tag"></span>
-        <h3 data-i18n="ana1Head"></h3>
-        <p data-i18n="ana1Desc"></p>
+        <span class="atag" data-i18n="ana1Tag">01 · Camera Body</span>
+        <h3 data-i18n="ana1Head">Optics, Frame &amp; Roll</h3>
+        <p data-i18n="ana1Desc">Changes aspect ratio, paper/film border, corner vignette, shutter feel &amp; exposures per roll (8–72).</p>
       </button>
       <button type="button" class="ana-card" data-focus-group="film">
-        <span class="atag" data-i18n="ana2Tag"></span>
-        <h3 data-i18n="ana2Head"></h3>
-        <p data-i18n="ana2Desc"></p>
+        <span class="atag" data-i18n="ana2Tag">02 · Film Stock</span>
+        <h3 data-i18n="ana2Head">Colour, Grain &amp; Glow</h3>
+        <p data-i18n="ana2Desc">Changes emulsion colour matrix, mid-tone silver grain, Roll Push/Pull (−1 to +2) &amp; warm halation bloom.</p>
       </button>
       <button type="button" class="ana-card" data-focus-group="recipe">
-        <span class="atag" data-i18n="ana3Tag"></span>
-        <h3 data-i18n="ana3Head"></h3>
-        <p data-i18n="ana3Desc"></p>
+        <span class="atag" data-i18n="ana3Tag">03 · Recipe Code</span>
+        <h3 data-i18n="ana3Head">8-Char Saved Setup</h3>
+        <p data-i18n="ana3Desc">Packs Film + Grain + True Skin into a text code anyone can paste into LAM.</p>
       </button>
     </div>
 
@@ -970,13 +979,13 @@ html[dir=rtl] .vf-stage,html[dir=rtl] .btq-phone{direction:ltr}
         <!-- Ungraded ("Straight") Scene Switcher + Local On-Device Photo Picker + Split Straight Compare -->
         <div class="vf-scene-bar">
           <div class="vf-scenes" id="simSceneBar" role="group" aria-label="Select ungraded Straight input scene">
-            <button type="button" class="vf-sc-btn on" data-scene="img/raw/saigon_street_raw.webp" data-i18n="simScene1"></button>
-            <button type="button" class="vf-sc-btn" data-scene="img/raw/hoian_night_raw.webp" data-i18n="simScene2"></button>
-            <button type="button" class="vf-sc-btn" data-scene="img/raw/anbang_beach_raw.webp" data-i18n="simScene3"></button>
-            <button type="button" class="vf-sc-btn vf-sc-upload" id="simUploadTrigger" data-i18n="simUploadBtn"></button>
+            <button type="button" class="vf-sc-btn on" data-scene="img/raw/saigon_street_raw.webp" data-i18n="simScene1">Saigon Street</button>
+            <button type="button" class="vf-sc-btn" data-scene="img/raw/hoian_night_raw.webp" data-i18n="simScene2">Hội An Night</button>
+            <button type="button" class="vf-sc-btn" data-scene="img/raw/anbang_beach_raw.webp" data-i18n="simScene3">An Bàng Beach</button>
+            <button type="button" class="vf-sc-btn vf-sc-upload" id="simUploadTrigger" data-i18n="simUploadBtn">+ Your Photo</button>
             <input type="file" id="simUploadInput" accept="image/*" hidden>
           </div>
-          <button type="button" class="vf-split-toggle" id="simSplitBtn" aria-pressed="false" data-i18n="simSplitBtn"></button>
+          <button type="button" class="vf-split-toggle" id="simSplitBtn" aria-pressed="false" data-i18n="simSplitBtn">⇄ Split Straight</button>
         </div>
 
         <div class="vf-stage" id="vfStage" data-body="LAM_CLASSIC" data-stamp="0" role="button" tabindex="0" aria-label="Trigger camera shutter">
@@ -1025,22 +1034,22 @@ html[dir=rtl] .vf-stage,html[dir=rtl] .btq-phone{direction:ltr}
 
         <!-- Live Layer-Diff Explainer Banner -->
         <div class="vf-diff" id="vfDiffBanner" aria-live="polite">
-          <span class="dtag" id="vfDiffTag" data-i18n="simHowTag"></span>
-          <span id="vfDiffText" data-i18n="simDiffDefault"></span>
+          <span class="dtag" id="vfDiffTag" data-i18n="simHowTag">HOW IT WORKS</span>
+          <span id="vfDiffText" data-i18n="simDiffDefault">Real-time WebGL 33³ LUT + True Skin v2 + Look C Halation + 1.0.7 Roll Push/Pull: pick a Camera Body, load any of the 31 Film Stocks, or paste a real 8-char LAM Recipe code.</span>
         </div>
 
         <!-- Accessible Action & Motion Bar -->
         <div class="vf-bar">
           <div class="sim-pal-wrap">
-            <div class="sim-lbl" data-i18n="simPaletteLbl" style="margin-bottom:2px"></div>
+            <div class="sim-lbl" data-i18n="simPaletteLbl" style="margin-bottom:2px">Measured 4-tone palette</div>
             <div class="sim-swatches" id="simSwatches"></div>
           </div>
           <div class="sim-btns">
-            <button type="button" class="btn-ghost" id="simPauseBtn" aria-pressed="false" data-i18n="simPause"></button>
-            <button type="button" class="btn-ghost" id="simResetBtn" data-i18n="simReset"></button>
+            <button type="button" class="btn-ghost" id="simPauseBtn" aria-pressed="false" data-i18n="simPause">Pause grain</button>
+            <button type="button" class="btn-ghost" id="simResetBtn" data-i18n="simReset">Defaults</button>
             <button type="button" class="btn-shutter" id="simShutterBtn">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></svg>
-              <span data-i18n="simShutter"></span>
+              <span data-i18n="simShutter">Fire shutter</span>
             </button>
           </div>
         </div>
@@ -1049,46 +1058,46 @@ html[dir=rtl] .vf-stage,html[dir=rtl] .btq-phone{direction:ltr}
       <div class="sim-ctrl">
         <!-- Layer 1: Camera Body (8 Bodies with Exact Physical Optics) -->
         <div id="simGroupBody">
-          <div class="sim-lbl" data-i18n="simBodyLbl"></div>
+          <div class="sim-lbl" data-i18n="simBodyLbl">01 · Choose Camera Body (Optics &amp; Frame)</div>
           <div class="sim-bodies" id="simBodies"></div>
         </div>
 
         <!-- Layer 2: All 31 Film Stocks + 4 True Runtime Shader Dials -->
         <div id="simGroupFilm">
           <div class="sim-stock-head">
-            <div class="sim-lbl" data-i18n="simStockLbl" style="margin:0"></div>
+            <div class="sim-lbl" data-i18n="simStockLbl" style="margin:0">02 · Load Film Stock (Emulsion Chemistry)</div>
             <label class="sim-stock-sel-wrap">
-              <span data-i18n="simAllFilmsLbl"></span>
+              <span data-i18n="simAllFilmsLbl">All 31 Films:</span>
               <select id="simAllStocksSelect" class="sim-stock-select" aria-label="All 31 Film Stocks"></select>
             </label>
           </div>
           <div class="sim-sliders sim-sliders-2x2">
             <div class="sim-srow">
-              <label for="simStrengthRange"><span data-i18n="simStrengthLbl"></span><b id="simStrengthVal">85%</b></label>
+              <label for="simStrengthRange"><span data-i18n="simStrengthLbl">Filter Strength</span><b id="simStrengthVal">85%</b></label>
               <input id="simStrengthRange" type="range" min="0" max="100" value="85">
             </div>
             <div class="sim-srow">
-              <label for="simGrainRange"><span data-i18n="simGrainLbl"></span><b id="simGrainVal">25%</b></label>
+              <label for="simGrainRange"><span data-i18n="simGrainLbl">Film grain</span><b id="simGrainVal">25%</b></label>
               <input id="simGrainRange" type="range" min="0" max="100" value="25">
             </div>
             <div class="sim-srow">
-              <label for="simHalRange"><span data-i18n="simHalLbl"></span><b id="simHalVal">9%</b></label>
+              <label for="simHalRange"><span data-i18n="simHalLbl">Halation bloom</span><b id="simHalVal">9%</b></label>
               <input id="simHalRange" type="range" min="0" max="100" value="9">
             </div>
             <div class="sim-srow">
-              <label for="simKelvinRange"><span data-i18n="simKelvinLbl"></span><b id="simKelvinVal">AUTO</b></label>
+              <label for="simKelvinRange"><span data-i18n="simKelvinLbl">Kelvin WB</span><b id="simKelvinVal">AUTO</b></label>
               <input id="simKelvinRange" type="range" min="2700" max="7500" step="100" value="6500">
             </div>
           </div>
           <!-- 1.0.7 Roll Push / Pull (-1, 0, +1, +2 stops) -->
           <div class="sim-push-row">
             <div class="sim-push-lbl">
-              <span data-i18n="simPushLbl"></span>
+              <span data-i18n="simPushLbl">Roll Push / Pull (1.0.7)</span>
               <small id="simPushReadout">ISO 400 · BOX</small>
             </div>
             <div class="sim-push-pills" id="simPushPills" role="group" aria-label="Roll Push / Pull stops">
               <button type="button" class="sim-push-btn" data-push="-1">−1</button>
-              <button type="button" class="sim-push-btn on" data-push="0" data-i18n="simPushBox"></button>
+              <button type="button" class="sim-push-btn on" data-push="0" data-i18n="simPushBox">Box</button>
               <button type="button" class="sim-push-btn" data-push="1">+1</button>
               <button type="button" class="sim-push-btn" data-push="2">+2</button>
             </div>
@@ -1097,26 +1106,26 @@ html[dir=rtl] .vf-stage,html[dir=rtl] .btq-phone{direction:ltr}
 
         <!-- Layer 3: True Skin v2 + Signature Recipe Presets + Bidirectional 40-Bit Base36 RecipeCodec + .cube Export -->
         <div id="simGroupRecipe">
-          <div class="sim-lbl" data-i18n="simSkinLbl"></div>
+          <div class="sim-lbl" data-i18n="simSkinLbl">03 · True Skin &amp; Live Recipe Code</div>
           <div class="sim-skins" id="simSkinPills"></div>
-          <div class="sim-lbl" data-i18n="simPresetRecLbl" style="margin-top:8px"></div>
+          <div class="sim-lbl" data-i18n="simPresetRecLbl" style="margin-top:8px">Signature Recipes (tap to load · 49 in app)</div>
           <div class="sim-rec-chips" id="simRecChips"></div>
           <div class="recipe-code-box">
             <div class="rc-left">
-              <label class="rc-lbl" for="simRecipeInput" data-i18n="simCodeLbl"></label>
+              <label class="rc-lbl" for="simRecipeInput" data-i18n="simCodeLbl">8-char recipe code</label>
               <div class="rc-input-row">
                 <input id="simRecipeInput" class="rc-input" type="text" maxlength="8" value="1RC1GI1F" spellcheck="false" autocomplete="off" aria-label="8-character LAM Recipe Code">
               </div>
             </div>
             <div class="rc-actions">
-              <button type="button" class="rc-copy" id="simApplyCodeBtn" data-i18n="simApplyCodeBtn"></button>
-              <button type="button" class="rc-copy" id="simCopyCodeBtn" data-i18n="simCopyBtn"></button>
+              <button type="button" class="rc-copy" id="simApplyCodeBtn" data-i18n="simApplyCodeBtn">Load</button>
+              <button type="button" class="rc-copy" id="simCopyCodeBtn" data-i18n="simCopyBtn">Copy code</button>
               <button type="button" class="rc-copy" id="simExportCubeBtn">↓ .cube</button>
             </div>
           </div>
         </div>
 
-        <div class="note" data-i18n="simFoot" style="text-align:start;margin:0;font-size:12px"></div>
+        <div class="note" data-i18n="simFoot" style="text-align:start;margin:0;font-size:12px">A direct port of LAM’s shipping colour grade: all 31 stocks match the app’s golden checksum (#484733). True Skin v2, Look C Gaussian halation, 1.0.7 Roll Push/Pull (−1 to +2 stops), the cos⁴ vignette and the 40-bit Base36 recipe code are ported alongside it; grain, halation and vignette are close to the app’s render but not pixel-identical. Uploaded photos never leave your browser.</div>
       </div>
     </div>
   </div>
@@ -1126,9 +1135,9 @@ html[dir=rtl] .vf-stage,html[dir=rtl] .btq-phone{direction:ltr}
 <section class="sec" id="looks">
   <div class="wrap">
     <div class="head rv">
-      <span class="kicker" data-i18n="showKick"></span>
-      <h2 class="gold" data-i18n="showHead"></h2>
-      <p class="sub" data-i18n="showSub"></p>
+      <span class="kicker" data-i18n="showKick">Shot on LAM</span>
+      <h2 class="gold" data-i18n="showHead">Straight from the camera.</h2>
+      <p class="sub" data-i18n="showSub">Photos and clips from the LAM album. Each label is the film it was shot on.</p>
     </div>
     <div class="shots rv">
       <figure class="shot"><video muted loop playsinline preload="none" poster="media/pier.webp" data-src="media/pier.mp4" aria-label="Boats at a floating pier, shot on LAM with the Disposable film"></video><figcaption>DISPOSABLE</figcaption></figure>
@@ -1145,21 +1154,21 @@ html[dir=rtl] .vf-stage,html[dir=rtl] .btq-phone{direction:ltr}
   <div class="wrap">
     <div class="head rv">
       <span class="kicker">True Skin</span>
-      <h2 class="gold" data-i18n="rtHead"></h2>
-      <p class="sub" data-i18n="rtSub"></p>
+      <h2 class="gold" data-i18n="rtHead">Skin tone tuned for Asia.</h2>
+      <p class="sub" data-i18n="rtSub">True Skin finds every person in the frame — and corrects only their skin.</p>
     </div>
-    <p class="sub center rv" data-i18n="rtBody"></p>
+    <p class="sub center rv" data-i18n="rtBody">A skin-segmentation model runs on your phone, maps skin area by area and gives each person their own correction — so the wooden table, the bowl of phở and the yellow wall behind them keep their colour. No face recognition. Nothing uploaded.</p>
     <div class="tones rv">
-      <div class="tone"><div class="sw" style="background:#E8C9A8"></div><div class="n">Warm SEA</div><div class="v" data-i18n="toneWarm"></div></div>
-      <div class="tone"><div class="sw" style="background:#D9B889"></div><div class="n">Golden Hour</div><div class="v" data-i18n="toneGolden"></div></div>
-      <div class="tone"><div class="sw" style="background:#D7C2A8"></div><div class="n">Neutral</div><div class="v" data-i18n="toneNeutral"></div></div>
-      <div class="tone"><div class="sw" style="background:#EAD9C8"></div><div class="n">Cool Neutral</div><div class="v" data-i18n="toneCool"></div></div>
-      <div class="tone"><div class="sw" style="background:conic-gradient(#E8C9A8,#D9B889,#D7C2A8,#EAD9C8,#E8C9A8)"></div><div class="n">AUTO</div><div class="v" data-i18n="toneAuto"></div></div>
+      <div class="tone"><div class="sw" style="background:#E8C9A8"></div><div class="n">Warm SEA</div><div class="v" data-i18n="toneWarm">Warm brown</div></div>
+      <div class="tone"><div class="sw" style="background:#D9B889"></div><div class="n">Golden Hour</div><div class="v" data-i18n="toneGolden">Golden brown</div></div>
+      <div class="tone"><div class="sw" style="background:#D7C2A8"></div><div class="n">Neutral</div><div class="v" data-i18n="toneNeutral">Neutral</div></div>
+      <div class="tone"><div class="sw" style="background:#EAD9C8"></div><div class="n">Cool Neutral</div><div class="v" data-i18n="toneCool">Cool neutral</div></div>
+      <div class="tone"><div class="sw" style="background:conic-gradient(#E8C9A8,#D9B889,#D7C2A8,#EAD9C8,#E8C9A8)"></div><div class="n">AUTO</div><div class="v" data-i18n="toneAuto">Auto-detect</div></div>
     </div>
     <div class="cards rv">
-      <div class="card"><div class="no">01</div><h3 data-i18n="ts1h"></h3><p data-i18n="ts1p"></p></div>
-      <div class="card"><div class="no">02</div><h3 data-i18n="ts2h"></h3><p data-i18n="ts2p"></p></div>
-      <div class="card"><div class="no">03</div><h3 data-i18n="ts3h"></h3><p data-i18n="ts3p"></p></div>
+      <div class="card"><div class="no">01</div><h3 data-i18n="ts1h">Every person, their own tone</h3><p data-i18n="ts1p">In a group shot each person is measured and corrected on their own — not one average for everyone.</p></div>
+      <div class="card"><div class="no">02</div><h3 data-i18n="ts2h">Skin, and only skin</h3><p data-i18n="ts2p">Walls, wood, food and sand that share skin’s colour stay exactly as the film rendered them.</p></div>
+      <div class="card"><div class="no">03</div><h3 data-i18n="ts3h">On your phone</h3><p data-i18n="ts3p">The skin map lives in memory for one photo and is never saved, logged or sent anywhere.</p></div>
     </div>
   </div>
 </section>
@@ -1168,17 +1177,17 @@ html[dir=rtl] .vf-stage,html[dir=rtl] .btq-phone{direction:ltr}
 <section class="sec" id="films">
   <div class="wrap">
     <div class="head rv">
-      <span class="kicker" data-i18n="fPill"></span>
-      <h2 class="gold" data-i18n="fHead"></h2>
-      <p class="sub" data-i18n="fSub"></p>
+      <span class="kicker" data-i18n="fPill">The film library</span>
+      <h2 class="gold" data-i18n="fHead">Thirty-one films. One street.</h2>
+      <p class="sub" data-i18n="fSub">The same Saigon street corner, developed through each film’s real grade — exactly what LAM renders. No mock-ups.</p>
     </div>
     <div class="chips" id="filmChips">
-      <button data-f="all" class="on" data-i18n="fAll"></button><button data-f="free" data-i18n="fFree"></button>
-      <button data-f="colour" data-i18n="fColour"></button><button data-f="bw" data-i18n="fBw"></button>
+      <button data-f="all" class="on" data-i18n="fAll">All</button><button data-f="free" data-i18n="fFree">Free</button>
+      <button data-f="colour" data-i18n="fColour">Colour</button><button data-f="bw" data-i18n="fBw">Black &amp; white</button>
     </div>
     <div class="films" id="films-grid"></div>
     <div class="films-more" id="films-more"></div>
-    <p class="credit" data-i18n="fCredit"></p>
+    <p class="credit" data-i18n="fCredit">Street photo: Theodore Nguyen via Pexels — graded in LAM.</p>
   </div>
 </section>
 
@@ -1186,20 +1195,20 @@ html[dir=rtl] .vf-stage,html[dir=rtl] .btq-phone{direction:ltr}
 <section class="sec" id="bodies">
   <div class="wrap">
     <div class="head rv">
-      <span class="kicker" data-i18n="bPill"></span>
-      <h2 class="gold" data-i18n="bHead"></h2>
-      <p class="sub" data-i18n="bSub"></p>
+      <span class="kicker" data-i18n="bPill">The cameras</span>
+      <h2 class="gold" data-i18n="bHead">Seventeen cameras. A century of photography.</h2>
+      <p class="sub" data-i18n="bSub">Each body loads its own film, lens character and shutter sound.</p>
     </div>
     <div class="chips" id="bodyChips">
-      <button data-e="all" class="on" data-i18n="bEraAll"></button>
-      <button data-e="classic" data-i18n="bEraClassic"></button>
-      <button data-e="retro" data-i18n="bEraRetro"></button>
-      <button data-e="modern" data-i18n="bEraModern"></button>
+      <button data-e="all" class="on" data-i18n="bEraAll">All 17 bodies</button>
+      <button data-e="classic" data-i18n="bEraClassic">1930s – 1970s</button>
+      <button data-e="retro" data-i18n="bEraRetro">1980s – 1990s</button>
+      <button data-e="modern" data-i18n="bEraModern">2000s</button>
     </div>
     <div class="bodies-grid" id="bodies-grid"></div>
     <div class="wgrid rv" style="margin-top:26px">
-      <div class="wedge"><div class="top"><span class="e"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span class="wtag" data-i18n="tLead"></span></div><h3 data-i18n="w1h"></h3><div class="wvi" data-i18n="w1v"></div><p data-i18n="w1p"></p></div>
-      <div class="wedge"><div class="top"><span class="e"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span><span class="wtag" data-i18n="tNarrative"></span></div><h3 data-i18n="w6h"></h3><div class="wvi" data-i18n="w6v"></div><p data-i18n="w6p"></p></div>
+      <div class="wedge"><div class="top"><span class="e"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span class="wtag" data-i18n="tLead">8–72 EXP</span></div><h3 data-i18n="w1h">A real roll of film</h3><div class="wvi" data-i18n="w1v">8 to 72 frames, then a contact sheet</div><p data-i18n="w1p">Turn on Roll mode and each camera loads its authentic frame count: 36 frames on 35 mm, 27 on a disposable, 12 on 6×6, 72 on half-frame, 10 in an instant pack. Dial 1.0.7 Roll Push/Pull (−1 to +2 stops), inspect contact sheets under the loupe in Gallery › Rolls, and export 9:16 roll videos.</p></div>
+      <div class="wedge"><div class="top"><span class="e"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span><span class="wtag" data-i18n="tNarrative">SECOND TAKE · LAM LAB</span></div><h3 data-i18n="w6h">Change the film after the shot</h3><div class="wvi" data-i18n="w6v">Shoot once, try every film</div><p data-i18n="w6p">LAM keeps an untouched original of your last 500 shots on-device so you can develop a new print later or export clean with Save original for free — plus 1.0.7 LAM Lab develops existing photos from your phone’s library with any film, recipe and grain.</p></div>
     </div>
   </div>
 </section>
@@ -1208,12 +1217,12 @@ html[dir=rtl] .vf-stage,html[dir=rtl] .btq-phone{direction:ltr}
 <section class="sec" id="lenses">
   <div class="wrap">
     <div class="head rv">
-      <span class="kicker" data-i18n="lensesPill"></span>
-      <h2 class="gold sm" data-i18n="featureLensPack"></h2>
-      <p class="sub" data-i18n="featureLensPackSub"></p>
+      <span class="kicker" data-i18n="lensesPill">Optical Filters · Photo &amp; Video</span>
+      <h2 class="gold sm" data-i18n="featureLensPack">Lens Pack</h2>
+      <p class="sub" data-i18n="featureLensPackSub">8 screw-on filters (Black Mist 1/4 &amp; 1/8 and Anamorphic Blue &amp; Amber live in video): Star, Black Mist 1/4 &amp; 1/8, Anamorphic Blue &amp; Amber, Prism FX, Soft Diffusion, Fisheye. Buy once; ND stays free.</p>
     </div>
     <div class="lgrid rv" id="lenses-grid"></div>
-    <p class="lenses-foot rv" data-i18n="lensesFoot"></p>
+    <p class="lenses-foot rv" data-i18n="lensesFoot">Black Mist &amp; Anamorphic render live in the video viewfinder and saved clip; all 8 filters bake cleanly onto stills. Try any filter before buying.</p>
   </div>
 </section>
 
@@ -1222,7 +1231,7 @@ html[dir=rtl] .vf-stage,html[dir=rtl] .btq-phone{direction:ltr}
 <section class="sec pk-sec" id="foodpack">
   <div class="wrap">
     <div class="head rv">
-      <span class="kicker"><span data-pk="foodBadge"></span> · <span data-price="food"></span></span>
+      <span class="kicker"><span data-pk="foodBadge"></span> · <span data-price="food">$4.99</span></span>
       <h2 class="gold sm" data-pk="featureFoodPack"></h2>
       <p class="sub" data-pk="featureFoodPackSubShare"></p>
     </div>
@@ -1239,7 +1248,7 @@ html[dir=rtl] .vf-stage,html[dir=rtl] .btq-phone{direction:ltr}
 <section class="sec pk-sec" id="concertpack">
   <div class="wrap">
     <div class="head rv">
-      <span class="kicker"><span data-pk="concertBadge"></span> · <span data-price="concert"></span></span>
+      <span class="kicker"><span data-pk="concertBadge"></span> · <span data-price="concert">$4.99</span></span>
       <h2 class="gold sm" data-pk="featureConcertPack"></h2>
       <p class="sub" id="concert-sub"></p>
     </div>
@@ -1253,46 +1262,46 @@ html[dir=rtl] .vf-stage,html[dir=rtl] .btq-phone{direction:ltr}
 <section class="sec" id="cinema">
   <div class="wrap">
     <div class="head rv">
-      <span class="kicker" data-i18n="cinPill"></span>
-      <h2 class="gold" data-i18n="cinHead"></h2>
-      <p class="sub" data-i18n="cinSub"></p>
+      <span class="kicker" data-i18n="cinPill">Cinema &amp; Sensor Engine</span>
+      <h2 class="gold" data-i18n="cinHead">Made for moving pictures.</h2>
+      <p class="sub" data-i18n="cinSub">Video runs on the same film engine, with the discipline of a cinema camera.</p>
     </div>
     <div class="cards rv">
-      <div class="card"><div class="no">PROMPT</div><h3 data-i18n="c1h"></h3><p data-i18n="c1p"></p></div>
-      <div class="card"><div class="no">AE · AWB</div><h3 data-i18n="c2h"></h3><p data-i18n="c2p"></p></div>
-      <div class="card"><div class="no">AF · AE LOCK</div><h3 data-i18n="c3h"></h3><p data-i18n="c3p"></p></div>
-      <div class="card"><div class="no">FOCUS</div><h3 data-i18n="c4h"></h3><p data-i18n="c4p"></p></div>
-      <div class="card"><div class="no">16 · S8</div><h3 data-i18n="c5h"></h3><p data-i18n="c5p"></p></div>
-      <div class="card"><div class="no">2.39 · 1.85</div><h3 data-i18n="c6h"></h3><p data-i18n="c6p"></p></div>
+      <div class="card"><div class="no">PROMPT</div><h3 data-i18n="c1h">A teleprompter, built in</h3><p data-i18n="c1p">Read your script on screen while you talk to camera — including mirror mode for teleprompter glass.</p></div>
+      <div class="card"><div class="no">AE · AWB</div><h3 data-i18n="c2h">Exposure and colour that hold</h3><p data-i18n="c2p">Start a take and LAM holds exposure and white balance steady — no pumping as you pan. Tap to re-meter.</p></div>
+      <div class="card"><div class="no">AF · AE LOCK</div><h3 data-i18n="c3h">Subject AF · AE lock</h3><p data-i18n="c3p">Tap anywhere in the frame to meter and focus on your subject, or hold to lock focus and exposure steady through the entire take.</p></div>
+      <div class="card"><div class="no">FOCUS</div><h3 data-i18n="c4h">Smooth focus pulls</h3><p data-i18n="c4p">The lens follows the focus dial as one continuous pull, not a jump.</p></div>
+      <div class="card"><div class="no">16 · S8</div><h3 data-i18n="c5h">Gate weave</h3><p data-i18n="c5p">16 mm and Super 8 carry the gentle frame drift of a film projector.</p></div>
+      <div class="card"><div class="no">2.39 · 1.85</div><h3 data-i18n="c6h">Scope and flat frames</h3><p data-i18n="c6p">2.39:1 and 1.85:1 cinema frames — photos crop to them, video gets a guide.</p></div>
     </div>
     <div class="cards cards-2 rv" style="margin-top:16px">
-      <div class="card"><div class="no">180° AUTO · MAINS</div><h3 data-i18n="w4h"></h3><p data-i18n="w4p"></p>
+      <div class="card"><div class="no">180° AUTO · MAINS</div><h3 data-i18n="w4h">Pro cinema controls</h3><p data-i18n="w4p">Manual ISO and shutter across your phone's range. 180° AUTO holds the cinema shutter and picks a flicker-free speed for the mains power in your country (24 fps → 1/50 on 50 Hz, 1/40 on 60 Hz).</p>
         <div class="tech-tags"><span>24 FPS CINEMA</span><span>50 HZ / 60 HZ</span><span>MANUAL ISO · SHUTTER</span></div></div>
-      <div class="card"><div class="no">NATURAL RAW · ISP</div><h3 data-i18n="sc2h"></h3><p data-i18n="sc2p"></p>
+      <div class="card"><div class="no">NATURAL RAW · ISP</div><h3 data-i18n="sc2h">Raw sensor foundation</h3><p data-i18n="sc2p">Natural mode shoots single-exposure Bayer RAW on compatible iPhones and minimal-ISP stills on Android — measuring sensor noise before adding film grain.</p>
         <div class="tech-tags"><span>BAYER RAW · iOS</span><span>MINIMAL ISP · ANDROID</span><span>NOISE BUDGET</span></div></div>
     </div>
     <div class="hw-box rv" id="hardware">
       <div class="hw-head">
-        <h3 data-i18n="hwHead"></h3>
-        <p data-i18n="hwSub"></p>
+        <h3 data-i18n="hwHead">Hardware transparency</h3>
+        <p data-i18n="hwSub">Capture ceilings adapt honestly to your sensor; Pro unlocks all 31 films, 17 bodies and every recipe on both platforms.</p>
       </div>
       <div class="hw-grid">
         <div class="hw-col">
-          <span class="hw-plat" data-i18n="hwIos"></span>
+          <span class="hw-plat" data-i18n="hwIos">iPhone · iOS</span>
           <ul>
-            <li data-i18n="hwIos1"></li>
-            <li data-i18n="hwIos2"></li>
-            <li data-i18n="hwIos3"></li>
-            <li data-i18n="hwIos4"></li>
+            <li data-i18n="hwIos1">Live GPU viewfinder and cinema recording</li>
+            <li data-i18n="hwIos2">Single-exposure Bayer RAW Natural stills &amp; mid-tone depth (rear camera; auto fallback)</li>
+            <li data-i18n="hwIos3">Per-person True Skin segmentation on-device</li>
+            <li data-i18n="hwIos4">Manual ISO, shutter speed, white balance, focus &amp; .cube LUTs</li>
           </ul>
         </div>
         <div class="hw-col">
-          <span class="hw-plat" data-i18n="hwAnd"></span>
+          <span class="hw-plat" data-i18n="hwAnd">Android · CameraX</span>
           <ul>
-            <li data-i18n="hwAnd1"></li>
-            <li data-i18n="hwAnd2"></li>
-            <li data-i18n="hwAnd3"></li>
-            <li data-i18n="hwAnd4"></li>
+            <li data-i18n="hwAnd1">Live GPU viewfinder and cinema recording</li>
+            <li data-i18n="hwAnd2">Minimal-ISP Natural capture, luma film-scan sharpen, grain budget &amp; mid-tone depth</li>
+            <li data-i18n="hwAnd3">Hardware-verified video resolution ceiling (1080p / UHD where supported by device)</li>
+            <li data-i18n="hwAnd4">Manual ISO, shutter speed, white balance, focus &amp; .cube LUTs</li>
           </ul>
         </div>
       </div>
@@ -1304,16 +1313,16 @@ html[dir=rtl] .vf-stage,html[dir=rtl] .btq-phone{direction:ltr}
 <section class="sec" id="themes">
   <div class="wrap">
     <div class="head rv">
-      <span class="kicker" data-i18n="thmPill"></span>
-      <h2 class="gold sm" data-i18n="thmHead"></h2>
-      <p class="sub" data-i18n="thmSub"></p>
+      <span class="kicker" data-i18n="thmPill">Personalize Your Instrument</span>
+      <h2 class="gold sm" data-i18n="thmHead">Seven themes. Five leather skins. Try them live.</h2>
+      <p class="sub" data-i18n="thmSub">Click any theme personality and wrap the Boutique body in classic camera hide — or leave it clean. Slate Blue is free; Pro unlocks the rest.</p>
     </div>
     <div class="studio-shell rv">
       <div>
-        <div class="stu-group-lbl" data-i18n="stuThemeLbl"></div>
+        <div class="stu-group-lbl" data-i18n="stuThemeLbl">Camera Theme Personality (7 modes — all Free)</div>
         <div class="stu-pills" id="studioThemePills"></div>
 
-        <div class="stu-group-lbl" data-i18n="stuSkinLbl"></div>
+        <div class="stu-group-lbl" data-i18n="stuSkinLbl">Boutique Body Leather Wrap (Slate Blue Free · 4 Pro)</div>
         <div class="stu-pills" id="studioSkinPills"></div>
 
         <div class="stu-meta-card">
@@ -1322,8 +1331,8 @@ html[dir=rtl] .vf-stage,html[dir=rtl] .btq-phone{direction:ltr}
         </div>
 
         <div class="stu-foot">
-          <button type="button" class="btn-ghost" id="stuAutoBtn" aria-pressed="true" data-i18n="stuAutoPause"></button>
-          <a href="manual.html" data-i18n="stuManualCta" style="font-size:13.5px;font-weight:600"></a>
+          <button type="button" class="btn-ghost" id="stuAutoBtn" aria-pressed="true" data-i18n="stuAutoPause">Pause auto-preview</button>
+          <a href="manual.html" data-i18n="stuManualCta" style="font-size:13.5px;font-weight:600">Open full visual Camera Manual →</a>
         </div>
       </div>
 
@@ -1343,7 +1352,7 @@ html[dir=rtl] .vf-stage,html[dir=rtl] .btq-phone{direction:ltr}
             </div>
             <div class="btq-deck" id="btqDeck">
               <div class="btq-tuner">
-                <span data-i18n="stuDialLbl"></span>
+                <span data-i18n="stuDialLbl">FILM DIAL</span>
                 <b id="btqDialLabel">● GOLD 400 · WARM SEA</b>
               </div>
               <div class="btq-controls">
@@ -1364,22 +1373,22 @@ html[dir=rtl] .vf-stage,html[dir=rtl] .btq-phone{direction:ltr}
 <section class="sec" id="pricing">
   <div class="wrap">
     <div class="head rv">
-      <span class="kicker" data-i18n="pillPricing"></span>
-      <h2 class="gold" data-i18n="prHead"></h2>
-      <p class="sub" data-i18n="prSub"></p>
+      <span class="kicker" data-i18n="pillPricing">Pricing</span>
+      <h2 class="gold" data-i18n="prHead">Own your camera.</h2>
+      <p class="sub" data-i18n="prSub">Try it free, or buy it once for a lifetime. No subscriptions. No ads, no data sold — ever.</p>
     </div>
     <div class="ptiers rv">
-      <div class="ptier"><div class="pname" data-i18n="prFreeName"></div><div class="pprice">$0</div><div class="pdesc" data-i18n="prFreeDesc"></div></div>
-      <div class="ptier feat"><div class="pname" data-i18n="prLifeName"></div><div class="pprice"><span data-price="life"></span><span class="pper" data-i18n="prOnce"></span></div><div class="pdesc" data-i18n="prLifeDesc"></div></div>
-      <div class="ptier"><div class="pname" data-i18n="prLensName"></div><div class="pprice"><span data-price="lens"></span><span class="pper" data-i18n="prOnce"></span></div><div class="pdesc" data-i18n="prLensDesc"></div></div>
-      <div class="ptier"><div class="pname" data-i18n="prFoodName"></div><div class="pprice"><span data-price="food"></span><span class="pper" data-i18n="prOnce"></span></div><div class="pdesc" data-i18n="prFoodDesc"></div><a class="pdesc-more" href="#foodpack" data-pk="foodPackSeeAll"></a></div>
-      <div class="ptier"><div class="pname" data-i18n="prConcertName"></div><div class="pprice"><span data-price="concert"></span><span class="pper" data-i18n="prOnce"></span></div><div class="pdesc" data-i18n="prConcertDesc"></div><a class="pdesc-more" href="#concertpack" id="concert-seeall"></a></div>
+      <div class="ptier"><div class="pname" data-i18n="prFreeName">Free</div><div class="pprice">$0</div><div class="pdesc" data-i18n="prFreeDesc">Free forever: 11 films, 7 camera bodies, 7 looks, manual ISO/shutter and live monitoring. Videos up to 3 minutes.</div></div>
+      <div class="ptier feat"><div class="pname" data-i18n="prLifeName">Pro (Forever)</div><div class="pprice"><span data-price="life">$19.99</span><span class="pper" data-i18n="prOnce">once</span></div><div class="pdesc" data-i18n="prLifeDesc">Pay once, own it forever — no renewals. All 31 films, all 17 camera bodies, every recipe outside the add-on packs, no LAM mark on photos, and .cube export.</div></div>
+      <div class="ptier"><div class="pname" data-i18n="prLensName">Lens Pack</div><div class="pprice"><span data-price="lens">$4.99</span><span class="pper" data-i18n="prOnce">once</span></div><div class="pdesc" data-i18n="prLensDesc">8 optical filters — Black Mist 1/4 &amp; 1/8 and Anamorphic Blue &amp; Amber run live in video. One-time add-on; Pro does not include it.</div></div>
+      <div class="ptier"><div class="pname" data-i18n="prFoodName">Food Pack</div><div class="pprice"><span data-price="food">$4.99</span><span class="pper" data-i18n="prOnce">once</span></div><div class="pdesc" data-i18n="prFoodDesc">Restaurant WB lock, top-down food grid, slow motion, 7 food recipes, dish review cards and 9:16 meal rolls. One-time purchase; Pro does not include it.</div><a class="pdesc-more" href="#foodpack" data-pk="foodPackSeeAll"></a></div>
+      <div class="ptier"><div class="pname" data-i18n="prConcertName">Concert Pack</div><div class="pprice"><span data-price="concert">$4.99</span><span class="pper" data-i18n="prOnce">once</span></div><div class="pdesc" data-i18n="prConcertDesc">Stage mode (−1.5 EV spotlight hold, 4 stage looks), 10s Backtrack, Follow (supported Android phones and 8 GB iPhones), marquee cheer board, concert roll and ticket share frame. One-time add-on; Pro does not include it.</div><a class="pdesc-more" href="#concertpack" id="concert-seeall"></a></div>
     </div>
-    <p class="note" data-i18n="prPacks"></p>
-    <p class="note" data-i18n="ccyNote"></p>
+    <p class="note" data-i18n="prPacks">Lens Pack, Food Pack and Concert Pack are independent one-time add-ons — buy only what you need, Pro not required.</p>
+    <p class="note" data-i18n="ccyNote">Prices are approximate regional store tiers — the exact local price is shown at checkout. No account · No ads · Analytics only with consent.</p>
     <div class="cta pricing-cta store-cta-group rv">
-      <a class="btn btn-fill store-ios" href="https://apps.apple.com/app/id6773256954?pt=127982276&amp;ct=website_landing_pricing&amp;mt=8" target="_blank" rel="noopener"><svg class="store-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/></svg><span data-i18n="dlAppStore"></span></a>
-      <a class="btn btn-out store-and" href="https://play.google.com/store/apps/details?id=dev.brewkits.lam&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dlanding%26utm_campaign%3Dpricing_cta" target="_blank" rel="noopener"><svg class="store-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.61 1.814L13.793 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .61-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/></svg><span data-i18n="dlPlay"></span></a>
+      <a class="btn btn-fill store-ios" href="https://apps.apple.com/app/id6773256954?pt=127982276&amp;ct=website_landing_pricing&amp;mt=8" target="_blank" rel="noopener"><svg class="store-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/></svg><span data-i18n="dlAppStore">Download on the App Store</span></a>
+      <a class="btn btn-out store-and" href="https://play.google.com/store/apps/details?id=dev.brewkits.lam&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dlanding%26utm_campaign%3Dpricing_cta" target="_blank" rel="noopener"><svg class="store-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.61 1.814L13.793 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .61-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/></svg><span data-i18n="dlPlay">Get it on Google Play</span></a>
     </div>
   </div>
 </section>
@@ -1387,27 +1396,27 @@ html[dir=rtl] .vf-stage,html[dir=rtl] .btq-phone{direction:ltr}
 <!-- FAQ (5 High-Signal, Zero-Duplication Questions) -->
 <section class="sec" id="faq">
   <div class="head rv">
-    <h2 class="gold sm" data-i18n="faqHead"></h2>
-    <p class="sub" data-i18n="faqSub"></p>
+    <h2 class="gold sm" data-i18n="faqHead">Honest questions.</h2>
+    <p class="sub" data-i18n="faqSub">Frequently asked.</p>
   </div>
   <div class="faq rv">
-    <details><summary><span class="qen" data-i18n="fq1"></span><span class="plus">+</span></summary><div class="ans"><p data-i18n="fa1"></p></div></details>
-    <details><summary><span class="qen" data-i18n="fq2"></span><span class="plus">+</span></summary><div class="ans"><p data-i18n="fa2"></p></div></details>
-    <details><summary><span class="qen" data-i18n="fq3"></span><span class="plus">+</span></summary><div class="ans"><p data-i18n="fa3"></p></div></details>
-    <details><summary><span class="qen" data-i18n="q6"></span><span class="plus">+</span></summary><div class="ans"><p data-i18n="a6"></p></div></details>
-    <details><summary><span class="qen" data-i18n="q7"></span><span class="plus">+</span></summary><div class="ans"><p data-i18n="a7"></p></div></details>
+    <details><summary><span class="qen" data-i18n="fq1">How do I restore purchases, and do purchases transfer between iPhone and Android?</span><span class="plus">+</span></summary><div class="ans"><p data-i18n="fa1">On a new phone or reinstall, open Settings → Restore Purchases while signed into the same Apple ID or Google account to unlock everything you own at no charge. Because LAM has no user accounts, Apple App Store and Google Play manage one-time purchases separately per platform.</p></div></details>
+    <details><summary><span class="qen" data-i18n="fq2">Can I change film after shooting, develop library photos, or use .cube LUTs on desktop?</span><span class="plus">+</span></summary><div class="ans"><p data-i18n="fa2">Yes. Second Take keeps untouched originals of your last 500 LAM shots (with free Save original), 1.0.7 LAM Lab develops existing photos from your phone’s library, and Pro imports .cube LUTs up to 33³ and exports 17³ .cube LUTs for DaVinci Resolve, Premiere Pro and Final Cut Pro.</p></div></details>
+    <details><summary><span class="qen" data-i18n="fq3">How are my photos, True Skin segmentation, and location kept private?</span><span class="plus">+</span></summary><div class="ans"><p data-i18n="fa3">Every film pass and True Skin segmentation mask runs in memory on your phone’s GPU — photos and face masks never leave your device, no account exists, and crash/analytics telemetry stays off unless you opt in. Version 1.0.7 can automatically strip GPS location when sharing, and this website sets analytics cookies only if you allow them.</p></div></details>
+    <details><summary><span class="qen" data-i18n="q6">What devices and languages are supported, and where can I get help?</span><span class="plus">+</span></summary><div class="ans"><p data-i18n="a6">iPhone with iOS 16 or later, or Android 11 or later, localized in 28 languages inside the app. Read the Camera Manual for a visual walkthrough, or write to lam@brewkits.dev — we confirm every support or complaint message within 3 working days.</p></div></details>
+    <details><summary><span class="qen" data-i18n="q7">What is new in version 1.0.7?</span><span class="plus">+</span></summary><div class="ans"><p data-i18n="a7">1.0.7 adds 4 Photobooth strip papers (Cream, Film, Pastel, Season) plus a 9:16 animated strip video, LAM Lab to develop photos from your library, Roll Push/Pull (−1 to +2 stops) and a contact-sheet loupe, Gallery Quick sort and Strip location when sharing, Black Mist &amp; Anamorphic live in video (Lens Pack), dish review cards &amp; 9:16 meal rolls (Food Pack), the standalone Concert Pack, and 28 in-app languages.</p></div></details>
   </div>
 </section>
 
 <!-- FINAL DOWNLOAD CTA -->
 <section class="sec" id="download">
   <div class="dl rv">
-    <img src="icon-1024.png" width="84" height="84" alt="LAM">
-    <span class="pill" data-i18n="wlPill"></span>
-    <h2 class="gold" data-i18n="wlHead"></h2>
+    <img src="icon-256.png" width="84" height="84" alt="LAM">
+    <span class="pill" data-i18n="wlPill">Live on both stores</span>
+    <h2 class="gold" data-i18n="wlHead">Get LAM.</h2>
     <div class="cta store-cta-group">
-      <a class="btn btn-fill store-ios" href="https://apps.apple.com/app/id6773256954?pt=127982276&amp;ct=website_landing_bottom&amp;mt=8" target="_blank" rel="noopener"><svg class="store-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/></svg><span data-i18n="dlAppStore"></span></a>
-      <a class="btn btn-out store-and" href="https://play.google.com/store/apps/details?id=dev.brewkits.lam&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dlanding%26utm_campaign%3Dbottom_cta" target="_blank" rel="noopener"><svg class="store-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.61 1.814L13.793 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .61-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/></svg><span data-i18n="dlPlay"></span></a>
+      <a class="btn btn-fill store-ios" href="https://apps.apple.com/app/id6773256954?pt=127982276&amp;ct=website_landing_bottom&amp;mt=8" target="_blank" rel="noopener"><svg class="store-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/></svg><span data-i18n="dlAppStore">Download on the App Store</span></a>
+      <a class="btn btn-out store-and" href="https://play.google.com/store/apps/details?id=dev.brewkits.lam&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dlanding%26utm_campaign%3Dbottom_cta" target="_blank" rel="noopener"><svg class="store-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.61 1.814L13.793 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .61-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/></svg><span data-i18n="dlPlay">Get it on Google Play</span></a>
     </div>
   </div>
 </section>
@@ -1430,21 +1439,21 @@ html[dir=rtl] .vf-stage,html[dir=rtl] .btq-phone{direction:ltr}
 </nav>
 <footer>
   <div class="brand">LAM · Brewkits</div>
-  <div data-i18n="appName"></div>
+  <div data-i18n="appName">LAM · Film Camera &amp; Cinema</div>
   <div class="legal">
-    <a href="manual.html" data-i18n="footManual"></a>
-    <a id="footGuidesLink" href="guides/en/" data-i18n="footGuides"></a>
+    <a href="manual.html" data-i18n="footManual">Camera Manual</a>
+    <a id="footGuidesLink" href="guides/en/" data-i18n="footGuides">Guides</a>
     <a id="footCompareLink" href="compare.html" data-i18n="footCompare">Compare apps</a>
-    <a href="support.html" data-i18n="footSupport"></a>
-    <a href="privacy.html" data-i18n="footPrivacy"></a>
-    <a href="terms.html" data-i18n="footTerms"></a>
+    <a href="support.html" data-i18n="footSupport">Help &amp; Complaints</a>
+    <a href="privacy.html" data-i18n="footPrivacy">Privacy Policy</a>
+    <a href="terms.html" data-i18n="footTerms">Terms of Service</a>
   </div>
   <div class="links">
     <a href="mailto:lam@brewkits.dev">lam@brewkits.dev</a>
     <a href="https://brewkits.dev">brewkits.dev</a>
   </div>
-  <div class="copy" data-i18n="tmNote" style="max-width:640px;margin:12px auto 8px;opacity:.7"></div>
-  <div class="copy" data-i18n="footCopy"></div>
+  <div class="copy" data-i18n="tmNote" style="max-width:640px;margin:12px auto 8px;opacity:.7">LAM is independent and is not affiliated with, sponsored by, or endorsed by any film manufacturer. All product names and trademarks are the property of their respective owners.</div>
+  <div class="copy" data-i18n="footCopy">© 2026 Brewkits · NO ADS · NO ACCOUNT REQUIRED</div>
 </footer>
 
 <script src="telemetry/lam-telemetry.js"></script>
@@ -1603,6 +1612,8 @@ var SIM_SPLIT_X = 0.5;
 var SIM_TIME_SEED = 1.13;
 var SIM_IN_VIEW = true;
 var SIM_USER_UPLOADED = false;
+var SIM_ACTIVE_RECIPE = false; // a chip or pasted code is loaded; picking a film exits it (FilmStockHandler.selectFilmStock)
+var SIM_UPLOAD_URL = null;
 var SIM_RENDERER = null;
 var SIM_DIP_RENDERER = null;
 var SIM_SCENE_CACHE = {};
@@ -1681,6 +1692,16 @@ function loadSimSceneUrl(url, isUserFile) {
   im.src = url;
 }
 
+// Grain cells across the long edge = the canvas's displayed device-pixel size (capped at the app's 960),
+// so each grain cell covers at least one screen pixel instead of being averaged away by the downscale.
+function grainCellsFor(canvasId) {
+  var c = document.getElementById(canvasId);
+  if (!c || !c.getBoundingClientRect) return 960;
+  var rc = c.getBoundingClientRect();
+  var px = Math.max(rc.width, rc.height) * (window.devicePixelRatio || 1);
+  return px > 0 ? Math.max(240, Math.min(960, Math.round(px))) : 960;
+}
+
 function currentRenderParams() {
   var stock = GE.STOCK_BY_KEY[SIM_STOCK_KEY] || GE.STOCKS[0];
   var body = SIM_BODIES[SIM_BODY_IDX] || SIM_BODIES[0];
@@ -1713,6 +1734,7 @@ function currentRenderParams() {
     pushSlope: pushParams.slope,
     pushToe: pushParams.toe,
     leak: stock.leak,
+    grainCells: grainCellsFor('vfGlCanvas'),
     splitX: SIM_SPLIT_ON ? SIM_SPLIT_X : 0.0
   };
 }
@@ -1731,7 +1753,7 @@ function drawRuntimeFrame() {
       }
     }
     if (SIM_DIP_RENDERER) {
-      var dp = Object.assign({}, rp, { timeSeed: SIM_TIME_SEED + 3.71, splitX: 0.0 });
+      var dp = Object.assign({}, rp, { timeSeed: SIM_TIME_SEED + 3.71, splitX: 0.0, grainCells: grainCellsFor('vfDipCanvas') });
       SIM_DIP_RENDERER.render(dp);
     }
   }
@@ -1839,7 +1861,7 @@ function syncViewfinderVisuals() {
   if (telGrn) telGrn.textContent = rp.grainAmp.toFixed(3);
   if (telHal) telHal.textContent = rp.haloStr.toFixed(2);
   if (telVig) telVig.textContent = rp.vigStr.toFixed(2);
-  if (telWb) telWb.textContent = (SIM_KELVIN >= 1000 ? (SIM_KELVIN + 'K') : 'AUTO') + (rp.pushStops !== 0 ? (' · EI ' + stopBadge) : '');
+  if (telWb) telWb.textContent = SIM_KELVIN >= 1000 ? (SIM_KELVIN + 'K') : 'AUTO';
 
   // Swatches, active chips, dropdown & 8-char Base36 RecipeCodec input
   var sw = document.getElementById('simSwatches');
@@ -1875,6 +1897,7 @@ function selectSimBody(idx) {
   SIM_STAMP_OVERRIDE = null;
   var b = SIM_BODIES[SIM_BODY_IDX];
   SIM_FRAME_STYLE = b.frame;
+  SIM_ACTIVE_RECIPE = false;
   document.querySelectorAll('#simBodies .sim-b').forEach(function (btn, i) { btn.classList.toggle('on', i === SIM_BODY_IDX); });
   syncViewfinderVisuals();
   var p = GE.STOCK_BY_KEY[SIM_STOCK_KEY] || GE.STOCKS[0];
@@ -1888,20 +1911,44 @@ function selectSimBody(idx) {
     : (lang === 'en'
       ? (b.name + ': ' + b.diffEn + ' (' + p.name + ' 33³ LUT stays loaded!)')
       : (b.name + ' (' + b.fmt + ', ×' + b.grainScale + ' grain) · ' + p.name + ' (' + p.code + ')'));
+  if (b.id !== 'CINE_16MM') {
+    if (lang === 'vi') msg += ' Khung demo giữ tỉ lệ 3:2; trong app thân máy chụp đúng tỉ lệ của nó.';
+    else if (lang === 'en') msg += ' The demo frame stays 3:2; in the app the body shoots its own aspect ratio.';
+  }
   showSimDiff(t(lang, 'simBodyChangedTag'), msg);
+}
+
+function rollPushNote(lang) {
+  var rp = currentRenderParams();
+  if (!rp.pushStops) return '';
+  var stp = rp.pushStops > 0 ? ('+' + rp.pushStops) : String(rp.pushStops);
+  if (lang === 'vi') return ' Cuộn phim vẫn đang đẩy/kéo ' + stp + ' stop (Push/Pull thuộc về cuộn, giống trong app).';
+  if (lang === 'en') return ' The roll is still developed at ' + stp + ' stop (Push/Pull belongs to the roll, as in the app).';
+  return ' · ' + stp + ' EV';
 }
 
 function selectSimStockByKey(stockKey, announce, triggerSource) {
   var st = GE && GE.STOCK_BY_KEY[stockKey];
   if (!st) return;
   SIM_STOCK_KEY = st.key;
-  SIM_STRENGTH = st.mono ? 1.0 : 1.0;
-  SIM_GRAIN_INTENSITY = 0.50; // GRAIN_NEUTRAL (25% = 1.0x natural stock grain)
-  SIM_HAL_OVERRIDE = null;    // recompute body.hal * stock.hal automatically
-  SIM_VIG_OVERRIDE = null;
-  SIM_KELVIN = 0;
-  SIM_SHADOW_LIFT = 0;
-  SIM_HIGHLIGHT_ROLLOFF = 0;
+  // Mirrors FilmStockHandler.selectFilmStock: swapping the film while a recipe is loaded exits the recipe and
+  // resets the recipe-driven overrides (grain neutral, strength 1.0, halation from the body, the body's skin tone);
+  // with no recipe the user's own grain / strength / halation stay. White balance and Roll Push are not film
+  // settings (push belongs to the ROLL, RollPush.kt), so they are kept either way. Before 2026-12-02 the web reset
+  // everything on every film pick, which wiped the sliders the user had just set.
+  if (SIM_ACTIVE_RECIPE) {
+    var curBody = SIM_BODIES[SIM_BODY_IDX];
+    SIM_STRENGTH = 1.0;
+    SIM_GRAIN_INTENSITY = 0.50; // GRAIN_NEUTRAL (25% = 1.0x natural stock grain)
+    SIM_HAL_OVERRIDE = null;
+    SIM_VIG_OVERRIDE = null;
+    SIM_SHADOW_LIFT = 0;
+    SIM_HIGHLIGHT_ROLLOFF = 0;
+    SIM_STAMP_OVERRIDE = null;
+    SIM_FRAME_STYLE = curBody ? curBody.frame : 'NONE';
+    if (curBody && curBody.defSkin) SIM_SKINS.forEach(function (sk, i) { if (sk.key === curBody.defSkin) SIM_SKIN_IDX = i; });
+    SIM_ACTIVE_RECIPE = false;
+  }
   syncViewfinderVisuals();
   if (announce) {
     var b = SIM_BODIES[SIM_BODY_IDX];
@@ -1916,7 +1963,7 @@ function selectSimStockByKey(stockKey, announce, triggerSource) {
       : (lang === 'en'
         ? ('Baked 33³ LUT for ' + st.name + ' (' + st.code + ') inside ' + b.name + ' — natural grain σ=' + rp.grainAmp.toFixed(3) + ', halation=' + Math.round(rp.haloStr * 100) + '%, code ' + computeRecipeCode() + '.')
         : (st.name + ' (' + st.code + ') → ' + b.name + ' · σ=' + rp.grainAmp.toFixed(3) + ' · ' + computeRecipeCode()));
-    showSimDiff(t(lang, 'simFilmChangedTag'), msg);
+    showSimDiff(t(lang, 'simFilmChangedTag'), msg + rollPushNote(lang));
   }
 }
 
@@ -1933,6 +1980,18 @@ function selectSimSkin(idx) {
     : (lang === 'en'
       ? ('True Skin v2 → ' + sk.label + ' (scene-gated YCbCr pull preserving luma & sky/foliage). Recipe code: ' + computeRecipeCode() + '.')
       : ('True Skin v2 → ' + sk.label + ' · ' + computeRecipeCode()));
+  // The web runs only the app's colour-gated pull (SkinPull.MAX_STEP = 0.02, at most ~5 levels); the stronger
+  // face tier (FACE_MAX_PULL / FACE_STEP_GAIN) and AUTO's skin model need detection the page does not have.
+  // Measured 2026-12-02: switching modes moved at most 3 levels on the three sample scenes, so say so.
+  if (lang === 'vi') {
+    msg += sk.key === 'AUTO'
+      ? ' Trong app, AUTO dùng mô hình nhận diện da; demo web không có nên hiển thị như Neutral.'
+      : ' Trên web chỉ có lớp chỉnh theo màu (tối đa ~5 mức) nên thay đổi rất nhẹ; app chỉnh mạnh hơn bên trong khuôn mặt được nhận diện.';
+  } else if (lang === 'en') {
+    msg += sk.key === 'AUTO'
+      ? ' In the app AUTO runs a skin-detection model; this web demo has none, so it renders as Neutral.'
+      : ' The web runs only the colour-gated pull (at most ~5 levels), so the change here is subtle; the app pulls harder inside a detected face.';
+  }
   showSimDiff(t(lang, 'simSkinChangedTag'), msg);
 }
 
@@ -1952,6 +2011,7 @@ function loadRecipeInSim(rIdx) {
   SIM_STAMP_OVERRIDE = r.stamp;
   SIM_FRAME_STYLE = r.frame;
   SIM_SKINS.forEach(function (sk, i) { if (sk.key === r.skinKey) SIM_SKIN_IDX = i; });
+  SIM_ACTIVE_RECIPE = true;
   if (r.scene && !SIM_USER_UPLOADED && SIM_CURRENT_SCENE_URL !== r.scene) {
     loadSimSceneUrl(r.scene, false);
   }
@@ -1967,7 +2027,12 @@ function loadRecipeInSim(rIdx) {
     : (lang === 'en'
       ? ('Loaded "' + r.name + '" (' + code + '): ' + r.stock + ' · Strength ' + Math.round(r.filterStrength * 100) + '% · Grain ' + GE.GrainSlider.percent(r.grainIntensity) + '%' + (r.kelvin ? (' · WB ' + r.kelvin + 'K') : '') + '.')
       : (r.name + ' (' + code + ') · ' + r.stock));
-  showSimDiff(t(lang, 'simRecipeLoadedTag'), msg);
+  // The chip loads the whole signature recipe (body, WB, halation, vignette). The 8-char code it shows carries
+  // only film, grain, strength, True Skin, date stamp and frame, so pasting it back keeps the current body and
+  // WB (2026-12-02: the two looked like different results with no explanation).
+  if (lang === 'vi') msg += ' Mã 8 ký tự chỉ mang phim, hạt, độ đậm, True Skin, dấu ngày và viền; thân máy, WB và halation đi kèm công thức.';
+  else if (lang === 'en') msg += ' The 8-char code carries film, grain, strength, True Skin, date stamp and frame only; body, WB and halation come with the recipe.';
+  showSimDiff(t(lang, 'simRecipeLoadedTag'), msg + rollPushNote(lang));
 }
 
 function applyDecodedRecipeCode(rawStr) {
@@ -1993,6 +2058,7 @@ function applyDecodedRecipeCode(rawStr) {
   SIM_SHADOW_LIFT = 0;
   SIM_HIGHLIGHT_ROLLOFF = 0;
   SIM_SKINS.forEach(function (sk, i) { if (sk.key === dec.skinToneMode) SIM_SKIN_IDX = i; });
+  SIM_ACTIVE_RECIPE = true;
   syncViewfinderVisuals();
   var outCode = computeRecipeCode();
   if (window.LamTelemetry) {
@@ -2001,7 +2067,10 @@ function applyDecodedRecipeCode(rawStr) {
   }
   var st = GE.STOCK_BY_KEY[dec.filmStock];
   var label = dec.legacyPresetName ? (dec.legacyPresetName + ' · ' + st.name) : st.name;
-  showSimDiff(t(lang, 'simRecipeLoadedTag'), label + ' · ' + Math.round(dec.filterStrength * 100) + '% · ' + GE.GrainSlider.percent(dec.grainIntensity) + '% grain · ' + outCode);
+  var codeScope = lang === 'vi'
+    ? ' (mã mang phim, hạt, độ đậm, True Skin, dấu ngày, viền; thân máy và WB giữ nguyên)'
+    : (lang === 'en' ? ' (the code carries film, grain, strength, True Skin, date stamp and frame; body and WB stay as they are)' : '');
+  showSimDiff(t(lang, 'simRecipeLoadedTag'), label + ' · ' + Math.round(dec.filterStrength * 100) + '% · ' + GE.GrainSlider.percent(dec.grainIntensity) + '% grain · ' + outCode + codeScope + rollPushNote(lang));
 }
 
 var _simShutterTracked = 0;
@@ -2506,6 +2575,9 @@ function applyLang(lang) {
     upInp.addEventListener('change', function () {
       if (this.files && this.files[0]) {
         var blobUrl = URL.createObjectURL(this.files[0]);
+        if (SIM_UPLOAD_URL) { delete SIM_SCENE_CACHE[SIM_UPLOAD_URL]; URL.revokeObjectURL(SIM_UPLOAD_URL); }
+        SIM_UPLOAD_URL = blobUrl;
+        this.value = ''; // without this, choosing the same file again fires no 'change'
         loadSimSceneUrl(blobUrl, true);
         if (window.LamTelemetry) {
           window.LamTelemetry.markFlag('upload');
@@ -2637,7 +2709,7 @@ function applyLang(lang) {
     SIM_STRENGTH = 0.85; SIM_GRAIN_INTENSITY = 0.50; SIM_PUSH_STOPS = 0;
     SIM_HAL_OVERRIDE = null; SIM_VIG_OVERRIDE = null; SIM_KELVIN = 0;
     SIM_SHADOW_LIFT = 0; SIM_HIGHLIGHT_ROLLOFF = 0; SIM_STAMP_OVERRIDE = null; SIM_FRAME_STYLE = 'NONE';
-    SIM_SPLIT_ON = false;
+    SIM_SPLIT_ON = false; SIM_ACTIVE_RECIPE = false;
     if (splitBtn) splitBtn.setAttribute('aria-pressed', 'false');
     document.querySelectorAll('#simBodies .sim-b').forEach(function (btn, i) { btn.classList.toggle('on', i === 0); });
     syncViewfinderVisuals();
@@ -2842,6 +2914,5 @@ function applyLang(lang) {
   }
 })();
 </script>
-<script src="i18n/locales-extra.js" defer></script>
 </body>
 </html>
