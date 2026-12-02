@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>LAM — Công thức màu film được chia sẻ cho bạn</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="Ai đó vừa chia sẻ một công thức màu film LAM. Mở trong LAM để chụp đúng look này — hoặc cài LAM, máy ảnh film cổ điển xử lý 100% trên máy.">
 <meta property="og:title" content="Get this film look — shared from LAM">
@@ -13,7 +14,7 @@
 <meta property="og:image" content="https://brewkits.dev/lam/icon-1024.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000">
-<link rel="icon" href="/lam/icon-1024.png">
+<link rel="icon" href="/lam/icon-256.png">
 
 <!--
   LAM recipe-share landing (P0 upgrade, 2026-07-09 — VI-first + direct store buttons; 2026-11-26 self-hosted fonts + cookieless telemetry).
@@ -61,15 +62,16 @@
     color:#9a9a9a;margin-right:8px}
   .foot{margin-top:34px;color:#6f6f6f;font-size:12px}
   .foot a{color:#9a9a9a}
+  .note{max-width:340px;margin:18px auto 0;padding:10px 12px;border:1px solid #3a3320;border-radius:9px;background:#14110a;color:#cfc6ae;font-size:13px;line-height:1.5}
   .tags{margin-top:10px;font-family:var(--ms);font-size:11px;color:#7a7a7a;letter-spacing:.5px}
 </style>
 </head>
 <body>
   <div class="wrap">
-    <span class="pill">LAM · Film recipe</span>
-    <h1>Ai đó chia sẻ cho bạn một look film</h1>
-    <p class="sub">Mở trong LAM để áp đúng công thức này — film stock, grain, tone &amp; skin — trong một chạm.</p>
-    <p class="sub-en">Someone shared a film look with you. Open it in LAM to apply this exact recipe in one tap.</p>
+    <span class="pill" id="pill">LAM · Film recipe</span>
+    <h1 id="h1">Ai đó chia sẻ cho bạn một look film</h1>
+    <p class="sub" id="sub">Mở trong LAM để áp đúng công thức này — film stock, grain, tone &amp; skin — trong một chạm.</p>
+    <p class="sub-en" id="subEn">Someone shared a film look with you. Open it in LAM to apply this exact recipe in one tap.</p>
 
     <div class="card">
       <span class="perf l"></span><span class="perf r"></span>
@@ -84,8 +86,9 @@
       <a class="btn btn-out" id="storeIos" href="https://apps.apple.com/app/id6773256954?pt=127982276&amp;ct=recipe_share&amp;mt=8"><span class="os">iOS</span>App Store</a>
     </div>
 
+    <p class="note" id="note" role="status" hidden></p>
     <div class="tags">#LamFilm · #ShotOnLam</div>
-    <p class="foot">
+    <p class="foot" id="foot">
       Chưa có LAM? <a href="/lam/?from_guide=recipe_share">Xem LAM là gì</a> — máy ảnh film có linh hồn, xử lý 100% trên máy.<br>
       Cài LAM xong, mở lại link này — hoặc dán mã vào Recipe Store.
     </p>
@@ -98,31 +101,84 @@
     var p = new URLSearchParams(location.search);
     var raw = p.get('c') || location.hash.replace(/^#/,'') ||
               (location.pathname.match(/\/r\/([A-Za-z0-9]{4,12})\/?$/)||[])[1] || '';
-    // LAM recipe codes are 8 Base36 chars (RecipeCodec). Sanitise to that alphabet; never trust input.
-    var code = (raw || '').toUpperCase().replace(/[^0-9A-Z]/g,'').slice(0,8);
-    var openBtn = document.getElementById('openBtn');
-    if (code.length >= 6) {
-      document.getElementById('code').textContent = code;
+    // LAM recipe codes are EXACTLY 8 Base36 chars (RecipeCodec.decode rejects any other length). Sanitise to that
+    // alphabet and length; anything else is treated as "no code" instead of showing a code the app cannot read.
+    var code = (raw || '').toUpperCase().replace(/[^0-9A-Z]/g,'');
+    var valid = code.length === 8;
+
+    // Copy. Default = Vietnamese + English (the primary market, unchanged). ja / ko / zh follow the browser language
+    // (2026-12-02: JP/KR/TW are the paying markets and used to see Vietnamese here).
+    var DEF = {
+      copied: 'đã copy · copied', nocode: 'Tìm hiểu LAM · Get LAM', nohint: 'get the app',
+      iab: 'Bạn đang mở trong trình duyệt của app khác (Facebook, Instagram, Zalo…). Nếu nút "Mở trong LAM" không chạy: chạm ⋯ rồi chọn "Mở bằng trình duyệt", hoặc copy mã ở trên và dán vào Recipe Store.<br>In-app browser detected. If "Open in LAM" does nothing, tap ⋯ and choose "Open in browser", or copy the code above into the Recipe Store.',
+      nolaunch: 'Chưa thấy LAM mở? Cài LAM ở dưới rồi mở lại link này, hoặc copy mã và dán vào Recipe Store.<br>LAM did not open? Install it below, then open this link again, or paste the code into the Recipe Store.'
+    };
+    var LANGS = {
+      ja: { lang:'ja', pill:'LAM · フィルムレシピ', title:'LAM — シェアされたフィルムレシピ', h1:'フィルムルックがシェアされました',
+        sub:'LAMで開くと、このレシピ（フィルム・粒子・トーン・肌）をワンタップで適用できます。', open:'LAMで開く', hint:'レシピコード · タップでコピー',
+        copied:'コピーしました', nocode:'LAMについて見る', nohint:'アプリを入手',
+        foot:'LAMをお持ちでない方は <a href="/lam/ja.html?from_guide=recipe_share">LAMとは</a> — 端末内で100%処理するフィルムカメラ。<br>インストール後、このリンクをもう一度開くか、コードをRecipe Storeに貼り付けてください。',
+        iab:'ほかのアプリ内ブラウザで開いています。「LAMで開く」が動かない場合は、⋯メニューから「ブラウザで開く」を選ぶか、上のコードをコピーしてRecipe Storeに貼り付けてください。',
+        nolaunch:'LAMが開かない場合は、下からLAMをインストールしてこのリンクをもう一度開くか、コードをコピーしてRecipe Storeに貼り付けてください。' },
+      ko: { lang:'ko', pill:'LAM · 필름 레시피', title:'LAM — 공유된 필름 레시피', h1:'누군가 필름 룩을 공유했어요',
+        sub:'LAM에서 열면 이 레시피(필름·그레인·톤·피부)를 한 번에 적용할 수 있어요.', open:'LAM에서 열기', hint:'레시피 코드 · 탭하여 복사',
+        copied:'복사됨', nocode:'LAM 알아보기', nohint:'앱 받기',
+        foot:'LAM이 없으신가요? <a href="/lam/ko.html?from_guide=recipe_share">LAM 알아보기</a> — 기기 안에서 100% 처리하는 필름 카메라.<br>설치한 뒤 이 링크를 다시 열거나 코드를 Recipe Store에 붙여넣으세요.',
+        iab:'다른 앱의 내장 브라우저에서 열려 있어요. "LAM에서 열기"가 동작하지 않으면 ⋯ 메뉴에서 "브라우저로 열기"를 선택하거나, 위 코드를 복사해 Recipe Store에 붙여넣으세요.',
+        nolaunch:'LAM이 열리지 않으면 아래에서 LAM을 설치한 뒤 이 링크를 다시 열거나, 코드를 복사해 Recipe Store에 붙여넣으세요.' },
+      zhTW: { lang:'zh-TW', pill:'LAM · 底片配方', title:'LAM — 有人與你分享了底片配方', h1:'有人與你分享了一個底片風格',
+        sub:'在 LAM 中開啟，一鍵套用這個配方——底片、顆粒、色調與膚色。', open:'在 LAM 中開啟', hint:'配方代碼 · 點一下複製',
+        copied:'已複製', nocode:'了解 LAM', nohint:'取得 App',
+        foot:'還沒有 LAM？<a href="/lam/zh-tw.html?from_guide=recipe_share">了解 LAM</a> — 100% 在手機上處理的底片相機。<br>安裝後再次開啟此連結，或把代碼貼到 Recipe Store。',
+        iab:'你正在其他 App 的內建瀏覽器中開啟。若「在 LAM 中開啟」沒有反應，請點 ⋯ 選單選擇「用瀏覽器開啟」，或複製上方代碼貼到 Recipe Store。',
+        nolaunch:'若 LAM 沒有開啟，請先在下方安裝 LAM 再重新開啟此連結，或複製代碼貼到 Recipe Store。' },
+      zh: { lang:'zh-CN', pill:'LAM · 胶片配方', title:'LAM — 有人与你分享了胶片配方', h1:'有人与你分享了一个胶片风格',
+        sub:'在 LAM 中打开，一键应用这个配方——胶片、颗粒、色调与肤色。', open:'在 LAM 中打开', hint:'配方代码 · 点一下复制',
+        copied:'已复制', nocode:'了解 LAM', nohint:'获取 App',
+        foot:'还没有 LAM？<a href="/lam/?lang=zh&from_guide=recipe_share">了解 LAM</a> — 100% 在手机上处理的胶片相机。<br>安装后再次打开此链接，或把代码粘贴到 Recipe Store。',
+        iab:'你正在其他 App 的内置浏览器中打开。若“在 LAM 中打开”没有反应，请点 ⋯ 菜单选择“用浏览器打开”，或复制上方代码粘贴到 Recipe Store。',
+        nolaunch:'若 LAM 没有打开，请先在下方安装 LAM，再重新打开此链接，或复制代码粘贴到 Recipe Store。' }
+    };
+    var nl = (navigator.language || '').toLowerCase();
+    var T = nl.indexOf('ja') === 0 ? LANGS.ja : nl.indexOf('ko') === 0 ? LANGS.ko
+          : (/^zh-(tw|hk|hant)/.test(nl) ? LANGS.zhTW : (nl.indexOf('zh') === 0 ? LANGS.zh : null));
+    var L = Object.assign({}, DEF, T || {});
+    function $(id){ return document.getElementById(id); }
+    if (T) {
+      document.documentElement.lang = T.lang; document.title = T.title;
+      $('pill').textContent = T.pill; $('h1').textContent = T.h1; $('sub').textContent = T.sub;
+      $('subEn').style.display = 'none'; $('foot').innerHTML = T.foot;
+    }
+    var openBtn = $('openBtn'), note = $('note');
+    function showNote(html){ note.innerHTML = html; note.hidden = false; }
+    if (valid) {
+      $('code').textContent = code;
+      if (T) { openBtn.textContent = T.open; $('codehint').textContent = T.hint; }
       openBtn.href = 'lam://recipe/' + code;
       if (window.LamTelemetry) {
         window.LamTelemetry.updateContext({ sim_recipe: code }, 'recipe_share_' + code);
         window.LamTelemetry.track('recipe_share_view', { has_valid_code: 1, code_len: code.length });
       }
-      document.getElementById('code').addEventListener('click', function(){
+      $('code').addEventListener('click', function(){
         if (navigator.clipboard) navigator.clipboard.writeText(code);
-        document.getElementById('codehint').textContent = 'đã copy · copied';
+        $('codehint').textContent = L.copied;
         if (window.LamTelemetry) window.LamTelemetry.track('recipe_share_action', { action: 'copy_code' });
       });
       openBtn.addEventListener('click', function(){
         if (window.LamTelemetry) window.LamTelemetry.track('recipe_share_action', { action: 'open_in_app', transport_type: 'beacon' });
+        // When LAM is installed the OS takes over and this page goes to the background. Still visible after 1.6 s =
+        // nothing opened (no app, or a browser that blocks custom schemes): say what to do instead of a dead button.
+        setTimeout(function(){ if (document.visibilityState === 'visible') showNote(L.nolaunch); }, 1600);
       });
+      // In-app browsers (Facebook, Instagram, Zalo, TikTok, LINE, WeChat, KakaoTalk...) block the lam:// scheme.
+      if (/FBAN|FBAV|FB_IAB|Instagram|Zalo|TikTok|musical_ly|Line\/|MicroMessenger|KAKAOTALK|Snapchat/i.test(navigator.userAgent || '')) showNote(L.iab);
     } else {
       // No/garbled code — still a valid landing; route the primary button to the app page.
-      document.getElementById('code').textContent = 'LAM';
-      document.getElementById('stocklbl').textContent = 'Film camera with soul';
-      document.getElementById('codehint').textContent = 'get the app';
+      $('code').textContent = 'LAM';
+      $('stocklbl').textContent = 'Film camera with soul';
+      $('codehint').textContent = L.nohint;
       openBtn.href = '/lam/';
-      openBtn.textContent = 'Tìm hiểu LAM · Get LAM';
+      openBtn.textContent = L.nocode;
       if (window.LamTelemetry) {
         window.LamTelemetry.updateContext({}, 'recipe_share_nocode');
         window.LamTelemetry.track('recipe_share_view', { has_valid_code: 0, code_len: 0 });
@@ -130,8 +186,8 @@
     }
     // Platform-aware ordering: float the visitor's own store up under the primary CTA.
     if (/iPhone|iPad|iPod/.test(navigator.userAgent || '')) {
-      var btns = document.getElementById('btns');
-      btns.insertBefore(document.getElementById('storeIos'), document.getElementById('storeAndroid'));
+      var btns = $('btns');
+      btns.insertBefore($('storeIos'), $('storeAndroid'));
     }
   })();
 </script>
