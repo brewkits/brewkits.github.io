@@ -14,57 +14,107 @@
 
   <url>
     <loc>https://brewkits.dev/lam/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/ja.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/ko.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/zh-tw.html"/>
   </url>
   <url>
     <loc>https://brewkits.dev/lam/ja.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/ja.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/ko.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/zh-tw.html"/>
   </url>
   <url>
     <loc>https://brewkits.dev/lam/ko.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/ja.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/ko.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/zh-tw.html"/>
   </url>
   <url>
     <loc>https://brewkits.dev/lam/zh-tw.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/ja.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/ko.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/zh-tw.html"/>
   </url>
   <url>
     <loc>https://brewkits.dev/lam/compare.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/compare.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/compare.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/compare-ja.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/compare-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/compare-zh-tw.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/compare-vi.html"/>
   </url>
   <url>
     <loc>https://brewkits.dev/lam/compare-ja.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/compare.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/compare.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/compare-ja.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/compare-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/compare-zh-tw.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/compare-vi.html"/>
   </url>
   <url>
     <loc>https://brewkits.dev/lam/compare-ko.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/compare.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/compare.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/compare-ja.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/compare-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/compare-zh-tw.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/compare-vi.html"/>
   </url>
   <url>
     <loc>https://brewkits.dev/lam/compare-zh-tw.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/compare.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/compare.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/compare-ja.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/compare-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/compare-zh-tw.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/compare-vi.html"/>
   </url>
   <url>
     <loc>https://brewkits.dev/lam/compare-vi.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/compare.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/compare.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/compare-ja.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/compare-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/compare-zh-tw.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/compare-vi.html"/>
   </url>
   <url>
     <loc>https://brewkits.dev/lam/manual.html</loc>
