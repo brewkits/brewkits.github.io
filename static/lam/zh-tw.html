@@ -22,8 +22,8 @@
 <meta name="twitter:title" content="LAM · 底片相機與電影感錄影">
 <meta name="twitter:description" content="讓手機變成底片相機。">
 <meta name="twitter:image" content="https://brewkits.dev/lam/img/og.jpg">
-<link rel="icon" href="icon-1024.png">
-<link rel="apple-touch-icon" href="icon-1024.png">
+<link rel="icon" href="icon-256.png">
+<link rel="apple-touch-icon" href="icon-256.png">
 <link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/">
 <link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/">
 <link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/ja.html">
@@ -37,7 +37,7 @@
 :root{
   color-scheme:dark;
   --ink:#0b0907; --ink-2:#120f0b; --ink-3:#1a1510; --card:rgba(255,236,200,.035);
-  --paper:#f3ecdf; --muted:#bdb19c; --dim:#8a7f6c; --faint:#5d5446;
+  --paper:#f3ecdf; --muted:#bdb19c; --dim:#8a7f6c; --faint:#877c69;
   --brass:#d4af37; --brass-hi:#f6dc8f; --brass-lo:#8c6a1c; --amber:#ffc107;
   --line:rgba(212,175,55,.16); --line-hi:rgba(246,220,143,.42);
   --serif:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua','Hiragino Mincho ProN','Yu Mincho','Songti SC','Songti TC','Noto Serif CJK SC','Noto Serif KR',Georgia,serif;
@@ -867,6 +867,15 @@ html[dir=rtl] .vf-stage,html[dir=rtl] .btq-phone{direction:ltr}
   .btq-screen,.btq-top,.btq-deck,.btq-shutter,.btq-shutter i{transition:none!important}
 }
 
+
+/* 2026-12-02 QA: comfortable touch targets on touch screens (measured 22-30 px before), without changing desktop. */
+@media (pointer:coarse){
+  .vf-sc-btn,.vf-split-toggle{min-height:40px;padding-top:9px;padding-bottom:9px}
+  .sim-push-btn{min-height:36px;min-width:40px;padding:8px 12px}
+  .sim-srow input[type=range]{height:32px}
+  .sim-stock-select{min-height:40px}
+  .sbrand,.snav-burger{min-height:40px;display:inline-flex;align-items:center}
+}
 </style>
 </head>
 <body>
@@ -875,7 +884,7 @@ html[dir=rtl] .vf-stage,html[dir=rtl] .btq-phone{direction:ltr}
 <!-- Sticky 60px Darkroom Glass Navigation Bar -->
 <header class="snav" id="stickyNav">
   <div class="snav-in">
-    <a class="sbrand" href="#top"><img src="icon-1024.png" width="28" height="28" alt="LAM"><span>LAM.</span></a>
+    <a class="sbrand" href="#top"><img src="icon-256.png" width="28" height="28" alt="LAM"><span>LAM.</span></a>
     <nav class="snav-links" id="snavLinks" aria-label="Sections">
       <a href="#simulator" data-i18n="navSim">取景模擬</a>
       <a href="#films" data-i18n="navFilms">底片</a>
@@ -909,7 +918,7 @@ html[dir=rtl] .vf-stage,html[dir=rtl] .btq-phone{direction:ltr}
   <div class="hero-grid">
     <div class="hero-copy">
       <span class="pill" data-i18n="prelaunch">已於 App Store 與 Google Play 上架</span>
-      <div class="iris"><img src="icon-1024.png" width="72" height="72" alt="LAM — a brass aperture iris"></div>
+      <div class="iris"><img src="icon-256.png" width="72" height="72" alt="LAM — a brass aperture iris"></div>
       <h1 class="gold">LAM</h1>
       <div class="app-name" data-i18n="appName">LAM · 底片相機與電影感錄影</div>
       <div class="tag-main" data-i18n="tagMain">讓手機變成底片相機。</div>
@@ -1403,7 +1412,7 @@ html[dir=rtl] .vf-stage,html[dir=rtl] .btq-phone{direction:ltr}
 <!-- FINAL DOWNLOAD CTA -->
 <section class="sec" id="download">
   <div class="dl rv">
-    <img src="icon-1024.png" width="84" height="84" alt="LAM">
+    <img src="icon-256.png" width="84" height="84" alt="LAM">
     <span class="pill" data-i18n="wlPill">雙平台已上架</span>
     <h2 class="gold" data-i18n="wlHead">下載 LAM。</h2>
     <div class="cta store-cta-group">
@@ -1607,6 +1616,8 @@ var SIM_SPLIT_X = 0.5;
 var SIM_TIME_SEED = 1.13;
 var SIM_IN_VIEW = true;
 var SIM_USER_UPLOADED = false;
+var SIM_ACTIVE_RECIPE = false; // a chip or pasted code is loaded; picking a film exits it (FilmStockHandler.selectFilmStock)
+var SIM_UPLOAD_URL = null;
 var SIM_RENDERER = null;
 var SIM_DIP_RENDERER = null;
 var SIM_SCENE_CACHE = {};
@@ -1685,6 +1696,16 @@ function loadSimSceneUrl(url, isUserFile) {
   im.src = url;
 }
 
+// Grain cells across the long edge = the canvas's displayed device-pixel size (capped at the app's 960),
+// so each grain cell covers at least one screen pixel instead of being averaged away by the downscale.
+function grainCellsFor(canvasId) {
+  var c = document.getElementById(canvasId);
+  if (!c || !c.getBoundingClientRect) return 960;
+  var rc = c.getBoundingClientRect();
+  var px = Math.max(rc.width, rc.height) * (window.devicePixelRatio || 1);
+  return px > 0 ? Math.max(240, Math.min(960, Math.round(px))) : 960;
+}
+
 function currentRenderParams() {
   var stock = GE.STOCK_BY_KEY[SIM_STOCK_KEY] || GE.STOCKS[0];
   var body = SIM_BODIES[SIM_BODY_IDX] || SIM_BODIES[0];
@@ -1717,6 +1738,7 @@ function currentRenderParams() {
     pushSlope: pushParams.slope,
     pushToe: pushParams.toe,
     leak: stock.leak,
+    grainCells: grainCellsFor('vfGlCanvas'),
     splitX: SIM_SPLIT_ON ? SIM_SPLIT_X : 0.0
   };
 }
@@ -1735,7 +1757,7 @@ function drawRuntimeFrame() {
       }
     }
     if (SIM_DIP_RENDERER) {
-      var dp = Object.assign({}, rp, { timeSeed: SIM_TIME_SEED + 3.71, splitX: 0.0 });
+      var dp = Object.assign({}, rp, { timeSeed: SIM_TIME_SEED + 3.71, splitX: 0.0, grainCells: grainCellsFor('vfDipCanvas') });
       SIM_DIP_RENDERER.render(dp);
     }
   }
@@ -1843,7 +1865,7 @@ function syncViewfinderVisuals() {
   if (telGrn) telGrn.textContent = rp.grainAmp.toFixed(3);
   if (telHal) telHal.textContent = rp.haloStr.toFixed(2);
   if (telVig) telVig.textContent = rp.vigStr.toFixed(2);
-  if (telWb) telWb.textContent = (SIM_KELVIN >= 1000 ? (SIM_KELVIN + 'K') : 'AUTO') + (rp.pushStops !== 0 ? (' · EI ' + stopBadge) : '');
+  if (telWb) telWb.textContent = SIM_KELVIN >= 1000 ? (SIM_KELVIN + 'K') : 'AUTO';
 
   // Swatches, active chips, dropdown & 8-char Base36 RecipeCodec input
   var sw = document.getElementById('simSwatches');
@@ -1879,6 +1901,7 @@ function selectSimBody(idx) {
   SIM_STAMP_OVERRIDE = null;
   var b = SIM_BODIES[SIM_BODY_IDX];
   SIM_FRAME_STYLE = b.frame;
+  SIM_ACTIVE_RECIPE = false;
   document.querySelectorAll('#simBodies .sim-b').forEach(function (btn, i) { btn.classList.toggle('on', i === SIM_BODY_IDX); });
   syncViewfinderVisuals();
   var p = GE.STOCK_BY_KEY[SIM_STOCK_KEY] || GE.STOCKS[0];
@@ -1892,20 +1915,44 @@ function selectSimBody(idx) {
     : (lang === 'en'
       ? (b.name + ': ' + b.diffEn + ' (' + p.name + ' 33³ LUT stays loaded!)')
       : (b.name + ' (' + b.fmt + ', ×' + b.grainScale + ' grain) · ' + p.name + ' (' + p.code + ')'));
+  if (b.id !== 'CINE_16MM') {
+    if (lang === 'vi') msg += ' Khung demo giữ tỉ lệ 3:2; trong app thân máy chụp đúng tỉ lệ của nó.';
+    else if (lang === 'en') msg += ' The demo frame stays 3:2; in the app the body shoots its own aspect ratio.';
+  }
   showSimDiff(t(lang, 'simBodyChangedTag'), msg);
+}
+
+function rollPushNote(lang) {
+  var rp = currentRenderParams();
+  if (!rp.pushStops) return '';
+  var stp = rp.pushStops > 0 ? ('+' + rp.pushStops) : String(rp.pushStops);
+  if (lang === 'vi') return ' Cuộn phim vẫn đang đẩy/kéo ' + stp + ' stop (Push/Pull thuộc về cuộn, giống trong app).';
+  if (lang === 'en') return ' The roll is still developed at ' + stp + ' stop (Push/Pull belongs to the roll, as in the app).';
+  return ' · ' + stp + ' EV';
 }
 
 function selectSimStockByKey(stockKey, announce, triggerSource) {
   var st = GE && GE.STOCK_BY_KEY[stockKey];
   if (!st) return;
   SIM_STOCK_KEY = st.key;
-  SIM_STRENGTH = st.mono ? 1.0 : 1.0;
-  SIM_GRAIN_INTENSITY = 0.50; // GRAIN_NEUTRAL (25% = 1.0x natural stock grain)
-  SIM_HAL_OVERRIDE = null;    // recompute body.hal * stock.hal automatically
-  SIM_VIG_OVERRIDE = null;
-  SIM_KELVIN = 0;
-  SIM_SHADOW_LIFT = 0;
-  SIM_HIGHLIGHT_ROLLOFF = 0;
+  // Mirrors FilmStockHandler.selectFilmStock: swapping the film while a recipe is loaded exits the recipe and
+  // resets the recipe-driven overrides (grain neutral, strength 1.0, halation from the body, the body's skin tone);
+  // with no recipe the user's own grain / strength / halation stay. White balance and Roll Push are not film
+  // settings (push belongs to the ROLL, RollPush.kt), so they are kept either way. Before 2026-12-02 the web reset
+  // everything on every film pick, which wiped the sliders the user had just set.
+  if (SIM_ACTIVE_RECIPE) {
+    var curBody = SIM_BODIES[SIM_BODY_IDX];
+    SIM_STRENGTH = 1.0;
+    SIM_GRAIN_INTENSITY = 0.50; // GRAIN_NEUTRAL (25% = 1.0x natural stock grain)
+    SIM_HAL_OVERRIDE = null;
+    SIM_VIG_OVERRIDE = null;
+    SIM_SHADOW_LIFT = 0;
+    SIM_HIGHLIGHT_ROLLOFF = 0;
+    SIM_STAMP_OVERRIDE = null;
+    SIM_FRAME_STYLE = curBody ? curBody.frame : 'NONE';
+    if (curBody && curBody.defSkin) SIM_SKINS.forEach(function (sk, i) { if (sk.key === curBody.defSkin) SIM_SKIN_IDX = i; });
+    SIM_ACTIVE_RECIPE = false;
+  }
   syncViewfinderVisuals();
   if (announce) {
     var b = SIM_BODIES[SIM_BODY_IDX];
@@ -1920,7 +1967,7 @@ function selectSimStockByKey(stockKey, announce, triggerSource) {
       : (lang === 'en'
         ? ('Baked 33³ LUT for ' + st.name + ' (' + st.code + ') inside ' + b.name + ' — natural grain σ=' + rp.grainAmp.toFixed(3) + ', halation=' + Math.round(rp.haloStr * 100) + '%, code ' + computeRecipeCode() + '.')
         : (st.name + ' (' + st.code + ') → ' + b.name + ' · σ=' + rp.grainAmp.toFixed(3) + ' · ' + computeRecipeCode()));
-    showSimDiff(t(lang, 'simFilmChangedTag'), msg);
+    showSimDiff(t(lang, 'simFilmChangedTag'), msg + rollPushNote(lang));
   }
 }
 
@@ -1937,6 +1984,18 @@ function selectSimSkin(idx) {
     : (lang === 'en'
       ? ('True Skin v2 → ' + sk.label + ' (scene-gated YCbCr pull preserving luma & sky/foliage). Recipe code: ' + computeRecipeCode() + '.')
       : ('True Skin v2 → ' + sk.label + ' · ' + computeRecipeCode()));
+  // The web runs only the app's colour-gated pull (SkinPull.MAX_STEP = 0.02, at most ~5 levels); the stronger
+  // face tier (FACE_MAX_PULL / FACE_STEP_GAIN) and AUTO's skin model need detection the page does not have.
+  // Measured 2026-12-02: switching modes moved at most 3 levels on the three sample scenes, so say so.
+  if (lang === 'vi') {
+    msg += sk.key === 'AUTO'
+      ? ' Trong app, AUTO dùng mô hình nhận diện da; demo web không có nên hiển thị như Neutral.'
+      : ' Trên web chỉ có lớp chỉnh theo màu (tối đa ~5 mức) nên thay đổi rất nhẹ; app chỉnh mạnh hơn bên trong khuôn mặt được nhận diện.';
+  } else if (lang === 'en') {
+    msg += sk.key === 'AUTO'
+      ? ' In the app AUTO runs a skin-detection model; this web demo has none, so it renders as Neutral.'
+      : ' The web runs only the colour-gated pull (at most ~5 levels), so the change here is subtle; the app pulls harder inside a detected face.';
+  }
   showSimDiff(t(lang, 'simSkinChangedTag'), msg);
 }
 
@@ -1956,6 +2015,7 @@ function loadRecipeInSim(rIdx) {
   SIM_STAMP_OVERRIDE = r.stamp;
   SIM_FRAME_STYLE = r.frame;
   SIM_SKINS.forEach(function (sk, i) { if (sk.key === r.skinKey) SIM_SKIN_IDX = i; });
+  SIM_ACTIVE_RECIPE = true;
   if (r.scene && !SIM_USER_UPLOADED && SIM_CURRENT_SCENE_URL !== r.scene) {
     loadSimSceneUrl(r.scene, false);
   }
@@ -1971,7 +2031,12 @@ function loadRecipeInSim(rIdx) {
     : (lang === 'en'
       ? ('Loaded "' + r.name + '" (' + code + '): ' + r.stock + ' · Strength ' + Math.round(r.filterStrength * 100) + '% · Grain ' + GE.GrainSlider.percent(r.grainIntensity) + '%' + (r.kelvin ? (' · WB ' + r.kelvin + 'K') : '') + '.')
       : (r.name + ' (' + code + ') · ' + r.stock));
-  showSimDiff(t(lang, 'simRecipeLoadedTag'), msg);
+  // The chip loads the whole signature recipe (body, WB, halation, vignette). The 8-char code it shows carries
+  // only film, grain, strength, True Skin, date stamp and frame, so pasting it back keeps the current body and
+  // WB (2026-12-02: the two looked like different results with no explanation).
+  if (lang === 'vi') msg += ' Mã 8 ký tự chỉ mang phim, hạt, độ đậm, True Skin, dấu ngày và viền; thân máy, WB và halation đi kèm công thức.';
+  else if (lang === 'en') msg += ' The 8-char code carries film, grain, strength, True Skin, date stamp and frame only; body, WB and halation come with the recipe.';
+  showSimDiff(t(lang, 'simRecipeLoadedTag'), msg + rollPushNote(lang));
 }
 
 function applyDecodedRecipeCode(rawStr) {
@@ -1997,6 +2062,7 @@ function applyDecodedRecipeCode(rawStr) {
   SIM_SHADOW_LIFT = 0;
   SIM_HIGHLIGHT_ROLLOFF = 0;
   SIM_SKINS.forEach(function (sk, i) { if (sk.key === dec.skinToneMode) SIM_SKIN_IDX = i; });
+  SIM_ACTIVE_RECIPE = true;
   syncViewfinderVisuals();
   var outCode = computeRecipeCode();
   if (window.LamTelemetry) {
@@ -2005,7 +2071,10 @@ function applyDecodedRecipeCode(rawStr) {
   }
   var st = GE.STOCK_BY_KEY[dec.filmStock];
   var label = dec.legacyPresetName ? (dec.legacyPresetName + ' · ' + st.name) : st.name;
-  showSimDiff(t(lang, 'simRecipeLoadedTag'), label + ' · ' + Math.round(dec.filterStrength * 100) + '% · ' + GE.GrainSlider.percent(dec.grainIntensity) + '% grain · ' + outCode);
+  var codeScope = lang === 'vi'
+    ? ' (mã mang phim, hạt, độ đậm, True Skin, dấu ngày, viền; thân máy và WB giữ nguyên)'
+    : (lang === 'en' ? ' (the code carries film, grain, strength, True Skin, date stamp and frame; body and WB stay as they are)' : '');
+  showSimDiff(t(lang, 'simRecipeLoadedTag'), label + ' · ' + Math.round(dec.filterStrength * 100) + '% · ' + GE.GrainSlider.percent(dec.grainIntensity) + '% grain · ' + outCode + codeScope + rollPushNote(lang));
 }
 
 var _simShutterTracked = 0;
@@ -2510,6 +2579,9 @@ function applyLang(lang) {
     upInp.addEventListener('change', function () {
       if (this.files && this.files[0]) {
         var blobUrl = URL.createObjectURL(this.files[0]);
+        if (SIM_UPLOAD_URL) { delete SIM_SCENE_CACHE[SIM_UPLOAD_URL]; URL.revokeObjectURL(SIM_UPLOAD_URL); }
+        SIM_UPLOAD_URL = blobUrl;
+        this.value = ''; // without this, choosing the same file again fires no 'change'
         loadSimSceneUrl(blobUrl, true);
         if (window.LamTelemetry) {
           window.LamTelemetry.markFlag('upload');
@@ -2641,7 +2713,7 @@ function applyLang(lang) {
     SIM_STRENGTH = 0.85; SIM_GRAIN_INTENSITY = 0.50; SIM_PUSH_STOPS = 0;
     SIM_HAL_OVERRIDE = null; SIM_VIG_OVERRIDE = null; SIM_KELVIN = 0;
     SIM_SHADOW_LIFT = 0; SIM_HIGHLIGHT_ROLLOFF = 0; SIM_STAMP_OVERRIDE = null; SIM_FRAME_STYLE = 'NONE';
-    SIM_SPLIT_ON = false;
+    SIM_SPLIT_ON = false; SIM_ACTIVE_RECIPE = false;
     if (splitBtn) splitBtn.setAttribute('aria-pressed', 'false');
     document.querySelectorAll('#simBodies .sim-b').forEach(function (btn, i) { btn.classList.toggle('on', i === 0); });
     syncViewfinderVisuals();
@@ -2847,6 +2919,5 @@ function applyLang(lang) {
   }
 })();
 </script>
-<script src="i18n/locales-extra.js" defer></script>
 </body>
 </html>

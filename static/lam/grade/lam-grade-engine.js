@@ -140,6 +140,14 @@
   function mix(a, b, t) {
     return F(F(a) + F(F(F(b) - F(a)) * F(t)));
   }
+  // Integer hash in [0,1) for the CPU grain path.
+  function cpuHash(x, y, seed) {
+    var hh = (x * 374761393 + y * 668265263 + Math.floor(seed) * 1442695041) | 0;
+    hh = Math.imul(hh ^ (hh >>> 13), 1274126177);
+    hh ^= hh >>> 16;
+    return (hh >>> 0) / 4294967296;
+  }
+
   function smoothstep(e0, e1, x) {
     var t = F(F(F(x) - F(e0)) / F(F(e1) - F(e0)));
     if (t < 0) t = 0; else if (t > 1) t = 1;
@@ -987,6 +995,7 @@
     'uniform float uPullStrength;',
     'uniform float uHaloStr;',
     'uniform float uGrain;',
+    'uniform float uGrainCells;',
     'uniform float uClumpWeight;',
     'uniform float uTime;',
     'uniform float uVigStr;',
@@ -1095,7 +1104,7 @@
     '  float fineWeight = 1.0 - clumpWeight;',
     '  float normFactor = 0.8246211 / sqrt(fineWeight * fineWeight + clumpWeight * clumpWeight);',
     '  vec2 texSize = 1.0 / uTexelSize;',
-    '  vec2 grid = texSize * (960.0 / max(texSize.x, texSize.y));',
+    '  vec2 grid = texSize * (max(uGrainCells, 1.0) / max(texSize.x, texSize.y));',
     '  vec2 cf = floor(uv * grid);',
     '  vec2 cc = floor(uv * grid * 0.38);',
     '  float r = ((lamHashCell(cf + vec2(11.0, 17.0), phase) * fineWeight + lamHashCell(cc + vec2(5003.0, 7001.0), phase * 0.7) * clumpWeight) - 0.5) * normFactor * intensity * lumiMod;',
@@ -1223,7 +1232,7 @@
 
         var U = {};
         ['uSceneTex','uLutTex','uBloomTex','uTexelSize','uStrength','uTargetCb','uTargetCr','uPullStrength',
-         'uHaloStr','uGrain','uClumpWeight','uTime','uVigStr','uKelvin','uShadowLift','uHighlightRolloff',
+         'uHaloStr','uGrain','uGrainCells','uClumpWeight','uTime','uVigStr','uKelvin','uShadowLift','uHighlightRolloff',
          'uPushSlope','uPushToe','uLeakType','uLightLeak','uSplitX'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
 
         gl.uniform1i(U.uSceneTex, 0);
@@ -1288,6 +1297,12 @@
             gl.uniform1f(U.uPullStrength, params.pullStrength);
             gl.uniform1f(U.uHaloStr, params.haloStr);
             gl.uniform1f(U.uGrain, params.grainAmp);
+            // Grain cells across the long edge. This shader is FilmShader's grain v2 (960-cell grid), which the
+            // app does NOT ship (grainFieldV2Enabled = false); the app ships v1, one hash sample per frame pixel,
+            // so its preview shows about one grain per screen pixel at the same per-channel sigma. The page passes
+            // the canvas's DISPLAYED device-pixel size to match that: a fixed 960-cell grain shown in a ~570 px
+            // box was averaged away by the browser's downscale (2026-12-02).
+            gl.uniform1f(U.uGrainCells, params.grainCells || 960.0);
             gl.uniform1f(U.uClumpWeight, params.clumpWeight);
             gl.uniform1f(U.uTime, params.timeSeed);
             gl.uniform1f(U.uVigStr, params.vigStr);
@@ -1329,6 +1344,15 @@
         var splitPx = params.splitX ? Math.round(params.splitX * w) : 0;
         var halo = state.halo;
 
+        // Grain on the CPU path too (2026-12-02): it had none, so without WebGL the grain slider and
+        // Pause grain changed nothing. Same structure as the shader's lamFilmGrain (fine + clump cells,
+        // midtone-weighted, G 0.6 / B 0.8), with a plain integer hash instead of the GPU one.
+        var grainOn = params.grainAmp > 0.0001;
+        var gCellsLong = Math.min(Math.max(w, h), params.grainCells || Math.max(w, h));
+        var gCellsX = w * gCellsLong / Math.max(w, h), gCellsY = h * gCellsLong / Math.max(w, h);
+        var gClump = params.clumpWeight || 0, gFine = 1 - gClump;
+        var gNorm = 0.8246211 / Math.sqrt(gFine * gFine + gClump * gClump);
+        var gPhase = Math.floor((params.timeSeed || 0) * 24) % 9973;
         var wbR = 1.0, wbB = 1.0;
         if (params.kelvin >= 1000) {
           var kt = (params.kelvin - 6500.0) / 3500.0;
@@ -1368,15 +1392,25 @@
               var rp = RollPushDevelop.applyRgb(r, g, b, params.pushStops);
               r = rp[0]; g = rp[1]; b = rp[2];
             }
+            if (grainOn) {
+              var lo = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+              var lm = Math.min(1, Math.max(0, Math.pow(Math.max(0, 1 - lo * 0.75), 0.7) * Math.sin(Math.min(Math.PI, Math.max(0, lo * Math.PI))) * 1.5));
+              var cx = Math.floor((x + 0.5) / w * gCellsX), cy = Math.floor(v * gCellsY);
+              var ccx = Math.floor(cx * 0.38), ccy = Math.floor(cy * 0.38);
+              var amp = gNorm * params.grainAmp * lm;
+              r += ((cpuHash(cx + 11, cy + 17, gPhase) * gFine + cpuHash(ccx + 5003, ccy + 7001, gPhase * 0.7) * gClump) - 0.5) * amp;
+              g += ((cpuHash(cx + 97, cy + 43, gPhase) * gFine + cpuHash(ccx + 6101, ccy + 3307, gPhase * 0.7) * gClump) - 0.5) * amp * 0.6;
+              b += ((cpuHash(cx + 53, cy + 89, gPhase) * gFine + cpuHash(ccx + 2903, ccy + 8111, gPhase * 0.7) * gClump) - 0.5) * amp * 0.8;
+            }
             if (params.vigStr > 0.001) {
               var dx = ((x + 0.5) / w - 0.5) * 2.0, dy = (v - 0.5) * 2.0;
               var rr = (dx * dx + dy * dy) * params.vigStr * params.vigStr;
               var vig = 1.0 / ((1.0 + rr) * (1.0 + rr));
               r *= vig; g *= vig; b *= vig;
             }
-            dst[idx] = Math.round(r * 255);
-            dst[idx + 1] = Math.round(g * 255);
-            dst[idx + 2] = Math.round(b * 255);
+            dst[idx] = Math.round(Math.min(1, Math.max(0, r)) * 255);
+            dst[idx + 1] = Math.round(Math.min(1, Math.max(0, g)) * 255);
+            dst[idx + 2] = Math.round(Math.min(1, Math.max(0, b)) * 255);
             dst[idx + 3] = 255;
           }
         }
