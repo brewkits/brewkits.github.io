@@ -409,6 +409,22 @@
     if (settingsLink) settingsLink.textContent = consentCopy().settings;
     updateConsentBarText(document.getElementById('lam-consent'));
   }
+  function removeConsentBar(bar) {
+    if (bar && bar.parentNode) bar.parentNode.removeChild(bar);
+    if (document.body.hasAttribute('data-lam-pad')) {
+      document.body.style.paddingBottom = document.body.getAttribute('data-lam-pad');
+      document.body.removeAttribute('data-lam-pad');
+    }
+  }
+  // First paint stays clean: the bar asks only once the visitor has scrolled a little or after 6 s. Nothing depends on it - analytics
+  // run without cookies until "Allow" - so showing it a moment later changes no data flow, it only stops it covering the hero buttons.
+  function scheduleConsentBar() {
+    var done = false;
+    function show() { if (done) return; done = true; window.removeEventListener('scroll', onScroll); showConsentBar(); }
+    function onScroll() { if ((window.pageYOffset || document.documentElement.scrollTop || 0) > 80) show(); }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    setTimeout(show, 6000);
+  }
   function showConsentBar() {
     var existing = document.getElementById('lam-consent');
     if (existing) { updateConsentBarText(existing); return; }
@@ -418,13 +434,16 @@
     bar.setAttribute('role', 'dialog');
     bar.setAttribute('aria-live', 'polite');
     bar.setAttribute('aria-label', c.settings);
-    bar.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147483000;' +
-      'width:calc(100% - 32px);max-width:560px;box-sizing:border-box;padding:14px 16px;border-radius:12px;' +
-      'background:#1A1712;border:1px solid #3C3424;color:#EDE6D8;font:14px/1.45 system-ui,-apple-system,sans-serif;' +
+    // Compact on phones (2026-12-02, measured on an iPhone 14 Pro Max: the 14 px / 14 px-padding bar was ~140 pt tall and
+    // covered the hero download button): smaller type, tighter padding, two equal-width buttons.
+    var compact = (window.innerWidth || 1024) <= 480;
+    bar.style.cssText = 'position:fixed;left:50%;bottom:' + (compact ? '10' : '16') + 'px;transform:translateX(-50%);z-index:2147483000;' +
+      'width:calc(100% - ' + (compact ? '20' : '32') + 'px);max-width:560px;box-sizing:border-box;padding:' + (compact ? '10px 12px' : '14px 16px') + ';border-radius:12px;' +
+      'background:#1A1712;border:1px solid #3C3424;color:#EDE6D8;font:' + (compact ? '13px/1.4' : '14px/1.45') + ' system-ui,-apple-system,sans-serif;' +
       'box-shadow:0 8px 28px rgba(0,0,0,.45)';
     var p = document.createElement('p');
     // Explicit colour/size: page CSS (e.g. the light compare pages' `p{color:…}`) must not repaint the bar's text.
-    p.style.cssText = 'margin:0 0 10px;color:#EDE6D8;font-size:14px;line-height:1.45;text-align:left';
+    p.style.cssText = 'margin:0 0 ' + (compact ? '8' : '10') + 'px;color:#EDE6D8;font-size:' + (compact ? '13' : '14') + 'px;line-height:' + (compact ? '1.4' : '1.45') + ';text-align:left';
     var bodySpan = document.createElement('span');
     bodySpan.setAttribute('data-lam-consent', 'body');
     bodySpan.textContent = c.body + ' ';
@@ -436,15 +455,15 @@
     a.style.cssText = 'color:#D9B65A;text-decoration:underline';
     p.appendChild(a);
     var row = document.createElement('div');
-    row.style.cssText = 'display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap';
+    row.style.cssText = 'display:flex;gap:8px;justify-content:' + (compact ? 'stretch' : 'flex-end') + ';flex-wrap:wrap';
     function btn(label, primary, granted, roleKey) {
       var b = document.createElement('button');
       b.type = 'button';
       b.setAttribute('data-lam-consent', roleKey);
       b.textContent = label;
-      b.style.cssText = 'min-height:40px;padding:8px 16px;border-radius:8px;cursor:pointer;font:inherit;font-weight:600;' +
+      b.style.cssText = 'min-height:40px;padding:8px 16px;border-radius:8px;cursor:pointer;font:inherit;font-weight:600;' + (compact ? 'flex:1;' : '') +
         (primary ? 'background:#D9B65A;color:#14110C;border:1px solid #D9B65A' : 'background:transparent;color:#EDE6D8;border:1px solid #5A4F3C');
-      b.addEventListener('click', function () { setConsent(granted); if (bar.parentNode) bar.parentNode.removeChild(bar); });
+      b.addEventListener('click', function () { setConsent(granted); removeConsentBar(bar); });
       return b;
     }
     row.appendChild(btn(c.no, false, false, 'no'));
@@ -452,6 +471,12 @@
     bar.appendChild(p);
     bar.appendChild(row);
     document.body.appendChild(bar);
+    // The bar is fixed, so without room under the page the last lines (footer, legal links) could never be scrolled clear of it.
+    if (!document.body.hasAttribute('data-lam-pad')) {
+      document.body.setAttribute('data-lam-pad', document.body.style.paddingBottom || '');
+      var cur = parseFloat(window.getComputedStyle(document.body).paddingBottom) || 0;
+      document.body.style.paddingBottom = (cur + bar.offsetHeight + 16) + 'px';
+    }
   }
   function addSettingsLink() {
     var foot = document.querySelector('footer');
@@ -472,7 +497,7 @@
     addSettingsLink();
     var answer = storedConsent();
     if (answer === 'denied') clearAnalyticsCookies();
-    if (answer !== 'granted' && answer !== 'denied') showConsentBar();
+    if (answer !== 'granted' && answer !== 'denied') scheduleConsentBar();
     if (!langObserverBound && typeof MutationObserver === 'function' && document.documentElement) {
       langObserverBound = true;
       new MutationObserver(function () { refreshConsentUi(); }).observe(document.documentElement, {
