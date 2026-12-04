@@ -13,9 +13,11 @@
 <figure><div class="frame"><img id="grade" src="img/morning-cafe/gold.webp" alt="Tách cà phê và bánh sừng bò trên bàn tròn bên cửa sổ"><img class="before" src="img/morning-cafe/source.webp" alt="Cùng bàn cà phê trước khi áp màu LAM">
 <span class="tag left">Ảnh gốc</span><span id="tag" class="tag right">Gold 200</span><span class="line"><b aria-hidden="true">‹ ›</b></span><input id="split" aria-label="Tỷ lệ ảnh gốc bên trái" type="range" min="0" max="100" value="30"></div>
 <figcaption>Kéo vạch trên ảnh để so màu. Chọn phim bên dưới để thử sắc khác.</figcaption></figure>
-<section aria-label="Chọn màu phim"><button aria-pressed="true" data-file="gold">Gold 200</button><button aria-pressed="false" data-file="pink">CCD Pink</button><button aria-pressed="false" data-file="silver">Silver 400</button></section>
+<section aria-label="Chọn màu phim"><button aria-pressed="true" data-file="gold">Gold 200</button><button aria-pressed="false" data-file="pink">CCD Pink</button><button aria-pressed="false" data-file="silver">Silver 400</button>
+<button aria-pressed="false" data-file="velvet">Velvet 50 · Pro</button>
+<button aria-pressed="false" data-file="faded">Faded 72 · Pro</button></section>
 <div class="info"><p id="note" aria-live="polite">Gold 200 làm nắng trên mặt bàn ngả màu mật ong và lớp vỏ bánh ánh lên sắc vàng.</p></div>
-<p>Chụp thử góc cà phê của bạn với ba phim miễn phí trong LAM.</p>
+<p>Gold 200, CCD Pink và Silver 400 miễn phí trong LAM. Velvet 50 và Faded 72 thuộc gói Pro.</p>
 <nav aria-label="Tải LAM"><a href="https://apps.apple.com/app/id6773256954">App Store</a><a href="https://play.google.com/store/apps/details?id=dev.brewkits.lam&amp;referrer=utm_source%3Dfilm_demo%26utm_campaign%3Dmorning_cafe">Google Play</a></nav>
 <footer><span>Ảnh <a href="https://www.pexels.com/photo/croissant-and-a-mug-of-coffee-on-a-coffee-table-20164172/">Merve Nur Türker / Pexels</a></span><span>Bản xem thử thể hiện màu phim, chưa thêm hạt và quầng sáng.</span></footer></main>
 <script>
@@ -24,6 +26,8 @@ const slider = document.querySelector('#split');
 slider.addEventListener('input', () => frame.style.setProperty('--split', slider.value + '%'));
 const descriptions = {
   gold: document.querySelector('#note').textContent,
+  velvet: 'Velvet 50 phủ một sắc xanh mát lên tường. Lớp vỏ bánh vàng nổi bật giữa khung hình.',
+  faded: 'Faded 72 làm dịu bóng đổ và ngả nâu nhạt, như một tấm ảnh giấy đã cũ.',
   pink: 'CCD Pink phủ sắc hồng phấn lên tường và mặt bàn. Chiếc tách sẫm vẫn nổi bật giữa vùng sáng.',
   silver: 'Silver 400 làm nổi các vệt bóng cửa sổ và đường viền sáng quanh chiếc bánh.'
 };
