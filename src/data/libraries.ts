@@ -6,8 +6,8 @@
  * (the registry link is the source of truth); summaries paraphrase the README, they do not extend it.
  */
 export const CHECKED_ON = '2026-12-05';
-/** The one public contact address confirmed in use on brewkits.dev (LAM privacy page). Change here if a general address is created. */
-export const CONTACT_EMAIL = 'lam@brewkits.dev';
+/** Public contact address for libraries, security reports and general questions (given by the founder, 05/12/2026). */
+export const CONTACT_EMAIL = 'datacenter111@gmail.com';
 
 export type Library = {
   slug: string;
