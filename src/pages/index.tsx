@@ -16,30 +16,56 @@ const SITE_LD = [
 const LICENSES = Array.from(new Set(LIBRARIES.map((l) => l.license))).join(' · ');
 const PLATFORMS = Array.from(new Set(LIBRARIES.map((l) => (l.platform === 'Kotlin Multiplatform' ? 'KMP' : l.platform)))).join(' · ');
 
+function CodeWindow() {
+  return (
+    <div className={styles.window} aria-label="Install examples">
+      <div className={styles.windowBar}>
+        <span /><span /><span />
+        <em>build.gradle.kts</em>
+      </div>
+      <pre className={styles.code}><code>{`commonMain.dependencies {
+    implementation("dev.brewkits:grant-core:<version>")
+    implementation("dev.brewkits:krelay:<version>")
+    implementation("dev.brewkits:kmpworkmanager:<version>")
+}`}</code></pre>
+      <div className={styles.windowBar}>
+        <span /><span /><span />
+        <em>terminal</em>
+      </div>
+      <pre className={styles.code}><code>{`$ flutter pub add native_workmanager
+$ flutter pub add hyper_render`}</code></pre>
+    </div>
+  );
+}
+
 function Hero() {
   return (
     <header className={styles.hero}>
-      <div className="container">
-        <p className={styles.eyebrow}>BrewKits</p>
-        <Heading as="h1" className={styles.title}>
-          Open-source libraries for Flutter and Kotlin Multiplatform
-        </Heading>
-        <p className={styles.lead}>
-          Small, focused packages with their license, source and registry page one click away. Maintained by BrewKits, who also make the LAM film camera app.
-        </p>
-        <div className={styles.buttons}>
-          <Link className="button button--primary button--lg" to="/libraries">
-            Browse libraries
-          </Link>
-          <a className="button button--secondary button--lg" href="https://github.com/brewkits" rel="noopener">
-            GitHub
-          </a>
+      <div className={styles.grid} aria-hidden="true" />
+      <div className={`container ${styles.heroInner}`}>
+        <div className={styles.heroText}>
+          <p className={styles.eyebrow}>Open source · Flutter · Kotlin Multiplatform</p>
+          <Heading as="h1" className={styles.title}>
+            Libraries for mobile, <em>built to be relied on.</em>
+          </Heading>
+          <p className={styles.lead}>
+            Small, focused packages with their license, source and registry page one click away. Maintained by BrewKits, who also make the LAM film camera app.
+          </p>
+          <div className={styles.buttons}>
+            <Link className="button button--primary button--lg" to="/libraries">
+              Browse libraries
+            </Link>
+            <a className="button button--secondary button--lg" href="https://github.com/brewkits" rel="noopener">
+              GitHub
+            </a>
+          </div>
+          <dl className={styles.facts}>
+            <div className={styles.fact}><b>{LIBRARIES.length}</b><span>libraries</span></div>
+            <div className={styles.fact}><b>{LICENSES}</b><span>licenses</span></div>
+            <div className={styles.fact}><b>{PLATFORMS}</b><span>platforms</span></div>
+          </dl>
         </div>
-        <dl className={styles.facts}>
-          <div className={styles.fact}><b>{LIBRARIES.length}</b><span>libraries</span></div>
-          <div className={styles.fact}><b>{LICENSES}</b><span>licenses</span></div>
-          <div className={styles.fact}><b>{PLATFORMS}</b><span>platforms</span></div>
-        </dl>
+        <CodeWindow />
       </div>
     </header>
   );
@@ -69,18 +95,21 @@ function App() {
     <section className={styles.section} style={{paddingTop: 0}}>
       <div className="container">
         <div className={styles.app}>
-          <img className={styles.appIcon} src="/lam/icon-256.png" width={72} height={72} alt="LAM app icon" loading="lazy" />
           <div className={styles.appBody}>
-            <Heading as="h2">LAM · Film Camera &amp; Cinema</Heading>
+            <p className={styles.eyebrow}>Also from BrewKits</p>
+            <Heading as="h2">LAM, a film camera for iPhone and Android</Heading>
             <p>
-              Film colour, grain and halation shown live in the viewfinder for photos and 4K video, on iPhone and Android. One-time purchase, no subscription.
+              Film colour, grain and halation shown live in the viewfinder, for photos and 4K video. One-time purchase, no subscription.
             </p>
+            <div className={styles.appLinks}>
+              <a className="button button--primary" href="/lam/">Visit LAM</a>
+              <a className="text" href="/lam/compare.html">Compare</a>
+              <a className="text" href="/lam/guides/en/">Guides</a>
+              <a className="text" href="/lam/manual.html">Manual</a>
+            </div>
           </div>
-          <div className={styles.appLinks}>
-            <a className="button button--primary" href="/lam/">Visit LAM</a>
-            <a className="text" href="/lam/compare.html">Compare</a>
-            <a className="text" href="/lam/guides/en/">Guides</a>
-            <a className="text" href="/lam/manual.html">Manual</a>
+          <div className={styles.phoneWrap}>
+            <img className={styles.phone} src="/img/lam-viewfinder.webp" width={280} height={546} alt="LAM viewfinder with the film strip selector" loading="lazy" />
           </div>
         </div>
       </div>
