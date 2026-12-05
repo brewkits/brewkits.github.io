@@ -301,6 +301,58 @@ DATA.platform.dazz.vi = 'iPhone (iOS 16 trở lên); không thấy app Google Pl
 DATA.platform.huji.vi = 'iPhone (iOS 12 trở lên) và Android';
 DATA.platform.vsco.vi = 'iPhone (iOS 15 trở lên) và Android';
 DATA.platform.bm.vi = 'iPhone (iOS 18 trở lên, chip A12 trở lên) và Android';
+// ── 05/12/2026: OldRoll, 1998 Cam and Lapse added (the three that sit next to LAM in store search for "film camera").
+// Read from each app's own US App Store page on COMPARE_EXTRA_DATE; same rules as above (no ratings, prices, downloads;
+// a cell the page does not cover stays "not stated"). Android was NOT checked for these three. ──
+const COMPARE_EXTRA_DATE = '2026-12-05';
+APPS.splice(2, 0, { id: 'oldroll', name: 'OldRoll', store: 'https://apps.apple.com/us/app/id1570093460' }, { id: 'cam1998', name: '1998 Cam', store: 'https://apps.apple.com/us/app/id1450480287' });
+APPS.splice(5, 0, { id: 'lapse', name: 'Lapse', store: 'https://apps.apple.com/us/app/id1636699256' });
+const X = (en, ja, ko, tw, vi) => ({ en, ja, ko, 'zh-TW': tw, vi });
+IDEA.oldroll = X(
+  'A film analog camera that mimics "the most realistic experience of using an actual disposable or a film camera": a set of classic camera styles (instant, fisheye, Super 8mm video and more) with "no need to edit or retouch".',
+  '「本物の使い捨てカメラやフィルムカメラを使う、もっともリアルな体験」を再現するフィルムアナログカメラ。インスタント、フィッシュアイ、Super 8mm ビデオなど、クラシックなカメラのスタイルを揃え、「編集やレタッチは不要」。',
+  '"실제 일회용 카메라나 필름 카메라를 쓰는 가장 현실적인 경험"을 흉내 내는 필름 아날로그 카메라. 인스턴트, 피시아이, Super 8mm 비디오 등 클래식 카메라 스타일을 갖추고 "편집이나 보정이 필요 없음".',
+  '模仿「使用真正拋棄式相機或底片相機的最真實體驗」的底片類比相機：備有拍立得、魚眼、Super 8mm 攝影機等經典相機風格，「不需要編修或修圖」。',
+  'Máy ảnh phim analog mô phỏng "trải nghiệm chân thực nhất khi dùng máy dùng một lần hay máy phim thật": một bộ kiểu máy cổ điển (chụp lấy liền, mắt cá, quay video Super 8mm và hơn thế), "không cần chỉnh sửa hay retouch".');
+IDEA.cam1998 = X(
+  'Relive "the authentic charm of vintage film" with 100+ filters (film, vintage, black & white, cinematic), a real-time filter preview, and an editor you can use after the shot.',
+  '「ヴィンテージフィルムならではの味わい」を、100 種類以上のフィルター（フィルム、ヴィンテージ、白黒、シネマティック）、リアルタイムのフィルタープレビュー、撮影後に使える編集機能で再現。',
+  '"빈티지 필름 특유의 매력"을 100개 이상의 필터(필름, 빈티지, 흑백, 시네마틱), 실시간 필터 미리보기, 촬영 후에 쓸 수 있는 편집기로 되살립니다.',
+  '以 100 多種濾鏡（底片、復古、黑白、電影感）、即時濾鏡預覽，以及拍完後可用的編輯器，重溫「復古底片的真實魅力」。',
+  'Sống lại "nét duyên chân thực của phim cổ" với hơn 100 bộ lọc (phim, cổ điển, đen trắng, điện ảnh), xem trước bộ lọc theo thời gian thực, và một trình chỉnh sửa dùng được sau khi chụp.');
+IDEA.lapse = X(
+  'Turn the phone into a disposable camera: "Shoot first, develop later", with memories shown back as customisable recaps.',
+  'スマホを使い捨てカメラに。「まず撮って、あとで現像」。思い出はカスタマイズできるまとめとして見返せます。',
+  '폰을 일회용 카메라로. "먼저 찍고, 나중에 현상". 추억은 직접 꾸밀 수 있는 요약으로 다시 볼 수 있습니다.',
+  '把手機變成拋棄式相機：「先拍，之後再沖洗」，回憶會以可自訂的回顧形式重現。',
+  'Biến điện thoại thành máy dùng một lần: "Chụp trước, tráng sau", ký ức được xem lại dưới dạng bản tổng hợp tùy chỉnh.');
+DATA.where.oldroll = X('At capture ("you don\'t need to edit or retouch the photo")', '撮影時（「写真を編集・レタッチする必要はありません」）', '촬영 시 ("사진을 편집하거나 보정할 필요 없음")', '拍攝當下（「不需要編修或修圖」）', 'Lúc chụp ("không cần chỉnh sửa hay retouch ảnh")');
+DATA.where.cam1998 = X('At capture, with a real-time filter preview; an editor can adjust the photo afterwards', '撮影時（リアルタイムのフィルタープレビュー付き）。撮影後に編集機能で調整も可', '촬영 시 (실시간 필터 미리보기). 촬영 후 편집기로 조정도 가능', '拍攝當下（附即時濾鏡預覽）；拍完後也可用編輯器調整', 'Lúc chụp, có xem trước bộ lọc theo thời gian thực; sau đó có thể chỉnh ảnh bằng trình chỉnh sửa');
+DATA.live.cam1998 = X('Yes: a "real-time filter preview"', 'あり：「リアルタイムのフィルタープレビュー」', '있음: "실시간 필터 미리보기"', '有：「即時濾鏡預覽」', 'Có: "xem trước bộ lọc theo thời gian thực"');
+DATA.video.oldroll = X('Yes: a Super 8mm video camera is among its styles', 'あり：Super 8mm ビデオカメラがスタイルのひとつ', '있음: Super 8mm 비디오 카메라가 스타일 중 하나', '有：Super 8mm 攝影機是其中一種風格', 'Có: máy quay Super 8mm là một trong các kiểu');
+DATA.video.cam1998 = X('Retro effects for videos; whether it records with them live is not stated', '動画向けのレトロ効果。録画しながら適用できるかは記載なし', '영상용 레트로 효과. 녹화하면서 적용되는지는 기재 없음', '提供影片用的復古效果；是否能邊錄邊套用未載明', 'Có hiệu ứng cổ điển cho video; có áp khi đang quay hay không thì không ghi');
+DATA.platform.oldroll = X('iPhone (iOS 15+); Android not checked', 'iPhone（iOS 15 以降）。Android は未確認', '아이폰(iOS 15 이상). 안드로이드는 확인하지 않음', 'iPhone（iOS 15 以上）；Android 未查證', 'iPhone (iOS 15 trở lên); Android chưa kiểm tra');
+DATA.platform.cam1998 = X('iPhone (iOS 15.6+); Android not checked', 'iPhone（iOS 15.6 以降）。Android は未確認', '아이폰(iOS 15.6 이상). 안드로이드는 확인하지 않음', 'iPhone（iOS 15.6 以上）；Android 未查證', 'iPhone (iOS 15.6 trở lên); Android chưa kiểm tra');
+DATA.platform.lapse = X('iPhone (iOS 17+); Android not checked', 'iPhone（iOS 17 以降）。Android は未確認', '아이폰(iOS 17 이상). 안드로이드는 확인하지 않음', 'iPhone（iOS 17 以上）；Android 未查證', 'iPhone (iOS 17 trở lên); Android chưa kiểm tra');
+// Page-level strings: eight apps now, new names in title / h1 / trademark note, plus a dated note for the added apps.
+const COUNT = { en: ['five', 'eight'], ja: ['5つ', '8つ'], ko: ['다섯', '여덟'], 'zh-TW': ['五款', '八款'], vi: ['năm', 'tám'] };
+const EXTRA_NOTE = {
+  en: 'OldRoll, 1998 Cam and Lapse were read on ' + COMPARE_EXTRA_DATE + '; the other apps on the date at the top. For these three, only the US App Store page was read; Android was not checked.',
+  ja: 'OldRoll、1998 Cam、Lapse は ' + COMPARE_EXTRA_DATE + ' に確認し、ほかのアプリは冒頭の日付に確認しました。この3つは米国 App Store ページだけを読んでおり、Android は確認していません。',
+  ko: 'OldRoll, 1998 Cam, Lapse는 ' + COMPARE_EXTRA_DATE + '에, 나머지 앱은 맨 위의 날짜에 확인했습니다. 이 세 앱은 미국 App Store 페이지만 읽었고 안드로이드는 확인하지 않았습니다.',
+  'zh-TW': 'OldRoll、1998 Cam、Lapse 查詢於 ' + COMPARE_EXTRA_DATE + '，其他 App 查詢於頁首所列日期。這三款只查了美國 App Store 頁面，未查證 Android。',
+  vi: 'OldRoll, 1998 Cam và Lapse được xem ngày ' + COMPARE_EXTRA_DATE + '; các app còn lại vào ngày nêu ở đầu trang. Với ba app này chỉ xem trang App Store bản Mỹ, chưa kiểm tra Android.',
+};
+for (const L of Object.keys(T)) {
+  const t = T[L];
+  const names = (s) => s.replace(/Dazz Cam([・、]|, )Huji Cam/, (m, sep) => `Dazz Cam${sep}OldRoll${sep}1998 Cam${sep}Huji Cam${sep}Lapse`);
+  t.h1 = names(t.h1);
+  // <title> stays under ~60 characters (the long list of names is in the h1); the 05/12 first version was 86-123.
+  t.title = { en: 'LAM vs 7 film camera apps — how they work', ja: 'LAM と他のフィルムカメラアプリ7本：しくみの比較', ko: 'LAM vs 필름카메라 앱 7개: 작동 방식 비교', 'zh-TW': 'LAM 與 7 款底片相機 App：原理比較', vi: 'LAM so với 7 app máy ảnh phim: cách hoạt động' }[L];
+  t.notes = t.notes.map((n) => names(n));
+  t.notes.splice(1, 0, EXTRA_NOTE[L]);
+  for (const k of ['desc', 'lead']) t[k] = t[k].replace(COUNT[L][0], COUNT[L][1]);
+}
 const ROWS = ['where', 'live', 'video', 'manual', 'lut', 'pro', 'platform'];
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
