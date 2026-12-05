@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>Chính sách bảo mật — LAM Film</title>
+<meta name="description" content="LAM là ứng dụng máy ảnh xây trên một nguyên tắc: ảnh và video của bạn là của bạn. Việc xử lý hình ảnh và âm thanh diễn ra ngay trên thiết bị của bạn…">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LAM · Film Camera &amp; Cinema">
+<meta property="og:title" content="Chính sách bảo mật — LAM Film">
+<meta property="og:description" content="LAM là ứng dụng máy ảnh xây trên một nguyên tắc: ảnh và video của bạn là của bạn. Việc xử lý hình ảnh và âm thanh diễn ra ngay trên thiết bị của bạn…">
+<meta property="og:url" content="https://brewkits.dev/lam/privacy-vi.html">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:image" content="https://brewkits.dev/lam/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://brewkits.dev/lam/privacy-vi.html">
+<link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/privacy.html">
+<link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/privacy-vi.html">
+<link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/privacy-ja.html">
+<link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/privacy-ko.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/privacy-zh-tw.html">
+<link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/privacy.html">
+<link rel="icon" href="icon-256.png">
+<style>
+  :root{
+    --bg:#000; --fg:#fff; --muted:#a1a1aa; --line:#27272a;
+    --primary:#FFC107; --card:#0a0a0a;
+    --font:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --ms:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);
+    line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:72px 24px 96px}
+  .kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--primary);font-weight:600;margin:0 0 12px}
+  h1{font-size:clamp(34px,7vw,56px);line-height:1.05;font-weight:800;margin:0 0 8px;letter-spacing:-.02em}
+  .meta{color:var(--muted);font-size:15px;margin:0 0 40px}
+  h2{font-size:22px;font-weight:700;margin:44px 0 12px;letter-spacing:-.01em}
+  p,li{color:#e4e4e7}
+  a{color:var(--primary);text-decoration:none}
+  a:hover{text-decoration:underline}
+  ul{padding-left:22px}
+  li{margin:6px 0}
+  strong{color:#fff}
+  .lead{font-size:19px;color:#d4d4d8}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:18px 0}
+  .tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.04em;border:1px solid var(--line);
+    border-radius:999px;padding:3px 11px;color:var(--muted);margin:0 6px 6px 0}
+  hr{border:0;border-top:1px solid var(--line);margin:48px 0}
+  footer{color:var(--muted);font-size:14px;margin-top:48px}
+  footer a{color:var(--muted);text-decoration:underline}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+  body{padding-bottom:72px} /* room under the last line for the fixed theme / language buttons */
+  th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+  .flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;margin:18px 0}
+  .flow .box{flex:1 1 200px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .flow .box h3{margin:0 0 8px;font-size:14px;color:var(--primary);letter-spacing:.02em}
+  .flow .box p{margin:0;font-size:14px;color:#d4d4d8}
+  .flow .arrow{flex:0 0 auto;display:flex;align-items:center;justify-content:center;padding:0 14px;color:var(--muted);font-size:20px}
+  @media (max-width:640px){.flow{flex-direction:column}.flow .arrow{transform:rotate(90deg);padding:6px 0}}
+  .langbar{position:fixed;top:12px;right:12px;z-index:60;display:flex;gap:4px;background:rgba(0,0,0,.6);
+    border:1px solid var(--line);border-radius:999px;padding:4px;backdrop-filter:blur(8px)}
+  .langbar button,.langbar a{font-family:var(--ms);font-size:11px;letter-spacing:.3px;color:#aaa;background:transparent;border:0;
+    padding:6px 12px;border-radius:999px;cursor:pointer}
+  .langbar button:hover,.langbar a:hover{color:#fff}
+  .langbar button.on,.langbar a.on{background:var(--primary);color:#000;font-weight:700}
+  [data-lang-content]{display:none}
+  [data-lang-content].show{display:block}
+
+  .subnav{position:sticky;top:0;z-index:80;background:rgba(10,10,10,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line)}
+  .subnav-in{max-width:980px;margin:0 auto;padding:0 18px;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .subbrand{display:inline-flex;align-items:center;gap:9px;color:#fff;font-weight:800;letter-spacing:.04em;font-size:16px;text-decoration:none}
+  .subbrand:hover{text-decoration:none;color:var(--primary)}
+  .subbrand img{width:26px;height:26px;border-radius:6px}
+  .sublinks{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13.5px}
+  .sublinks a{color:var(--muted);text-decoration:none;font-weight:500}
+  .sublinks a:hover,.sublinks a[aria-current="page"]{color:var(--primary);text-decoration:none}
+  .langbar{position:static;display:inline-flex;gap:4px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:3px}
+  @media (max-width:560px){.subnav-in{padding:8px 14px}.sublinks{gap:10px;font-size:12.5px}.wrap{padding-top:44px}}
+  .langbar a{text-decoration:none;display:inline-block}
+</style>
+<style>
+/* IBM Plex Mono — SIL OFL 1.1, self-hosted (fonts/IBM-Plex-Mono-OFL.txt).
+   A privacy policy that promises no third-party data flow must not itself hand the
+   reader's IP to a third party before they have read it. Fonts are served from this
+   origin; nothing on this page contacts an external host. */
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-mono-400-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-mono-400-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-mono-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/ibm-plex-mono-500-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/ibm-plex-mono-500-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/ibm-plex-mono-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+</style>
+<script src="/lam/read-theme.js"></script>
+<link rel="stylesheet" href="/lam/read-theme.css">
+</head>
+<body>
+
+<header class="subnav">
+  <div class="subnav-in">
+    <a class="subbrand" href="index.html"><img src="icon-256.png" width="26" height="26" alt="LAM"><span>LAM.</span></a>
+    <nav class="sublinks" aria-label="Site navigation">
+      <a href="index.html">← App</a>
+      <a href="manual.html">Manual</a>
+      <a href="support-vi.html">Support</a>
+      <a href="privacy-vi.html" aria-current="page">Privacy</a>
+      <a href="terms-vi.html">Terms</a>
+    </nav>
+    <nav class="langbar" aria-label="Language">
+      <a href="privacy-vi.html" hreflang="en" lang="en" data-set-lang="en">EN</a>
+      <a href="privacy-vi.html" hreflang="vi" lang="vi" class="on" aria-current="true" data-set-lang="vi">VI</a>
+      <a href="privacy-ja.html" hreflang="ja" lang="ja" data-set-lang="ja">JA</a>
+      <a href="privacy-ko.html" hreflang="ko" lang="ko" data-set-lang="ko">KO</a>
+      <a href="privacy-zh-tw.html" hreflang="zh-Hant" lang="zh-TW" data-set-lang="zh-TW">繁</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ───────────────────────── ENGLISH ───────────────────────── -->
+<div class="wrap">
+  <p class="kicker">Brewkits · LAM</p>
+  <h1>Chính sách bảo mật</h1>
+  <p class="meta">Cập nhật lần cuối: 02/12/2026 · Áp dụng cho ứng dụng <strong>LAM · Film Camera &amp; Cinema</strong> trên iOS và Android.</p>
+
+  <p class="lead">LAM là ứng dụng máy ảnh xây trên một nguyên tắc: ảnh và video của bạn là của bạn. Việc xử lý hình ảnh và âm thanh diễn ra <strong>ngay trên thiết bị của bạn</strong>. Chúng tôi không dùng định danh quảng cáo, không theo dõi bạn xuyên ứng dụng, và không bao giờ bán dữ liệu của bạn.</p>
+
+  <div class="card">
+    <span class="tag">Mặc định xử lý trên máy</span>
+    <span class="tag">Không định danh quảng cáo</span>
+    <span class="tag">Không theo dõi xuyên app</span>
+    <span class="tag">Không bán dữ liệu</span>
+    <span class="tag">Mã hoá khi truyền</span>
+  </div>
+
+  <h2>1. Chúng tôi là ai</h2>
+  <p>LAM được phát triển và phát hành bởi <strong>Brewkits</strong>. Brewkits là Bên Kiểm soát dữ liệu cá nhân đối với phần dữ liệu giới hạn được mô tả trong chính sách này. Mọi câu hỏi hoặc yêu cầu về quyền riêng tư, vui lòng liên hệ <a href="mailto:lam@brewkits.dev">lam@brewkits.dev</a>.</p>
+
+  <h2>2. Dữ liệu xử lý hoàn toàn trên thiết bị của bạn</h2>
+  <p>Những dữ liệu sau không bao giờ rời khỏi thiết bị và không bao giờ được gửi cho chúng tôi hay bất kỳ bên thứ ba nào:</p>
+  <ul>
+    <li><strong>Ảnh và video</strong> bạn chụp/quay — lưu vào thư viện trên máy. Chúng tôi không có máy chủ và không bao giờ tải chúng lên.</li>
+    <li><strong>Âm thanh micro khi quay</strong> — dùng theo thời gian thực để điều biến hiệu ứng hạt phim (film grain) và được ghi vào file video của bạn. Nó không bị stream, lưu riêng, hay truyền đi.</li>
+    <li><strong>Tuỳ chọn trong ứng dụng</strong> — loại phim, thiết lập tông da, mở khoá Pro Mode và các cài đặt khác chỉ được lưu cục bộ trên thiết bị của bạn.</li>
+    <li><strong>Vị trí khuôn mặt, chỉ để lên màu ảnh/video</strong> — khi bạn đang lấy khung hình, LAM phát hiện ngắn vị trí một khuôn mặt trên màn hình (chỉ là một hình chữ nhật bao quanh — không có điểm mốc khuôn mặt, không nhận diện khuôn mặt, và không có thông tin danh tính nào) bằng framework Vision có sẵn trên thiết bị của Apple (iOS) hoặc ML Kit có sẵn trên thiết bị của Google (Android). Vị trí này chỉ dùng để lên tông màu da tự nhiên hơn cho vùng đó trong khung hình. Nó chỉ tồn tại trong bộ nhớ cho khung hình xem trước hiện tại, không bao giờ được lưu lại, không bao giờ được nhúng vào file ảnh/video của bạn, không bao giờ được ghi log, và không bao giờ được gửi ra khỏi thiết bị — nó bị loại bỏ ngay khi khung hình tiếp theo được phân tích hoặc khi bạn đóng ứng dụng.</li>
+    <li><strong>Vùng da, để lên màu ảnh/video và đếm số người</strong> — mỗi khi đang dùng một look phim màu (True Skin nằm trong mọi look màu; phim đen trắng bỏ qua bước này), LAM chạy một mô hình phân vùng ảnh được tích hợp sẵn trong ứng dụng (MediaPipe "Selfie Multiclass" của Google, chạy hoàn toàn trên thiết bị của bạn) trên một bản thu nhỏ của khung hình hoặc ảnh, để biết điểm ảnh nào là da (mặt, cổ, tay) và, khi khung hình có nhiều người, vùng da nào thuộc về cùng một người, để lên tông da tự nhiên cho từng người. Bản đồ này cũng cho màn chọn phim lần đầu biết có bao nhiêu người trong khung hình — chỉ là một con số. Kết quả chỉ là một bản đồ thô các điểm ảnh da được nhóm theo người — không có điểm mốc khuôn mặt, không có nhận dạng khuôn mặt (ứng dụng không biết một người là ai và không nhận ra cùng một người qua các ảnh), không có thông tin danh tính, và không có gì có thể dùng để xác định bạn. Bản đồ này chỉ tồn tại trong bộ nhớ trong lúc xử lý ảnh hoặc cho khung hình xem trước hiện tại, không bao giờ được lưu lại, không bao giờ được nhúng vào file ảnh/video của bạn, không bao giờ được ghi log, và không bao giờ được gửi ra khỏi thiết bị.</li>
+  </ul>
+
+  <h2>3. Dữ liệu thu thập ngoài thiết bị (chỉ trong giới hạn dưới đây)</h2>
+  <table>
+    <tr><th>Dữ liệu</th><th>Bên xử lý</th><th>Mục đích</th></tr>
+    <tr><td>Nhật ký sự cố &amp; chẩn đoán</td><td>Firebase Crashlytics (Google)</td><td>Chẩn đoán và sửa lỗi sập app. Chỉ thu thập <strong>sau khi</strong> bạn đồng ý phân tích ở hộp thoại trong ứng dụng.</td></tr>
+    <tr><td>Sự kiện sử dụng / hoạt động ẩn danh</td><td>Firebase Analytics (Google)</td><td>Hiểu tính năng nào được dùng. Tuỳ chọn — phụ thuộc cùng hộp thoại đồng ý đó.</td></tr>
+    <tr><td>Vị trí gần đúng (mức quốc gia / thành phố)</td><td>Firebase Analytics (Google)</td><td>Google suy ra từ địa chỉ IP đã che của kết nối — không dùng GPS, không tới mức đường phố. Dùng để xem mức sử dụng theo khu vực. Tuỳ chọn — cùng hộp thoại đồng ý.</td></tr>
+    <tr><td>Dấu vết hiệu năng ứng dụng (thời gian khởi động, chụp, dựng hình)</td><td>Firebase Performance Monitoring (Google)</td><td>Tìm các đoạn chậm và hiện tượng nghẽn do nhiệt trên máy thật. Tuỳ chọn — cùng hộp thoại đồng ý.</td></tr>
+    <tr><td>Lịch sử mua hàng</td><td>RevenueCat &amp; thanh toán Apple/Google</td><td>Xác thực giao dịch mua trong ứng dụng (Pro Mode, Lens Pack, Food Pack, Concert Pack) một lần và khôi phục trên các thiết bị của bạn. Gắn với một ID <strong>ẩn danh</strong>, không gắn với tên hay email của bạn.</td></tr>
+    <tr><td>Định danh ứng dụng ẩn danh</td><td>Firebase install ID, RevenueCat user ID</td><td>Nhóm các sự kiện trên cho một lượt cài đặt. <strong>Không phải định danh quảng cáo</strong> và không phải IDFA.</td></tr>
+    <tr><td>Kiểm tra phiên bản ứng dụng</td><td>Brewkits (brewkits.dev, phục vụ qua GitHub Pages)</td><td>Kiểm tra phiên bản mới hơn khi mở app, sau khi bạn hoàn tất giới thiệu lần đầu. Không gửi tài khoản hay định danh thiết bị, và mục này <strong>không</strong> phụ thuộc hộp thoại đồng ý phân tích — từ chối phân tích vẫn cho bạn biết khi có bản cập nhật. Tệp này được phục vụ bởi GitHub Pages nên máy chủ GitHub nhận yêu cầu, gồm địa chỉ IP của bạn, như mọi máy chủ web; LAM không thêm định danh nào vào yêu cầu.</td></tr>
+    <tr><td>Thống kê sử dụng của thư viện ML Kit (chỉ Android)</td><td>Google ML Kit</td><td>Thư viện phát hiện khuôn mặt chạy trên máy tự gửi thống kê sử dụng của nó cho Google: phiên bản thư viện, model máy, phiên bản hệ điều hành, ngôn ngữ app và hệ thống, quốc gia, mã nhà mạng và một mã cài đặt ngẫu nhiên. <strong>Không kèm ảnh, khung hình video hay dữ liệu khuôn mặt.</strong> Dữ liệu này do thư viện tự gửi và <strong>không</strong> phụ thuộc hộp thoại đồng ý phân tích. Không dùng trên iOS (framework Vision của Apple không gửi gì).</td></tr>
+  </table>
+  <p>Chúng tôi <strong>không</strong> thu thập tên, email, địa chỉ, số điện thoại, danh bạ, <strong>vị trí chính xác (GPS)</strong>, hay bất kỳ định danh sinh trắc học nào của bạn. LAM không thực hiện nhận diện khuôn mặt và không xác định, xác thực hay theo dõi danh tính của khuôn mặt được phát hiện — xem mục vị trí khuôn mặt ở trên để biết cách duy nhất LAM dùng tính năng phát hiện khuôn mặt trên thiết bị, không định danh. LAM không bao giờ xin quyền vị trí — phần vị trí gần đúng nêu trên do Google suy ra từ địa chỉ IP đã che và không chi tiết hơn mức thành phố. Tông da là tuỳ chọn hiển thị cục bộ và không bao giờ gửi cho analytics.</p>
+
+  <div class="flow">
+    <div class="box">
+      <h3>Thiết bị của bạn</h3>
+      <p>Ảnh, video, âm thanh micro, tuỳ chọn trong ứng dụng. Ở lại đây — không bao giờ tải lên.</p>
+    </div>
+    <div class="arrow">→</div>
+    <div class="box">
+      <h3>Firebase (Google)</h3>
+      <p>Nhật ký sự cố, định danh thiết bị, vị trí gần đúng, dấu vết hiệu năng — gắn với ID cài đặt ẩn danh, không phải tên bạn.</p>
+    </div>
+    <div class="arrow">→</div>
+    <div class="box">
+      <h3>RevenueCat</h3>
+      <p>Lịch sử mua hàng gắn với ID người dùng ẩn danh — không tên, không email, không số thẻ.</p>
+    </div>
+  </div>
+  <p class="meta" style="margin:0 0 20px">Điều khoản đầy đủ của bên xử lý: <a href="https://firebase.google.com/terms/data-processing-terms" target="_blank" rel="noopener">Firebase Data Processing and Security Terms</a> · <a href="https://www.revenuecat.com/dpa" target="_blank" rel="noopener">RevenueCat Data Processing Addendum</a>.</p>
+
+  <h2>4. Sự đồng ý (GDPR / ePrivacy)</h2>
+  <p>Ở lần mở đầu tiên, analytics và báo cáo sự cố đều <strong>tắt</strong>. LAM hiển thị hộp thoại xin đồng ý; Firebase Analytics, Crashlytics và Performance Monitoring chỉ được bật nếu bạn chấp nhận. Bạn có thể đổi ý bất cứ lúc nào — từ chối (hoặc rút lại) vẫn giữ ứng dụng hoạt động đầy đủ, chỉ là không có phần chẩn đoán tuỳ chọn.</p>
+
+  <h2>5. Theo dõi</h2>
+  <p>LAM <strong>không</strong> theo dõi bạn. Không có SDK quảng cáo, không dùng IDFA, và không theo dõi xuyên ứng dụng hay xuyên trang web. Chúng tôi không xây hồ sơ quảng cáo và không chia sẻ dữ liệu cho các bên môi giới dữ liệu.</p>
+
+  <h2>6. Bên xử lý thứ ba</h2>
+  <ul>
+    <li><strong>Google Firebase</strong> (Crashlytics, Analytics, Performance Monitoring) — <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">chính sách</a> · <a href="https://firebase.google.com/terms/data-processing-terms" target="_blank" rel="noopener">DPA</a></li>
+    <li><strong>RevenueCat</strong> (xác thực mua hàng) — <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">chính sách</a> · <a href="https://www.revenuecat.com/dpa" target="_blank" rel="noopener">DPA</a></li>
+    <li><strong>Apple App Store / Google Play</strong> (thanh toán) — tuân theo chính sách bảo mật tương ứng của họ.</li>
+  </ul>
+
+  <h2>7. Bảo mật &amp; lưu trữ</h2>
+  <p>Mọi dữ liệu gửi ra ngoài thiết bị đều được mã hoá khi truyền (TLS). Nội dung trên máy ở lại thiết bị của bạn chừng nào bạn còn giữ; xoá một ảnh hoặc video khỏi thư viện là gỡ bỏ nó. Dữ liệu chẩn đoán do các bên xử lý của chúng tôi nắm giữ được lưu theo khung thời gian lưu trữ tiêu chuẩn của họ.</p>
+
+  <h2>8. Quyền của bạn &amp; xoá dữ liệu</h2>
+  <p><strong>LAM không cung cấp hay yêu cầu tạo tài khoản</strong> — không có tài khoản trực tuyến, đăng nhập hay hồ sơ nào, nên không có tài khoản nào để xoá. Bạn có thể yêu cầu truy cập hoặc xoá phần dữ liệu chẩn đoán và mua hàng giới hạn gắn với lượt cài đặt của bạn bằng cách gửi email tới <a href="mailto:lam@brewkits.dev">lam@brewkits.dev</a>. Vì ảnh và video trên máy không bao giờ được gửi cho chúng tôi, bạn kiểm soát chúng trực tiếp bằng cách xoá trên thiết bị của bạn; gỡ cài đặt ứng dụng sẽ xoá dữ liệu cục bộ của nó.</p>
+
+  <h2>9. Trẻ em &amp; Giới hạn độ tuổi</h2>
+  <p>LAM không chứa nội dung giới hạn độ tuổi và được xếp hạng phù hợp với mọi lứa tuổi. Ứng dụng không hướng tới trẻ em, và chúng tôi không cố ý thu thập dữ liệu cá nhân từ bất kỳ ai dưới 16 tuổi. Nếu bạn cho rằng người dưới 16 tuổi đã cung cấp dữ liệu cho chúng tôi, hãy liên hệ <a href="mailto:lam@brewkits.dev">lam@brewkits.dev</a> và chúng tôi sẽ xoá.</p>
+
+  <h2>10. Thay đổi</h2>
+  <p>Nếu chính sách này thay đổi đáng kể, chúng tôi sẽ cập nhật ngày ở trên và, khi phù hợp, thông báo cho bạn trong ứng dụng. Phiên bản hiện hành luôn nằm tại <a href="privacy-vi.html">brewkits.dev/lam/privacy.html</a>.</p>
+
+  <h2 id="website-vi">11. Trang web này (brewkits.dev/lam)</h2>
+  <p><strong>Cookie thống kê chỉ khi bạn cho phép.</strong> Ở các trang có đo lượt xem (liệt kê bên dưới), một thanh nhỏ hỏi một lần bạn có cho phép cookie thống kê không. Nếu bạn chọn <em>Cho phép</em>, Google Analytics 4 đặt cookie của chính trang trên brewkits.dev (<code>_ga</code> và <code>_ga_*</code> cho trang này; mặc định tồn tại tối đa 2 năm) để chúng tôi đếm người xem và người quay lại; địa chỉ IP được ẩn danh, tín hiệu Google, tính năng quảng cáo và cá nhân hoá quảng cáo vẫn tắt. Nếu bạn chọn <em>Không, cảm ơn</em>, hoặc không trả lời, mọi thứ giữ nguyên chế độ không cookie mô tả bên dưới. Lựa chọn của bạn được lưu trong bộ nhớ cục bộ của trình duyệt (<code>lam_stats_consent</code>), và bạn đổi được bất cứ lúc nào bằng liên kết <em>Cài đặt cookie</em> ở cuối các trang đó; chọn <em>Không, cảm ơn</em> ở đó sẽ dừng dùng cookie (bạn cũng có thể xoá cookie trong cài đặt trình duyệt).</p>
+  <p>Ngoài sự cho phép đó, các trang web của LAM (<code>/lam/*</code>) <strong>không đặt cookie</strong>, <strong>không nạp mã quảng cáo</strong>, và tự lưu trữ phông chữ ngay trên cùng tên miền. Các trang ghi nhớ ngôn ngữ bạn chọn và, ở các trang đọc, lựa chọn giao diện sáng hoặc tối, trong bộ nhớ cục bộ của trình duyệt trên máy bạn; đó không phải cookie và không bao giờ được gửi cho chúng tôi. Các trang pháp lý và hỗ trợ (<code>privacy.html</code>, <code>terms.html</code>, <code>support.html</code>) <strong>không tạo bất kỳ kết nối nào tới máy chủ bên thứ ba</strong> để việc đọc chính sách không bao giờ gửi địa chỉ IP của bạn cho bên phân tích. Trang giới thiệu sản phẩm, trang theo ngôn ngữ, trang so sánh, cẩm nang, hướng dẫn và chia sẻ công thức (<code>/lam/</code>, <code>/lam/ja.html</code>, <code>/lam/ko.html</code>, <code>/lam/zh-tw.html</code>, <code>/lam/compare*.html</code>, <code>/lam/manual.html</code>, <code>/lam/guides/*</code>, <code>/lam/r/*</code>) chỉ gửi <strong>tín hiệu thống kê gộp không cookie (cookieless)</strong> qua Google Analytics 4 ở chế độ Consent Mode v2 khoá bộ nhớ (<code>analytics_storage: 'denied'</code>, <code>ad_storage: 'denied'</code>, <code>client_storage: 'none'</code>) nhằm đo lượt xem trang, phần nội dung được đọc, các liên kết và nút thân máy, cuộn phim hoặc giao diện được bấm trên web, lượt bấm nút tải và chính lựa chọn cookie. Khi bạn chưa cho phép, các tín hiệu này không mang mã định danh nên không gắn được với một người xem hay với việc dùng app của ai. Mọi bức ảnh bạn tải thử vào trình mô phỏng web chỉ xử lý trong RAM/GPU của trình duyệt và không bao giờ được tải lên mạng. Khi bấm nút tải App Store hoặc Google Play, liên kết chuyển sang cửa hàng kèm tham số đo chiến dịch tiêu chuẩn của Apple/Google: nút nào được bấm, phần nào của trang được xem gần nhất và ngôn ngữ trang. Trên Android, Google Play chuyển các tham số này vào app, và app chỉ ghi lại nếu bạn đồng ý thống kê trong app.</p>
+
+  <hr>
+  <footer>
+    <p>Câu hỏi? <a href="mailto:lam@brewkits.dev">lam@brewkits.dev</a> · <a href="index.html">Trang chủ LAM</a> · <a href="manual.html">Cẩm nang máy</a> · <a href="support-vi.html">Hỗ trợ &amp; Khiếu nại</a> · <a href="terms-vi.html">Điều khoản dịch vụ</a> · <a href="https://brewkits.dev">Brewkits</a></p>
+  </footer>
+</div>
+
+
+</body>
+</html>
