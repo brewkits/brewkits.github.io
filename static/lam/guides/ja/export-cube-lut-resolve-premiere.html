@@ -67,6 +67,16 @@
 </style>
 <script src="/lam/read-theme.js"></script>
 <link rel="stylesheet" href="/lam/read-theme.css">
+<!--lam-cta-css--><style>
+.lam-cta{margin:40px 0 8px;padding:22px 24px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.lam-cta h2{margin:0 0 6px;font-size:20px}
+.lam-cta p{margin:0 0 16px;color:#d4d4d8}
+.lam-cta .btns{display:flex;flex-wrap:wrap;gap:10px}
+.lam-cta a{display:inline-block;padding:11px 18px;border-radius:10px;border:1px solid var(--primary);color:var(--primary);font-weight:600;text-decoration:none}
+.lam-cta a:first-child{background:var(--primary);color:#000}
+.lam-cta a:hover{text-decoration:none;opacity:.9}
+</style><!--/lam-cta-css-->
+<!--lam-ld--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "LAM から Resolve/Premiere 用に .cube LUT を書き出す", "description": ".cube は業界標準の LUT 形式で、LAM はどのルックでもデスクトップ用に書き出せます。.cube とは実際に何か、いつ使うか、そして本当の限界について。", "inLanguage": "ja", "url": "https://brewkits.dev/lam/guides/ja/export-cube-lut-resolve-premiere.html", "mainEntityOfPage": "https://brewkits.dev/lam/guides/ja/export-cube-lut-resolve-premiere.html", "image": "https://brewkits.dev/lam/img/og.jpg", "author": {"@type": "Organization", "name": "Brewkits", "url": "https://brewkits.dev"}, "publisher": {"@type": "Organization", "name": "Brewkits", "url": "https://brewkits.dev"}}</script><!--/lam-ld-->
 </head>
 <body>
 <div class="wrap">
@@ -99,6 +109,16 @@
   <h2>使うべきときと、必要ないとき</h2>
   <p>いちばん役立つのは、1つのプロジェクトに複数の機器（スマホ、別のカメラ、ドローン）の映像が混在し、すべての色をそろえたいときです。LAM から LUT を一度書き出して、全素材に適用します。撮影して LAM からそのまま書き出すだけなら、この手順はまったく必要ありません。色はすでに端末上で適用されており、後処理で待っているものは何もないからです。</p>
 
+      <!--lam-cta-->
+  <aside class="lam-cta" aria-label="LAM">
+    <h2>LAM で試してみる</h2>
+    <p>LAM は iPhone と Android のフィルムカメラアプリです。ダウンロードは無料。</p>
+    <div class="btns">
+      <a href="https://apps.apple.com/app/id6773256954?pt=127982276&amp;ct=guide-export-cube-lut-resolve-premiere&amp;mt=8" rel="noopener">App Store でダウンロード</a>
+      <a href="https://play.google.com/store/apps/details?id=dev.brewkits.lam&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dguide%26utm_campaign%3Dguide_export_cube_lut_resolve_premiere" rel="noopener">Google Play で入手</a>
+    </div>
+  </aside>
+<!--/lam-cta-->
   <hr>
   <footer>
     <a href="/lam/guides/ja/">← ガイド一覧</a> · <a href="/lam/guides/en/export-cube-lut-resolve-premiere.html" hreflang="en" lang="en">English</a> · <a href="/lam/guides/xuat-lut-cube-resolve-premiere.html" hreflang="vi" lang="vi">Tiếng Việt</a> · <a href="/lam/guides/ko/export-cube-lut-resolve-premiere.html" hreflang="ko" lang="ko">한국어</a> · <a href="/lam/guides/zh-tw/export-cube-lut-resolve-premiere.html" hreflang="zh-Hant" lang="zh-TW">繁體中文</a> · <a href="/lam/">LAM に戻る</a> · <a href="/lam/compare-ja.html">カメラアプリを比較</a>
