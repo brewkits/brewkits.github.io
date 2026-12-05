@@ -304,7 +304,6 @@ class DataService {
 
 - [Publishing to klibs.io](./publishing.md)
 - [Best Practices](./best-practices.md)
-- [Advanced Patterns](#) (Coming Soon)
 
 ## Resources
 

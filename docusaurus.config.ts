@@ -4,8 +4,8 @@ import type * as Preset from '@docusaurus/preset-classic';
 
 const config: Config = {
   title: 'BrewKits',
-  tagline: 'Publishing Excellence for Flutter & Kotlin Multiplatform Libraries',
-  favicon: 'img/icon.png',
+  tagline: 'Open-source libraries for Flutter and Kotlin Multiplatform, and the LAM film camera app',
+  favicon: 'img/icon-64.png',
 
   // Cấu hình URL quan trọng
   url: 'https://brewkits.dev',
@@ -26,6 +26,8 @@ const config: Config = {
     locales: ['en'],
   },
 
+  plugins: ['./plugins/libraries-routes.ts'],
+
   presets: [
     [
       'classic',
@@ -39,20 +41,24 @@ const config: Config = {
         theme: {
           customCss: './src/css/custom.css',
         },
+        // Thin generated pages (tag lists, archive, author index) and the sponsor CTA page stay out of the sitemap.
+        sitemap: {
+          ignorePatterns: ['/blog/tags/**', '/blog/tags', '/blog/archive', '/blog/authors', '/blog/authors/**', '/sponsors'],
+        },
       } satisfies Preset.Options,
     ],
   ],
 
   themeConfig: {
     // Ảnh đại diện khi share link lên Facebook/Twitter
-    image: 'img/banner.png',
+    image: 'img/og-brewkits.jpg',
     // Bing Webmaster Tools site verification (29/11/2026). Keep it: removing the tag un-verifies the site.
     metadata: [{ name: 'msvalidate.01', content: '04B3EC6718CDA589DCE447B04C22BFB6' }],
     navbar: {
       title: 'BrewKits',
       logo: {
         alt: 'BrewKits Logo',
-        src: 'img/logo.png',
+        src: 'img/logo-256.png',
       },
       items: [
         {
@@ -61,7 +67,9 @@ const config: Config = {
           position: 'left',
           label: 'Docs',
         },
+        {to: '/libraries', label: 'Libraries', position: 'left'},
         {to: '/blog', label: 'Blog', position: 'left'},
+        {to: '/about', label: 'About', position: 'left'},
         {href: 'https://brewkits.dev/lam/', label: 'LAM App', position: 'left'},
         {
           href: 'https://github.com/brewkits',
@@ -87,21 +95,21 @@ const config: Config = {
           ],
         },
         {
-          title: 'Docs',
+          title: 'Libraries',
           items: [
-            {
-              label: 'Introduction',
-              to: '/docs/intro',
-            },
+            {label: 'All libraries', to: '/libraries'},
+            {label: 'Docs', to: '/docs/intro'},
+            {label: 'Blog', to: '/blog'},
           ],
         },
         {
-          title: 'Community',
+          title: 'Project',
           items: [
-            {
-              label: 'GitHub',
-              href: 'https://github.com/brewkits',
-            },
+            {label: 'About', to: '/about'},
+            {label: 'Security', to: '/security'},
+            {label: 'Contributing', to: '/contributing'},
+            {label: 'GitHub', href: 'https://github.com/brewkits'},
+            {label: 'LAM privacy policy', href: 'https://brewkits.dev/lam/privacy.html'},
           ],
         },
         {
@@ -118,7 +126,7 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} BrewKits. Built with Docusaurus.`,
+      copyright: `Copyright © ${new Date().getFullYear()} BrewKits. Library licenses are shown on each library page.`,
     },
     prism: {
       theme: prismThemes.github,

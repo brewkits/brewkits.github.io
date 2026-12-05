@@ -102,7 +102,6 @@ flutter test --coverage
 
 - [Publishing to pub.dev](./publishing.md)
 - [Best Practices](./best-practices.md)
-- [BrewKits Examples](#) (Coming Soon)
 
 ## Resources
 
