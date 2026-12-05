@@ -5,3 +5,5 @@
 .facts dt{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--bk-muted);margin-bottom:.2rem}
 .facts dd{margin:0;font-weight:600;color:#fff}
 .note{font-size:.82rem;color:var(--bk-muted)}
+.facts div:nth-child(2){grid-column:span 2}.facts div:nth-child(2) dd{font-weight:500;line-height:1.5}
+@media(max-width:700px){.facts div:nth-child(2){grid-column:auto}}
