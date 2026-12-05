@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sài Gòn sau mưa · LAM</title>
+<meta name="description" content="Kéo để xem sắc vàng Gold 200 và hồng phấn CCD Pink thay đổi một góc phố Sài Gòn sau mưa.">
+<link rel="canonical" href="https://brewkits.dev/lam/saigon-after-rain.html">
+<meta property="og:title" content="Sài Gòn sau mưa · Thử màu phim LAM"><meta property="og:image" content="https://brewkits.dev/lam/img/saigon-rain/gold.webp">
+<style>
+*{box-sizing:border-box}body{background:#f4f0e7;color:#242622;margin:0;font:16px/1.45 system-ui,sans-serif}main{max-width:1110px;margin:auto;padding:18px clamp(14px,4vw,48px) 30px}header,footer,.info{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}header{border-bottom:1px solid #aaa79b;padding-bottom:12px}header a{font-weight:900;letter-spacing:.13em}a{color:inherit}header small,footer{color:#56594f}h1{font:normal clamp(40px,6vw,78px)/1.13 Georgia,serif;letter-spacing:-.05em;margin:20px 0 12px}figure{margin:0}.frame{--split:30%;position:relative;isolation:isolate;background:#292a27;aspect-ratio:2.05;overflow:hidden}.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.before{clip-path:inset(0 calc(100% - var(--split)) 0 0)}.line{position:absolute;inset:0 auto 0 var(--split);border-left:2px solid white;pointer-events:none}.line b{position:absolute;top:50%;transform:translate(-52%,-50%);border:1px solid #fff;border-radius:40px;background:#282a24;color:#fff;padding:3px 8px;white-space:nowrap}.frame input{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:ew-resize}.frame:focus-within{outline:3px solid #704600;outline-offset:3px}.tag{position:absolute;top:12px;background:#222c;color:white;padding:3px 8px;font:13px/1.5 monospace;pointer-events:none}.left{left:12px}.right{right:12px}figcaption{font-size:14px;margin:7px 0 16px;color:#55594f}button{cursor:pointer;background:transparent;color:inherit;border:1px solid #797b70;border-radius:24px;padding:10px 14px;font:inherit}button[aria-pressed=true],nav a{background:#262922;color:white}section{display:flex;gap:6px;flex-wrap:wrap}.info p{margin:8px 0}nav{display:flex;gap:8px}nav a{padding:9px 15px;border-radius:4px;text-decoration:none}footer{margin-top:22px;border-top:1px solid #aaa79b;padding-top:10px;font-size:13px}@media(max-width:650px){.frame{aspect-ratio:1.25}h1{margin-top:16px}button{padding:9px 10px}.info{gap:4px}}
+</style></head>
+<body><main><header><a href="./" aria-label="Trang chủ LAM">LAM</a><small>Film Camera &amp; Cinema</small></header>
+<h1>Sài Gòn sau mưa</h1>
+<figure><div class="frame"><img id="grade" src="img/saigon-rain/gold.webp" alt="Góc phố với mặt tiền vàng và mặt đường còn ướt"><img class="before" src="img/saigon-rain/source.webp" alt="Cùng góc phố trước khi áp màu LAM">
+<span class="tag left">Ảnh gốc</span><span id="tag" class="tag right">Gold 200</span><span class="line"><b aria-hidden="true">‹ ›</b></span><input id="split" aria-label="Tỷ lệ ảnh gốc bên trái" type="range" min="0" max="100" value="30"></div>
+<figcaption>Kéo vạch trên ảnh để so màu. Chọn phim bên dưới để thử sắc khác.</figcaption></figure>
+<section aria-label="Chọn màu phim"><button aria-pressed="true" data-file="gold">Gold 200</button><button aria-pressed="false" data-file="pink">CCD Pink</button><button aria-pressed="false" data-file="silver">Silver 400</button></section>
+<div class="info"><p id="note" aria-live="polite">Gold 200 làm mảng tường vàng đậm hơn, ánh phản chiếu trên đường cũng ấm lên.</p></div>
+<p>Chụp thử một góc phố của bạn với ba phim miễn phí trong LAM.</p>
+<nav aria-label="Tải LAM"><a href="https://apps.apple.com/app/id6773256954">App Store</a><a href="https://play.google.com/store/apps/details?id=dev.brewkits.lam&amp;referrer=utm_source%3Dfilm_demo%26utm_campaign%3Dsaigon_rain">Google Play</a></nav>
+<footer><span>Ảnh <a href="https://www.pexels.com/photo/vibrant-street-scene-in-ho-chi-minh-city-vietnam-33248410/">Theodore Nguyen / Pexels</a></span><span>Bản xem thử thể hiện màu phim, chưa thêm hạt và quầng sáng.</span></footer></main>
+<script>
+const frame = document.querySelector('.frame');
+const slider = document.querySelector('#split');
+slider.addEventListener('input', () => frame.style.setProperty('--split', slider.value + '%'));
+const descriptions = {
+  gold: document.querySelector('#note').textContent,
+  pink: 'CCD Pink nhuộm hồng phần tường sáng bên phải và cho bóng đường sắc tím nhẹ.',
+  silver: 'Silver 400 bỏ sắc vàng, để hàng cửa sổ và bóng người trên mặt đường nổi lên.'
+};
+for (const button of document.querySelectorAll('button[data-file]')) {
+  button.addEventListener('click', () => {
+    document.querySelector('button[aria-pressed=true]').setAttribute('aria-pressed', 'false');
+    button.setAttribute('aria-pressed', 'true');
+    document.querySelector('#grade').src = 'img/saigon-rain/' + button.dataset.file + '.webp';
+    document.querySelector('#tag').textContent = button.textContent;
+    document.querySelector('#note').textContent = descriptions[button.dataset.file];
+  });
+}
+</script></body></html>
