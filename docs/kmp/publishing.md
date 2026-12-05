@@ -128,7 +128,7 @@ signing.gnupg.keyName=YOUR_KEY_ID
 
 ### 1. Create Sonatype Account
 
-- Visit [Sonatype OSSRH](https://issues.sonatype.org/)
+- Visit [Sonatype Central Portal](https://central.sonatype.org/register/central-portal/)
 - Create an account
 - Create a new project ticket
 - Verify domain ownership

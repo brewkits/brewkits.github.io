@@ -250,7 +250,7 @@ Ready to dive deeper? Check out:
 ## Resources
 
 - [Official KMP Documentation](https://kotlinlang.org/docs/multiplatform.html)
-- [KMP Samples](https://github.com/Kotlin/kmm-samples)
+- [JetBrains KMP App Template](https://github.com/Kotlin/KMP-App-Template)
 - [BrewKits GitHub](https://github.com/brewkits)
 
 ---

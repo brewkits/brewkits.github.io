@@ -510,9 +510,9 @@ class AuthRepository(
 
 ## Resources
 
-- [Kotlin Multiplatform Best Practices](https://kotlinlang.org/docs/multiplatform-best-practices.html)
-- [Touchlab KMP Guide](https://touchlab.co/kmp-best-practices)
-- [JetBrains KMP Samples](https://github.com/Kotlin/kmm-samples)
+- [Kotlin Multiplatform documentation](https://kotlinlang.org/docs/multiplatform.html)
+- [Touchlab](https://touchlab.co/)
+- [JetBrains KMP App Template](https://github.com/Kotlin/KMP-App-Template)
 
 ---
 
