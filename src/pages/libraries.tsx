@@ -25,7 +25,7 @@ export default function Libraries(): ReactNode {
           Open-source packages maintained by BrewKits for Flutter, Dart and Kotlin Multiplatform. Each page links to the
           source, the license and the package registry where the current version is shown.
         </p>
-        <LibraryGrid />
+        <LibraryGrid bento />
         <p style={{marginTop: '2rem', fontSize: '.85rem', opacity: 0.8}}>Facts read from the repositories on {CHECKED_ON}.</p>
       </main>
     </Layout>

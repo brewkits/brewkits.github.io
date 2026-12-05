@@ -2,7 +2,7 @@
  * BrewKits design system: one dark theme, neutral greys, one amber accent (matches the logo and LAM).
  * The site is dark only (colorMode.disableSwitch in docusaurus.config.ts).
  */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
 :root,
 [data-theme='light'],
@@ -14,7 +14,6 @@
   --bk-text: #e7e9ee;
   --bk-muted: #9aa0ab;
   --bk-accent: #ffc107;
-  --bk-serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
   --bk-on-accent: #0b0c0f;
 
   --ifm-font-family-base: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -87,3 +86,12 @@ h1, h2, h3, h4 { color: #fff; letter-spacing: -0.015em; }
 pre, .prism-code { border: 1px solid var(--bk-border); border-radius: 10px; }
 
 .footer--dark { --ifm-footer-background-color: var(--bk-bg); background-color: var(--bk-bg); }
+
+/* Content pages (libraries, about, security, contributing, sponsors, library detail): shared header treatment */
+main.container { position: relative; padding-top: 3rem; }
+main.container::before { content: ""; position: absolute; left: 50%; top: -60px; transform: translateX(-50%); width: min(900px, 100%); height: 320px; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255,193,7,.14), transparent); z-index: -1; }
+main.container h1 { font-size: clamp(2.2rem, 4.6vw, 3.4rem); line-height: 1.05; letter-spacing: -0.04em; font-weight: 700; margin-bottom: 1rem;
+  background: linear-gradient(180deg, #fff 40%, #8a909c); -webkit-background-clip: text; background-clip: text; color: transparent; }
+main.container h2 { letter-spacing: -0.02em; margin-top: 2.2rem; }
+main.container > p:first-of-type { font-size: 1.12rem; color: var(--bk-muted); max-width: 46rem; }
