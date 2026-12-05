@@ -1,73 +1,86 @@
 import type {ReactNode} from 'react';
-import clsx from 'clsx';
-import Link from '@docusaurus/Link';
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import Layout from '@theme/Layout';
 import Head from '@docusaurus/Head';
-import LibraryGrid from '@site/src/components/LibraryGrid';
+import Link from '@docusaurus/Link';
+import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
+import LibraryGrid from '@site/src/components/LibraryGrid';
+import {LIBRARIES} from '@site/src/data/libraries';
 
 import styles from './index.module.css';
 
-function HomepageHeader() {
-  const {siteConfig} = useDocusaurusContext();
+const SITE_LD = [
+  {'@context': 'https://schema.org', '@type': 'Organization', name: 'BrewKits', url: 'https://brewkits.dev', logo: 'https://brewkits.dev/img/logo.png', sameAs: ['https://github.com/brewkits']},
+  {'@context': 'https://schema.org', '@type': 'WebSite', name: 'BrewKits', url: 'https://brewkits.dev'},
+];
+
+const LICENSES = Array.from(new Set(LIBRARIES.map((l) => l.license))).join(' · ');
+const PLATFORMS = Array.from(new Set(LIBRARIES.map((l) => (l.platform === 'Kotlin Multiplatform' ? 'KMP' : l.platform)))).join(' · ');
+
+function Hero() {
   return (
-    <header className={clsx('hero hero--primary', styles.heroBanner)}>
+    <header className={styles.hero}>
       <div className="container">
-        <Heading as="h1" className="hero__title">
-          {siteConfig.title}
+        <p className={styles.eyebrow}>BrewKits</p>
+        <Heading as="h1" className={styles.title}>
+          Open-source libraries for Flutter and Kotlin Multiplatform
         </Heading>
-        <p className="hero__subtitle">{siteConfig.tagline}</p>
+        <p className={styles.lead}>
+          Small, focused packages with their license, source and registry page one click away. Maintained by BrewKits, who also make the LAM film camera app.
+        </p>
         <div className={styles.buttons}>
-          <a
-            className="button button--secondary button--lg"
-            href="https://brewkits.dev/lam/">
-            LAM · Film Camera App
+          <Link className="button button--primary button--lg" to="/libraries">
+            Browse libraries
+          </Link>
+          <a className="button button--secondary button--lg" href="https://github.com/brewkits" rel="noopener">
+            GitHub
           </a>
-          <Link
-            className="button button--outline button--secondary button--lg"
-            to="/libraries"
-            style={{marginLeft: '1rem'}}>
-            Explore Our Libraries
-          </Link>
-          <Link
-            className="button button--primary button--lg"
-            to="/blog"
-            style={{marginLeft: '1rem'}}>
-            Read Our Blog
-          </Link>
         </div>
+        <dl className={styles.facts}>
+          <div className={styles.fact}><b>{LIBRARIES.length}</b><span>libraries</span></div>
+          <div className={styles.fact}><b>{LICENSES}</b><span>licenses</span></div>
+          <div className={styles.fact}><b>{PLATFORMS}</b><span>platforms</span></div>
+        </dl>
       </div>
     </header>
   );
 }
 
-function FeaturedAppSection() {
+function Libraries() {
   return (
-    <section style={{padding: '2.5rem 0', borderBottom: '1px solid var(--ifm-toc-border-color)'}}>
+    <section className={styles.section}>
       <div className="container">
-        <div className="row" style={{alignItems: 'center'}}>
-          <div className="col col--8">
-            <Heading as="h2" style={{marginBottom: '0.5rem'}}>
-              LAM · Film Camera &amp; Cinema (iOS &amp; Android)
-            </Heading>
-            <p style={{marginBottom: '1rem'}}>
-              Real film colour, grain and halation live in the viewfinder for photo &amp; 4K video — 17 camera bodies, 31 film stocks, 49 recipes, True Skin, .cube LUT export. One-time purchase, zero subscriptions.
+        <div className={styles.sectionHead}>
+          <Heading as="h2">Libraries</Heading>
+          <p>Each page links to the source repository, the license and the package registry where the current version is shown.</p>
+        </div>
+        <LibraryGrid />
+        <div className={styles.more}>
+          <Link to="/libraries">All libraries</Link>
+          <Link to="/about">About BrewKits</Link>
+          <Link to="/security">Security</Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function App() {
+  return (
+    <section className={styles.section} style={{paddingTop: 0}}>
+      <div className="container">
+        <div className={styles.app}>
+          <img className={styles.appIcon} src="/lam/icon-256.png" width={72} height={72} alt="LAM app icon" loading="lazy" />
+          <div className={styles.appBody}>
+            <Heading as="h2">LAM · Film Camera &amp; Cinema</Heading>
+            <p>
+              Film colour, grain and halation shown live in the viewfinder for photos and 4K video, on iPhone and Android. One-time purchase, no subscription.
             </p>
-            <div style={{display: 'flex', flexWrap: 'wrap', gap: '0.75rem'}}>
-              <a className="button button--primary button--sm" href="https://brewkits.dev/lam/">
-                Visit LAM Website
-              </a>
-              <a className="button button--secondary button--sm" href="https://brewkits.dev/lam/compare.html">
-                Compare vs Dazz Cam, VSCO &amp; Huji
-              </a>
-              <a className="button button--secondary button--sm" href="https://brewkits.dev/lam/manual.html">
-                Visual Camera Manual
-              </a>
-              <a className="button button--secondary button--sm" href="https://brewkits.dev/lam/guides/">
-                Film &amp; Camera Guides
-              </a>
-            </div>
+          </div>
+          <div className={styles.appLinks}>
+            <a className="button button--primary" href="/lam/">Visit LAM</a>
+            <a className="text" href="/lam/compare.html">Compare</a>
+            <a className="text" href="/lam/guides/en/">Guides</a>
+            <a className="text" href="/lam/manual.html">Manual</a>
           </div>
         </div>
       </div>
@@ -75,30 +88,7 @@ function FeaturedAppSection() {
   );
 }
 
-function LibrariesSection() {
-  return (
-    <section style={{padding: '3rem 0'}}>
-      <div className="container">
-        <Heading as="h2">Open-source libraries</Heading>
-        <p style={{maxWidth: 720}}>
-          Packages for Flutter, Dart and Kotlin Multiplatform, MIT or Apache-2.0 licensed. Each page links to the source, the license and the package registry.
-        </p>
-        <LibraryGrid />
-        <p style={{marginTop: '1.5rem'}}>
-          <Link to="/libraries">All libraries</Link> · <Link to="/about">About BrewKits</Link> · <Link to="/security">Security</Link>
-        </p>
-      </div>
-    </section>
-  );
-}
-
-const SITE_LD = [
-  {'@context': 'https://schema.org', '@type': 'Organization', name: 'BrewKits', url: 'https://brewkits.dev', logo: 'https://brewkits.dev/img/logo.png', sameAs: ['https://github.com/brewkits']},
-  {'@context': 'https://schema.org', '@type': 'WebSite', name: 'BrewKits', url: 'https://brewkits.dev'},
-];
-
 export default function Home(): ReactNode {
-  const {siteConfig} = useDocusaurusContext();
   return (
     <Layout
       title="Flutter and Kotlin Multiplatform libraries, and the LAM film camera app"
@@ -108,10 +98,10 @@ export default function Home(): ReactNode {
           <script key={d['@type']} type="application/ld+json">{JSON.stringify(d)}</script>
         ))}
       </Head>
-      <HomepageHeader />
+      <Hero />
       <main>
-        <FeaturedAppSection />
-        <LibrariesSection />
+        <Libraries />
+        <App />
       </main>
     </Layout>
   );

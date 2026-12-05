@@ -1,7 +1,7 @@
-import React from 'react';
+import type {ReactNode} from 'react';
 import styles from './styles.module.css';
 
-export default function BuyMeACoffee(): JSX.Element {
+export default function BuyMeACoffee(): ReactNode {
   return (
     <div className={styles.coffeeContainer}>
       <a
