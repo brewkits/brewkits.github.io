@@ -127,18 +127,36 @@
     <lastmod>2026-12-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/privacy-vi.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/privacy-ja.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/privacy-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/privacy-zh-tw.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/privacy.html"/>
   </url>
   <url>
     <loc>https://brewkits.dev/lam/support.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/support.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/support-vi.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/support-ja.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/support-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/support-zh-tw.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/support.html"/>
   </url>
   <url>
     <loc>https://brewkits.dev/lam/terms.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/terms-vi.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/terms-ja.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/terms-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/terms-zh-tw.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/terms.html"/>
   </url>
 
   <url>
@@ -889,4 +907,148 @@
     <priority>0.6</priority>
   </url>
 
+  <url>
+    <loc>https://brewkits.dev/lam/privacy-vi.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/privacy-vi.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/privacy-ja.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/privacy-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/privacy-zh-tw.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/privacy-ja.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/privacy-vi.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/privacy-ja.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/privacy-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/privacy-zh-tw.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/privacy-ko.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/privacy-vi.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/privacy-ja.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/privacy-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/privacy-zh-tw.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/privacy-zh-tw.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/privacy-vi.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/privacy-ja.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/privacy-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/privacy-zh-tw.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/terms-vi.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/terms-vi.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/terms-ja.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/terms-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/terms-zh-tw.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/terms.html"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/terms-ja.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/terms-vi.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/terms-ja.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/terms-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/terms-zh-tw.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/terms.html"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/terms-ko.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/terms-vi.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/terms-ja.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/terms-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/terms-zh-tw.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/terms.html"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/terms-zh-tw.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/terms-vi.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/terms-ja.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/terms-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/terms-zh-tw.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/terms.html"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/support-vi.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/support.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/support-vi.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/support-ja.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/support-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/support-zh-tw.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/support.html"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/support-ja.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/support.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/support-vi.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/support-ja.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/support-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/support-zh-tw.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/support.html"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/support-ko.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/support.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/support-vi.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/support-ja.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/support-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/support-zh-tw.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/support.html"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/support-zh-tw.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/support.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/support-vi.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/support-ja.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/support-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/support-zh-tw.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/support.html"/>
+  </url>
 </urlset>
