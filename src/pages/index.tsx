@@ -3,7 +3,8 @@ import clsx from 'clsx';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
-import HomepageFeatures from '@site/src/components/HomepageFeatures';
+import Head from '@docusaurus/Head';
+import LibraryGrid from '@site/src/components/LibraryGrid';
 import Heading from '@theme/Heading';
 
 import styles from './index.module.css';
@@ -25,7 +26,7 @@ function HomepageHeader() {
           </a>
           <Link
             className="button button--outline button--secondary button--lg"
-            to="/docs/intro"
+            to="/libraries"
             style={{marginLeft: '1rem'}}>
             Explore Our Libraries
           </Link>
@@ -74,16 +75,43 @@ function FeaturedAppSection() {
   );
 }
 
+function LibrariesSection() {
+  return (
+    <section style={{padding: '3rem 0'}}>
+      <div className="container">
+        <Heading as="h2">Open-source libraries</Heading>
+        <p style={{maxWidth: 720}}>
+          Packages for Flutter, Dart and Kotlin Multiplatform, MIT or Apache-2.0 licensed. Each page links to the source, the license and the package registry.
+        </p>
+        <LibraryGrid />
+        <p style={{marginTop: '1.5rem'}}>
+          <Link to="/libraries">All libraries</Link> · <Link to="/about">About BrewKits</Link> · <Link to="/security">Security</Link>
+        </p>
+      </div>
+    </section>
+  );
+}
+
+const SITE_LD = [
+  {'@context': 'https://schema.org', '@type': 'Organization', name: 'BrewKits', url: 'https://brewkits.dev', logo: 'https://brewkits.dev/img/logo.png', sameAs: ['https://github.com/brewkits']},
+  {'@context': 'https://schema.org', '@type': 'WebSite', name: 'BrewKits', url: 'https://brewkits.dev'},
+];
+
 export default function Home(): ReactNode {
   const {siteConfig} = useDocusaurusContext();
   return (
     <Layout
-      title={`Welcome to ${siteConfig.title}`}
-      description="Home of LAM · Film Camera & Cinema (iOS & Android) and production-ready Flutter and Kotlin Multiplatform libraries.">
+      title="Flutter and Kotlin Multiplatform libraries, and the LAM film camera app"
+      description="BrewKits: open-source Flutter, Dart and Kotlin Multiplatform libraries (MIT and Apache-2.0) and LAM · Film Camera & Cinema for iOS and Android.">
+      <Head>
+        {SITE_LD.map((d) => (
+          <script key={d['@type']} type="application/ld+json">{JSON.stringify(d)}</script>
+        ))}
+      </Head>
       <HomepageHeader />
       <main>
         <FeaturedAppSection />
-        <HomepageFeatures />
+        <LibrariesSection />
       </main>
     </Layout>
   );

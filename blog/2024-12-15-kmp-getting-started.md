@@ -246,7 +246,6 @@ Ready to dive deeper? Check out:
 
 - [KMP Best Practices](/docs/kmp/best-practices)
 - [Publishing KMP Libraries](/docs/kmp/publishing)
-- [Advanced KMP Patterns](#) (Coming Soon)
 
 ## Resources
 

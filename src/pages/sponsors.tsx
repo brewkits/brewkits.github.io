@@ -1,6 +1,8 @@
 import type {ReactNode} from 'react';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
+import Link from '@docusaurus/Link';
+import {LIBRARIES} from '@site/src/data/libraries';
 // import SponsorshipTiers from '@site/src/components/SponsorshipTiers';
 import styles from './sponsors.module.css';
 
@@ -66,63 +68,6 @@ function WhySponsor() {
 }
 
 function OurLibraries() {
-  const libraries = [
-    {
-      name: 'flutter_debounce_throttle',
-      icon: '🎯',
-      description: 'Traffic Control System for your app. Stop double-taps, spam API calls, and button hammering. Zero dependencies, 500+ tests.',
-      impact: 'Prevents payment duplicates & saves API costs',
-      gradient: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-      link: 'https://github.com/brewkits/flutter_debounce_throttle',
-      platform: 'Flutter',
-    },
-    {
-      name: 'native_workmanager',
-      icon: '⚡',
-      description: 'Background tasks without Flutter Engine. Native Workers save 90% RAM. Perfect for sync, downloads, and file processing.',
-      impact: 'Survives app kills, reboots & force-quits',
-      gradient: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
-      link: 'https://github.com/brewkits/native_workmanager',
-      platform: 'Flutter',
-    },
-    {
-      name: 'Grant',
-      icon: '🛡️',
-      description: 'Headless Permission Manager for KMP. Fixes Android Dead Clicks, validates iOS Info.plist, no Fragment/Activity needed.',
-      impact: 'Works in ViewModels & Composables',
-      gradient: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
-      link: 'https://github.com/brewkits/Grant',
-      platform: 'KMP',
-    },
-    {
-      name: 'kmpworkmanager',
-      icon: '⚙️',
-      description: 'Unified API for background tasks on Android & iOS. One codebase for WorkManager + BGTaskScheduler. Task Chains included.',
-      impact: '60-86% faster HTTP operations',
-      gradient: 'linear-gradient(135deg, #ffd700 0%, #ffed4e 100%)',
-      link: 'https://github.com/brewkits/kmpworkmanager',
-      platform: 'KMP',
-    },
-    {
-      name: 'KRelay',
-      icon: '🔗',
-      description: 'Type-safe bridge from shared KMP code to native platforms. Dispatch UI commands without memory leaks or lost events.',
-      impact: 'Perfect for Toast, Navigation, Permissions',
-      gradient: 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)',
-      link: 'https://github.com/brewkits/KRelay',
-      platform: 'KMP',
-    },
-    {
-      name: 'dart_debounce_throttle',
-      icon: '🎲',
-      description: 'Pure Dart traffic control for servers, CLI tools, and backend services. Same power as Flutter version, zero UI dependencies.',
-      impact: 'Rate limiting for Dart Frog & Shelf servers',
-      gradient: 'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)',
-      link: 'https://github.com/brewkits/flutter_debounce_throttle',
-      platform: 'Dart',
-    },
-  ];
-
   return (
     <section className={styles.libraries}>
       <div className="container">
@@ -130,17 +75,15 @@ function OurLibraries() {
           What You're Supporting
         </Heading>
         <p className={styles.sectionSubtitle}>
-          These aren't hobby projects. They're production-grade solutions trusted by developers worldwide.
+          Open-source libraries maintained by BrewKits. Licenses and sources are on each library page.
         </p>
         <div className="row">
-          {libraries.map((lib, idx) => (
-            <div key={idx} className="col col--4" style={{marginBottom: '2rem'}}>
-              <a href={lib.link} target="_blank" rel="noopener noreferrer" style={{textDecoration: 'none', color: 'inherit'}}>
+          {LIBRARIES.map((lib) => (
+            <div key={lib.slug} className="col col--4" style={{marginBottom: '2rem'}}>
+              <Link to={`/libraries/${lib.slug}`} style={{textDecoration: 'none', color: 'inherit'}}>
                 <div className={styles.libraryCard}>
                   <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.5rem'}}>
-                    <div className={styles.libraryIcon} style={{background: lib.gradient}}>
-                      {lib.icon}
-                    </div>
+                    <span style={{fontSize: '0.75rem', fontWeight: 600, opacity: 0.8}}>{lib.license}</span>
                     <span style={{
                       fontSize: '0.75rem',
                       padding: '0.25rem 0.5rem',
@@ -153,12 +96,9 @@ function OurLibraries() {
                     </span>
                   </div>
                   <Heading as="h3" className={styles.libraryName}>{lib.name}</Heading>
-                  <p className={styles.libraryDescription}>{lib.description}</p>
-                  <div className={styles.libraryImpact}>
-                    <span className={styles.impactBadge}>💪 {lib.impact}</span>
-                  </div>
+                  <p className={styles.libraryDescription}>{lib.summary}</p>
                 </div>
-              </a>
+              </Link>
             </div>
           ))}
         </div>
