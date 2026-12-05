@@ -68,6 +68,16 @@
 </style>
 <script src="/lam/read-theme.js"></script>
 <link rel="stylesheet" href="/lam/read-theme.css">
+<!--lam-cta-css--><style>
+.lam-cta{margin:40px 0 8px;padding:22px 24px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.lam-cta h2{margin:0 0 6px;font-size:20px}
+.lam-cta p{margin:0 0 16px;color:#d4d4d8}
+.lam-cta .btns{display:flex;flex-wrap:wrap;gap:10px}
+.lam-cta a{display:inline-block;padding:11px 18px;border-radius:10px;border:1px solid var(--primary);color:var(--primary);font-weight:600;text-decoration:none}
+.lam-cta a:first-child{background:var(--primary);color:#000}
+.lam-cta a:hover{text-decoration:none;opacity:.9}
+</style><!--/lam-cta-css-->
+<!--lam-ld--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "입자, 헐레이션, 라이트 릭 — 사진을 필름처럼 보이게 만드는 것", "description": "실제 필름 소재의 물리 현상을 모델링한 세 가지 효과: 입자, 헐레이션(하이라이트 주변의 번짐), 라이트 릭. 각각이 무엇인지, 가짜 필름 룩을 알아보는 방법까지.", "inLanguage": "ko", "url": "https://brewkits.dev/lam/guides/ko/grain-halation-light-leak.html", "mainEntityOfPage": "https://brewkits.dev/lam/guides/ko/grain-halation-light-leak.html", "image": "https://brewkits.dev/lam/img/og.jpg", "author": {"@type": "Organization", "name": "Brewkits", "url": "https://brewkits.dev"}, "publisher": {"@type": "Organization", "name": "Brewkits", "url": "https://brewkits.dev"}}</script><!--/lam-ld-->
 </head>
 <body>
 <div class="wrap">
@@ -136,6 +146,16 @@
   <h3>이 세 가지를 하나로 섞은 필터가 아니라 따로 두어야 하는 이유</h3>
   <p>입자는 국소적인 밝기에 달려 있습니다. 헐레이션은 밝은 점이 어디에 있는지에 달려 있습니다. 라이트 릭은 이미지 내용과 전혀 상관없는 독립적인 오버레이입니다. 세 가지는 서로 다른 메커니즘입니다. 그래서 LAM은 이를 하나의 '빈티지' 필터로 한 번에 처리하지 않고 세 개의 별도 레이어로 계산해, 물리적으로 올바른 순서(컬러 그레이드 → 피부 톤 → 헐레이션 → 라이트 릭 → 입자)로 더합니다. 그래야 한 장의 사진이 세 가지 특성을 모두 지니면서도 서로 부딪치지 않습니다.</p>
 
+      <!--lam-cta-->
+  <aside class="lam-cta" aria-label="LAM">
+    <h2>LAM에서 직접 써 보기</h2>
+    <p>LAM은 iPhone과 Android용 필름 카메라 앱입니다. 무료로 다운로드할 수 있어요.</p>
+    <div class="btns">
+      <a href="https://apps.apple.com/app/id6773256954?pt=127982276&amp;ct=guide-grain-halation-light-leak&amp;mt=8" rel="noopener">App Store에서 다운로드</a>
+      <a href="https://play.google.com/store/apps/details?id=dev.brewkits.lam&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dguide%26utm_campaign%3Dguide_grain_halation_light_leak" rel="noopener">Google Play에서 받기</a>
+    </div>
+  </aside>
+<!--/lam-cta-->
   <hr>
   <footer>
     <a href="/lam/guides/ko/">← 모든 가이드</a> · <a href="/lam/guides/en/grain-halation-light-leak.html" hreflang="en" lang="en">English</a> · <a href="/lam/guides/grain-halation-light-leak.html" hreflang="vi" lang="vi">Tiếng Việt</a> · <a href="/lam/guides/ja/grain-halation-light-leak.html" hreflang="ja" lang="ja">日本語</a> · <a href="/lam/guides/zh-tw/grain-halation-light-leak.html" hreflang="zh-Hant" lang="zh-TW">繁體中文</a> · <a href="/lam/">LAM으로 돌아가기</a> · <a href="/lam/compare-ko.html">카메라 앱 비교</a>
