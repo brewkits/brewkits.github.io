@@ -14,11 +14,14 @@ const config: Config = {
   // Cấu hình GitHub Deployment
   organizationName: 'brewkits',
   projectName: 'brewkits.github.io',
-  deploymentBranch: 'gh-pages',
   trailingSlash: false,
 
   onBrokenLinks: 'throw',
-  onBrokenMarkdownLinks: 'warn',
+  markdown: {
+    hooks: {
+      onBrokenMarkdownLinks: 'warn',
+    },
+  },
 
   // Cấu hình ngôn ngữ (mặc định tiếng Anh)
   i18n: {
@@ -129,14 +132,14 @@ const config: Config = {
       copyright: `Copyright © ${new Date().getFullYear()} BrewKits. Library licenses are shown on each library page.`,
     },
     prism: {
-      theme: prismThemes.github,
+      theme: prismThemes.dracula, // the site is black in both color modes (src/css/custom.css)
       darkTheme: prismThemes.dracula,
       additionalLanguages: ['dart', 'yaml'], // Hỗ trợ highlight code Dart/Flutter
     },
     colorMode: {
-      defaultMode: 'dark', // Mặc định Dark mode cho ngầu
-      disableSwitch: false,
-      respectPrefersColorScheme: true,
+      defaultMode: 'dark',
+      disableSwitch: true, // the site is dark only (see src/css/custom.css)
+      respectPrefersColorScheme: false,
     },
   } satisfies Preset.ThemeConfig,
 };
