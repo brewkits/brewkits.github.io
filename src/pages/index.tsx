@@ -1,4 +1,4 @@
-import type {ReactNode} from 'react';
+import {useState, type ReactNode} from 'react';
 import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
@@ -16,24 +16,46 @@ const SITE_LD = [
 const LICENSES = Array.from(new Set(LIBRARIES.map((l) => l.license))).join(' · ');
 const PLATFORMS = Array.from(new Set(LIBRARIES.map((l) => (l.platform === 'Kotlin Multiplatform' ? 'KMP' : l.platform)))).join(' · ');
 
+const TABS = [
+  {id: 'kmp', label: 'build.gradle.kts', lines: [
+    [['k', 'commonMain.dependencies'], ['p', ' {']],
+    [['p', '    '], ['k', 'implementation'], ['p', '('], ['s', '"dev.brewkits:grant-core:<version>"'], ['p', ')']],
+    [['p', '    '], ['k', 'implementation'], ['p', '('], ['s', '"dev.brewkits:krelay:<version>"'], ['p', ')']],
+    [['p', '    '], ['k', 'implementation'], ['p', '('], ['s', '"dev.brewkits:kmpworkmanager:<version>"'], ['p', ')']],
+    [['p', '}']],
+  ]},
+  {id: 'flutter', label: 'terminal', lines: [
+    [['c', '$ '], ['k', 'flutter pub add'], ['s', ' native_workmanager']],
+    [['c', '$ '], ['k', 'flutter pub add'], ['s', ' hyper_render']],
+    [['c', '$ '], ['k', 'flutter pub add'], ['s', ' flutter_debounce_throttle']],
+  ]},
+] as const;
+
 function CodeWindow() {
+  const [tab, setTab] = useState(0);
   return (
-    <div className={styles.window} aria-label="Install examples">
+    <div className={styles.window}>
       <div className={styles.windowBar}>
         <span /><span /><span />
-        <em>build.gradle.kts</em>
+        <div role="tablist" className={styles.tabs}>
+          {TABS.map((t, i) => (
+            <button key={t.id} role="tab" aria-selected={tab === i} className={tab === i ? styles.tabOn : ''} onClick={() => setTab(i)}>
+              {t.label}
+            </button>
+          ))}
+        </div>
       </div>
-      <pre className={styles.code}><code>{`commonMain.dependencies {
-    implementation("dev.brewkits:grant-core:<version>")
-    implementation("dev.brewkits:krelay:<version>")
-    implementation("dev.brewkits:kmpworkmanager:<version>")
-}`}</code></pre>
-      <div className={styles.windowBar}>
-        <span /><span /><span />
-        <em>terminal</em>
-      </div>
-      <pre className={styles.code}><code>{`$ flutter pub add native_workmanager
-$ flutter pub add hyper_render`}</code></pre>
+      <pre className={styles.code}>
+        <code>
+          {TABS[tab].lines.map((line, li) => (
+            <div key={li}>
+              {line.map(([cls, text], ti) => (
+                <span key={ti} className={styles[cls]}>{text}</span>
+              ))}
+            </div>
+          ))}
+        </code>
+      </pre>
     </div>
   );
 }
@@ -43,29 +65,23 @@ function Hero() {
     <header className={styles.hero}>
       <div className={styles.grid} aria-hidden="true" />
       <div className={`container ${styles.heroInner}`}>
-        <div className={styles.heroText}>
-          <p className={styles.eyebrow}>Open source · Flutter · Kotlin Multiplatform</p>
-          <Heading as="h1" className={styles.title}>
-            Libraries for mobile, <em>built to be relied on.</em>
-          </Heading>
-          <p className={styles.lead}>
-            Small, focused packages with their license, source and registry page one click away. Maintained by BrewKits, who also make the LAM film camera app.
-          </p>
-          <div className={styles.buttons}>
-            <Link className="button button--primary button--lg" to="/libraries">
-              Browse libraries
-            </Link>
-            <a className="button button--secondary button--lg" href="https://github.com/brewkits" rel="noopener">
-              GitHub
-            </a>
-          </div>
-          <dl className={styles.facts}>
-            <div className={styles.fact}><b>{LIBRARIES.length}</b><span>libraries</span></div>
-            <div className={styles.fact}><b>{LICENSES}</b><span>licenses</span></div>
-            <div className={styles.fact}><b>{PLATFORMS}</b><span>platforms</span></div>
-          </dl>
+        <a className={styles.pill} href="/lam/">Also from BrewKits: LAM, a film camera for iPhone and Android <span aria-hidden="true">→</span></a>
+        <Heading as="h1" className={styles.title}>
+          Open-source libraries <em>for mobile apps.</em>
+        </Heading>
+        <p className={styles.lead}>
+          Open-source packages for Flutter and Kotlin Multiplatform, each with its license, source and registry page one click away.
+        </p>
+        <div className={styles.buttons}>
+          <Link className="button button--primary button--lg" to="/libraries">Browse libraries</Link>
+          <a className="button button--secondary button--lg" href="https://github.com/brewkits" rel="noopener">GitHub</a>
         </div>
         <CodeWindow />
+        <dl className={styles.facts}>
+          <div className={styles.fact}><b>{LIBRARIES.length}</b><span>libraries</span></div>
+          <div className={styles.fact}><b>{LICENSES}</b><span>licenses</span></div>
+          <div className={styles.fact}><b>{PLATFORMS}</b><span>platforms</span></div>
+        </dl>
       </div>
     </header>
   );
@@ -79,7 +95,7 @@ function Libraries() {
           <Heading as="h2">Libraries</Heading>
           <p>Each page links to the source repository, the license and the package registry where the current version is shown.</p>
         </div>
-        <LibraryGrid />
+        <LibraryGrid bento />
         <div className={styles.more}>
           <Link to="/libraries">All libraries</Link>
           <Link to="/about">About BrewKits</Link>
