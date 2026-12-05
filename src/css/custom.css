@@ -2,7 +2,7 @@
  * BrewKits design system: one dark theme, neutral greys, one amber accent (matches the logo and LAM).
  * The site is dark only (colorMode.disableSwitch in docusaurus.config.ts).
  */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap');
 
 :root,
 [data-theme='light'],
@@ -14,6 +14,7 @@
   --bk-text: #e7e9ee;
   --bk-muted: #9aa0ab;
   --bk-accent: #ffc107;
+  --bk-serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
   --bk-on-accent: #0b0c0f;
 
   --ifm-font-family-base: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
