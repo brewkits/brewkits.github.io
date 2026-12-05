@@ -308,8 +308,8 @@ class DataService {
 ## Resources
 
 - [Kotlin Multiplatform Docs](https://kotlinlang.org/docs/multiplatform.html)
-- [KMP Samples](https://github.com/Kotlin/kmm-samples)
-- [Touchlab KMP Resources](https://touchlab.co/kmp-learning-resources)
+- [JetBrains KMP App Template](https://github.com/Kotlin/KMP-App-Template)
+- [Touchlab](https://touchlab.co/)
 
 ---
 
