@@ -58,7 +58,7 @@
   </url>
   <url>
     <loc>https://brewkits.dev/lam/compare.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/compare.html"/>
@@ -70,7 +70,7 @@
   </url>
   <url>
     <loc>https://brewkits.dev/lam/compare-ja.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/compare.html"/>
@@ -82,7 +82,7 @@
   </url>
   <url>
     <loc>https://brewkits.dev/lam/compare-ko.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/compare.html"/>
@@ -94,7 +94,7 @@
   </url>
   <url>
     <loc>https://brewkits.dev/lam/compare-zh-tw.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/compare.html"/>
@@ -106,7 +106,7 @@
   </url>
   <url>
     <loc>https://brewkits.dev/lam/compare-vi.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/compare.html"/>
@@ -873,6 +873,20 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/shutter-speed-on-a-phone.html"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/shutter-speed-on-a-phone.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/shutter-speed-on-a-phone.html"/>
+  </url>
+
+  <url>
+    <loc>https://brewkits.dev/lam/morning-cafe.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://brewkits.dev/lam/saigon-after-rain.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
 
 </urlset>
