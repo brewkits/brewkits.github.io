@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>粒子、ハレーション、ライトリーク — 本当にフィルムらしく見えるもの — LAM フィルムガイド</title>
+<meta name="description" content="実際のフィルムの物理現象をモデル化した3つの効果：粒子、ハレーション（ハイライトの周りのにじみ）、ライトリーク。それぞれが何か、そして偽物のフィルムルックの見分け方。">
+<link rel="canonical" href="https://brewkits.dev/lam/guides/ja/grain-halation-light-leak.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="LAM · Film Camera &amp; Cinema">
+<meta property="og:title" content="粒子、ハレーション、ライトリーク — 本当にフィルムらしく見えるもの — LAM フィルムガイド">
+<meta property="og:description" content="実際のフィルムの物理現象をモデル化した3つの効果：粒子、ハレーション（ハイライトの周りのにじみ）、ライトリーク。それぞれが何か、そして偽物のフィルムルックの見分け方。">
+<meta property="og:url" content="https://brewkits.dev/lam/guides/ja/grain-halation-light-leak.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://brewkits.dev/lam/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/icon.png">
+<link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/grain-halation-light-leak.html">
+<link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/grain-halation-light-leak.html">
+<link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/grain-halation-light-leak.html">
+<link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/grain-halation-light-leak.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/grain-halation-light-leak.html">
+<link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/grain-halation-light-leak.html">
+<style>
+  :root{
+    --bg:#000; --fg:#fff; --muted:#a1a1aa; --line:#27272a;
+    --primary:#FFC107; --card:#0a0a0a;
+    --font:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --ms:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);
+    line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:72px 24px 96px}
+  .kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--primary);font-weight:600;margin:0 0 12px}
+  h1{font-size:clamp(30px,6vw,44px);line-height:1.1;font-weight:800;margin:0 0 8px;letter-spacing:-.02em}
+  .meta{color:var(--muted);font-size:14px;margin:0 0 36px;font-family:var(--ms)}
+  h2{font-size:22px;font-weight:700;margin:44px 0 12px;letter-spacing:-.01em;color:#fff}
+  h3{font-size:17px;font-weight:700;margin:28px 0 8px;color:var(--primary)}
+  p,li{color:#e4e4e7}
+  a{color:var(--primary);text-decoration:none}
+  a:hover{text-decoration:underline}
+  ul{padding-left:22px}
+  li{margin:6px 0}
+  strong{color:#fff}
+  .lead{font-size:19px;color:#d4d4d8}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:24px 0}
+  .card p:first-child{margin-top:0}
+  .card p:last-child{margin-bottom:0}
+  .diagram{margin:28px 0 0}
+  .diagram svg{width:100%;height:auto;display:block}
+  .diagram-caps{display:flex;gap:16px;margin:12px 0 36px}
+  .diagram-caps div{flex:1;min-width:0;text-align:center;font-size:13px;color:var(--muted)}
+  .diagram-caps b{display:block;color:#fff;font-size:14px;margin-bottom:2px}
+  hr{border:0;border-top:1px solid var(--line);margin:48px 0}
+  footer{color:var(--muted);font-size:14px;margin-top:48px}
+  footer a{color:var(--muted);text-decoration:underline}
+</style>
+<style>
+@font-face{font-family:'IBM Plex Mono';font-weight:400;font-style:normal;font-display:swap;
+  src:url(../../fonts/ibm-plex-mono-400-latin.woff2) format('woff2');}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;font-style:normal;font-display:swap;
+  src:url(../../fonts/ibm-plex-mono-500-latin.woff2) format('woff2');}
+</style>
+<script src="/lam/read-theme.js"></script>
+<link rel="stylesheet" href="/lam/read-theme.css">
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker"><a href="/lam/guides/ja/">LAM ガイド</a> · フィルムの効果</p>
+  <h1>粒子、ハレーション、ライトリーク — 写真をフィルムらしく見せるもの</h1>
+  <p class="meta">約6分で読めます</p>
+
+  <p class="lead">多くの「ヴィンテージ」フィルターがしているのは、たった一つ、彩度を下げてフレーム全体にランダムなノイズを重ねることです。古く見えはしますが、本物のフィルムには見えません。フィルムの粒子はフレーム全体で均一ではなく、単純なフィルターが決してモデル化しない現象が、少なくともあと2つあるからです。ハレーションとライトリークです。この3つを知ると、偽物のフィルムルックがどこで破綻するかが見えてきます。</p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 720 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3つのフィルム効果：粒子、ハレーション、ライトリーク">
+      <defs>
+        <pattern id="grainSparse2" width="6" height="6" patternUnits="userSpaceOnUse">
+          <circle cx="3" cy="3" r="0.5" fill="#fff" opacity="0.28"/>
+        </pattern>
+        <pattern id="grainDense2" width="3" height="3" patternUnits="userSpaceOnUse">
+          <circle cx="1.5" cy="1.5" r="0.6" fill="#fff" opacity="0.4"/>
+        </pattern>
+        <radialGradient id="halationGlow2" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffe6b8" stop-opacity="0.95"/>
+          <stop offset="35%" stop-color="#ffb347" stop-opacity="0.5"/>
+          <stop offset="100%" stop-color="#ffb347" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="leakGrad2" x1="0%" y1="100%" x2="65%" y2="10%">
+          <stop offset="0%" stop-color="#ff7a3d" stop-opacity="0.85"/>
+          <stop offset="100%" stop-color="#ff7a3d" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <g>
+        <rect x="0" y="0" width="220" height="160" rx="10" fill="#1a1410"/>
+        <rect x="0" y="0" width="220" height="80" fill="url(#grainSparse2)"/>
+        <rect x="0" y="80" width="220" height="80" fill="url(#grainDense2)"/>
+        <line x1="0" y1="80" x2="220" y2="80" stroke="#3a3a3a" stroke-dasharray="3,3"/>
+      </g>
+      <g transform="translate(250,0)">
+        <rect x="0" y="0" width="220" height="160" rx="10" fill="#14100e"/>
+        <circle cx="165" cy="50" r="72" fill="url(#halationGlow2)"/>
+        <circle cx="165" cy="50" r="9" fill="#fff8e6"/>
+      </g>
+      <g transform="translate(500,0)">
+        <rect x="0" y="0" width="220" height="160" rx="10" fill="#151210"/>
+        <rect x="0" y="0" width="220" height="160" rx="10" fill="url(#leakGrad2)"/>
+      </g>
+    </svg>
+    <div class="diagram-caps">
+      <div><b>粒子</b>ハイライトでは粒子が少なく、シャドウでは多い</div>
+      <div><b>ハレーション</b>明るい光の周りに広がる、やわらかなにじみ</div>
+      <div><b>ライトリーク</b>ランダムな位置に現れる、迷い込んだ色の筋</div>
+    </div>
+  </div>
+
+  <h2>1. 粒子 — 均一ではなく、完全なランダムでもない</h2>
+  <p>本物のフィルムでは、粒子は乳剤中のハロゲン化銀の粒が、光を受けてむらを持って現像されることで生まれます。多くのフィルターが間違える点は、<strong>粒子の量が、フレーム内の明るい部分と暗い部分で同じではない</strong>ことです。ハイライトとシャドウでは粒子の量が通常異なり、感度の高い（高 ISO の）フィルムは低感度のものより粒子が多く、見える粒子は局所的な明るさに応じて変わります。多くのフィルターが近道としてやっているような、フレーム全体に均一に塗り広げた平らなノイズ層とは違います。</p>
+
+  <div class="card">
+    <p><strong>偽物のフィルムルックの見分け方：</strong>写真のいちばん暗い部分と明るい部分を見てください。「ノイズ」がどちらでも同じに見えるなら、実際の明るさに応じてモデル化された粒子ではなく、単純なノイズのオーバーレイである可能性が高いです。</p>
+  </div>
+
+  <h2>2. ハレーション — 外側ににじむハイライト</h2>
+  <p>ハレーションは、強い光（ランプ、太陽、ネオンサイン）がフィルムの乳剤を通り抜け、裏面の層で反射し、その光源の周りに柔らかなにじみとして外側へ散乱し戻ってくることで起きます。たいていは暖かい赤やオレンジの色味を帯びます。だから夜のネオンサインを写したフィルム写真では、それぞれの光の周りに暖かいハローが出ます。一般的なデジタル写真では、明るい点がハローもなくただの白に飛んでしまいます。</p>
+  <p>ハレーションは<em>位置に依存する</em>効果（フレーム内のどこに明るい点があるかに左右されます）なので、フレーム全体への単一の色調整ではモデル化できません。正しいピクセルをにじませるには、どのピクセルが明るいかを正確に知っている必要があります。</p>
+
+  <h2>3. ライトリーク — ロールの端から入り込む光</h2>
+  <p>本物のフィルムカメラ（特に古いもの、プラスチック製のもの、手でフィルムを装填するもの）では、フィルム室のすき間から光が漏れ込み、フレームの一部を横切る予測できない色の筋（たいていオレンジ、赤、黄色）を作ることがあります。形も位置もランダムで、同じ現れ方を二度としません。かつては誰も望まない欠陥とされていましたが、使い捨てカメラやロモグラフィ風のフィルム写真を特徴づける要素になりました。</p>
+
+  <h3>この3つを、一つにまとめたフィルターにせず分けておく理由</h3>
+  <p>粒子は局所的な明るさに依存します。ハレーションは明るい点がどこにあるかに依存します。ライトリークは、画像の内容にまったく依存しない独立したオーバーレイです。3つの異なる仕組みです。だから LAM では、これらを一つの「ヴィンテージ」フィルターで一括処理するのではなく、3つの別々の層として計算し、物理的に正しい順序（カラーグレード → 肌トーン → ハレーション → ライトリーク → 粒子）で加えます。そうすることで、1枚の写真が3つの特徴をすべて備えつつ、互いに邪魔し合うことがありません。</p>
+
+  <hr>
+  <footer>
+    <a href="/lam/guides/ja/">← ガイド一覧</a> · <a href="/lam/guides/en/grain-halation-light-leak.html" hreflang="en" lang="en">English</a> · <a href="/lam/guides/grain-halation-light-leak.html" hreflang="vi" lang="vi">Tiếng Việt</a> · <a href="/lam/guides/ko/grain-halation-light-leak.html" hreflang="ko" lang="ko">한국어</a> · <a href="/lam/guides/zh-tw/grain-halation-light-leak.html" hreflang="zh-Hant" lang="zh-TW">繁體中文</a> · <a href="/lam/">LAM に戻る</a> · <a href="/lam/compare-ja.html">カメラアプリを比較</a>
+  </footer>
+</div>
+<script src="/lam/telemetry/lam-telemetry.js" defer></script>
+</body>
+</html>

@@ -143,229 +143,736 @@
 
   <url>
     <loc>https://brewkits.dev/lam/guides/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/"/>
   </url>
   <url>
     <loc>https://brewkits.dev/lam/guides/en/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/"/>
   </url>
 
   <url>
     <loc>https://brewkits.dev/lam/guides/sai-lech-2-lan-filter-hau-ky.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/sai-lech-2-lan-filter-hau-ky.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/the-double-processing-trap.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/sai-lech-2-lan-filter-hau-ky.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/the-double-processing-trap.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/the-double-processing-trap.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/the-double-processing-trap.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/the-double-processing-trap.html"/>
   </url>
   <url>
     <loc>https://brewkits.dev/lam/guides/en/the-double-processing-trap.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/sai-lech-2-lan-filter-hau-ky.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/the-double-processing-trap.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/sai-lech-2-lan-filter-hau-ky.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/the-double-processing-trap.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/the-double-processing-trap.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/the-double-processing-trap.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/the-double-processing-trap.html"/>
   </url>
 
   <url>
     <loc>https://brewkits.dev/lam/guides/khong-phai-filter-ai.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/khong-phai-filter-ai.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/not-a-filter-ai.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/khong-phai-filter-ai.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/not-a-filter-ai.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/not-a-filter-ai.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/not-a-filter-ai.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/not-a-filter-ai.html"/>
   </url>
   <url>
     <loc>https://brewkits.dev/lam/guides/en/not-a-filter-ai.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/khong-phai-filter-ai.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/not-a-filter-ai.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/khong-phai-filter-ai.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/not-a-filter-ai.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/not-a-filter-ai.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/not-a-filter-ai.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/not-a-filter-ai.html"/>
   </url>
 
   <url>
     <loc>https://brewkits.dev/lam/guides/true-skin-tong-da-chau-a.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/true-skin-tong-da-chau-a.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/true-skin-for-asian-skin.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/true-skin-tong-da-chau-a.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/true-skin-for-asian-skin.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/true-skin-for-asian-skin.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/true-skin-for-asian-skin.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/true-skin-for-asian-skin.html"/>
   </url>
   <url>
     <loc>https://brewkits.dev/lam/guides/en/true-skin-for-asian-skin.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/true-skin-tong-da-chau-a.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/true-skin-for-asian-skin.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/true-skin-tong-da-chau-a.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/true-skin-for-asian-skin.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/true-skin-for-asian-skin.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/true-skin-for-asian-skin.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/true-skin-for-asian-skin.html"/>
   </url>
 
   <url>
     <loc>https://brewkits.dev/lam/guides/grain-halation-light-leak.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/grain-halation-light-leak.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/grain-halation-light-leak.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/grain-halation-light-leak.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/grain-halation-light-leak.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/grain-halation-light-leak.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/grain-halation-light-leak.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/grain-halation-light-leak.html"/>
   </url>
   <url>
     <loc>https://brewkits.dev/lam/guides/en/grain-halation-light-leak.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/grain-halation-light-leak.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/grain-halation-light-leak.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/grain-halation-light-leak.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/grain-halation-light-leak.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/grain-halation-light-leak.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/grain-halation-light-leak.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/grain-halation-light-leak.html"/>
   </url>
 
   <url>
     <loc>https://brewkits.dev/lam/guides/9-than-may-9-thoi-dai.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/9-than-may-9-thoi-dai.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/nine-bodies-nine-eras.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/9-than-may-9-thoi-dai.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/nine-bodies-nine-eras.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/nine-bodies-nine-eras.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/nine-bodies-nine-eras.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/nine-bodies-nine-eras.html"/>
   </url>
   <url>
     <loc>https://brewkits.dev/lam/guides/en/nine-bodies-nine-eras.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/9-than-may-9-thoi-dai.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/nine-bodies-nine-eras.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/9-than-may-9-thoi-dai.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/nine-bodies-nine-eras.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/nine-bodies-nine-eras.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/nine-bodies-nine-eras.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/nine-bodies-nine-eras.html"/>
   </url>
 
   <url>
     <loc>https://brewkits.dev/lam/guides/pro-mode-peaking-zebra-log.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/pro-mode-peaking-zebra-log.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/pro-mode-peaking-zebra-log.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/pro-mode-peaking-zebra-log.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/pro-mode-peaking-zebra-log.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/pro-mode-peaking-zebra-log.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/pro-mode-peaking-zebra-log.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/pro-mode-peaking-zebra-log.html"/>
   </url>
   <url>
     <loc>https://brewkits.dev/lam/guides/en/pro-mode-peaking-zebra-log.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/pro-mode-peaking-zebra-log.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/pro-mode-peaking-zebra-log.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/pro-mode-peaking-zebra-log.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/pro-mode-peaking-zebra-log.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/pro-mode-peaking-zebra-log.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/pro-mode-peaking-zebra-log.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/pro-mode-peaking-zebra-log.html"/>
   </url>
 
   <url>
     <loc>https://brewkits.dev/lam/guides/5-theme-persona-la-gi.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/5-theme-persona-la-gi.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/five-theme-personas.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/5-theme-persona-la-gi.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/five-theme-personas.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/five-theme-personas.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/five-theme-personas.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/five-theme-personas.html"/>
   </url>
   <url>
     <loc>https://brewkits.dev/lam/guides/en/five-theme-personas.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/5-theme-persona-la-gi.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/five-theme-personas.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/5-theme-persona-la-gi.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/five-theme-personas.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/five-theme-personas.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/five-theme-personas.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/five-theme-personas.html"/>
   </url>
 
   <url>
     <loc>https://brewkits.dev/lam/guides/recipe-code-chia-se-look.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/recipe-code-chia-se-look.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/recipe-code-sharing-a-look.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/recipe-code-chia-se-look.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/recipe-code-sharing-a-look.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/recipe-code-sharing-a-look.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/recipe-code-sharing-a-look.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/recipe-code-sharing-a-look.html"/>
   </url>
   <url>
     <loc>https://brewkits.dev/lam/guides/en/recipe-code-sharing-a-look.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/recipe-code-chia-se-look.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/recipe-code-sharing-a-look.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/recipe-code-chia-se-look.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/recipe-code-sharing-a-look.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/recipe-code-sharing-a-look.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/recipe-code-sharing-a-look.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/recipe-code-sharing-a-look.html"/>
   </url>
 
   <url>
     <loc>https://brewkits.dev/lam/guides/xuat-lut-cube-resolve-premiere.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/xuat-lut-cube-resolve-premiere.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/export-cube-lut-resolve-premiere.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/xuat-lut-cube-resolve-premiere.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/export-cube-lut-resolve-premiere.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/export-cube-lut-resolve-premiere.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/export-cube-lut-resolve-premiere.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/export-cube-lut-resolve-premiere.html"/>
   </url>
   <url>
     <loc>https://brewkits.dev/lam/guides/en/export-cube-lut-resolve-premiere.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/xuat-lut-cube-resolve-premiere.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/export-cube-lut-resolve-premiere.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/xuat-lut-cube-resolve-premiere.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/export-cube-lut-resolve-premiere.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/export-cube-lut-resolve-premiere.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/export-cube-lut-resolve-premiere.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/export-cube-lut-resolve-premiere.html"/>
   </url>
 
   <url>
     <loc>https://brewkits.dev/lam/guides/cong-thuc-lightroom-sang-lam.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/cong-thuc-lightroom-sang-lam.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/lightroom-recipes-to-lam.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/cong-thuc-lightroom-sang-lam.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/lightroom-recipes-to-lam.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/lightroom-recipes-to-lam.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/lightroom-recipes-to-lam.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/lightroom-recipes-to-lam.html"/>
   </url>
   <url>
     <loc>https://brewkits.dev/lam/guides/en/lightroom-recipes-to-lam.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/cong-thuc-lightroom-sang-lam.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/lightroom-recipes-to-lam.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/cong-thuc-lightroom-sang-lam.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/lightroom-recipes-to-lam.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/lightroom-recipes-to-lam.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/lightroom-recipes-to-lam.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/lightroom-recipes-to-lam.html"/>
   </url>
 
   <url>
     <loc>https://brewkits.dev/lam/guides/toc-do-man-trap-tren-dien-thoai.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/toc-do-man-trap-tren-dien-thoai.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/shutter-speed-on-a-phone.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/toc-do-man-trap-tren-dien-thoai.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/shutter-speed-on-a-phone.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/shutter-speed-on-a-phone.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/shutter-speed-on-a-phone.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/shutter-speed-on-a-phone.html"/>
   </url>
   <url>
     <loc>https://brewkits.dev/lam/guides/en/shutter-speed-on-a-phone.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/toc-do-man-trap-tren-dien-thoai.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/shutter-speed-on-a-phone.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/toc-do-man-trap-tren-dien-thoai.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/shutter-speed-on-a-phone.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/shutter-speed-on-a-phone.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/shutter-speed-on-a-phone.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/shutter-speed-on-a-phone.html"/>
   </url>
+
+  <!-- guides: ja / ko / zh-tw (added 2026-12-05) -->
+  <url>
+    <loc>https://brewkits.dev/lam/guides/ja/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/guides/ko/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/guides/zh-tw/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/guides/ja/the-double-processing-trap.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/the-double-processing-trap.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/sai-lech-2-lan-filter-hau-ky.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/the-double-processing-trap.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/the-double-processing-trap.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/the-double-processing-trap.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/the-double-processing-trap.html"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/guides/ko/the-double-processing-trap.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/the-double-processing-trap.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/sai-lech-2-lan-filter-hau-ky.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/the-double-processing-trap.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/the-double-processing-trap.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/the-double-processing-trap.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/the-double-processing-trap.html"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/guides/zh-tw/the-double-processing-trap.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/the-double-processing-trap.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/sai-lech-2-lan-filter-hau-ky.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/the-double-processing-trap.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/the-double-processing-trap.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/the-double-processing-trap.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/the-double-processing-trap.html"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/guides/ja/not-a-filter-ai.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/not-a-filter-ai.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/khong-phai-filter-ai.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/not-a-filter-ai.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/not-a-filter-ai.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/not-a-filter-ai.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/not-a-filter-ai.html"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/guides/ko/not-a-filter-ai.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/not-a-filter-ai.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/khong-phai-filter-ai.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/not-a-filter-ai.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/not-a-filter-ai.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/not-a-filter-ai.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/not-a-filter-ai.html"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/guides/zh-tw/not-a-filter-ai.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/not-a-filter-ai.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/khong-phai-filter-ai.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/not-a-filter-ai.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/not-a-filter-ai.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/not-a-filter-ai.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/not-a-filter-ai.html"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/guides/ja/true-skin-for-asian-skin.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/true-skin-for-asian-skin.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/true-skin-tong-da-chau-a.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/true-skin-for-asian-skin.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/true-skin-for-asian-skin.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/true-skin-for-asian-skin.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/true-skin-for-asian-skin.html"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/guides/ko/true-skin-for-asian-skin.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/true-skin-for-asian-skin.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/true-skin-tong-da-chau-a.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/true-skin-for-asian-skin.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/true-skin-for-asian-skin.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/true-skin-for-asian-skin.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/true-skin-for-asian-skin.html"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/guides/zh-tw/true-skin-for-asian-skin.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/true-skin-for-asian-skin.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/true-skin-tong-da-chau-a.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/true-skin-for-asian-skin.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/true-skin-for-asian-skin.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/true-skin-for-asian-skin.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/true-skin-for-asian-skin.html"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/guides/ja/grain-halation-light-leak.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/grain-halation-light-leak.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/grain-halation-light-leak.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/grain-halation-light-leak.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/grain-halation-light-leak.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/grain-halation-light-leak.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/grain-halation-light-leak.html"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/guides/ko/grain-halation-light-leak.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/grain-halation-light-leak.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/grain-halation-light-leak.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/grain-halation-light-leak.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/grain-halation-light-leak.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/grain-halation-light-leak.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/grain-halation-light-leak.html"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/guides/zh-tw/grain-halation-light-leak.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/grain-halation-light-leak.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/grain-halation-light-leak.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/grain-halation-light-leak.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/grain-halation-light-leak.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/grain-halation-light-leak.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/grain-halation-light-leak.html"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/guides/ja/nine-bodies-nine-eras.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/nine-bodies-nine-eras.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/9-than-may-9-thoi-dai.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/nine-bodies-nine-eras.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/nine-bodies-nine-eras.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/nine-bodies-nine-eras.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/nine-bodies-nine-eras.html"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/guides/ko/nine-bodies-nine-eras.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/nine-bodies-nine-eras.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/9-than-may-9-thoi-dai.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/nine-bodies-nine-eras.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/nine-bodies-nine-eras.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/nine-bodies-nine-eras.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/nine-bodies-nine-eras.html"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/guides/zh-tw/nine-bodies-nine-eras.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/nine-bodies-nine-eras.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/9-than-may-9-thoi-dai.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/nine-bodies-nine-eras.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/nine-bodies-nine-eras.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/nine-bodies-nine-eras.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/nine-bodies-nine-eras.html"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/guides/ja/pro-mode-peaking-zebra-log.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/pro-mode-peaking-zebra-log.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/pro-mode-peaking-zebra-log.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/pro-mode-peaking-zebra-log.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/pro-mode-peaking-zebra-log.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/pro-mode-peaking-zebra-log.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/pro-mode-peaking-zebra-log.html"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/guides/ko/pro-mode-peaking-zebra-log.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/pro-mode-peaking-zebra-log.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/pro-mode-peaking-zebra-log.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/pro-mode-peaking-zebra-log.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/pro-mode-peaking-zebra-log.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/pro-mode-peaking-zebra-log.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/pro-mode-peaking-zebra-log.html"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/guides/zh-tw/pro-mode-peaking-zebra-log.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/pro-mode-peaking-zebra-log.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/pro-mode-peaking-zebra-log.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/pro-mode-peaking-zebra-log.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/pro-mode-peaking-zebra-log.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/pro-mode-peaking-zebra-log.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/pro-mode-peaking-zebra-log.html"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/guides/ja/five-theme-personas.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/five-theme-personas.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/5-theme-persona-la-gi.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/five-theme-personas.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/five-theme-personas.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/five-theme-personas.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/five-theme-personas.html"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/guides/ko/five-theme-personas.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/five-theme-personas.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/5-theme-persona-la-gi.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/five-theme-personas.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/five-theme-personas.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/five-theme-personas.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/five-theme-personas.html"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/guides/zh-tw/five-theme-personas.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/five-theme-personas.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/5-theme-persona-la-gi.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/five-theme-personas.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/five-theme-personas.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/five-theme-personas.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/five-theme-personas.html"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/guides/ja/recipe-code-sharing-a-look.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/recipe-code-sharing-a-look.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/recipe-code-chia-se-look.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/recipe-code-sharing-a-look.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/recipe-code-sharing-a-look.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/recipe-code-sharing-a-look.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/recipe-code-sharing-a-look.html"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/guides/ko/recipe-code-sharing-a-look.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/recipe-code-sharing-a-look.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/recipe-code-chia-se-look.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/recipe-code-sharing-a-look.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/recipe-code-sharing-a-look.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/recipe-code-sharing-a-look.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/recipe-code-sharing-a-look.html"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/guides/zh-tw/recipe-code-sharing-a-look.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/recipe-code-sharing-a-look.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/recipe-code-chia-se-look.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/recipe-code-sharing-a-look.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/recipe-code-sharing-a-look.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/recipe-code-sharing-a-look.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/recipe-code-sharing-a-look.html"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/guides/ja/export-cube-lut-resolve-premiere.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/export-cube-lut-resolve-premiere.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/xuat-lut-cube-resolve-premiere.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/export-cube-lut-resolve-premiere.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/export-cube-lut-resolve-premiere.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/export-cube-lut-resolve-premiere.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/export-cube-lut-resolve-premiere.html"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/guides/ko/export-cube-lut-resolve-premiere.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/export-cube-lut-resolve-premiere.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/xuat-lut-cube-resolve-premiere.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/export-cube-lut-resolve-premiere.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/export-cube-lut-resolve-premiere.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/export-cube-lut-resolve-premiere.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/export-cube-lut-resolve-premiere.html"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/guides/zh-tw/export-cube-lut-resolve-premiere.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/export-cube-lut-resolve-premiere.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/xuat-lut-cube-resolve-premiere.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/export-cube-lut-resolve-premiere.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/export-cube-lut-resolve-premiere.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/export-cube-lut-resolve-premiere.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/export-cube-lut-resolve-premiere.html"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/guides/ja/lightroom-recipes-to-lam.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/lightroom-recipes-to-lam.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/cong-thuc-lightroom-sang-lam.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/lightroom-recipes-to-lam.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/lightroom-recipes-to-lam.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/lightroom-recipes-to-lam.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/lightroom-recipes-to-lam.html"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/guides/ko/lightroom-recipes-to-lam.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/lightroom-recipes-to-lam.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/cong-thuc-lightroom-sang-lam.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/lightroom-recipes-to-lam.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/lightroom-recipes-to-lam.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/lightroom-recipes-to-lam.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/lightroom-recipes-to-lam.html"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/guides/zh-tw/lightroom-recipes-to-lam.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/lightroom-recipes-to-lam.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/cong-thuc-lightroom-sang-lam.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/lightroom-recipes-to-lam.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/lightroom-recipes-to-lam.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/lightroom-recipes-to-lam.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/lightroom-recipes-to-lam.html"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/guides/ja/shutter-speed-on-a-phone.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/shutter-speed-on-a-phone.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/toc-do-man-trap-tren-dien-thoai.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/shutter-speed-on-a-phone.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/shutter-speed-on-a-phone.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/shutter-speed-on-a-phone.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/shutter-speed-on-a-phone.html"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/guides/ko/shutter-speed-on-a-phone.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/shutter-speed-on-a-phone.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/toc-do-man-trap-tren-dien-thoai.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/shutter-speed-on-a-phone.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/shutter-speed-on-a-phone.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/shutter-speed-on-a-phone.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/shutter-speed-on-a-phone.html"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/guides/zh-tw/shutter-speed-on-a-phone.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/shutter-speed-on-a-phone.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/toc-do-man-trap-tren-dien-thoai.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/shutter-speed-on-a-phone.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/shutter-speed-on-a-phone.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/shutter-speed-on-a-phone.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/shutter-speed-on-a-phone.html"/>
+  </url>
+
 </urlset>

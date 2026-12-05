@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>峰值對焦、斑馬紋、假色、24fps LOG 一次看懂 — LAM 底片指南</title>
+<meta name="description" content="從真正的電影攝影機借來的四個監看工具，不用行話就能看懂，以及 LOG 是做什麼用的。">
+<link rel="canonical" href="https://brewkits.dev/lam/guides/zh-tw/pro-mode-peaking-zebra-log.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="LAM · Film Camera &amp; Cinema">
+<meta property="og:title" content="峰值對焦、斑馬紋、假色、24fps LOG 一次看懂 — LAM 底片指南">
+<meta property="og:description" content="從真正的電影攝影機借來的四個監看工具，不用行話就能看懂，以及 LOG 是做什麼用的。">
+<meta property="og:url" content="https://brewkits.dev/lam/guides/zh-tw/pro-mode-peaking-zebra-log.html">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://brewkits.dev/lam/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/icon.png">
+<link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/pro-mode-peaking-zebra-log.html">
+<link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/pro-mode-peaking-zebra-log.html">
+<link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/pro-mode-peaking-zebra-log.html">
+<link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/pro-mode-peaking-zebra-log.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/pro-mode-peaking-zebra-log.html">
+<link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/pro-mode-peaking-zebra-log.html">
+<style>
+  :root{
+    --bg:#000; --fg:#fff; --muted:#a1a1aa; --line:#27272a;
+    --primary:#FFC107; --card:#0a0a0a;
+    --font:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --ms:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);
+    line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:72px 24px 96px}
+  .kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--primary);font-weight:600;margin:0 0 12px}
+  h1{font-size:clamp(30px,6vw,44px);line-height:1.1;font-weight:800;margin:0 0 8px;letter-spacing:-.02em}
+  .meta{color:var(--muted);font-size:14px;margin:0 0 36px;font-family:var(--ms)}
+  h2{font-size:22px;font-weight:700;margin:44px 0 12px;letter-spacing:-.01em;color:#fff}
+  p,li{color:#e4e4e7}
+  a{color:var(--primary);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{color:#fff}
+  .lead{font-size:19px;color:#d4d4d8}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:24px 0}
+  .card p:first-child{margin-top:0}
+  .card p:last-child{margin-bottom:0}
+  .diagram{margin:28px 0 0}
+  .diagram svg{width:100%;height:auto;display:block}
+  .diagram-caps{display:flex;gap:16px;margin:12px 0 36px}
+  .diagram-caps div{flex:1;min-width:0;text-align:center;font-size:13px;color:var(--muted)}
+  .diagram-caps b{display:block;color:#fff;font-size:14px;margin-bottom:2px}
+  hr{border:0;border-top:1px solid var(--line);margin:48px 0}
+  footer{color:var(--muted);font-size:14px;margin-top:48px}
+  footer a{color:var(--muted);text-decoration:underline}
+</style>
+<style>
+@font-face{font-family:'IBM Plex Mono';font-weight:400;font-style:normal;font-display:swap;
+  src:url(../../fonts/ibm-plex-mono-400-latin.woff2) format('woff2');}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;font-style:normal;font-display:swap;
+  src:url(../../fonts/ibm-plex-mono-500-latin.woff2) format('woff2');}
+</style>
+<script src="/lam/read-theme.js"></script>
+<link rel="stylesheet" href="/lam/read-theme.css">
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker"><a href="/lam/guides/zh-tw/">LAM 指南</a> · 專業工具</p>
+  <h1>峰值對焦、斑馬紋、假色、24fps LOG：它們是做什麼用的</h1>
+  <p class="meta">約 6 分鐘閱讀</p>
+
+  <p class="lead">這四個工具都是直接從真正的電影攝影機借來的，不是 LAM 發明的。如果你在相機 App 裡看過它們，卻不確定實際作用，這裡是不用行話的說明。</p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 720 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="斑馬紋、假色，以及 LOG 對比曲線">
+      <defs>
+        <pattern id="zebraStripesEn" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="10" height="10" fill="none"/>
+          <rect width="5" height="10" fill="#000" opacity="0.55"/>
+        </pattern>
+      </defs>
+      <g>
+        <rect width="220" height="160" rx="10" fill="#1a1410"/>
+        <rect x="20" y="24" width="180" height="60" rx="4" fill="#fff8e6"/>
+        <rect x="20" y="24" width="180" height="60" rx="4" fill="url(#zebraStripesEn)"/>
+        <text x="20" y="112" fill="#a1a1aa" font-size="11" font-family="ui-monospace,monospace">超過門檻</text>
+      </g>
+      <g transform="translate(250,0)">
+        <rect width="220" height="160" rx="10" fill="#14100e"/>
+        <rect x="20" y="60" width="45" height="30" fill="#2b6cb0"/>
+        <rect x="65" y="60" width="45" height="30" fill="#e78aa9"/>
+        <rect x="110" y="60" width="45" height="30" fill="#f2c94c"/>
+        <rect x="155" y="60" width="45" height="30" fill="#e53e3e"/>
+        <text x="20" y="112" fill="#a1a1aa" font-size="10.5" font-family="ui-monospace,monospace">暗部 → 皮膚 → 死白</text>
+      </g>
+      <g transform="translate(500,0)">
+        <rect width="220" height="160" rx="10" fill="#151210"/>
+        <line x1="20" y1="20" x2="20" y2="140" stroke="#3a3a3a"/>
+        <line x1="20" y1="140" x2="200" y2="140" stroke="#3a3a3a"/>
+        <path d="M20,138 C40,138 90,130 110,80 C130,30 180,22 200,20" fill="none" stroke="#6b7280" stroke-width="2.5"/>
+        <path d="M20,135 C60,110 140,50 200,25" fill="none" stroke="#FFC107" stroke-width="2.5"/>
+        <text x="24" y="16" fill="#FFC107" font-size="10.5" font-family="ui-monospace,monospace">LOG</text>
+        <text x="150" y="16" fill="#6b7280" font-size="10.5" font-family="ui-monospace,monospace">一般</text>
+      </g>
+    </svg>
+    <div class="diagram-caps">
+      <div><b>斑馬紋</b>條紋在死白的區域上爬動</div>
+      <div><b>假色</b>一種顏色 = 一個亮度區段</div>
+      <div><b>LOG 與一般的比較</b>LOG 保持得更平淡</div>
+    </div>
+  </div>
+
+  <h2>峰值對焦：用彩色邊緣標出清晰的地方</h2>
+  <p>在手機的小螢幕上，要判斷眼睛或臉是否真的對到焦其實很難。峰值對焦會用彩色線條（通常是紅色或黃色）描出畫面中邊緣對比最高的區域，也就是目前最清晰的地方，並即時更新。調整手動對焦時看著那條輪廓移動，是確認你對準被攝物最快的方法，不必事後放大回放畫面。</p>
+
+  <h2>斑馬紋：亮部死白的警示條紋</h2>
+  <p>斑馬紋會在剛好超過所選亮度門檻（通常設在接近死白的位置）的像素上，畫出移動的斜向條紋。這是專業攝影師不必讀數字就能檢查曝光的方法：看到斑馬紋在某人臉上爬動，就表示現在要把曝光調低，免得那個區域永遠失去後製無法挽回的細節。</p>
+
+  <h2>假色：整個畫面的亮度熱力圖</h2>
+  <p>斑馬紋標示的是單一門檻，假色則用一組參考色盤替整個畫面重新上色（每種顏色對應特定的亮度範圍，粉紅色通常代表曝光正確的皮膚，紅色代表死白，藍色代表陰影細節被壓死）。看假色畫面，不必讀直方圖，就能一眼掌握整個場景的曝光狀態。</p>
+
+  <h2>24fps 與 LOG</h2>
+  <p>每秒 24 格是電影的標準影格率（不同於多數一般影片預設的 30fps）。以 24fps 拍攝，在色彩還沒進入畫面之前，就已改變了動作給人的感覺。</p>
+  <p>LOG 是一種<strong>刻意拍得平淡、低對比</strong>的記錄方式，直接從相機輸出的畫面看起來灰灰的、不好看。這不是錯誤：平淡地記錄，比相機即時套用完整對比所顯示的，保留了更多陰影與亮部的細節，那些細節要等你事後調色才會「浮現」。這就是 LOG 在電影攝影機上的意義。LAM 目前的狀況：LOG 開關會記錄一個更平淡、對比更低的檔案，供你調色。它是普通的 8 位元影片檔，所以並不會比你手機相機本來就提供的，捕捉到更多陰影或亮部細節；而它的曲線是否與標準 Log LUT 對得上，我們還沒有用真實手機的檔案驗證過，所以請不要假設公開的 Log 轉 Rec.709 LUT 會吻合。用真實手機檔案進行測量已列入計畫。</p>
+
+  <div class="card">
+    <p><strong>為什麼這四個工具在 LAM 裡是免費的：</strong>它們是量測／監看工具，不是美學效果：它們幫你一開始就拍對，本身並不會創造「底片風格」。它們與付費目錄（底片、LUT 匯出）分開，因為屬於不同類別：技術工具，而不是創作內容。</p>
+  </div>
+
+  <hr>
+  <footer>
+    <a href="/lam/guides/zh-tw/">← 所有指南</a> · <a href="/lam/guides/en/pro-mode-peaking-zebra-log.html" hreflang="en" lang="en">English</a> · <a href="/lam/guides/pro-mode-peaking-zebra-log.html" hreflang="vi" lang="vi">Tiếng Việt</a> · <a href="/lam/guides/ja/pro-mode-peaking-zebra-log.html" hreflang="ja" lang="ja">日本語</a> · <a href="/lam/guides/ko/pro-mode-peaking-zebra-log.html" hreflang="ko" lang="ko">한국어</a> · <a href="/lam/">回到 LAM</a> · <a href="/lam/compare-zh-tw.html">比較相機 App</a>
+  </footer>
+</div>
+<script src="/lam/telemetry/lam-telemetry.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>필름 사진 가이드 — LAM Film</title>
+<meta name="description" content="필름 그레이딩, 필름 효과, 그리고 기본 휴대폰 카메라가 아시아인의 피부 톤을 왜 틀리게 담는지를 제대로 설명합니다. LAM의 그레이딩 엔진을 만든 사람들이 썼습니다.">
+<link rel="canonical" href="https://brewkits.dev/lam/guides/ko/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LAM · Film Camera &amp; Cinema">
+<meta property="og:title" content="필름 사진 가이드 — LAM Film">
+<meta property="og:description" content="필름 그레이딩, 필름 효과, 그리고 기본 휴대폰 카메라가 아시아인의 피부 톤을 왜 틀리게 담는지를 제대로 설명합니다. LAM의 그레이딩 엔진을 만든 사람들이 썼습니다.">
+<meta property="og:url" content="https://brewkits.dev/lam/guides/ko/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://brewkits.dev/lam/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/icon.png">
+<link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/">
+<link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/">
+<link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/">
+<link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/">
+<link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/">
+<link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/">
+<style>
+  :root{
+    --bg:#000; --fg:#fff; --muted:#a1a1aa; --line:#27272a;
+    --primary:#FFC107; --card:#0a0a0a;
+    --font:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --ms:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);
+    line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:72px 24px 96px}
+  .kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--primary);font-weight:600;margin:0 0 12px}
+  h1{font-size:clamp(34px,7vw,56px);line-height:1.05;font-weight:800;margin:0 0 8px;letter-spacing:-.02em}
+  .lead{font-size:19px;color:#d4d4d8;max-width:620px;margin:18px 0 48px}
+  a{color:var(--primary);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .list{display:flex;flex-direction:column;gap:1px;border-top:1px solid var(--line)}
+  .item{display:block;padding:26px 0;border-bottom:1px solid var(--line);text-decoration:none}
+  .item:hover .item-title{text-decoration:underline}
+  .item-kicker{font-family:var(--ms);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+  .item-title{font-size:22px;font-weight:700;color:#fff;letter-spacing:-.01em;margin:0 0 8px;line-height:1.3}
+  .item-sub{font-size:15.5px;color:var(--muted);margin:0;max-width:600px}
+  hr{border:0;border-top:1px solid var(--line);margin:48px 0}
+  footer{color:var(--muted);font-size:14px;margin-top:48px}
+  footer a{color:var(--muted);text-decoration:underline}
+</style>
+<style>
+@font-face{font-family:'IBM Plex Mono';font-weight:400;font-style:normal;font-display:swap;
+  src:url(../../fonts/ibm-plex-mono-400-latin.woff2) format('woff2');}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;font-style:normal;font-display:swap;
+  src:url(../../fonts/ibm-plex-mono-500-latin.woff2) format('woff2');}
+</style>
+<script src="/lam/read-theme.js"></script>
+<link rel="stylesheet" href="/lam/read-theme.css">
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker">LAM · 가이드</p>
+  <h1>필름으로 찍으세요. 필터가 아니라.</h1>
+  <p class="lead">그레이딩, 필름 효과, 그리고 기본 휴대폰 카메라가 아시아인의 피부 톤을 왜 틀리게 담는지를 제대로 설명합니다. 마케팅 문구가 아니라 LAM의 색 엔진을 만든 사람들이 썼습니다.</p>
+
+  <div class="list">
+    <a class="item" href="/lam/guides/ko/lightroom-recipes-to-lam.html">
+      <p class="item-kicker">색과 레시피</p>
+      <p class="item-title">Lightroom 보정 레시피와 LAM 필름 룩</p>
+      <p class="item-sub">숫자를 베껴도 사진이 복제되지 않는 이유, "역광", "따뜻한", "한국식" 레시피가 실제로 하는 일, 그리고 같은 분위기를 지닌 LAM 룩.</p>
+    </a>
+    <a class="item" href="/lam/guides/ko/shutter-speed-on-a-phone.html">
+      <p class="item-kicker">프로 도구</p>
+      <p class="item-title">셔터 속도: 알아 둘 숫자와 휴대폰의 한계</p>
+      <p class="item-sub">새를 찍는 1/2000초부터 은하수의 30초까지, 손으로 들고 찍는 1/초점 거리 규칙, 동영상의 180° 규칙, 그리고 휴대폰이 은하수를 한 번의 노출로 찍을 수 없는 이유.</p>
+    </a>
+    <a class="item" href="/lam/guides/ko/the-double-processing-trap.html">
+      <p class="item-kicker">워크플로 비교</p>
+      <p class="item-title">'이중 처리'의 함정: 기본 카메라로 찍고 나서 필터 입히기</p>
+      <p class="item-sub">Smart HDR이 광학적 대비를 망가뜨리는 이유와, 나중에 필름 프리셋을 입히면 이중 왜곡이 생기는 이유: 탁한 섀도, 밀랍 같은 피부, 헤일로 테두리 위의 입자.</p>
+    </a>
+    <a class="item" href="/lam/guides/ko/not-a-filter-ai.html">
+      <p class="item-kicker">기초</p>
+      <p class="item-title">'진짜 필름'이란 무엇이며 AI 필터와 어떻게 다른가</p>
+      <p class="item-sub">AI 필터는 생성 모델로 사진을 다시 그립니다. 진짜 필름 엔진은 카메라가 담은 바로 그 픽셀을 다시 그레이딩할 뿐이며, 지어낸 디테일은 없습니다.</p>
+    </a>
+    <a class="item" href="/lam/guides/ko/true-skin-for-asian-skin.html">
+      <p class="item-kicker">피부 톤</p>
+      <p class="item-title">아시아인의 피부 톤에 전용 조정이 필요한 이유</p>
+      <p class="item-sub">대부분의 기본 카메라는 밝은 피부의 학습 데이터로 조정되어 있습니다. 따뜻한 실내 조명에서는 그것이 아시아인의 피부에 붉거나 회녹색인 색 번짐으로 나타납니다. 주관적인 이유가 아니라 기술적인 이유입니다.</p>
+    </a>
+    <a class="item" href="/lam/guides/ko/grain-halation-light-leak.html">
+      <p class="item-kicker">필름 효과</p>
+      <p class="item-title">입자, 헐레이션, 라이트 릭 — 사진을 필름처럼 보이게 만드는 것</p>
+      <p class="item-sub">노이즈를 더하는 것과 입자를 더하는 것은 같지 않습니다. 이 세 가지 효과는 실제 필름에서 일어나는 세 가지 물리 현상을 모델링한 것이며, 이를 이해하면 가짜 필름 룩을 알아볼 수 있습니다.</p>
+    </a>
+    <a class="item" href="/lam/guides/ko/nine-bodies-nine-eras.html">
+      <p class="item-kicker">필름과 바디</p>
+      <p class="item-title">필름 앱에서 '카메라 바디'란 무엇이며, LAM이 열일곱 가지를 제공하는 이유</p>
+      <p class="item-sub">바디는 필터 이름이 아니라 렌즈 특성, 색 반응, 입자 구조, 기본 필름의 묶음입니다. 바꿨을 때 실제로 무엇이 달라지는지 알려 드립니다.</p>
+    </a>
+    <a class="item" href="/lam/guides/ko/pro-mode-peaking-zebra-log.html">
+      <p class="item-kicker">프로 도구</p>
+      <p class="item-title">피킹, 제브라, 폴스 컬러, LOG — 무엇에 쓰는지 쉬운 말로</p>
+      <p class="item-sub">실제 시네마 카메라에서 빌려 온 네 가지 모니터링 도구를 전문 용어 없이 설명합니다. 그리고 LOG는 무엇을 위한 것인지.</p>
+    </a>
+    <a class="item" href="/lam/guides/ko/five-theme-personas.html">
+      <p class="item-kicker">미학과 페르소나</p>
+      <p class="item-title">LAM의 다섯 가지 테마 페르소나가 실제로 바꾸는 것</p>
+      <p class="item-sub">Noir, Sakura, Chrome, Luna, Jade — 각각 레이아웃, 타이포그래피, 몇 가지 카메라 기본값을 바꾸며 버튼 색만 바꾸지 않습니다.</p>
+    </a>
+    <a class="item" href="/lam/guides/ko/recipe-code-sharing-a-look.html">
+      <p class="item-kicker">프리셋과 공유</p>
+      <p class="item-title">LAM 레시피 코드란 무엇인가</p>
+      <p class="item-sub">8자리 코드가 룩 전체를 담습니다. TikTok 댓글에 붙여 넣으면 누구나 5초 만에 똑같은 색을 얻으며, 계정은 필요 없습니다.</p>
+    </a>
+    <a class="item" href="/lam/guides/ko/export-cube-lut-resolve-premiere.html">
+      <p class="item-kicker">컬러 그레이딩과 데스크톱</p>
+      <p class="item-title">Resolve/Premiere로 .cube LUT 내보내기</p>
+      <p class="item-sub">휴대폰의 색을 데스크톱 편집으로 옮겨 다른 카메라 영상에 적용하세요. 알아 둘 현실적인 한계도 있습니다(LUT는 입자나 헐레이션을 담을 수 없습니다).</p>
+    </a>
+  </div>
+
+  <hr>
+  <footer>
+    <a href="/lam/">LAM으로 돌아가기</a> · <a href="/lam/guides/en/" hreflang="en" lang="en">English</a> · <a href="/lam/guides/" hreflang="vi" lang="vi">Tiếng Việt</a> · <a href="/lam/guides/ja/" hreflang="ja" lang="ja">日本語</a> · <a href="/lam/guides/zh-tw/" hreflang="zh-Hant" lang="zh-TW">繁體中文</a> · <a href="/lam/privacy.html">개인정보 처리방침</a> · <a href="/lam/terms.html">이용약관</a> · <a href="/lam/compare-ko.html">카메라 앱 비교</a>
+  </footer>
+</div>
+<script src="/lam/telemetry/lam-telemetry.js" defer></script>
+</body>
+</html>

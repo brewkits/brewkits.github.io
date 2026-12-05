@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>셔터 속도: 알아 둘 숫자와 휴대폰의 한계 — LAM 필름 가이드</title>
+<meta name="description" content="피사체별 셔터 속도, 손으로 들고 찍을 때의 &#x27;1/초점 거리&#x27; 규칙, 동영상의 180° 규칙, 그리고 휴대폰이 노출 시간에서 할 수 있는 것과 없는 것.">
+<link rel="canonical" href="https://brewkits.dev/lam/guides/ko/shutter-speed-on-a-phone.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="LAM · Film Camera &amp; Cinema">
+<meta property="og:title" content="셔터 속도: 알아 둘 숫자와 휴대폰의 한계 — LAM 필름 가이드">
+<meta property="og:description" content="피사체별 셔터 속도, 손으로 들고 찍을 때의 &#x27;1/초점 거리&#x27; 규칙, 동영상의 180° 규칙, 그리고 휴대폰이 노출 시간에서 할 수 있는 것과 없는 것.">
+<meta property="og:url" content="https://brewkits.dev/lam/guides/ko/shutter-speed-on-a-phone.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://brewkits.dev/lam/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/icon.png">
+<link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/shutter-speed-on-a-phone.html">
+<link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/toc-do-man-trap-tren-dien-thoai.html">
+<link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/shutter-speed-on-a-phone.html">
+<link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/shutter-speed-on-a-phone.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/shutter-speed-on-a-phone.html">
+<link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/shutter-speed-on-a-phone.html">
+<style>
+  :root{
+    --bg:#000; --fg:#fff; --muted:#a1a1aa; --line:#27272a;
+    --primary:#FFC107; --card:#0a0a0a;
+    --font:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --ms:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);
+    line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:72px 24px 96px}
+  .kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--primary);font-weight:600;margin:0 0 12px}
+  h1{font-size:clamp(30px,6vw,44px);line-height:1.1;font-weight:800;margin:0 0 8px;letter-spacing:-.02em}
+  .meta{color:var(--muted);font-size:14px;margin:0 0 36px;font-family:var(--ms)}
+  h2{font-size:22px;font-weight:700;margin:44px 0 12px;letter-spacing:-.01em;color:#fff}
+  h3{font-size:17px;font-weight:700;margin:28px 0 8px;color:var(--primary)}
+  p,li{color:#e4e4e7}
+  a{color:var(--primary);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{color:#fff}
+  .lead{font-size:19px;color:#d4d4d8}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:24px 0}
+  .card p:first-child{margin-top:0}
+  .card p:last-child{margin-bottom:0}
+  .diagram{margin:28px 0 0}
+  .diagram svg{width:100%;height:auto;display:block}
+  .diagram-caps{display:flex;gap:16px;margin:12px 0 36px}
+  .diagram-caps div{flex:1;min-width:0;text-align:center;font-size:13px;color:var(--muted)}
+  .diagram-caps b{display:block;color:#fff;font-size:14px;margin-bottom:2px}
+  hr{border:0;border-top:1px solid var(--line);margin:48px 0}
+  footer{color:var(--muted);font-size:14px;margin-top:48px}
+  footer a{color:var(--muted);text-decoration:underline}
+</style>
+<style>
+@font-face{font-family:'IBM Plex Mono';font-weight:400;font-style:normal;font-display:swap;
+  src:url(../../fonts/ibm-plex-mono-400-latin.woff2) format('woff2');}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;font-style:normal;font-display:swap;
+  src:url(../../fonts/ibm-plex-mono-500-latin.woff2) format('woff2');}
+</style>
+<style>
+  table{width:100%;border-collapse:collapse;margin:20px 0 8px;font-size:15px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-family:var(--ms);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+  td b{color:#fff}
+  .tag{display:inline-block;font-family:var(--ms);font-size:11px;padding:1px 6px;border-radius:4px;border:1px solid var(--line);color:var(--muted);margin-left:4px}
+  .tag.free{color:#a9e8b8;border-color:rgba(150,230,170,.4)}
+  .warn{border-color:rgba(255,193,7,.45)}
+  @media (max-width:640px){table{font-size:14px}th,td{padding:8px 6px}}
+</style>
+<script src="/lam/read-theme.js"></script>
+<link rel="stylesheet" href="/lam/read-theme.css">
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker"><a href="/lam/guides/ko/">LAM 가이드</a> · 프로 도구</p>
+  <h1>셔터 속도: 알아 둘 숫자와 휴대폰의 한계</h1>
+  <p class="meta">읽는 시간 약 6분</p>
+
+  <p class="lead">셔터 속도는 센서가 사진 한 장을 위해 빛을 모으는 시간의 길이입니다. 사진이 얼마나 밝은지, 움직임이 멈출지 흐를지, 두 가지를 동시에 결정합니다. 이 가이드는 카메라의 고전적인 셔터 속도를 정리한 뒤, 휴대폰이 할 수 있는 것과 없는 것을 솔직하게 알려 드립니다.</p>
+
+  <h2>피사체별 셔터 속도</h2>
+  <table>
+    <tr><th>촬영 대상</th><th>권장 속도</th></tr>
+    <tr><td>손으로 들고, 정지된 장면, 흔들림 없이</td><td>1/50 – 1/60 s</td></tr>
+    <tr><td>걷는 사람</td><td>1/125 s</td></tr>
+    <tr><td>빗방울, 물방울을 멈추기</td><td>1/250 s</td></tr>
+    <tr><td>스포츠, 달리는 사람</td><td>1/500 – 1/1000 s</td></tr>
+    <tr><td>달리는 자동차</td><td>1/800 s</td></tr>
+    <tr><td>날아가는 새</td><td>1/2000 s</td></tr>
+    <tr><td>흐르는 물을 줄기로 표현</td><td>1/10 – 2 s</td></tr>
+    <tr><td>안개 같은 물, 자동차 불빛 궤적</td><td>2 – 10 s</td></tr>
+    <tr><td>은하수</td><td>20 – 30 s</td></tr>
+    <tr><td>별의 궤적</td><td>10분 이상</td></tr>
+  </table>
+  <p>시간이 두 배가 될 때마다(1/250 → 1/125) 빛도 두 배가 되며, 이를 1<strong>스톱</strong>이라고 합니다. 속도를 바꿔도 같은 밝기를 유지하려면 ISO(카메라에 조리개가 있다면 조리개)로 보정하세요.</p>
+
+  <h2>손으로 들고 찍는 규칙: 1/초점 거리</h2>
+  <p>오래된 필름 카메라의 규칙입니다. 손떨림 없이 들 수 있는 가장 느린 속도는 <strong>1 /(35mm 환산 초점 거리)</strong>입니다. 많은 휴대폰의 메인 카메라는 환산 약 24~26mm이므로 기준선은 1/25초 근처이고, 5배 망원(약 110mm)은 약 1/100초가 필요합니다. 광학 손떨림 보정(OIS)이 몇 스톱을 벌어 주므로, 손떨림 보정이 있는 메인 카메라는 대개 이보다 느린 속도에서도 버팁니다.</p>
+  <p>참고: 이 규칙이 다루는 것은 <em>여러분의 손</em>뿐입니다. 움직이는 피사체에는 여전히 표의 속도가 필요합니다.</p>
+
+  <h2>휴대폰이 카메라와 다른 점</h2>
+  <ul>
+    <li><strong>고정된 조리개.</strong> 휴대폰 렌즈는 보통 조리개를 조일 수 없으므로(Pixel 6 Pro의 메인 카메라는 f/1.85), 노출 조절 수단은 셔터 속도와 ISO뿐입니다.</li>
+    <li><strong>장노출에는 하드웨어 한계가 있습니다.</strong> Pixel 6 Pro에서 측정한 결과, 센서가 허용하는 것은 메인 카메라에서 최대 약 <strong>8.3초</strong>, 초광각에서 약 16초였습니다. 30초짜리 은하수나 10분짜리 별의 궤적은 <strong>한 번의 노출로는 찍을 수 없습니다</strong>.</li>
+    <li><strong>나이트 모드는 프레임을 겹칩니다.</strong> 휴대폰의 야경이나 별 사진은 짧은 프레임을 여러 장 찍어 합치는 방식으로 만들어지며, 셔터를 오래 열어 두는 것이 아닙니다.</li>
+  </ul>
+
+  <h2>LAM에서는</h2>
+  <ul>
+    <li><strong>Auto</strong>가 기본값입니다. 밝은 빛에서는 아주 빠른 속도까지 포함해 휴대폰이 속도를 고릅니다. 햇빛 아래의 스포츠나 교통을 찍기에 충분합니다.</li>
+    <li><strong>Pro 모드</strong>에서는 동영상 셔터를 수동으로(<strong>1/30~1/240</strong>), 사진 셔터를 <strong>1/4000에서 1/8초까지</strong> 설정할 수 있고 ISO도 수동입니다. 동영상은 한 프레임보다 길어지지 않습니다.</li>
+    <li><strong>동영상과 180° 규칙:</strong> 프레임 시간의 절반인 셔터는 필름 같은 모션 블러를 만듭니다(24 fps면 1/48, 30이면 1/60). LAM의 "180° AUTO" 프리셋은 현재 프레임 레이트와 전원 주파수를 따르며(조명 깜박임을 피하려고 24 fps에서 1/50이나 1/40이 됩니다), 한 프레임보다 긴 속도(360°를 넘는 것)는 제시하지 않습니다.</li>
+    <li><strong>손떨림 방지 셔터</strong>(Quick · Normal · Patient): 셔터를 누르면 LAM이 휴대폰이 멈출 때까지 기다린 뒤 촬영합니다. 실내의 느린 속도에서 유용합니다.</li>
+  </ul>
+
+  <div class="card">
+    <p><strong>요약:</strong> 낮에는 Auto로 두고, 실내나 시네마틱 동영상에서는 Pro 모드에서 1/48~1/60으로 설정하고 손떨림 방지 셔터를 켜세요. 은하수나 별의 궤적은 휴대폰 자체의 천체 모드를 쓰세요. 이것은 하드웨어의 한계이며, 어떤 앱도 넘을 수 없습니다.</p>
+  </div>
+
+  <hr>
+  <footer>
+    <a href="/lam/guides/ko/">← 모든 가이드</a> · <a href="/lam/guides/en/shutter-speed-on-a-phone.html" hreflang="en" lang="en">English</a> · <a href="/lam/guides/toc-do-man-trap-tren-dien-thoai.html" hreflang="vi" lang="vi">Tiếng Việt</a> · <a href="/lam/guides/ja/shutter-speed-on-a-phone.html" hreflang="ja" lang="ja">日本語</a> · <a href="/lam/guides/zh-tw/shutter-speed-on-a-phone.html" hreflang="zh-Hant" lang="zh-TW">繁體中文</a> · <a href="/lam/">LAM으로 돌아가기</a> · <a href="/lam/compare-ko.html">카메라 앱 비교</a>
+  </footer>
+</div>
+<script src="/lam/telemetry/lam-telemetry.js" defer></script>
+</body>
+</html>

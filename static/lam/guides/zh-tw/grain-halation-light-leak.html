@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>顆粒、光暈、漏光 — 什麼才真正像底片 — LAM 底片指南</title>
+<meta name="description" content="三種模擬真實底片物理現象的效果：顆粒、光暈（halation，亮部周圍的暈散）與漏光。各自是什麼，以及如何辨認假的底片風格。">
+<link rel="canonical" href="https://brewkits.dev/lam/guides/zh-tw/grain-halation-light-leak.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="LAM · Film Camera &amp; Cinema">
+<meta property="og:title" content="顆粒、光暈、漏光 — 什麼才真正像底片 — LAM 底片指南">
+<meta property="og:description" content="三種模擬真實底片物理現象的效果：顆粒、光暈（halation，亮部周圍的暈散）與漏光。各自是什麼，以及如何辨認假的底片風格。">
+<meta property="og:url" content="https://brewkits.dev/lam/guides/zh-tw/grain-halation-light-leak.html">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://brewkits.dev/lam/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/icon.png">
+<link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/grain-halation-light-leak.html">
+<link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/grain-halation-light-leak.html">
+<link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/grain-halation-light-leak.html">
+<link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/grain-halation-light-leak.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/grain-halation-light-leak.html">
+<link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/grain-halation-light-leak.html">
+<style>
+  :root{
+    --bg:#000; --fg:#fff; --muted:#a1a1aa; --line:#27272a;
+    --primary:#FFC107; --card:#0a0a0a;
+    --font:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --ms:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);
+    line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:72px 24px 96px}
+  .kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--primary);font-weight:600;margin:0 0 12px}
+  h1{font-size:clamp(30px,6vw,44px);line-height:1.1;font-weight:800;margin:0 0 8px;letter-spacing:-.02em}
+  .meta{color:var(--muted);font-size:14px;margin:0 0 36px;font-family:var(--ms)}
+  h2{font-size:22px;font-weight:700;margin:44px 0 12px;letter-spacing:-.01em;color:#fff}
+  h3{font-size:17px;font-weight:700;margin:28px 0 8px;color:var(--primary)}
+  p,li{color:#e4e4e7}
+  a{color:var(--primary);text-decoration:none}
+  a:hover{text-decoration:underline}
+  ul{padding-left:22px}
+  li{margin:6px 0}
+  strong{color:#fff}
+  .lead{font-size:19px;color:#d4d4d8}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:24px 0}
+  .card p:first-child{margin-top:0}
+  .card p:last-child{margin-bottom:0}
+  .diagram{margin:28px 0 0}
+  .diagram svg{width:100%;height:auto;display:block}
+  .diagram-caps{display:flex;gap:16px;margin:12px 0 36px}
+  .diagram-caps div{flex:1;min-width:0;text-align:center;font-size:13px;color:var(--muted)}
+  .diagram-caps b{display:block;color:#fff;font-size:14px;margin-bottom:2px}
+  hr{border:0;border-top:1px solid var(--line);margin:48px 0}
+  footer{color:var(--muted);font-size:14px;margin-top:48px}
+  footer a{color:var(--muted);text-decoration:underline}
+</style>
+<style>
+@font-face{font-family:'IBM Plex Mono';font-weight:400;font-style:normal;font-display:swap;
+  src:url(../../fonts/ibm-plex-mono-400-latin.woff2) format('woff2');}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;font-style:normal;font-display:swap;
+  src:url(../../fonts/ibm-plex-mono-500-latin.woff2) format('woff2');}
+</style>
+<script src="/lam/read-theme.js"></script>
+<link rel="stylesheet" href="/lam/read-theme.css">
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker"><a href="/lam/guides/zh-tw/">LAM 指南</a> · 底片效果</p>
+  <h1>顆粒、光暈、漏光：什麼讓照片真正像底片</h1>
+  <p class="meta">約 6 分鐘閱讀</p>
+
+  <p class="lead">許多「復古」濾鏡只做一件事：降低飽和度，再在整個畫面上蓋一層隨機雜訊。結果看起來舊，卻不像真正的底片，因為底片顆粒在畫面中並不均勻，而且至少還有另外兩種現象是簡單濾鏡從不模擬的：光暈（halation）與漏光。認識這三者，能幫你看出假的底片風格在哪裡破功。</p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 720 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三種底片效果：顆粒、光暈、漏光">
+      <defs>
+        <pattern id="grainSparse2" width="6" height="6" patternUnits="userSpaceOnUse">
+          <circle cx="3" cy="3" r="0.5" fill="#fff" opacity="0.28"/>
+        </pattern>
+        <pattern id="grainDense2" width="3" height="3" patternUnits="userSpaceOnUse">
+          <circle cx="1.5" cy="1.5" r="0.6" fill="#fff" opacity="0.4"/>
+        </pattern>
+        <radialGradient id="halationGlow2" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffe6b8" stop-opacity="0.95"/>
+          <stop offset="35%" stop-color="#ffb347" stop-opacity="0.5"/>
+          <stop offset="100%" stop-color="#ffb347" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="leakGrad2" x1="0%" y1="100%" x2="65%" y2="10%">
+          <stop offset="0%" stop-color="#ff7a3d" stop-opacity="0.85"/>
+          <stop offset="100%" stop-color="#ff7a3d" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <g>
+        <rect x="0" y="0" width="220" height="160" rx="10" fill="#1a1410"/>
+        <rect x="0" y="0" width="220" height="80" fill="url(#grainSparse2)"/>
+        <rect x="0" y="80" width="220" height="80" fill="url(#grainDense2)"/>
+        <line x1="0" y1="80" x2="220" y2="80" stroke="#3a3a3a" stroke-dasharray="3,3"/>
+      </g>
+      <g transform="translate(250,0)">
+        <rect x="0" y="0" width="220" height="160" rx="10" fill="#14100e"/>
+        <circle cx="165" cy="50" r="72" fill="url(#halationGlow2)"/>
+        <circle cx="165" cy="50" r="9" fill="#fff8e6"/>
+      </g>
+      <g transform="translate(500,0)">
+        <rect x="0" y="0" width="220" height="160" rx="10" fill="#151210"/>
+        <rect x="0" y="0" width="220" height="160" rx="10" fill="url(#leakGrad2)"/>
+      </g>
+    </svg>
+    <div class="diagram-caps">
+      <div><b>顆粒</b>亮部的顆粒較少，陰影較多</div>
+      <div><b>光暈</b>在明亮光源周圍暈開的柔和光芒</div>
+      <div><b>漏光</b>出現在隨機位置的一道漏進來的色彩條紋</div>
+    </div>
+  </div>
+
+  <h2>1. 顆粒：不均勻，也不完全隨機</h2>
+  <p>在真正的底片上，顆粒來自乳劑中的鹵化銀粒子受光後顯影不均。多數濾鏡弄錯的細節是：<strong>畫面中每個明暗區域的顆粒量並不相同</strong>。亮部與陰影通常呈現不同的顆粒量，感光度較高（高 ISO）的底片比低感光度的顆粒更多，而可見的顆粒會隨局部亮度改變，而不是像許多濾鏡抄捷徑那樣，在整個畫面均勻塗上一層平坦的雜訊。</p>
+
+  <div class="card">
+    <p><strong>如何辨認假的底片風格：</strong>看照片最暗與最亮的部分。如果兩邊的「雜訊」看起來一模一樣，很可能只是簡單的雜訊疊加，而不是依實際亮度建模的顆粒。</p>
+  </div>
+
+  <h2>2. 光暈（halation）：向外暈開的亮部</h2>
+  <p>光暈發生在強光（燈泡、太陽、霓虹燈招牌）穿過底片乳劑，在背層反射，再以柔和光暈的形式向外散射回該光源周圍，通常帶有暖紅或橘色調。這就是為什麼夜晚霓虹招牌的底片照片，每盞燈周圍都有一圈暖色光暈，而典型的數位照片裡，亮點只會死白，完全沒有光暈。</p>
+  <p>光暈是一種<em>依賴位置</em>的效果（取決於亮點在畫面中的位置），所以無法用單一的全畫面色彩調整來模擬：它需要確切知道哪些像素是亮的，才能讓正確的像素暈開。</p>
+
+  <h2>3. 漏光：從膠捲邊緣溜進來的光</h2>
+  <p>在真正的底片相機上（尤其是老式、塑膠機身，或任何手動裝片的相機），光線可能從底片倉的縫隙漏進來，在畫面的一部分上劃出一道難以預測的色彩條紋，通常是橘色、紅色或黃色。它的形狀與位置都是隨機的，絕不會以同樣的方式出現兩次。它曾被視為沒人想要的瑕疵，後來卻成為即可拍與 Lomo 風格底片攝影的招牌風格之一。</p>
+
+  <h3>為什麼這三者必須分開，而不是混成一個濾鏡</h3>
+  <p>顆粒取決於局部亮度。光暈取決於亮點在哪裡。漏光是完全不依賴影像內容的獨立疊加。這是三種不同的機制，所以在 LAM 裡，它們被計算成三個獨立的圖層，依正確的物理順序（調色 → 膚色 → 光暈 → 漏光 → 顆粒）疊加，而不是用單一的「復古」濾鏡一次處理完。這樣，一張照片才能同時帶有三種特性，而它們彼此不會互相干擾。</p>
+
+  <hr>
+  <footer>
+    <a href="/lam/guides/zh-tw/">← 所有指南</a> · <a href="/lam/guides/en/grain-halation-light-leak.html" hreflang="en" lang="en">English</a> · <a href="/lam/guides/grain-halation-light-leak.html" hreflang="vi" lang="vi">Tiếng Việt</a> · <a href="/lam/guides/ja/grain-halation-light-leak.html" hreflang="ja" lang="ja">日本語</a> · <a href="/lam/guides/ko/grain-halation-light-leak.html" hreflang="ko" lang="ko">한국어</a> · <a href="/lam/">回到 LAM</a> · <a href="/lam/compare-zh-tw.html">比較相機 App</a>
+  </footer>
+</div>
+<script src="/lam/telemetry/lam-telemetry.js" defer></script>
+</body>
+</html>

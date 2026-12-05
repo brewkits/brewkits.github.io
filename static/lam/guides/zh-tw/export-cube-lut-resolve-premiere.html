@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>從 LAM 匯出 .cube LUT — LAM 底片指南</title>
+<meta name="description" content=".cube 是業界標準的 LUT 格式，LAM 可以把任何風格匯出成 .cube 供桌面端使用。.cube 實際上是什麼、何時使用，以及它真正的限制。">
+<link rel="canonical" href="https://brewkits.dev/lam/guides/zh-tw/export-cube-lut-resolve-premiere.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="LAM · Film Camera &amp; Cinema">
+<meta property="og:title" content="從 LAM 匯出 .cube LUT — LAM 底片指南">
+<meta property="og:description" content=".cube 是業界標準的 LUT 格式，LAM 可以把任何風格匯出成 .cube 供桌面端使用。.cube 實際上是什麼、何時使用，以及它真正的限制。">
+<meta property="og:url" content="https://brewkits.dev/lam/guides/zh-tw/export-cube-lut-resolve-premiere.html">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://brewkits.dev/lam/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/icon.png">
+<link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/export-cube-lut-resolve-premiere.html">
+<link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/xuat-lut-cube-resolve-premiere.html">
+<link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/export-cube-lut-resolve-premiere.html">
+<link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/export-cube-lut-resolve-premiere.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/export-cube-lut-resolve-premiere.html">
+<link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/export-cube-lut-resolve-premiere.html">
+<style>
+  :root{
+    --bg:#000; --fg:#fff; --muted:#a1a1aa; --line:#27272a;
+    --primary:#FFC107; --card:#0a0a0a;
+    --font:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --ms:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);
+    line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:72px 24px 96px}
+  .kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--primary);font-weight:600;margin:0 0 12px}
+  h1{font-size:clamp(30px,6vw,44px);line-height:1.1;font-weight:800;margin:0 0 8px;letter-spacing:-.02em}
+  .meta{color:var(--muted);font-size:14px;margin:0 0 36px;font-family:var(--ms)}
+  h2{font-size:22px;font-weight:700;margin:44px 0 12px;letter-spacing:-.01em;color:#fff}
+  p,li{color:#e4e4e7}
+  a{color:var(--primary);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{color:#fff}
+  code{font-family:var(--ms);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--primary)}
+  .lead{font-size:19px;color:#d4d4d8}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:24px 0}
+  .card p:first-child{margin-top:0}
+  .card p:last-child{margin-bottom:0}
+  .flowrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:28px 0 36px}
+  .flowrow .step{flex:1;min-width:130px;background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:16px 12px;text-align:center;font-size:13.5px}
+  .flowrow .step b{display:block;color:#fff;font-size:14.5px;margin-bottom:4px}
+  .flowrow .step span{color:var(--muted);font-size:12px}
+  .flowrow .arrow{color:var(--muted);font-size:20px;flex:0 0 auto}
+  hr{border:0;border-top:1px solid var(--line);margin:48px 0}
+  footer{color:var(--muted);font-size:14px;margin-top:48px}
+  footer a{color:var(--muted);text-decoration:underline}
+</style>
+<style>
+@font-face{font-family:'IBM Plex Mono';font-weight:400;font-style:normal;font-display:swap;
+  src:url(../../fonts/ibm-plex-mono-400-latin.woff2) format('woff2');}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;font-style:normal;font-display:swap;
+  src:url(../../fonts/ibm-plex-mono-500-latin.woff2) format('woff2');}
+</style>
+<script src="/lam/read-theme.js"></script>
+<link rel="stylesheet" href="/lam/read-theme.css">
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker"><a href="/lam/guides/zh-tw/">LAM 指南</a> · 調色與桌面端</p>
+  <h1>從 LAM 匯出 .cube LUT 到 Resolve/Premiere</h1>
+  <p class="meta">約 5 分鐘閱讀</p>
+
+  <p class="lead"><code>.cube</code> 是業界標準的 LUT（色彩查找表）格式，大多數專業剪輯軟體都能讀取。LAM 可以把任何風格匯出成 <code>.cube</code> 檔案，包括你自己調整過的風格，也就是說，你在手機上看到的色彩可以直接帶到桌面端，套用在用其他相機拍攝的素材上。</p>
+
+  <div class="flowrow">
+    <div class="step"><b>用 LAM 拍攝</b><span>挑一個你喜歡的風格</span></div>
+    <div class="arrow">→</div>
+    <div class="step"><b>匯出 .cube</b><span>業界標準的 17³ LUT</span></div>
+    <div class="arrow">→</div>
+    <div class="step"><b>匯入剪輯軟體</b><span>Resolve / Premiere / Final Cut</span></div>
+    <div class="arrow">→</div>
+    <div class="step"><b>套用到其他素材</b><span>相機、空拍機、穩定器…</span></div>
+  </div>
+
+  <h2>「17³」是什麼意思，為什麼這個數字重要</h2>
+  <p>LUT 本質上是一張查找表：對每一個輸入色彩值，回傳對應的輸出色彩。「17³」是這張表在三個色彩通道（紅、綠、藍）上的取樣網格大小，細緻到足以對大多數實際素材平順內插，也是專業剪輯軟體讀取 <code>.cube</code> 檔案時最常預期的尺寸。</p>
+
+  <div class="card">
+    <p><strong>匯出的 LUT 以 17³ 網格取樣的，是 App 內執行的同一套色彩運算。</strong>所以你在桌面端套用的色彩，會和手機上看到的一致，而不會因為兩套獨立的色彩系統算法不同而跑掉。它只帶有色彩：顆粒、光暈與膚色校正無法放進 LUT。</p>
+  </div>
+
+  <h2>使用前值得知道的真正限制</h2>
+  <p>LUT 只能編碼<strong>色彩對色彩</strong>的效果（純粹的調色）。依賴畫面中<em>位置</em>的效果，例如顆粒、光暈、暗角、特定區域的膚色，都超出色彩對色彩 LUT 能承載的範圍，因為 LUT 不知道像素在畫面中的位置，只知道它的色彩值。換句話說：匯出的 LUT 能忠實重現風格的<em>色彩</em>，但無法重現顆粒或光暈；如果想在桌面端重現這兩層，需要使用剪輯軟體自己的工具。</p>
+
+  <h2>什麼時候用，什麼時候不需要</h2>
+  <p>當一個專案混用多個裝置的素材（手機、另一台相機、空拍機），而你希望所有素材的色彩一致時最有用：從 LAM 匯出一次 LUT，套用到整組素材。如果你只是拍攝後直接從 LAM 匯出，完全不需要這個步驟，因為色彩已在裝置上套用好了，沒有任何東西在等後製。</p>
+
+  <hr>
+  <footer>
+    <a href="/lam/guides/zh-tw/">← 所有指南</a> · <a href="/lam/guides/en/export-cube-lut-resolve-premiere.html" hreflang="en" lang="en">English</a> · <a href="/lam/guides/xuat-lut-cube-resolve-premiere.html" hreflang="vi" lang="vi">Tiếng Việt</a> · <a href="/lam/guides/ja/export-cube-lut-resolve-premiere.html" hreflang="ja" lang="ja">日本語</a> · <a href="/lam/guides/ko/export-cube-lut-resolve-premiere.html" hreflang="ko" lang="ko">한국어</a> · <a href="/lam/">回到 LAM</a> · <a href="/lam/compare-zh-tw.html">比較相機 App</a>
+  </footer>
+</div>
+<script src="/lam/telemetry/lam-telemetry.js" defer></script>
+</body>
+</html>

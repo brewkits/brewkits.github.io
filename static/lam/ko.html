@@ -922,7 +922,7 @@ html[dir=rtl] .vf-stage,html[dir=rtl] .btq-phone{direction:ltr}
       <a href="#themes" data-i18n="navStudio">테마 &amp; 가죽</a>
       <a href="#pricing" data-i18n="navPricing">가격</a>
       <a href="manual.html" data-i18n="navManual">사용 설명서</a>
-      <a id="navGuidesLink" href="guides/en/" data-i18n="navGuides">촬영 가이드</a>
+      <a id="navGuidesLink" href="guides/ko/" data-i18n="navGuides">촬영 가이드</a>
       <a href="support.html" data-i18n="navSupport">고객지원</a>
     </nav>
     <div class="snav-right">
@@ -1454,26 +1454,63 @@ html[dir=rtl] .vf-stage,html[dir=rtl] .btq-phone{direction:ltr}
 
 <!-- CLEANED FOOTER (Linked Manual + Linked Support + Official Domain Email Only; analytics cookies only with consent, 2026-12-01) -->
 <nav class="guides-seo" aria-label="Film guides" style="max-width:880px;margin:28px auto 8px;padding:0 20px;font-size:14px;line-height:1.9;opacity:.9;text-align:center">
-  <strong>Film guides:</strong>
-  <a href="guides/en/not-a-filter-ai.html">Film looks vs AI filters</a> ·
-  <a href="guides/en/grain-halation-light-leak.html">Grain, halation and light leaks</a> ·
-  <a href="guides/en/recipe-code-sharing-a-look.html">What a recipe code is</a> ·
-  <a href="guides/en/the-double-processing-trap.html">The double-processing trap</a> ·
-  <a href="guides/en/export-cube-lut-resolve-premiere.html">Export a .cube LUT</a> ·
-  <a href="guides/en/shutter-speed-on-a-phone.html">Shutter speed on a phone</a> ·
-  <a href="guides/en/">All guides</a>
-  <br><strong>Hướng dẫn tiếng Việt:</strong>
-  <a href="guides/khong-phai-filter-ai.html">Phim thật và filter AI</a> ·
-  <a href="guides/recipe-code-chia-se-look.html">Mã công thức chia sẻ look</a> ·
-  <a href="guides/sai-lech-2-lan-filter-hau-ky.html">Bẫy xử lý hai lần</a> ·
-  <a href="guides/">Tất cả hướng dẫn</a>
+  <div data-guides-lang="en" hidden>
+    <strong>Film guides:</strong>
+    <a href="guides/en/not-a-filter-ai.html">Film looks vs AI filters</a> ·
+    <a href="guides/en/grain-halation-light-leak.html">Grain, halation and light leaks</a> ·
+    <a href="guides/en/recipe-code-sharing-a-look.html">What a recipe code is</a> ·
+    <a href="guides/en/the-double-processing-trap.html">The double-processing trap</a> ·
+    <a href="guides/en/export-cube-lut-resolve-premiere.html">Export a .cube LUT</a> ·
+    <a href="guides/en/shutter-speed-on-a-phone.html">Shutter speed on a phone</a> ·
+    <a href="guides/en/">All guides</a>
+  </div>
+  <div data-guides-lang="vi" hidden>
+    <strong>Hướng dẫn:</strong>
+    <a href="guides/khong-phai-filter-ai.html">Phim thật và filter AI</a> ·
+    <a href="guides/grain-halation-light-leak.html">Grain, halation, light leak</a> ·
+    <a href="guides/recipe-code-chia-se-look.html">Recipe code là gì</a> ·
+    <a href="guides/sai-lech-2-lan-filter-hau-ky.html">Bẫy sai lệch hai lần</a> ·
+    <a href="guides/xuat-lut-cube-resolve-premiere.html">Xuất .cube LUT</a> ·
+    <a href="guides/toc-do-man-trap-tren-dien-thoai.html">Tốc độ màn trập trên điện thoại</a> ·
+    <a href="guides/">Tất cả hướng dẫn</a>
+  </div>
+  <div data-guides-lang="ja" hidden>
+    <strong>フィルムガイド：</strong>
+    <a href="guides/ja/not-a-filter-ai.html">本物のフィルムと AI フィルター</a> ·
+    <a href="guides/ja/grain-halation-light-leak.html">粒子、ハレーション、ライトリーク</a> ·
+    <a href="guides/ja/recipe-code-sharing-a-look.html">レシピコードとは</a> ·
+    <a href="guides/ja/the-double-processing-trap.html">二重処理の罠</a> ·
+    <a href="guides/ja/export-cube-lut-resolve-premiere.html">.cube LUT の書き出し</a> ·
+    <a href="guides/ja/shutter-speed-on-a-phone.html">スマホのシャッタースピード</a> ·
+    <a href="guides/ja/">ガイド一覧</a>
+  </div>
+  <div data-guides-lang="ko">
+    <strong>필름 가이드:</strong>
+    <a href="guides/ko/not-a-filter-ai.html">진짜 필름과 AI 필터</a> ·
+    <a href="guides/ko/grain-halation-light-leak.html">입자, 헐레이션, 라이트 릭</a> ·
+    <a href="guides/ko/recipe-code-sharing-a-look.html">레시피 코드란</a> ·
+    <a href="guides/ko/the-double-processing-trap.html">이중 처리의 함정</a> ·
+    <a href="guides/ko/export-cube-lut-resolve-premiere.html">.cube LUT 내보내기</a> ·
+    <a href="guides/ko/shutter-speed-on-a-phone.html">휴대폰의 셔터 속도</a> ·
+    <a href="guides/ko/">모든 가이드</a>
+  </div>
+  <div data-guides-lang="zh-TW" hidden>
+    <strong>底片指南：</strong>
+    <a href="guides/zh-tw/not-a-filter-ai.html">真正的底片與 AI 濾鏡</a> ·
+    <a href="guides/zh-tw/grain-halation-light-leak.html">顆粒、光暈、漏光</a> ·
+    <a href="guides/zh-tw/recipe-code-sharing-a-look.html">什麼是配方碼</a> ·
+    <a href="guides/zh-tw/the-double-processing-trap.html">二次處理的陷阱</a> ·
+    <a href="guides/zh-tw/export-cube-lut-resolve-premiere.html">匯出 .cube LUT</a> ·
+    <a href="guides/zh-tw/shutter-speed-on-a-phone.html">手機上的快門速度</a> ·
+    <a href="guides/zh-tw/">所有指南</a>
+  </div>
 </nav>
 <footer>
   <div class="brand">LAM · Brewkits</div>
   <div data-i18n="appName">LAM · 필름카메라 &amp; 시네마</div>
   <div class="legal">
     <a href="manual.html" data-i18n="footManual">사용 설명서</a>
-    <a id="footGuidesLink" href="guides/en/" data-i18n="footGuides">사진 가이드</a>
+    <a id="footGuidesLink" href="guides/ko/" data-i18n="footGuides">사진 가이드</a>
     <a id="footCompareLink" href="compare-ko.html" data-i18n="footCompare">앱 비교</a>
     <a href="support.html" data-i18n="footSupport">고객지원 및 불만 처리</a>
     <a href="privacy.html" data-i18n="footPrivacy">개인정보 처리방침</a>
@@ -2515,7 +2552,10 @@ function applyLang(lang) {
   var codeBadge = document.getElementById('langCurrentCode');
   if (codeBadge) codeBadge.textContent = lang.toUpperCase();
 
-  var guidesHref = (lang === 'vi') ? 'guides/' : 'guides/en/';
+  var GUIDE_DIRS = { 'vi': 'guides/', 'ja': 'guides/ja/', 'ko': 'guides/ko/', 'zh-TW': 'guides/zh-tw/' };
+  var guidesHref = GUIDE_DIRS[lang] || 'guides/en/';
+  var guidesKey = GUIDE_DIRS[lang] ? lang : 'en';
+  document.querySelectorAll('.guides-seo [data-guides-lang]').forEach(function (b) { b.hidden = b.getAttribute('data-guides-lang') !== guidesKey; });
   var cmpLink = document.getElementById('footCompareLink');
   if (cmpLink) cmpLink.href = ({ 'ja': 'compare-ja.html', 'ko': 'compare-ko.html', 'zh-TW': 'compare-zh-tw.html' })[lang] || 'compare.html';
   ['footGuidesLink', 'navGuidesLink'].forEach(function (id) {

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>「二次處理」的陷阱：先用預設相機拍，再套濾鏡 — LAM 底片指南</title>
+<meta name="description" content="為什麼用 iPhone 或 Android 預設相機拍攝、事後再套底片預設會造成雙重失真：陰影混濁、皮膚蠟化、亮部死白。LAM 對影像處理管線的分析。">
+<link rel="canonical" href="https://brewkits.dev/lam/guides/zh-tw/the-double-processing-trap.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="LAM · Film Camera &amp; Cinema">
+<meta property="og:title" content="「二次處理」的陷阱：先用預設相機拍，再套濾鏡 — LAM 底片指南">
+<meta property="og:description" content="為什麼用 iPhone 或 Android 預設相機拍攝、事後再套底片預設會造成雙重失真：陰影混濁、皮膚蠟化、亮部死白。LAM 對影像處理管線的分析。">
+<meta property="og:url" content="https://brewkits.dev/lam/guides/zh-tw/the-double-processing-trap.html">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://brewkits.dev/lam/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/icon.png">
+<link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/the-double-processing-trap.html">
+<link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/sai-lech-2-lan-filter-hau-ky.html">
+<link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/the-double-processing-trap.html">
+<link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/the-double-processing-trap.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/the-double-processing-trap.html">
+<link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/the-double-processing-trap.html">
+<style>
+  :root{
+    --bg:#000; --fg:#fff; --muted:#a1a1aa; --line:#27272a;
+    --primary:#FFC107; --card:#0a0a0a;
+    --font:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --ms:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);
+    line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:72px 24px 96px}
+  .kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--primary);font-weight:600;margin:0 0 12px}
+  h1{font-size:clamp(30px,6vw,44px);line-height:1.1;font-weight:800;margin:0 0 8px;letter-spacing:-.02em}
+  .meta{color:var(--muted);font-size:14px;margin:0 0 36px;font-family:var(--ms)}
+  h2{font-size:22px;font-weight:700;margin:44px 0 12px;letter-spacing:-.01em;color:#fff}
+  h3{font-size:18px;font-weight:700;margin:28px 0 8px;color:#fff}
+  p,li{color:#e4e4e7}
+  a{color:var(--primary);text-decoration:none}
+  a:hover{text-decoration:underline}
+  ul{padding-left:22px}
+  li{margin:6px 0}
+  strong{color:#fff}
+  .lead{font-size:19px;color:#d4d4d8}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:24px 0}
+  .card p:first-child{margin-top:0}
+  .card p:last-child{margin-bottom:0}
+  .flow{display:flex;gap:20px;flex-wrap:wrap;margin:28px 0 36px}
+  .flow-col{flex:1;min-width:230px;text-align:center;display:flex;flex-direction:column;align-items:center}
+  .flow-box{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 14px;font-size:14.5px;color:#fff}
+  .flow-box span{display:block;color:var(--muted);font-size:12.5px;margin-top:4px;font-weight:400}
+  .flow-box.bad{border-color:#7f1d1d}
+  .flow-box.good{border-color:#365314}
+  .flow-arrow{color:var(--muted);margin:8px 0;font-size:16px;line-height:1}
+  .flow-label{font-family:var(--ms);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+  .table-wrap{overflow-x:auto;margin:28px 0}
+  table{width:100%;border-collapse:collapse;font-size:15px;text-align:left}
+  th,td{padding:12px 14px;border-bottom:1px solid var(--line)}
+  th{color:#fff;font-weight:600;background:var(--card)}
+  td{color:#d4d4d8}
+  hr{border:0;border-top:1px solid var(--line);margin:48px 0}
+  footer{color:var(--muted);font-size:14px;margin-top:48px}
+  footer a{color:var(--muted);text-decoration:underline}
+</style>
+<style>
+@font-face{font-family:'IBM Plex Mono';font-weight:400;font-style:normal;font-display:swap;
+  src:url(../../fonts/ibm-plex-mono-400-latin.woff2) format('woff2');}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;font-style:normal;font-display:swap;
+  src:url(../../fonts/ibm-plex-mono-500-latin.woff2) format('woff2');}
+</style>
+<script src="/lam/read-theme.js"></script>
+<link rel="stylesheet" href="/lam/read-theme.css">
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker"><a href="/lam/guides/zh-tw/">LAM 指南</a> · 工作流程比較</p>
+  <h1>「二次處理」的陷阱：先用預設相機拍，再套濾鏡</h1>
+  <p class="meta">約 5 分鐘閱讀 · 影像處理管線分析</p>
+
+  <p class="lead">想要底片質感的手機攝影者，多半走同一套流程：先用 iPhone 或 Android 預設相機拍下一張「保險」的檔案，再匯入另一款編輯 App，在上面貼一個底片預設。直覺上這似乎很謹慎。但從影像處理管線的角度看，這可能是最具破壞性的路徑，會讓影像承受<strong>雙重失真</strong>。</p>
+
+  <div class="flow">
+    <div class="flow-col">
+      <p class="flow-label">預設相機 + 後製濾鏡</p>
+      <div class="flow-box">📷 感光元件原始緩衝</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box bad">Smart HDR / Deep Fusion / HDR+<span>壓平對比、過度銳化邊緣</span></div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box">已定型的 8 位元 JPEG / HEIC 檔案</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box bad">在上面套底片濾鏡<span>在已受損的資料上扭曲色調曲線</span></div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box bad">雙重失真：陰影混濁、皮膚蠟化</div>
+    </div>
+    <div class="flow-col">
+      <p class="flow-label">即時底片引擎 (LAM)</p>
+      <div class="flow-box">📷 感光元件，再經手機的 ISP</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box good">LAM 在快門當下只調色一次<span>不用重新匯入，也沒有第二層調色</span></div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box good">而且你拍之前就已經看到<span>觀景窗顯示的就是你即將得到的檔案</span></div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box good">最終檔案 — 在按下快門之前決定，而不是之後</div>
+    </div>
+  </div>
+
+  <h2>兩次失真的本質</h2>
+
+  <h3>第 1 次：預設相機的強力介入</h3>
+  <p>Apple（Photonic Engine、Deep Fusion、Smart HDR）與 Google（HDR+）的預設相機引擎，是為了討好大眾而設計的：它們合成多張不同曝光的影格，<strong>壓住亮部</strong>、<strong>人為提亮陰影</strong>，讓畫面裡沒有任何地方死白或過暗。</p>
+  <p>同時，強烈的反銳化遮色片在主體周圍刻出生硬的光暈邊緣，降噪則把皮膚毛孔抹成水彩般的平面。結果是一張色調層次被不自然壓平、已定型的 8 位元 JPEG/HEIC。</p>
+
+  <h3>第 2 次：把底片曲線硬套在失真的資料上</h3>
+  <p>化學底片的核心光學特性是它的感光響應（S 曲線）：深而飽滿的陰影趾部，與柔和漸進的亮部肩部。當你把底片預設貼在預設相機的照片上，底片 LUT 會試圖把手機演算法剛剛人為提亮的色調再拉下來。兩條互相衝突的色調曲線，就在同一個像素矩陣上正面碰撞。</p>
+
+  <h2>後製濾鏡的 3 個技術崩壞點</h2>
+
+  <p><strong>1. 色調曲線衝突：</strong>原始照片中被提亮的陰影，帶有被降噪抹平過、又被放大的感光元件雜訊。底片濾鏡把這些區域壓回陰影時，做不出乾淨深邃的黑色，陰影反而塌成<strong>灰濛濛的混濁灰（muddy blacks）</strong>。亮部早已被 Smart HDR 壓平，於是變得粉白髒污，而不是帶著自然的光暈暈開。</p>
+
+  <p><strong>2. 邊緣光暈 vs 有機顆粒：</strong>預設相機管線會做高頻銳化，在頭髮與輪廓周圍留下人工的光暈邊。後製 App 再在上面撒上模擬顆粒時，顆粒會不自然地聚在這些銳化光暈上，又彆扭地蓋在被抹平的蠟質皮膚上。鹵化銀結晶的有機質感完全消失。</p>
+
+  <p><strong>3. 兩層互不相識的調色：</strong>真正的癥結在這裡，問題在於處理的<em>次數</em>，而不是位元數。第一層是手機的演算法，在你看到之前就已決定。第二層是你數小時後貼上的預設，是為一張尚未被扭曲的照片設計的。兩層都不知道對方對陰影與亮部做了什麼，所以結果是兩個互相衝突的決定之和，而不是一個正確的決定。</p>
+
+  <div class="card">
+    <p><strong>說清楚：LAM 有兩種拍照方式，你可以在設定中選擇。</strong></p>
+    <p><strong>Natural（預設開啟）</strong>只拍單次曝光，而不是手機堆疊出來的運算合成影像。在 iPhone 上，那是一張 Bayer RAW 影格，由 LAM 自己顯影，因此不會經過 Deep Fusion 與 Smart HDR；如果相機不提供 RAW，LAM 會退回一般照片並告訴你。在 Android 上，LAM 請手機的 ISP 採用最輕量的處理（關閉邊緣增強、降噪降到最低），並且不把自己的亮部保護合成用在這張照片上。LAM 的底片風格接著只疊上一次。夜景與連拍仍由你明確選擇。</p>
+    <p><strong>關閉 Natural 後</strong>，LAM 會像其他相機 App 一樣從手機的 ISP 取得影格，在 iPhone 上則以裝置允許的最高設定要求 Deep Fusion 與 Smart HDR，因為那樣的影格陰影更乾淨、動態範圍更寬。這就是取捨：Natural 給你沒有堆疊過、貼近底片的基底；運算合成的影格則給你更多陰影細節。</p>
+    <p>無論哪一種，LAM 的不同在於只有一層調色，而不是兩層疊加，並且在按下快門<em>之前</em>就讓觀景窗顯示那一層，所以選錯了可以當場改，而不是回家才發現。我們寧願說實話，也不說聽起來漂亮的話。</p>
+  </div>
+
+
+  <div class="card">
+    <p><strong>常見問題：「為什麼後製濾鏡在社群上看起來還行？」</strong></p>
+    <p>後製濾鏡靠 3 種錯覺撐著：<strong>(1)</strong> 6 吋小螢幕只看 3 秒，像素缺陷看不出來；<strong>(2)</strong> 懷舊的色偏馬上就比冷冰冰的預設處理更有「氛圍」；<strong>(3)</strong> 平淡的日間光線幾乎不需要 HDR 介入。</p>
+    <p>這種錯覺一遇到困難的光線就破功：高反差逆光、霓虹夜景、暖色室內人像，或是在 iPad、筆電、印刷品上看照片的時候。</p>
+  </div>
+
+  <h2>詳細比較：兩種架構</h2>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>項目</th>
+          <th>預設相機 + 後製濾鏡</th>
+          <th>即時底片引擎 (LAM)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>處理管線</strong></td>
+          <td>2 個互相衝突的步驟：HDR 壓平 → 濾鏡再拉回</td>
+          <td>在檔案寫入前，對相機串流做 1 次底片調色</td>
+        </tr>
+        <tr>
+          <td><strong>陰影</strong></td>
+          <td>帶著被抹平雜訊痕跡的混濁灰</td>
+          <td>深邃乾淨的光學對比與飽滿的黑</td>
+        </tr>
+        <tr>
+          <td><strong>亮部</strong></td>
+          <td>被壓成邊界生硬、粉白的灰塊</td>
+          <td>平滑、有機的亮部滾降與自然暈散</td>
+        </tr>
+        <tr>
+          <td><strong>皮膚與顆粒</strong></td>
+          <td>蠟質皮膚質感，人工顆粒疊在光暈邊緣上</td>
+          <td>LAM 不額外做平滑處理；顆粒跟著光線出現</td>
+        </tr>
+        <tr>
+          <td><strong>拍攝掌控</strong></td>
+          <td>盲拍，期待事後編輯能成功</td>
+          <td>在支援的手機上，觀景窗會顯示你將得到的底片風格</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>LAM 的做法：掌握即時的感光元件串流</h2>
+  <p>與其讓手機用激進的 HDR 管線扭曲照片、再事後補救，LAM 直接介入<strong>相機串流緩衝</strong>。</p>
+
+  <p>底片的感光響應曲線、光暈擴散與有機顆粒，在你按下快門之前，就為每一個影格即時繪製。你用真實的光線構圖，透過觀景窗掌握真正的曝光，儲存下一張保有真實光學深度的影像，那是任何拍後濾鏡都無法重現的。</p>
+
+  <hr>
+  <footer>
+    <a href="/lam/guides/zh-tw/">← 所有指南</a> · <a href="/lam/guides/en/the-double-processing-trap.html" hreflang="en" lang="en">English</a> · <a href="/lam/guides/sai-lech-2-lan-filter-hau-ky.html" hreflang="vi" lang="vi">Tiếng Việt</a> · <a href="/lam/guides/ja/the-double-processing-trap.html" hreflang="ja" lang="ja">日本語</a> · <a href="/lam/guides/ko/the-double-processing-trap.html" hreflang="ko" lang="ko">한국어</a> · <a href="/lam/">回到 LAM</a> · <a href="/lam/compare-zh-tw.html">比較相機 App</a>
+  </footer>
+</div>
+<script src="/lam/telemetry/lam-telemetry.js" defer></script>
+</body>
+</html>
