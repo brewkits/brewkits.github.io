@@ -1,7 +1,8 @@
 /**
  * Single source of truth for the BrewKits library list (home page, /libraries, /libraries/<slug>, /sponsors).
  *
- * Every field below was read from the library's own repository README / pubspec / LICENSE on CHECKED_ON.
+ * Every field below was read from the library's own repository (README, build files, pubspec, LICENSE) on CHECKED_ON;
+ * `targets` and `requirements` come from the build files of the local clones, not only from the README.
  * Rules for editing: no performance or usage numbers without a public source; no hard-coded "latest version"
  * (the registry link is the source of truth); summaries paraphrase the README, they do not extend it.
  */
@@ -18,6 +19,10 @@ export type Library = {
   /** Package registry page (pub.dev or Maven Central) where the current version is shown. */
   registry: {label: string; url: string};
   license: 'MIT' | 'Apache-2.0';
+  /** Platforms the published artifacts target, read from the build files. */
+  targets: string;
+  /** Minimum platform versions declared in the build files, when declared. */
+  requirements?: string;
   install: {language: 'bash' | 'kotlin'; code: string; note?: string};
   highlights: string[];
 };
@@ -30,8 +35,10 @@ export const LIBRARIES: Library[] = [
     name: 'Grant',
     platform: 'Kotlin Multiplatform',
     summary:
-      'Type-safe permission management for Kotlin Multiplatform on Android, iOS and Browser, usable from ViewModels, with optional Compose dialogs.',
+      'Type-safe permission management for Kotlin Multiplatform on Android, iOS and Browser, usable from ViewModels, with optional Compose dialogs on Android and iOS.',
     repo: 'https://github.com/brewkits/Grant',
+    targets: 'grant-core: Android, iOS, JVM, Browser (JS and Wasm). grant-compose and the optional permission modules: Android and iOS only. grant-desktop is a preview.',
+    requirements: 'Android minSdk 26',
     registry: {label: 'Maven Central: grant-core', url: 'https://central.sonatype.com/artifact/dev.brewkits/grant-core'},
     license: 'Apache-2.0',
     install: {
@@ -42,7 +49,7 @@ export const LIBRARIES: Library[] = [
     highlights: [
       'Requests permissions from a ViewModel with a suspending call',
       'Handles Android process death and iOS Info.plist checks',
-      'Optional Compose Multiplatform rationale and settings dialogs',
+      'Optional Compose Multiplatform rationale and settings dialogs (Android and iOS)',
     ],
   },
   {
@@ -51,6 +58,8 @@ export const LIBRARIES: Library[] = [
     platform: 'Kotlin Multiplatform',
     summary: 'Background task scheduling for Kotlin Multiplatform, covering Android WorkManager and iOS background tasks.',
     repo: 'https://github.com/brewkits/kmpworkmanager',
+    targets: 'Android and iOS. No desktop or web target.',
+    requirements: 'Android minSdk 26, iOS 15',
     registry: {label: 'Maven Central: kmpworkmanager', url: 'https://central.sonatype.com/artifact/dev.brewkits/kmpworkmanager'},
     license: 'Apache-2.0',
     install: {
@@ -61,6 +70,7 @@ export const LIBRARIES: Library[] = [
     highlights: [
       'One API for scheduling work on Android and iOS',
       'Core artifact has no Ktor dependency; HTTP workers are a separate artifact',
+      'Test helpers ship as a separate artifact, kmpworker-testing',
       'Migration notes for the v3 change are in the repository',
     ],
   },
@@ -69,8 +79,10 @@ export const LIBRARIES: Library[] = [
     name: 'KRelay',
     platform: 'Kotlin Multiplatform',
     summary:
-      'Dispatches UI commands such as toasts, navigation and permission prompts from shared ViewModels to Android, iOS, Desktop JVM and Web, buffered until the UI is ready.',
+      'Dispatches UI commands such as toasts, navigation and permission prompts from shared ViewModels to Android, iOS, Desktop JVM and Web (Wasm), buffered until the UI is ready.',
     repo: 'https://github.com/brewkits/KRelay',
+    targets: 'Android, iOS, Desktop JVM and Web (Kotlin/Wasm; no classic Kotlin/JS target).',
+    requirements: 'Android minSdk 24',
     registry: {label: 'Maven Central: krelay', url: 'https://central.sonatype.com/artifact/dev.brewkits/krelay'},
     license: 'Apache-2.0',
     install: {
@@ -91,6 +103,8 @@ export const LIBRARIES: Library[] = [
     summary:
       'Background tasks for Flutter that run in native Kotlin and Swift workers without starting the Flutter engine; the README lists 25+ built-in workers.',
     repo: 'https://github.com/brewkits/native_workmanager',
+    targets: 'Android and iOS only.',
+    requirements: 'Android 8.0+ (minSdk 26), iOS 14.0+, Flutter 3.44+',
     registry: {label: 'pub.dev: native_workmanager', url: 'https://pub.dev/packages/native_workmanager'},
     license: 'MIT',
     install: {language: 'bash', code: 'flutter pub add native_workmanager'},
@@ -107,6 +121,7 @@ export const LIBRARIES: Library[] = [
     summary:
       'Debounce, throttle, token-bucket rate limiting and async concurrency control for Flutter and Dart; results report whether an action ran or was dropped.',
     repo: 'https://github.com/brewkits/flutter_debounce_throttle',
+    targets: 'Android, iOS, web, macOS, Windows and Linux.',
     registry: {label: 'pub.dev: flutter_debounce_throttle', url: 'https://pub.dev/packages/flutter_debounce_throttle'},
     license: 'MIT',
     install: {language: 'bash', code: 'flutter pub add flutter_debounce_throttle'},
@@ -122,6 +137,7 @@ export const LIBRARIES: Library[] = [
     platform: 'Dart',
     summary: 'Debounce, throttle and rate limiting for Dart servers and CLI tools, with no Flutter dependency.',
     repo: 'https://github.com/brewkits/flutter_debounce_throttle/tree/main/packages/dart_debounce_throttle',
+    targets: 'Pure Dart (servers, CLI tools); depends only on the meta package.',
     registry: {label: 'pub.dev: dart_debounce_throttle', url: 'https://pub.dev/packages/dart_debounce_throttle'},
     license: 'MIT',
     install: {language: 'bash', code: 'dart pub add dart_debounce_throttle'},
@@ -138,6 +154,8 @@ export const LIBRARIES: Library[] = [
     summary:
       'A Flutter HTML renderer built on a single custom render object, with CSS float layout, text selection, CJK and furigana support, and a flutter_html compatibility import.',
     repo: 'https://github.com/brewkits/hyper_render',
+    targets: 'Android, iOS, web, macOS, Windows and Linux.',
+    requirements: 'Flutter 3.10+',
     registry: {label: 'pub.dev: hyper_render', url: 'https://pub.dev/packages/hyper_render'},
     license: 'MIT',
     install: {language: 'bash', code: 'flutter pub add hyper_render'},
