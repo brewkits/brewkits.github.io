@@ -24,7 +24,6 @@ export default function LibraryGrid({bento = false}: {bento?: boolean}): ReactNo
             <Link to={`/libraries/${lib.slug}`}>{lib.name}</Link>
           </h3>
           <p className={styles.summary}>{lib.summary}</p>
-          {bento && i === 0 && <pre className={styles.snippet}>{lib.install.code.split('\n').slice(0, 2).join('\n')}</pre>}
           <div className={styles.links}>
             <Link to={`/libraries/${lib.slug}`}>Details</Link>
             <a href={lib.repo} rel="noopener">GitHub</a>
