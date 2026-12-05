@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>「真正的底片」與 AI 濾鏡有何不同 — LAM 底片指南</title>
+<meta name="description" content="AI 濾鏡會重畫像素。拍後預設會在手機已經扭曲過的照片上，再疊一層調色。LAM 在快門當下只調色一次，並在你拍之前先讓你看見。">
+<link rel="canonical" href="https://brewkits.dev/lam/guides/zh-tw/not-a-filter-ai.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="LAM · Film Camera &amp; Cinema">
+<meta property="og:title" content="「真正的底片」與 AI 濾鏡有何不同 — LAM 底片指南">
+<meta property="og:description" content="AI 濾鏡會重畫像素。拍後預設會在手機已經扭曲過的照片上，再疊一層調色。LAM 在快門當下只調色一次，並在你拍之前先讓你看見。">
+<meta property="og:url" content="https://brewkits.dev/lam/guides/zh-tw/not-a-filter-ai.html">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://brewkits.dev/lam/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/icon.png">
+<link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/not-a-filter-ai.html">
+<link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/khong-phai-filter-ai.html">
+<link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/not-a-filter-ai.html">
+<link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/not-a-filter-ai.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/not-a-filter-ai.html">
+<link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/not-a-filter-ai.html">
+<style>
+  :root{
+    --bg:#000; --fg:#fff; --muted:#a1a1aa; --line:#27272a;
+    --primary:#FFC107; --card:#0a0a0a;
+    --font:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --ms:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);
+    line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:72px 24px 96px}
+  .kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--primary);font-weight:600;margin:0 0 12px}
+  h1{font-size:clamp(30px,6vw,44px);line-height:1.1;font-weight:800;margin:0 0 8px;letter-spacing:-.02em}
+  .meta{color:var(--muted);font-size:14px;margin:0 0 36px;font-family:var(--ms)}
+  h2{font-size:22px;font-weight:700;margin:44px 0 12px;letter-spacing:-.01em;color:#fff}
+  p,li{color:#e4e4e7}
+  a{color:var(--primary);text-decoration:none}
+  a:hover{text-decoration:underline}
+  ul{padding-left:22px}
+  li{margin:6px 0}
+  strong{color:#fff}
+  .lead{font-size:19px;color:#d4d4d8}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:24px 0}
+  .card p:first-child{margin-top:0}
+  .card p:last-child{margin-bottom:0}
+  .flow{display:flex;gap:20px;flex-wrap:wrap;margin:28px 0 36px}
+  .flow-col{flex:1;min-width:230px;text-align:center;display:flex;flex-direction:column;align-items:center}
+  .flow-box{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 14px;font-size:14.5px;color:#fff}
+  .flow-box span{display:block;color:var(--muted);font-size:12.5px;margin-top:4px;font-weight:400}
+  .flow-box.bad{border-color:#7f1d1d}
+  .flow-box.good{border-color:#365314}
+  .flow-arrow{color:var(--muted);margin:8px 0;font-size:16px;line-height:1}
+  .flow-label{font-family:var(--ms);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+  hr{border:0;border-top:1px solid var(--line);margin:48px 0}
+  footer{color:var(--muted);font-size:14px;margin-top:48px}
+  footer a{color:var(--muted);text-decoration:underline}
+</style>
+<style>
+@font-face{font-family:'IBM Plex Mono';font-weight:400;font-style:normal;font-display:swap;
+  src:url(../../fonts/ibm-plex-mono-400-latin.woff2) format('woff2');}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;font-style:normal;font-display:swap;
+  src:url(../../fonts/ibm-plex-mono-500-latin.woff2) format('woff2');}
+</style>
+<script src="/lam/read-theme.js"></script>
+<link rel="stylesheet" href="/lam/read-theme.css">
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker"><a href="/lam/guides/zh-tw/">LAM 指南</a> · 基礎</p>
+  <h1>「真正的底片」與 AI 濾鏡有何不同</h1>
+  <p class="meta">約 4 分鐘閱讀</p>
+
+  <p class="lead">隨著愈來愈多 App 推出「AI 優化」按鈕，這個問題值得直白地問一次：當 App 說你的照片「變好看了」，它是在重新調整感光元件捕捉到的像素色彩，還是在用生成式模型重畫影像的一部分？兩者聽起來很像，但並不一樣。</p>
+
+  <div class="flow">
+    <div class="flow-col">
+      <p class="flow-label">AI 濾鏡</p>
+      <div class="flow-box">📷 原始照片</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box bad">生成式模型<span>猜測並重畫細節</span></div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box bad">部分被重畫的照片</div>
+    </div>
+    <div class="flow-col">
+      <p class="flow-label">底片式調色 (LAM)</p>
+      <div class="flow-box">📷 原始照片</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box good">固定的色彩轉換 (LUT)<span>不猜測，也不憑空創造</span></div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box good">仍然是你拍到的那些像素</div>
+    </div>
+  </div>
+
+  <h2>AI 濾鏡實際上做了什麼</h2>
+  <p>典型的「AI 優化」濾鏡，會把你的照片送進一個被訓練來猜測「更好看版本」的模型：把皮膚磨平、在模糊的地方憑空添加細節，有時甚至重建曝光不足的整片區域。模型並不知道你房間裡的光實際長什麼樣；它只知道數百萬張其他照片什麼樣子算「好看」，然後把你的照片往那個方向推。結果可能討喜，但畫面中有一部分細節是模型<strong>憑空創造</strong>的，不是鏡頭記錄下來的。</p>
+
+  <h2>底片式調色是怎麼做的</h2>
+  <p>底片模擬引擎的原理完全不同：它對你已經拍下的像素 RGB 值，套用一個固定的色彩轉換（通常封裝成 3D 查找表（LUT））。沒有任何像素被重畫，也沒有任何細節被猜測。陰影仍然是真實的陰影資料，只是沿著所模擬底片的對比曲線重新對應。</p>
+
+  <div class="card">
+    <p><strong>一個分辨差別的簡單方法：</strong>對同一個場景連續拍兩次。AI 濾鏡在細節區域可能給出兩個略有不同的結果（因為模型每次「猜測」都稍有不同）。底片式調色對相同的輸入永遠給出相同的結果，因為它是固定的數學轉換，而不是每次重新生成。</p>
+  </div>
+
+  <h2>先用預設相機拍再套濾鏡：「二次處理」的陷阱</h2>
+  <p>許多攝影者憑直覺先用 iPhone 或 Android 的預設相機 App 拍照，再把照片匯入編輯 App，貼上底片預設或 LUT。這感覺像是「保險」的流程。但從影像處理管線的角度看，這正是造成最多劣化、破壞底片有機質感的路徑。</p>
+
+  <p>根本問題：你的照片經歷了<strong>兩次互相衝突的破壞性處理</strong>（雙重失真）。</p>
+
+  <div class="flow">
+    <div class="flow-col">
+      <p class="flow-label">預設相機 + 後製濾鏡</p>
+      <div class="flow-box">📷 感光元件原始緩衝</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box bad">Smart HDR / Deep Fusion / HDR+<span>壓平對比、過度銳化邊緣</span></div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box">已定型的 8 位元 JPEG / HEIC 檔案</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box bad">在上面套底片濾鏡<span>在已受損的資料上扭曲色調曲線</span></div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box bad">雙重失真：陰影混濁、皮膚蠟化</div>
+    </div>
+    <div class="flow-col">
+      <p class="flow-label">即時底片引擎 (LAM)</p>
+      <div class="flow-box">📷 感光元件，再經手機的 ISP</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box good">LAM 在快門當下只調色一次<span>不用重新匯入，也沒有第二層調色</span></div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box good">而且你拍之前就已經看到<span>觀景窗顯示的就是你即將得到的檔案</span></div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box good">最終檔案 — 在按下快門之前決定，而不是之後</div>
+    </div>
+  </div>
+
+  <h2>後製濾鏡的 3 個技術崩壞點</h2>
+
+  <p><strong>1. 色調曲線衝突：</strong>現代智慧型手機的運算攝影演算法（Apple 的 Photonic Engine、Deep Fusion、Smart HDR 與 Google 的 HDR+）是為了討好一般消費者而調校的：它們力求每個角落都曝光正確，於是<strong>強力壓住亮部</strong>、<strong>不自然地提亮陰影</strong>，這會讓場景的光學層次變得扁平。而化學底片的靈魂正是自然的對比（深邃飽滿的陰影與平滑的亮部肩部）。當你把底片預設貼在已被壓平的 HDR 檔案上，底片曲線會試圖拉下手機人為提亮的區域。結果：陰影塌成灰濛濛的泥（muddy blacks），亮部變得粉白髒污。</p>
+
+  <p><strong>2. 邊緣光暈 vs 有機顆粒：</strong>為了讓照片在小螢幕上看起來「銳利」，預設相機管線會施加強烈的反銳化遮色片，在頭髮與高對比邊緣周圍產生光暈瑕疵，再搭配激進的降噪，把皮膚質感抹成水彩般的平面。當後製 App 在上面撒上合成的底片顆粒，顆粒會粗糙地聚在這些人工光暈邊緣，又彆扭地蓋在蠟質、被抹平的皮膚上。你得到的不是鹵化銀結晶那種細緻、有機的質感，而是粗糙的數位雜亂。</p>
+
+  <p><strong>3. 兩層互不相識的調色：</strong>真正的癥結在這裡，問題在於處理的<em>次數</em>，而不是位元數。第一層是手機的演算法，在你看到之前就已決定。第二層是你數小時後貼上的預設，是為一張尚未被扭曲的照片設計的。兩層都不知道對方對陰影與亮部做了什麼，所以結果是兩個互相衝突的決定之和，而不是一個正確的決定。</p>
+
+  <div class="card">
+    <p><strong>說清楚：LAM 有兩種拍照方式，你可以在設定中選擇。</strong></p>
+    <p><strong>Natural（預設開啟）</strong>只拍單次曝光，而不是手機堆疊出來的運算合成影像。在 iPhone 上，那是一張 Bayer RAW 影格，由 LAM 自己顯影，因此不會經過 Deep Fusion 與 Smart HDR；如果相機不提供 RAW，LAM 會退回一般照片並告訴你。在 Android 上，LAM 請手機的 ISP 採用最輕量的處理（關閉邊緣增強、降噪降到最低），並且不把自己的亮部保護合成用在這張照片上。LAM 的底片風格接著只疊上一次。夜景與連拍仍由你明確選擇。</p>
+    <p><strong>關閉 Natural 後</strong>，LAM 會像其他相機 App 一樣從手機的 ISP 取得影格，在 iPhone 上則以裝置允許的最高設定要求 Deep Fusion 與 Smart HDR，因為那樣的影格陰影更乾淨、動態範圍更寬。這就是取捨：Natural 給你沒有堆疊過、貼近底片的基底；運算合成的影格則給你更多陰影細節。</p>
+    <p>無論哪一種，LAM 的不同在於只有一層調色，而不是兩層疊加，並且在按下快門<em>之前</em>就讓觀景窗顯示那一層，所以選錯了可以當場改，而不是回家才發現。我們寧願說實話，也不說聽起來漂亮的話。</p>
+  </div>
+
+
+  <div class="card">
+    <p><strong>LAM 的做法：</strong>LAM 不是先拍、再用修飾性的濾鏡「修復」結果，而是<em>在快門之前就決定色彩</em>。底片的感光曲線、光暈與顆粒在<em>即時預覽串流</em>上運算，所以你在觀景窗看到的就是你即將得到的檔案；選錯了可以當場改，而不是回家才發現。照片留下來時只帶有<em>一層</em>調色，而不是疊在一層它一無所知的前一層之上。</p>
+    <p>同一套色彩邏輯，同時用在快門當下的靜態照片、錄影中的影片，以及你匯出到 Resolve 或 Premiere 的 <code>.cube</code>：色彩只有一個來源，而不是三個只是長得像的來源。這是任何後製濾鏡都比不上的部分，因為它執行時，照片早已定案。</p>
+    <p>👉 <em>延伸閱讀：</em><a href="/lam/guides/zh-tw/the-double-processing-trap.html">深入解析：先用預設相機拍再套濾鏡的「二次處理」陷阱</a>。</p>
+  </div>
+
+  <h2>為什麼這真的重要</h2>
+  <p>並不是因為 AI 或編輯 App 本質上不好，而是因為處理的順序決定了最終的光學品質。如果你想留住真正拍下的那一刻，例如一頓飯、與家人共度的夜晚、一趟旅行，你通常會希望照片<em>忠於鏡頭所見</em>，帶著真實的光學深度，而不是先被預設相機人為地把光線均質化，再被後製濾鏡扭曲第二次。</p>
+
+  <p>在 LAM 中，這條規則從頭到尾一致：你拍攝時在觀景窗看到的畫面，已經通過與儲存最終照片或影片相同的調色引擎，事後並沒有另外加上「AI 處理」。你框到的，就是你得到的。</p>
+
+  <hr>
+  <footer>
+    <a href="/lam/guides/zh-tw/">← 所有指南</a> · <a href="/lam/guides/en/not-a-filter-ai.html" hreflang="en" lang="en">English</a> · <a href="/lam/guides/khong-phai-filter-ai.html" hreflang="vi" lang="vi">Tiếng Việt</a> · <a href="/lam/guides/ja/not-a-filter-ai.html" hreflang="ja" lang="ja">日本語</a> · <a href="/lam/guides/ko/not-a-filter-ai.html" hreflang="ko" lang="ko">한국어</a> · <a href="/lam/">回到 LAM</a> · <a href="/lam/compare-zh-tw.html">比較相機 App</a>
+  </footer>
+</div>
+<script src="/lam/telemetry/lam-telemetry.js" defer></script>
+</body>
+</html>

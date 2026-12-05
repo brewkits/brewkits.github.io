@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>快門速度：該知道的數字，與手機的限制 — LAM 底片指南</title>
+<meta name="description" content="依被攝物整理的快門速度、手持的「1/焦距」原則、影片的 180° 原則，以及手機在曝光時間上能做與不能做的事。">
+<link rel="canonical" href="https://brewkits.dev/lam/guides/zh-tw/shutter-speed-on-a-phone.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="LAM · Film Camera &amp; Cinema">
+<meta property="og:title" content="快門速度：該知道的數字，與手機的限制 — LAM 底片指南">
+<meta property="og:description" content="依被攝物整理的快門速度、手持的「1/焦距」原則、影片的 180° 原則，以及手機在曝光時間上能做與不能做的事。">
+<meta property="og:url" content="https://brewkits.dev/lam/guides/zh-tw/shutter-speed-on-a-phone.html">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://brewkits.dev/lam/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/icon.png">
+<link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/shutter-speed-on-a-phone.html">
+<link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/toc-do-man-trap-tren-dien-thoai.html">
+<link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/shutter-speed-on-a-phone.html">
+<link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/shutter-speed-on-a-phone.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/shutter-speed-on-a-phone.html">
+<link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/shutter-speed-on-a-phone.html">
+<style>
+  :root{
+    --bg:#000; --fg:#fff; --muted:#a1a1aa; --line:#27272a;
+    --primary:#FFC107; --card:#0a0a0a;
+    --font:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --ms:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);
+    line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:72px 24px 96px}
+  .kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--primary);font-weight:600;margin:0 0 12px}
+  h1{font-size:clamp(30px,6vw,44px);line-height:1.1;font-weight:800;margin:0 0 8px;letter-spacing:-.02em}
+  .meta{color:var(--muted);font-size:14px;margin:0 0 36px;font-family:var(--ms)}
+  h2{font-size:22px;font-weight:700;margin:44px 0 12px;letter-spacing:-.01em;color:#fff}
+  h3{font-size:17px;font-weight:700;margin:28px 0 8px;color:var(--primary)}
+  p,li{color:#e4e4e7}
+  a{color:var(--primary);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{color:#fff}
+  .lead{font-size:19px;color:#d4d4d8}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:24px 0}
+  .card p:first-child{margin-top:0}
+  .card p:last-child{margin-bottom:0}
+  .diagram{margin:28px 0 0}
+  .diagram svg{width:100%;height:auto;display:block}
+  .diagram-caps{display:flex;gap:16px;margin:12px 0 36px}
+  .diagram-caps div{flex:1;min-width:0;text-align:center;font-size:13px;color:var(--muted)}
+  .diagram-caps b{display:block;color:#fff;font-size:14px;margin-bottom:2px}
+  hr{border:0;border-top:1px solid var(--line);margin:48px 0}
+  footer{color:var(--muted);font-size:14px;margin-top:48px}
+  footer a{color:var(--muted);text-decoration:underline}
+</style>
+<style>
+@font-face{font-family:'IBM Plex Mono';font-weight:400;font-style:normal;font-display:swap;
+  src:url(../../fonts/ibm-plex-mono-400-latin.woff2) format('woff2');}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;font-style:normal;font-display:swap;
+  src:url(../../fonts/ibm-plex-mono-500-latin.woff2) format('woff2');}
+</style>
+<style>
+  table{width:100%;border-collapse:collapse;margin:20px 0 8px;font-size:15px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-family:var(--ms);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+  td b{color:#fff}
+  .tag{display:inline-block;font-family:var(--ms);font-size:11px;padding:1px 6px;border-radius:4px;border:1px solid var(--line);color:var(--muted);margin-left:4px}
+  .tag.free{color:#a9e8b8;border-color:rgba(150,230,170,.4)}
+  .warn{border-color:rgba(255,193,7,.45)}
+  @media (max-width:640px){table{font-size:14px}th,td{padding:8px 6px}}
+</style>
+<script src="/lam/read-theme.js"></script>
+<link rel="stylesheet" href="/lam/read-theme.css">
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker"><a href="/lam/guides/zh-tw/">LAM 指南</a> · 專業工具</p>
+  <h1>快門速度：該知道的數字，與手機的限制</h1>
+  <p class="meta">約 6 分鐘閱讀</p>
+
+  <p class="lead">快門速度是感光元件為一張照片收集光線的時間長度。它同時決定兩件事：照片有多亮，以及動作是凝結還是拖出軌跡。本指南先整理傳統相機的快門速度，再誠實說明手機能做與不能做的事。</p>
+
+  <h2>依被攝物整理的快門速度</h2>
+  <table>
+    <tr><th>拍攝對象</th><th>建議速度</th></tr>
+    <tr><td>手持、靜止場景、不模糊</td><td>1/50 – 1/60 s</td></tr>
+    <tr><td>走路的人</td><td>1/125 s</td></tr>
+    <tr><td>凝結雨滴、水珠</td><td>1/250 s</td></tr>
+    <tr><td>運動、跑者</td><td>1/500 – 1/1000 s</td></tr>
+    <tr><td>行駛中的車</td><td>1/800 s</td></tr>
+    <tr><td>飛行中的鳥</td><td>1/2000 s</td></tr>
+    <tr><td>把流水拍成絲狀</td><td>1/10 – 2 s</td></tr>
+    <tr><td>霧狀的水、車燈軌跡</td><td>2 – 10 s</td></tr>
+    <tr><td>銀河</td><td>20 – 30 s</td></tr>
+    <tr><td>星軌</td><td>10 分鐘以上</td></tr>
+  </table>
+  <p>時間每加倍一次（1/250 → 1/125），光量就加倍，這叫做 1 <strong>檔</strong>。若要在改變速度時維持相同亮度，請用 ISO（如果相機有光圈，也可用光圈）補償。</p>
+
+  <h2>手持原則：1/焦距</h2>
+  <p>這是舊底片相機的原則：不產生手震模糊所能手持的最慢速度是 <strong>1 /（等效 35 mm 焦距）</strong>。許多手機主鏡頭約等效 24–26 mm，所以界線大約落在 1/25 秒；5 倍望遠（約 110 mm）則需要約 1/100 秒。光學防手震（OIS）可以賺到幾檔，所以有防手震的主鏡頭通常能撐住比這更慢的速度。</p>
+  <p>注意：這條原則只管<em>你的手</em>。移動的被攝物仍然需要表格中的速度。</p>
+
+  <h2>手機和相機不同的地方</h2>
+  <ul>
+    <li><strong>固定光圈。</strong>手機鏡頭通常無法縮小光圈（Pixel 6 Pro 的主鏡頭是 f/1.85），所以快門速度與 ISO 是僅剩的曝光控制。</li>
+    <li><strong>長曝光有硬體上限。</strong>在 Pixel 6 Pro 上實測，感光元件在主鏡頭上最多允許約 <strong>8.3 秒</strong>，超廣角約 16 秒。30 秒的銀河或 10 分鐘的星軌，<strong>無法用單次曝光完成</strong>。</li>
+    <li><strong>夜景模式是疊加影格。</strong>手機的夜景與星空照片，是拍許多張短影格再合成，而不是把快門長時間打開。</li>
+  </ul>
+
+  <h2>在 LAM 中</h2>
+  <ul>
+    <li><strong>Auto</strong> 是預設：由手機選擇速度，在強光下包括非常快的速度，足以應付日照下的運動或車流。</li>
+    <li><strong>Pro 模式</strong>可讓你手動設定影片快門（<strong>1/30 到 1/240</strong>），以及照片快門 <strong>從 1/4000 到 1/8 秒</strong>，並手動調整 ISO。影片的快門永遠不會比一個影格更長。</li>
+    <li><strong>影片與 180° 原則：</strong>快門取影格時間的一半，會得到像電影的動態模糊（24 fps → 1/48，30 → 1/60）。LAM 的「180° AUTO」預設會依目前的影格率與你所在地的電源頻率調整（因此在 24 fps 下會是 1/50 或 1/40，以避免燈光閃爍），並且不會提供比一個影格更長的速度（超過 360°）。</li>
+    <li><strong>防手震快門</strong>（Quick · Normal · Patient）：按下快門後，LAM 會等手機靜止下來才拍攝，在室內使用較慢速度時很有用。</li>
+  </ul>
+
+  <div class="card">
+    <p><strong>簡單來說：</strong>白天就維持 Auto；在室內或拍電影感影片時，在 Pro 模式使用 1/48–1/60，並開啟防手震快門。要拍銀河或星軌，請使用手機自己的星空模式，那是硬體上限，任何 App 都無法突破。</p>
+  </div>
+
+  <hr>
+  <footer>
+    <a href="/lam/guides/zh-tw/">← 所有指南</a> · <a href="/lam/guides/en/shutter-speed-on-a-phone.html" hreflang="en" lang="en">English</a> · <a href="/lam/guides/toc-do-man-trap-tren-dien-thoai.html" hreflang="vi" lang="vi">Tiếng Việt</a> · <a href="/lam/guides/ja/shutter-speed-on-a-phone.html" hreflang="ja" lang="ja">日本語</a> · <a href="/lam/guides/ko/shutter-speed-on-a-phone.html" hreflang="ko" lang="ko">한국어</a> · <a href="/lam/">回到 LAM</a> · <a href="/lam/compare-zh-tw.html">比較相機 App</a>
+  </footer>
+</div>
+<script src="/lam/telemetry/lam-telemetry.js" defer></script>
+</body>
+</html>

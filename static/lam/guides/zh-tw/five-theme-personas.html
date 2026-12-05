@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>LAM 的五種主題個性實際改變了什麼 — LAM 底片指南</title>
+<meta name="description" content="Noir、Sakura、Chrome、Luna、Jade：五種介面改變的不只是按鈕顏色，還有版面、字體，以及相機的預設行為，各自為不同類型的拍攝者而設計。">
+<link rel="canonical" href="https://brewkits.dev/lam/guides/zh-tw/five-theme-personas.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="LAM · Film Camera &amp; Cinema">
+<meta property="og:title" content="LAM 的五種主題個性實際改變了什麼 — LAM 底片指南">
+<meta property="og:description" content="Noir、Sakura、Chrome、Luna、Jade：五種介面改變的不只是按鈕顏色，還有版面、字體，以及相機的預設行為，各自為不同類型的拍攝者而設計。">
+<meta property="og:url" content="https://brewkits.dev/lam/guides/zh-tw/five-theme-personas.html">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://brewkits.dev/lam/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/icon.png">
+<link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/five-theme-personas.html">
+<link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/5-theme-persona-la-gi.html">
+<link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/five-theme-personas.html">
+<link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/five-theme-personas.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/five-theme-personas.html">
+<link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/five-theme-personas.html">
+<style>
+  :root{
+    --bg:#000; --fg:#fff; --muted:#a1a1aa; --line:#27272a;
+    --primary:#FFC107; --card:#0a0a0a;
+    --font:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --ms:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);
+    line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:72px 24px 96px}
+  .kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--primary);font-weight:600;margin:0 0 12px}
+  h1{font-size:clamp(30px,6vw,44px);line-height:1.1;font-weight:800;margin:0 0 8px;letter-spacing:-.02em}
+  .meta{color:var(--muted);font-size:14px;margin:0 0 36px;font-family:var(--ms)}
+  h2{font-size:22px;font-weight:700;margin:44px 0 12px;letter-spacing:-.01em;color:#fff}
+  p,li{color:#e4e4e7}
+  a{color:var(--primary);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{color:#fff}
+  .lead{font-size:19px;color:#d4d4d8}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:24px 0}
+  .card p:first-child{margin-top:0}
+  .card p:last-child{margin-bottom:0}
+  .persona-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin:28px 0 36px}
+  .persona{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .persona-swatch{height:64px}
+  .persona-body{padding:14px 16px}
+  .persona-body b{display:block;color:#fff;font-size:15.5px;margin-bottom:4px}
+  .persona-body span{display:block;color:var(--muted);font-size:13px;line-height:1.5}
+  hr{border:0;border-top:1px solid var(--line);margin:48px 0}
+  footer{color:var(--muted);font-size:14px;margin-top:48px}
+  footer a{color:var(--muted);text-decoration:underline}
+</style>
+<style>
+@font-face{font-family:'IBM Plex Mono';font-weight:400;font-style:normal;font-display:swap;
+  src:url(../../fonts/ibm-plex-mono-400-latin.woff2) format('woff2');}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;font-style:normal;font-display:swap;
+  src:url(../../fonts/ibm-plex-mono-500-latin.woff2) format('woff2');}
+</style>
+<script src="/lam/read-theme.js"></script>
+<link rel="stylesheet" href="/lam/read-theme.css">
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker"><a href="/lam/guides/zh-tw/">LAM 指南</a> · 美學與個性</p>
+  <h1>LAM 的五種主題個性實際改變了什麼</h1>
+  <p class="meta">約 4 分鐘閱讀</p>
+
+  <p class="lead">在許多 App 裡，切換主題只是換掉按鈕顏色。在 LAM 中，從五種個性中選一種（Sakura 有 Light、Night 與 Pop，所以主題共有七個），會改變整個介面的外觀、字體，以及相機的幾項預設行為（起始底片、預設膚色模式、介面的動態方式），因為每種個性都是為不同類型的拍攝者而設計，而不只是不同的色彩配置。</p>
+
+  <div class="persona-grid">
+    <div class="persona">
+      <div class="persona-swatch" style="background:linear-gradient(135deg,#0c0c0e,#d4af37)"></div>
+      <div class="persona-body"><b>Noir</b><span>電影感，深沉安靜。為底片純粹主義者而生的機械式精準。</span></div>
+    </div>
+    <div class="persona">
+      <div class="persona-swatch" style="background:linear-gradient(135deg,#f7d9df,#fff6ea)"></div>
+      <div class="persona-body"><b>Sakura</b><span>Light、Night 與 Pop 的柔和腮紅色編輯風。為美妝與人像拍攝者設計的夢幻襯線體。</span></div>
+    </div>
+    <div class="persona">
+      <div class="persona-swatch" style="background:linear-gradient(135deg,#00e5ff,#2b2f36)"></div>
+      <div class="persona-body"><b>Chrome</b><span>電光青與槍灰色。為影片導演設計的簡潔 HUD。</span></div>
+    </div>
+    <div class="persona">
+      <div class="persona-swatch" style="background:linear-gradient(135deg,#c9a7e8,#241b4e)"></div>
+      <div class="persona-body"><b>Luna</b><span>午夜丁香紫與深靛藍。為夜間拍攝者設計的柔和氛圍。</span></div>
+    </div>
+    <div class="persona">
+      <div class="persona-swatch" style="background:linear-gradient(135deg,#4a3427,#5fae7a)"></div>
+      <div class="persona-body"><b>Jade</b><span>濃縮咖啡與翡翠綠。為美食與旅行 vlog 設計的溫暖黃金時刻。</span></div>
+    </div>
+  </div>
+
+  <h2>為什麼個性不只改變外觀，也改變相機行為</h2>
+  <p>主要拍人像的人，和主要拍美食內容的人，要的不只是不同的按鈕顏色，他們通常從不同的起點開始：預設膚色模式、最先載入的底片、監看 HUD（直方圖、斑馬紋）是否一開始就該開啟。個性把這些預設值打包成一個選擇，所以你不必每次開啟 App 都從頭重新設定一切。</p>
+
+  <div class="card">
+    <p><strong>選擇個性只會在第一次選擇時套用一次</strong>，不會在事後默默重設你已經調整好的設定。切換個性是建議的起點，而不是對你使用 App 方式的鎖定。</p>
+  </div>
+
+  <h2>該選哪一種個性</h2>
+  <p>沒有「正確」的選擇，只有最符合你最常拍攝方式的那一個。如果不確定，就選你每天看了會開心的那種美學：LAM 的每項功能在五種個性下都能完整運作，沒有任何一種比另一種缺少功能。</p>
+
+  <hr>
+  <footer>
+    <a href="/lam/guides/zh-tw/">← 所有指南</a> · <a href="/lam/guides/en/five-theme-personas.html" hreflang="en" lang="en">English</a> · <a href="/lam/guides/5-theme-persona-la-gi.html" hreflang="vi" lang="vi">Tiếng Việt</a> · <a href="/lam/guides/ja/five-theme-personas.html" hreflang="ja" lang="ja">日本語</a> · <a href="/lam/guides/ko/five-theme-personas.html" hreflang="ko" lang="ko">한국어</a> · <a href="/lam/">回到 LAM</a> · <a href="/lam/compare-zh-tw.html">比較相機 App</a>
+  </footer>
+</div>
+<script src="/lam/telemetry/lam-telemetry.js" defer></script>
+</body>
+</html>

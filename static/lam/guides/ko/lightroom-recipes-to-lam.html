@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>Lightroom 보정 레시피와 LAM 필름 룩 — LAM 필름 가이드</title>
+<meta name="description" content="보정 레시피의 숫자를 베껴도 사진이 복제되지 않는 이유, 인기 있는 Lightroom 레시피가 실제로 하는 일, 그리고 같은 분위기를 촬영 시점에 내는 LAM 룩.">
+<link rel="canonical" href="https://brewkits.dev/lam/guides/ko/lightroom-recipes-to-lam.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="LAM · Film Camera &amp; Cinema">
+<meta property="og:title" content="Lightroom 보정 레시피와 LAM 필름 룩 — LAM 필름 가이드">
+<meta property="og:description" content="보정 레시피의 숫자를 베껴도 사진이 복제되지 않는 이유, 인기 있는 Lightroom 레시피가 실제로 하는 일, 그리고 같은 분위기를 촬영 시점에 내는 LAM 룩.">
+<meta property="og:url" content="https://brewkits.dev/lam/guides/ko/lightroom-recipes-to-lam.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://brewkits.dev/lam/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/icon.png">
+<link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/lightroom-recipes-to-lam.html">
+<link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/cong-thuc-lightroom-sang-lam.html">
+<link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/lightroom-recipes-to-lam.html">
+<link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/lightroom-recipes-to-lam.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/lightroom-recipes-to-lam.html">
+<link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/lightroom-recipes-to-lam.html">
+<style>
+  :root{
+    --bg:#000; --fg:#fff; --muted:#a1a1aa; --line:#27272a;
+    --primary:#FFC107; --card:#0a0a0a;
+    --font:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --ms:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);
+    line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:72px 24px 96px}
+  .kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--primary);font-weight:600;margin:0 0 12px}
+  h1{font-size:clamp(30px,6vw,44px);line-height:1.1;font-weight:800;margin:0 0 8px;letter-spacing:-.02em}
+  .meta{color:var(--muted);font-size:14px;margin:0 0 36px;font-family:var(--ms)}
+  h2{font-size:22px;font-weight:700;margin:44px 0 12px;letter-spacing:-.01em;color:#fff}
+  h3{font-size:17px;font-weight:700;margin:28px 0 8px;color:var(--primary)}
+  p,li{color:#e4e4e7}
+  a{color:var(--primary);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{color:#fff}
+  .lead{font-size:19px;color:#d4d4d8}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:24px 0}
+  .card p:first-child{margin-top:0}
+  .card p:last-child{margin-bottom:0}
+  .diagram{margin:28px 0 0}
+  .diagram svg{width:100%;height:auto;display:block}
+  .diagram-caps{display:flex;gap:16px;margin:12px 0 36px}
+  .diagram-caps div{flex:1;min-width:0;text-align:center;font-size:13px;color:var(--muted)}
+  .diagram-caps b{display:block;color:#fff;font-size:14px;margin-bottom:2px}
+  hr{border:0;border-top:1px solid var(--line);margin:48px 0}
+  footer{color:var(--muted);font-size:14px;margin-top:48px}
+  footer a{color:var(--muted);text-decoration:underline}
+</style>
+<style>
+@font-face{font-family:'IBM Plex Mono';font-weight:400;font-style:normal;font-display:swap;
+  src:url(../../fonts/ibm-plex-mono-400-latin.woff2) format('woff2');}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;font-style:normal;font-display:swap;
+  src:url(../../fonts/ibm-plex-mono-500-latin.woff2) format('woff2');}
+</style>
+<style>
+  table{width:100%;border-collapse:collapse;margin:20px 0 8px;font-size:15px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-family:var(--ms);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+  td b{color:#fff}
+  .tag{display:inline-block;font-family:var(--ms);font-size:11px;padding:1px 6px;border-radius:4px;border:1px solid var(--line);color:var(--muted);margin-left:4px}
+  .tag.free{color:#a9e8b8;border-color:rgba(150,230,170,.4)}
+  .warn{border-color:rgba(255,193,7,.45)}
+  @media (max-width:640px){table{font-size:14px}th,td{padding:8px 6px}}
+</style>
+<script src="/lam/read-theme.js"></script>
+<link rel="stylesheet" href="/lam/read-theme.css">
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker"><a href="/lam/guides/ko/">LAM 가이드</a> · 색과 레시피</p>
+  <h1>Lightroom 보정 레시피와 LAM 필름 룩</h1>
+  <p class="meta">읽는 시간 약 7분</p>
+
+  <p class="lead">인터넷은 '보정 레시피'로 가득합니다. 노출 +50, 하이라이트 −80, 섀도 +40, 색온도 −10… 모든 숫자를 그대로 따라 해도 같은 사진이 나오는 경우는 드뭅니다. 이 가이드는 그 이유와 레시피가 실제로 하는 일, 그리고 셔터를 누르는 순간 같은 분위기를 내 주는 LAM 룩을 설명합니다.</p>
+
+  <h2>숫자를 베껴도 사진이 복제되지 않는 이유</h2>
+  <p>레시피의 모든 숫자는 <strong>상대적</strong>입니다. 출발점에 더해지는 값이기 때문입니다. Lightroom에서 출발점은 작성자의 카메라가 낸 원본 파일입니다. 필터 앱(PL1, MT2, YU4 같은 코드)에서는 출발점에 그 앱 고유의 필터도 포함됩니다. 휴대폰, 빛, 앱 중 하나만 바뀌어도 출발점이 달라져서 같은 "하이라이트 −80"도 다른 곳에 닿습니다.</p>
+  <p>두 번째 문제도 있습니다. 휴대폰의 기본 사진은 이미 처리된 것(HDR, 샤프닝, 노이즈 제거)입니다. 그 위에 보정하는 것은 이미 쥐어짜인 데이터에 두 번째 처리를 가하는 일입니다. <a href="/lam/guides/ko/the-double-processing-trap.html">이중 처리의 함정</a>을 참고하세요.</p>
+
+  <h2>인기 레시피가 실제로 하는 일</h2>
+  <p>가장 많이 공유된 Lightroom 레시피를 나란히 읽어 보면 거의 모두 하나의 패턴을 반복합니다.</p>
+  <table>
+    <tr><th>슬라이더</th><th>일반적인 값</th><th>필름 용어로는</th></tr>
+    <tr><td><b>대비</b></td><td>−25 ~ −50</td><td>래티튜드가 넓은 저대비 네거티브 필름</td></tr>
+    <tr><td><b>하이라이트</b></td><td>−46 ~ −100</td><td>필름 커브의 "숄더": 하이라이트가 날아가지 않고 부드럽게 떨어짐</td></tr>
+    <tr><td><b>섀도</b></td><td>+26 ~ +84</td><td>끌어올린 섀도: 필름의 베이스는 순수한 검정까지 가지 않음</td></tr>
+    <tr><td><b>색온도</b></td><td>−5 ~ −30 (또는 +6 ~ +21)</td><td>각 필름 고유의 색 균형: 시원하고 맑거나, 따뜻하고 황금빛이거나</td></tr>
+    <tr><td><b>활기 / 채도</b></td><td>+10 ~ +30 / −20 ~ −36</td><td>톤이 가라앉은 필름, 또는 선명한 슬라이드 필름</td></tr>
+    <tr><td><b>입자</b></td><td>+20</td><td>필름의 은 입자</td></tr>
+  </table>
+  <p>다시 말해, 대부분의 레시피는 <strong>필름 한 롤을 흉내 내려</strong> 합니다. 부드러운 하이라이트 숄더, 끌어올린 블랙, 색의 개성, 약간의 입자입니다. LAM은 사진이 이미 JPEG가 된 뒤 슬라이더를 밀지 않고, 촬영 시점의 센서 데이터에서 처음부터 그렇게 합니다.</p>
+
+  <div class="card warn">
+    <p><strong>극단적인 값은 피하세요.</strong> 하이라이트 −100에 섀도 −100, 또는 대비 −100은 모든 톤을 가운데로 밀어 버립니다. 회색에 납작하고 형태 없는 피부가 됩니다. 진짜 필름은 그렇게 보이지 않습니다. 저대비 필름도 블랙 포인트와 화이트 포인트는 유지합니다.</p>
+  </div>
+
+  <h2>익숙한 레시피 → LAM 룩</h2>
+  <p>이 표는 흔한 스타일을 LAM에 이미 있는 레시피와 필름에 짝지은 것입니다. LAM은 JPEG에 슬라이더를 밀어 넣는 방식이 아니므로 숫자를 하나하나 베낀 것이 아니라 같은 <em>분위기</em>입니다.</p>
+  <table>
+    <tr><th>스타일</th><th>LAM 룩</th><th>필름</th></tr>
+    <tr><td>밝은 역광, 시원하고 공기감 있는</td><td><b>Hanoi Dream</b><span class="tag free">무료</span> · Chiang Mai Mist</td><td>Pastel 400</td></tr>
+    <tr><td>달콤하고 따뜻한, 아침 햇살</td><td><b>Gold Sea Morning</b> · Golden SEA</td><td>Gold 200 · Portia 800</td></tr>
+    <tr><td>한국식 클린, 부드러운 장밋빛 피부</td><td><b>Seoul Soft</b> · Busan Bright</td><td>Portia 160 · Daily 200</td></tr>
+    <tr><td>따뜻한 빈티지, 향수 어린</td><td><b>Gold Summer</b> · Bukchon Vintage</td><td>Gold 200 · Faded 72</td></tr>
+    <tr><td>톤이 가라앉은 Pinterest 스타일</td><td><b>Aesthetic Muted</b></td><td>Eternal 160</td></tr>
+    <tr><td>시원한 시네마틱 스트리트</td><td><b>Eternal Street</b> · Jakarta Street</td><td>Eternal 160 · Cine 250D</td></tr>
+    <tr><td>밤거리, 네온</td><td><b>Saigon Noir</b><span class="tag free">무료</span> · Tungsten Night</td><td>Tropic 200 · Cinema 800T</td></tr>
+    <tr><td>푸른 하늘, 선명한 여행</td><td><b>Velvet Vivid</b> · Cali Sun</td><td>Velvet 50 · Ultra 50</td></tr>
+    <tr><td>자연스러운 브이로그, 거의 “필터” 같지 않은</td><td><b>Vlog Bright</b><span class="tag free">무료</span></td><td>Tropic 200</td></tr>
+    <tr><td>다큐멘터리 흑백</td><td><b>Tokyo Mood</b></td><td>Silver 400</td></tr>
+  </table>
+
+  <h2>슬라이더 대신 LAM에서 미세 조정하기</h2>
+  <ul>
+    <li><strong>필름 강도</strong> — 프리셋의 "적용량"을 줄이듯, 낮추면 효과가 가벼워집니다.</li>
+    <li><strong>입자</strong> — 입자 슬라이더 대신입니다. LAM의 입자는 프레임 전체에 고르게 퍼지지 않고 진짜 필름처럼 중간 톤에 자리합니다.</li>
+    <li><strong>켈빈 화이트 밸런스</strong>(Pro 모드, 2700~7500 K) — 색온도 대신이지만 촬영 시점에 적용됩니다.</li>
+    <li><strong>EV 보정</strong>(±3) — 노출 대신입니다. 역광 룩에는 살짝 밝게 두는 것이 어울립니다.</li>
+    <li><strong>True Skin</strong> — 피부를 살리려고 주황/빨강 HSL을 만지는 대신, 피부 모드(Warm SEA, Golden Hour, Neutral, Cool)를 고르면 LAM이 촬영 시점에 보정합니다.</li>
+  </ul>
+  <p>마음에 드는 룩을 찾았다면 <a href="/lam/guides/ko/recipe-code-sharing-a-look.html">8자리 레시피 코드</a>로 공유하세요. 붙여 넣는 사람은 숫자를 베낄 필요 없이 똑같은 룩을 얻습니다.</p>
+
+  <hr>
+  <footer>
+    <a href="/lam/guides/ko/">← 모든 가이드</a> · <a href="/lam/guides/en/lightroom-recipes-to-lam.html" hreflang="en" lang="en">English</a> · <a href="/lam/guides/cong-thuc-lightroom-sang-lam.html" hreflang="vi" lang="vi">Tiếng Việt</a> · <a href="/lam/guides/ja/lightroom-recipes-to-lam.html" hreflang="ja" lang="ja">日本語</a> · <a href="/lam/guides/zh-tw/lightroom-recipes-to-lam.html" hreflang="zh-Hant" lang="zh-TW">繁體中文</a> · <a href="/lam/">LAM으로 돌아가기</a> · <a href="/lam/compare-ko.html">카메라 앱 비교</a>
+  </footer>
+</div>
+<script src="/lam/telemetry/lam-telemetry.js" defer></script>
+</body>
+</html>

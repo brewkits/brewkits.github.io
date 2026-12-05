@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>Lightroom 修圖配方與 LAM 底片風格 — LAM 底片指南</title>
+<meta name="description" content="為什麼照抄修圖配方的數字不等於複製照片、熱門 Lightroom 配方實際在做什麼，以及哪一種 LAM 風格能在拍攝當下得到同樣的氛圍。">
+<link rel="canonical" href="https://brewkits.dev/lam/guides/zh-tw/lightroom-recipes-to-lam.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="LAM · Film Camera &amp; Cinema">
+<meta property="og:title" content="Lightroom 修圖配方與 LAM 底片風格 — LAM 底片指南">
+<meta property="og:description" content="為什麼照抄修圖配方的數字不等於複製照片、熱門 Lightroom 配方實際在做什麼，以及哪一種 LAM 風格能在拍攝當下得到同樣的氛圍。">
+<meta property="og:url" content="https://brewkits.dev/lam/guides/zh-tw/lightroom-recipes-to-lam.html">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://brewkits.dev/lam/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/icon.png">
+<link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/lightroom-recipes-to-lam.html">
+<link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/cong-thuc-lightroom-sang-lam.html">
+<link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/lightroom-recipes-to-lam.html">
+<link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/lightroom-recipes-to-lam.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/lightroom-recipes-to-lam.html">
+<link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/lightroom-recipes-to-lam.html">
+<style>
+  :root{
+    --bg:#000; --fg:#fff; --muted:#a1a1aa; --line:#27272a;
+    --primary:#FFC107; --card:#0a0a0a;
+    --font:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --ms:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);
+    line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:72px 24px 96px}
+  .kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--primary);font-weight:600;margin:0 0 12px}
+  h1{font-size:clamp(30px,6vw,44px);line-height:1.1;font-weight:800;margin:0 0 8px;letter-spacing:-.02em}
+  .meta{color:var(--muted);font-size:14px;margin:0 0 36px;font-family:var(--ms)}
+  h2{font-size:22px;font-weight:700;margin:44px 0 12px;letter-spacing:-.01em;color:#fff}
+  h3{font-size:17px;font-weight:700;margin:28px 0 8px;color:var(--primary)}
+  p,li{color:#e4e4e7}
+  a{color:var(--primary);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{color:#fff}
+  .lead{font-size:19px;color:#d4d4d8}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:24px 0}
+  .card p:first-child{margin-top:0}
+  .card p:last-child{margin-bottom:0}
+  .diagram{margin:28px 0 0}
+  .diagram svg{width:100%;height:auto;display:block}
+  .diagram-caps{display:flex;gap:16px;margin:12px 0 36px}
+  .diagram-caps div{flex:1;min-width:0;text-align:center;font-size:13px;color:var(--muted)}
+  .diagram-caps b{display:block;color:#fff;font-size:14px;margin-bottom:2px}
+  hr{border:0;border-top:1px solid var(--line);margin:48px 0}
+  footer{color:var(--muted);font-size:14px;margin-top:48px}
+  footer a{color:var(--muted);text-decoration:underline}
+</style>
+<style>
+@font-face{font-family:'IBM Plex Mono';font-weight:400;font-style:normal;font-display:swap;
+  src:url(../../fonts/ibm-plex-mono-400-latin.woff2) format('woff2');}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;font-style:normal;font-display:swap;
+  src:url(../../fonts/ibm-plex-mono-500-latin.woff2) format('woff2');}
+</style>
+<style>
+  table{width:100%;border-collapse:collapse;margin:20px 0 8px;font-size:15px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-family:var(--ms);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+  td b{color:#fff}
+  .tag{display:inline-block;font-family:var(--ms);font-size:11px;padding:1px 6px;border-radius:4px;border:1px solid var(--line);color:var(--muted);margin-left:4px}
+  .tag.free{color:#a9e8b8;border-color:rgba(150,230,170,.4)}
+  .warn{border-color:rgba(255,193,7,.45)}
+  @media (max-width:640px){table{font-size:14px}th,td{padding:8px 6px}}
+</style>
+<script src="/lam/read-theme.js"></script>
+<link rel="stylesheet" href="/lam/read-theme.css">
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker"><a href="/lam/guides/zh-tw/">LAM 指南</a> · 色彩與配方</p>
+  <h1>Lightroom 修圖配方與 LAM 底片風格</h1>
+  <p class="meta">約 7 分鐘閱讀</p>
+
+  <p class="lead">網路上滿是「修圖配方」：曝光 +50、亮部 −80、陰影 +40、色溫 −10……把每個數字都抄下來，很少能得到同一張照片。本指南說明原因、這些配方實際在做什麼，以及哪一種 LAM 風格能在你按下快門的那一刻得到同樣的氛圍。</p>
+
+  <h2>為什麼照抄數字不等於複製照片</h2>
+  <p>配方中的每個數字都是<strong>相對的</strong>：它是加在一個起點上的。在 Lightroom 中，起點是作者相機拍出的原始檔案。在濾鏡 App（像 PL1、MT2、YU4 這樣的代碼）中，起點還包含該 App 自己專屬的濾鏡。換了手機、光線或 App，起點就變了，同樣的「亮部 −80」會落在別的地方。</p>
+  <p>還有第二個問題：手機預設拍出的照片已經處理過（HDR、銳化、降噪）。在上面再修圖，是對已被擠壓過的資料做第二次處理，請參閱<a href="/lam/guides/zh-tw/the-double-processing-trap.html">二次處理的陷阱</a>。</p>
+
+  <h2>熱門配方實際在做什麼</h2>
+  <p>把分享最多的 Lightroom 配方並排來看，幾乎都在重複同一種模式：</p>
+  <table>
+    <tr><th>滑桿</th><th>典型數值</th><th>用底片的角度來看</th></tr>
+    <tr><td><b>對比</b></td><td>−25 到 −50</td><td>寬容度很大的低對比負片</td></tr>
+    <tr><td><b>亮部</b></td><td>−46 到 −100</td><td>底片曲線的「肩部」：亮部柔和地滾降，而不是死白</td></tr>
+    <tr><td><b>陰影</b></td><td>+26 到 +84</td><td>提亮的陰影：底片的片基不會變成純黑</td></tr>
+    <tr><td><b>色溫</b></td><td>−5 到 −30（或 +6 到 +21）</td><td>每款底片自己的色彩平衡：偏冷而清透，或偏暖而金黃</td></tr>
+    <tr><td><b>自然飽和度 / 飽和度</b></td><td>+10 到 +30 / −20 到 −36</td><td>色彩內斂的底片，或鮮豔的正片</td></tr>
+    <tr><td><b>顆粒</b></td><td>+20</td><td>底片的銀鹽顆粒</td></tr>
+  </table>
+  <p>換句話說，大多數配方都想<strong>模仿一捲底片</strong>：柔和的亮部肩部、提亮的黑、色彩個性與一點顆粒。LAM 從一開始就在拍攝當下的感光元件資料上做到這些，而不是等照片已經變成 JPEG 才去推滑桿。</p>
+
+  <div class="card warn">
+    <p><strong>避開極端數值。</strong>亮部 −100 搭配陰影 −100，或對比 −100，會把所有色調推向中間：灰、平，皮膚沒有立體感。真正的底片從不是這個樣子，即使是低對比的底片，也保有黑點與白點。</p>
+  </div>
+
+  <h2>熟悉的配方 → LAM 風格</h2>
+  <p>這張表把常見風格對應到 LAM 已有的配方與底片。這是同樣的<em>精神</em>，而不是逐一數字的複製，因為 LAM 並不是靠在 JPEG 上推滑桿運作的。</p>
+  <table>
+    <tr><th>風格</th><th>LAM 風格</th><th>底片</th></tr>
+    <tr><td>明亮逆光，清冷通透</td><td><b>Hanoi Dream</b><span class="tag free">免費</span> · Chiang Mai Mist</td><td>Pastel 400</td></tr>
+    <tr><td>甜美溫暖，晨光</td><td><b>Gold Sea Morning</b> · Golden SEA</td><td>Gold 200 · Portia 800</td></tr>
+    <tr><td>韓系乾淨，柔和玫瑰色的皮膚</td><td><b>Seoul Soft</b> · Busan Bright</td><td>Portia 160 · Daily 200</td></tr>
+    <tr><td>溫暖復古，懷舊</td><td><b>Gold Summer</b> · Bukchon Vintage</td><td>Gold 200 · Faded 72</td></tr>
+    <tr><td>低飽和的 Pinterest 風</td><td><b>Aesthetic Muted</b></td><td>Eternal 160</td></tr>
+    <tr><td>冷調電影感街拍</td><td><b>Eternal Street</b> · Jakarta Street</td><td>Eternal 160 · Cine 250D</td></tr>
+    <tr><td>夜晚街頭，霓虹</td><td><b>Saigon Noir</b><span class="tag free">免費</span> · Tungsten Night</td><td>Tropic 200 · Cinema 800T</td></tr>
+    <tr><td>藍天，鮮明的旅行</td><td><b>Velvet Vivid</b> · Cali Sun</td><td>Velvet 50 · Ultra 50</td></tr>
+    <tr><td>自然 vlog，幾乎沒有「濾鏡感」</td><td><b>Vlog Bright</b><span class="tag free">免費</span></td><td>Tropic 200</td></tr>
+    <tr><td>紀實黑白</td><td><b>Tokyo Mood</b></td><td>Silver 400</td></tr>
+  </table>
+
+  <h2>用 LAM 微調，取代滑桿</h2>
+  <ul>
+    <li><strong>底片強度</strong>：調低可讓效果更輕，就像降低預設的「套用量」。</li>
+    <li><strong>顆粒</strong>：取代顆粒滑桿；LAM 的顆粒像真正的底片一樣落在中間調，而不是平均分布在整個畫面。</li>
+    <li><strong>色溫 Kelvin 白平衡</strong>（Pro 模式，2700–7500 K）：取代色溫，但在拍攝當下套用。</li>
+    <li><strong>EV 補償</strong>（±3）：取代曝光。稍微多一點曝光很適合逆光風格。</li>
+    <li><strong>True Skin</strong>：取代為了救皮膚而去調橙／紅 HSL。選擇一種膚色模式（Warm SEA、Golden Hour、Neutral、Cool），LAM 會在拍攝當下校正。</li>
+  </ul>
+  <p>當你喜歡某個風格，可以用<a href="/lam/guides/zh-tw/recipe-code-sharing-a-look.html">8 個字元的配方碼</a>分享：任何人貼上就能得到完全相同的風格，不必抄數字。</p>
+
+  <hr>
+  <footer>
+    <a href="/lam/guides/zh-tw/">← 所有指南</a> · <a href="/lam/guides/en/lightroom-recipes-to-lam.html" hreflang="en" lang="en">English</a> · <a href="/lam/guides/cong-thuc-lightroom-sang-lam.html" hreflang="vi" lang="vi">Tiếng Việt</a> · <a href="/lam/guides/ja/lightroom-recipes-to-lam.html" hreflang="ja" lang="ja">日本語</a> · <a href="/lam/guides/ko/lightroom-recipes-to-lam.html" hreflang="ko" lang="ko">한국어</a> · <a href="/lam/">回到 LAM</a> · <a href="/lam/compare-zh-tw.html">比較相機 App</a>
+  </footer>
+</div>
+<script src="/lam/telemetry/lam-telemetry.js" defer></script>
+</body>
+</html>

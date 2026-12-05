@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>アジア系の肌トーンに専用の調整が必要な理由 — LAM フィルムガイド</title>
+<meta name="description" content="標準カメラは、明るい肌に偏った学習データで調整されていることが多く、暖色の室内光ではアジア系の肌が赤や灰緑に転びます。その技術的な理由を解説します。">
+<link rel="canonical" href="https://brewkits.dev/lam/guides/ja/true-skin-for-asian-skin.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="LAM · Film Camera &amp; Cinema">
+<meta property="og:title" content="アジア系の肌トーンに専用の調整が必要な理由 — LAM フィルムガイド">
+<meta property="og:description" content="標準カメラは、明るい肌に偏った学習データで調整されていることが多く、暖色の室内光ではアジア系の肌が赤や灰緑に転びます。その技術的な理由を解説します。">
+<meta property="og:url" content="https://brewkits.dev/lam/guides/ja/true-skin-for-asian-skin.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://brewkits.dev/lam/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/icon.png">
+<link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/true-skin-for-asian-skin.html">
+<link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/true-skin-tong-da-chau-a.html">
+<link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/true-skin-for-asian-skin.html">
+<link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/true-skin-for-asian-skin.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/true-skin-for-asian-skin.html">
+<link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/true-skin-for-asian-skin.html">
+<style>
+  :root{
+    --bg:#000; --fg:#fff; --muted:#a1a1aa; --line:#27272a;
+    --primary:#FFC107; --card:#0a0a0a;
+    --font:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --ms:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);
+    line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:72px 24px 96px}
+  .kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--primary);font-weight:600;margin:0 0 12px}
+  h1{font-size:clamp(30px,6vw,44px);line-height:1.1;font-weight:800;margin:0 0 8px;letter-spacing:-.02em}
+  .meta{color:var(--muted);font-size:14px;margin:0 0 36px;font-family:var(--ms)}
+  h2{font-size:22px;font-weight:700;margin:44px 0 12px;letter-spacing:-.01em;color:#fff}
+  p,li{color:#e4e4e7}
+  a{color:var(--primary);text-decoration:none}
+  a:hover{text-decoration:underline}
+  ul{padding-left:22px}
+  li{margin:6px 0}
+  strong{color:#fff}
+  .lead{font-size:19px;color:#d4d4d8}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:24px 0}
+  .card p:first-child{margin-top:0}
+  .card p:last-child{margin-bottom:0}
+  .swatchrow{display:flex;gap:20px;flex-wrap:wrap;margin:28px 0 36px}
+  .swatch{flex:1;min-width:200px;text-align:center}
+  .swatch-box{width:100%;height:96px;border-radius:12px;border:1px solid var(--line)}
+  .swatch-cap{margin-top:10px;font-size:13.5px;color:var(--muted)}
+  .swatch-cap b{color:#fff;display:block;font-size:14.5px;margin-bottom:2px}
+  hr{border:0;border-top:1px solid var(--line);margin:48px 0}
+  footer{color:var(--muted);font-size:14px;margin-top:48px}
+  footer a{color:var(--muted);text-decoration:underline}
+</style>
+<style>
+@font-face{font-family:'IBM Plex Mono';font-weight:400;font-style:normal;font-display:swap;
+  src:url(../../fonts/ibm-plex-mono-400-latin.woff2) format('woff2');}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;font-style:normal;font-display:swap;
+  src:url(../../fonts/ibm-plex-mono-500-latin.woff2) format('woff2');}
+</style>
+<script src="/lam/read-theme.js"></script>
+<link rel="stylesheet" href="/lam/read-theme.css">
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker"><a href="/lam/guides/ja/">LAM ガイド</a> · 肌トーン</p>
+  <h1>アジア系の肌トーンに、標準ではなく専用の調整が必要な理由</h1>
+  <p class="meta">約5分で読めます</p>
+
+  <p class="lead">暖色の光の室内で写真を撮ったとき、顔が不快な赤や灰緑に変わって見えた経験はありませんか。それはあなたのせいではなく、光のせいでもありません。多くの場合、カメラのホワイトバランスとトーンマッピングが、あなたの肌トーン向けに調整されていないカーブで動いているのです。</p>
+
+  <h2>標準カメラが実際に調整されている対象</h2>
+  <p>スマホの画像処理アルゴリズム（オートホワイトバランス、トーンマッピング）は、サンプルセットを使って学習・検証されます。世界中で出荷されている多くの端末では、そのサンプルセットが明るい肌トーンに大きく偏っています。意図的ではなく、過去の検証データがたまたまそこに集中していたためです。その結果、コントラストカーブとホワイトバランスの応答は、実際の世界のユーザー層より狭い範囲の肌トーンに最適化されています。</p>
+
+  <p>アジア系の肌は光の反射の仕方が異なる傾向があり、標準のアルゴリズムが想定するより、赤みがかった黄色の暖色成分が強いことが普通です。タングステン光（ベトナムや東アジアの家庭、レストラン、カフェに多い暖色の室内光）の下では、このずれがもっとも目立ちます。肌が赤に寄りすぎるか、カメラが補正しすぎて青白い灰色に変えてしまうのです。</p>
+
+  <div class="swatchrow">
+    <div class="swatch">
+      <div class="swatch-box" style="background:linear-gradient(135deg,#b5493a,#c9a08a)"></div>
+      <p class="swatch-cap"><b>標準カメラ</b>タングステン光の下で赤や灰色に転ぶ</p>
+    </div>
+    <div class="swatch">
+      <div class="swatch-box" style="background:linear-gradient(135deg,#c98f6e,#e0b596)"></div>
+      <p class="swatch-cap"><b>True Skin</b>同じ光の下でも正しいトーンを保つ</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <p><strong>これは主観ではなく技術的な問題です。</strong>カメラは誰かを「選んで」いるのではなく、ある一つのデータ分布に最もよく合わせた補正関数を適用しているだけで、その分布がすべての肌トーンに合うわけではありません。暖色光の室内撮影を偏らせるのと同じ仕組みが、逆光や木漏れ日の撮影も予測できない形で偏らせます。</p>
+  </div>
+
+  <h2>LAM の True Skin の対処方法</h2>
+  <p>共通の一つのホワイトバランス関数にすべての肌トーンを同じ扱いさせる代わりに、LAM の True Skin はフレーム内の肌の領域を切り分け、フレームの他の部分に適用されるグレード全体とは独立に、アジア系の肌のスペクトルに合わせて調整した色相／輝度の補正をかけます。実際には、背景は選んだフィルムの「個性」をそのまま保ち、肌は背景の色かぶりや環境光に引きずられず、正確なまま保たれます。</p>
+
+  <p>LAM には、照明に応じた自動と手動など、複数の肌トーンモードもあります。固定の関数一つでは、あらゆる照明に対して正しくはなれないので、推測が外れたときは、一つの結果に縛られず、自分で補正できるようにするためです。</p>
+
+  <hr>
+  <footer>
+    <a href="/lam/guides/ja/">← ガイド一覧</a> · <a href="/lam/guides/en/true-skin-for-asian-skin.html" hreflang="en" lang="en">English</a> · <a href="/lam/guides/true-skin-tong-da-chau-a.html" hreflang="vi" lang="vi">Tiếng Việt</a> · <a href="/lam/guides/ko/true-skin-for-asian-skin.html" hreflang="ko" lang="ko">한국어</a> · <a href="/lam/guides/zh-tw/true-skin-for-asian-skin.html" hreflang="zh-Hant" lang="zh-TW">繁體中文</a> · <a href="/lam/">LAM に戻る</a> · <a href="/lam/compare-ja.html">カメラアプリを比較</a>
+  </footer>
+</div>
+<script src="/lam/telemetry/lam-telemetry.js" defer></script>
+</body>
+</html>

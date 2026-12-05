@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>'진짜 필름'과 AI 필터는 무엇이 다른가 — LAM 필름 가이드</title>
+<meta name="description" content="AI 필터는 픽셀을 다시 그립니다. 촬영 후 프리셋은 휴대폰이 이미 비튼 사진 위에 두 번째 그레이딩 레이어를 쌓습니다. LAM은 셔터 순간에 한 번만 그레이딩하고, 찍기 전에 먼저 보여 줍니다.">
+<link rel="canonical" href="https://brewkits.dev/lam/guides/ko/not-a-filter-ai.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="LAM · Film Camera &amp; Cinema">
+<meta property="og:title" content="&#x27;진짜 필름&#x27;과 AI 필터는 무엇이 다른가 — LAM 필름 가이드">
+<meta property="og:description" content="AI 필터는 픽셀을 다시 그립니다. 촬영 후 프리셋은 휴대폰이 이미 비튼 사진 위에 두 번째 그레이딩 레이어를 쌓습니다. LAM은 셔터 순간에 한 번만 그레이딩하고, 찍기 전에 먼저 보여 줍니다.">
+<meta property="og:url" content="https://brewkits.dev/lam/guides/ko/not-a-filter-ai.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://brewkits.dev/lam/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/icon.png">
+<link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/not-a-filter-ai.html">
+<link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/khong-phai-filter-ai.html">
+<link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/not-a-filter-ai.html">
+<link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/not-a-filter-ai.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/not-a-filter-ai.html">
+<link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/not-a-filter-ai.html">
+<style>
+  :root{
+    --bg:#000; --fg:#fff; --muted:#a1a1aa; --line:#27272a;
+    --primary:#FFC107; --card:#0a0a0a;
+    --font:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --ms:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);
+    line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:72px 24px 96px}
+  .kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--primary);font-weight:600;margin:0 0 12px}
+  h1{font-size:clamp(30px,6vw,44px);line-height:1.1;font-weight:800;margin:0 0 8px;letter-spacing:-.02em}
+  .meta{color:var(--muted);font-size:14px;margin:0 0 36px;font-family:var(--ms)}
+  h2{font-size:22px;font-weight:700;margin:44px 0 12px;letter-spacing:-.01em;color:#fff}
+  p,li{color:#e4e4e7}
+  a{color:var(--primary);text-decoration:none}
+  a:hover{text-decoration:underline}
+  ul{padding-left:22px}
+  li{margin:6px 0}
+  strong{color:#fff}
+  .lead{font-size:19px;color:#d4d4d8}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:24px 0}
+  .card p:first-child{margin-top:0}
+  .card p:last-child{margin-bottom:0}
+  .flow{display:flex;gap:20px;flex-wrap:wrap;margin:28px 0 36px}
+  .flow-col{flex:1;min-width:230px;text-align:center;display:flex;flex-direction:column;align-items:center}
+  .flow-box{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 14px;font-size:14.5px;color:#fff}
+  .flow-box span{display:block;color:var(--muted);font-size:12.5px;margin-top:4px;font-weight:400}
+  .flow-box.bad{border-color:#7f1d1d}
+  .flow-box.good{border-color:#365314}
+  .flow-arrow{color:var(--muted);margin:8px 0;font-size:16px;line-height:1}
+  .flow-label{font-family:var(--ms);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+  hr{border:0;border-top:1px solid var(--line);margin:48px 0}
+  footer{color:var(--muted);font-size:14px;margin-top:48px}
+  footer a{color:var(--muted);text-decoration:underline}
+</style>
+<style>
+@font-face{font-family:'IBM Plex Mono';font-weight:400;font-style:normal;font-display:swap;
+  src:url(../../fonts/ibm-plex-mono-400-latin.woff2) format('woff2');}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;font-style:normal;font-display:swap;
+  src:url(../../fonts/ibm-plex-mono-500-latin.woff2) format('woff2');}
+</style>
+<script src="/lam/read-theme.js"></script>
+<link rel="stylesheet" href="/lam/read-theme.css">
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker"><a href="/lam/guides/ko/">LAM 가이드</a> · 기초</p>
+  <h1>'진짜 필름'과 AI 필터는 무엇이 다른가</h1>
+  <p class="meta">읽는 시간 약 4분</p>
+
+  <p class="lead">'AI 보정' 버튼을 넣는 앱이 늘어나는 만큼, 분명하게 물어볼 만합니다. 앱이 사진이 "더 좋아졌다"고 말할 때, 센서가 담은 픽셀의 색을 다시 조정하는 것일까요, 아니면 생성 모델로 이미지의 일부를 다시 그리는 것일까요? 둘은 비슷하게 들리지만 같지 않습니다.</p>
+
+  <div class="flow">
+    <div class="flow-col">
+      <p class="flow-label">AI 필터</p>
+      <div class="flow-box">📷 원본 사진</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box bad">생성 모델<span>디테일을 추측해서 다시 그림</span></div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box bad">일부가 다시 그려진 사진</div>
+    </div>
+    <div class="flow-col">
+      <p class="flow-label">필름식 그레이딩 (LAM)</p>
+      <div class="flow-box">📷 원본 사진</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box good">고정된 색 변환 (LUT)<span>추측도, 지어내는 것도 없음</span></div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box good">여전히 촬영한 그 픽셀 그대로</div>
+    </div>
+  </div>
+
+  <h2>AI 필터가 실제로 하는 일</h2>
+  <p>전형적인 'AI 보정' 필터는 사진을 더 보기 좋은 버전을 추측하도록 학습된 모델에 통과시킵니다. 피부를 매끈하게 하고, 흐릿한 부분에 디테일을 만들어 내고, 때로는 노출이 부족했던 영역을 통째로 복원하기도 합니다. 모델은 여러분의 방에 있던 빛이 실제로 어땠는지 모릅니다. 수백만 장의 다른 사진이 어떤 모습일 때 "좋아" 보이는지만 알고, 여러분의 사진을 그쪽으로 밀어 줄 뿐입니다. 결과는 보기 좋을 수 있지만, 프레임 속 디테일의 일부는 렌즈가 기록한 것이 아니라 모델이 <strong>지어낸</strong> 것입니다.</p>
+
+  <h2>필름식 그레이딩은 무엇이 다른가</h2>
+  <p>필름 에뮬레이션 엔진은 전혀 다른 원리로 동작합니다. 이미 촬영한 픽셀의 RGB 값에 고정된 색 변환(보통 3D 룩업 테이블(LUT) 형태)을 적용합니다. 다시 그려지는 픽셀도, 추측되는 디테일도 없습니다. 섀도는 여전히 진짜 섀도 데이터이고, 에뮬레이션하는 필름의 대비 곡선을 따라 다시 매핑될 뿐입니다.</p>
+
+  <div class="card">
+    <p><strong>차이를 구별하는 간단한 방법:</strong> 같은 장면을 연달아 두 번 찍어 보세요. AI 필터는 디테일 영역에서 조금씩 다른 두 결과를 내놓을 수 있습니다(모델이 매번 조금 다르게 "추측"하기 때문입니다). 필름식 그레이딩은 같은 입력에 항상 같은 결과를 냅니다. 매번 새로 생성하는 것이 아니라 고정된 수학적 변환이기 때문입니다.</p>
+  </div>
+
+  <h2>기본 카메라로 찍고 필터 입히기: '이중 처리'의 함정</h2>
+  <p>많은 사진가가 본능적으로 iPhone이나 Android의 기본 카메라 앱으로 찍은 뒤, 사진을 편집 앱에 불러와 필름 프리셋이나 LUT를 얹습니다. '안전한' 워크플로처럼 느껴집니다. 하지만 이미지 처리 파이프라인의 관점에서 이것은 열화를 가장 많이 일으키고 필름의 유기적인 룩을 망가뜨리는 바로 그 경로입니다.</p>
+
+  <p>근본적인 문제: 사진이 <strong>서로 충돌하는 파괴적인 처리를 두 번</strong> 거친다는 것입니다(이중 왜곡).</p>
+
+  <div class="flow">
+    <div class="flow-col">
+      <p class="flow-label">기본 카메라 + 후보정 필터</p>
+      <div class="flow-box">📷 센서 원본 버퍼</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box bad">Smart HDR / Deep Fusion / HDR+<span>대비를 평평하게 만들고 윤곽을 과하게 샤프닝</span></div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box">굽혀서 저장된 8비트 JPEG / HEIC 파일</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box bad">그 위에 필름 필터 적용<span>이미 손상된 데이터 위에서 톤 커브를 비틈</span></div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box bad">이중 왜곡: 탁한 섀도, 밀랍 같은 피부</div>
+    </div>
+    <div class="flow-col">
+      <p class="flow-label">실시간 필름 엔진 (LAM)</p>
+      <div class="flow-box">📷 센서, 그다음 휴대폰의 ISP</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box good">LAM은 셔터 순간에 딱 한 번 그레이딩<span>다시 불러올 일도, 두 번째 그레이딩 레이어도 없음</span></div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box good">그리고 찍기 전에 이미 보고 있음<span>뷰파인더에 곧 얻게 될 파일이 그대로 보임</span></div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box good">최종 파일 — 촬영 후가 아니라 촬영 전에 정해짐</div>
+    </div>
+  </div>
+
+  <h2>촬영 후 필터의 기술적 붕괴 지점 3가지</h2>
+
+  <p><strong>1. 톤 커브 충돌:</strong> 최신 스마트폰의 연산 사진 알고리즘(Apple Photonic Engine, Deep Fusion, Smart HDR, Google HDR+)은 일반 소비자가 좋아하도록 맞춰져 있습니다. 구석구석 노출을 맞추려고 <strong>하이라이트를 강하게 눌러 담고</strong> <strong>섀도를 부자연스럽게 끌어올립니다</strong>. 이로써 장면의 광학적 깊이가 평평해집니다. 반면 화학 필름의 영혼은 자연스러운 대비입니다(깊고 풍부한 섀도와 부드러운 하이라이트 숄더). 이미 평평해진 HDR 파일에 필름 프리셋을 얹으면, 필름 커브는 휴대폰이 인위적으로 밝혀 놓은 영역을 끌어내리려 합니다. 그 결과 섀도는 칙칙한 회색 진흙(머디 블랙)으로 무너지고, 하이라이트는 분필처럼 하얗고 지저분해집니다.</p>
+
+  <p><strong>2. 엣지 헤일로 vs 유기적인 입자:</strong> 작은 화면에서 사진이 "선명해" 보이도록, 기본 카메라 파이프라인은 강한 언샤프 마스크를 적용해 머리카락과 고대비 윤곽 둘레에 헤일로 아티팩트를 만들고, 공격적인 노이즈 제거로 피부 질감을 수채화 같은 평평한 면으로 뭉갭니다. 후보정 앱이 그 위에 합성 필름 입자를 뿌리면, 입자는 이 인공 헤일로 테두리에 거칠게 뭉치고 밀랍처럼 매끈해진 피부 위에 어색하게 얹힙니다. 은염 결정의 섬세하고 유기적인 질감 대신, 까칠한 디지털 얼룩을 얻게 됩니다.</p>
+
+  <p><strong>3. 서로를 모르는 두 겹의 그레이딩:</strong> 진짜 문제는 여기에 있고, 비트 수가 아니라 처리 <em>횟수</em>의 문제입니다. 첫 번째 레이어는 여러분이 보기도 전에 정해진 휴대폰의 알고리즘입니다. 두 번째는 몇 시간 뒤에 얹는 프리셋으로, 아직 비틀리지 않은 사진을 전제로 만들어졌습니다. 어느 쪽도 상대가 섀도와 하이라이트에 무슨 짓을 했는지 모르기 때문에, 결과는 하나의 올바른 결정이 아니라 서로 충돌하는 두 결정의 합이 됩니다.</p>
+
+  <div class="card">
+    <p><strong>분명히 말씀드리면, LAM에는 사진을 찍는 방법이 두 가지 있고 설정에서 고를 수 있습니다.</strong></p>
+    <p><strong>Natural(기본값 켜짐)</strong>은 휴대폰이 여러 장을 겹쳐 만드는 연산 합성 이미지 대신 한 번의 노출로 촬영합니다. iPhone에서는 Bayer RAW 한 프레임을 LAM이 직접 현상하므로 Deep Fusion과 Smart HDR이 관여하지 않습니다. 카메라가 RAW를 제공하지 않으면 LAM은 일반 사진으로 돌아가고 그 사실을 알려 드립니다. Android에서는 휴대폰 ISP에 가장 가벼운 처리(엣지 강조 끔, 노이즈 제거 최소)를 요청하고, LAM 자체의 하이라이트 보호 합성은 촬영에 쓰지 않습니다. 그런 다음 LAM의 필름 룩을 딱 한 번 얹습니다. 나이트와 버스트는 계속 여러분이 직접 고르는 선택입니다.</p>
+    <p><strong>Natural을 끄면</strong> LAM은 다른 카메라 앱과 마찬가지로 휴대폰 ISP에서 프레임을 받고, iPhone에서는 기기가 허용하는 가장 높은 설정으로 Deep Fusion과 Smart HDR을 요청합니다. 그 프레임이 섀도가 더 깨끗하고 범위가 더 넓기 때문입니다. 이것이 트레이드오프입니다. Natural은 겹치지 않은 필름 같은 바탕을 주고, 연산 합성 프레임은 더 많은 섀도 디테일을 줍니다.</p>
+    <p>어느 쪽이든 LAM이 다른 점은 겹쳐 쌓인 두 겹이 아니라 한 겹의 그레이딩이라는 것, 그리고 셔터를 누르기 <em>전에</em> 그 레이어를 뷰파인더로 보여 준다는 것입니다. 그래서 잘못된 선택은 집에 가서 발견하는 대신 그 자리에서 바꿀 수 있습니다. 인상적으로 들리는 말보다 사실을 말하는 쪽을 택하겠습니다.</p>
+  </div>
+
+
+  <div class="card">
+    <p><strong>LAM의 접근 방식:</strong> 먼저 찍고 나서 화장 같은 필터로 결과를 "수리"하려 하지 않고, LAM은 <em>셔터 전에 색을 정합니다</em>. 필름의 감광 곡선, 헐레이션, 입자가 <em>라이브 프리뷰 스트림</em>에서 동작하므로, 뷰파인더에서 보는 것이 곧 얻게 될 파일입니다. 잘못된 선택은 집에 가서 발견하는 대신 그 자리에서 바꿀 수 있습니다. 사진은 자신이 아무것도 모르는 앞선 레이어 위에 쌓인 것이 아니라, <em>하나의</em> 그레이딩 레이어만 입은 채 저장됩니다.</p>
+    <p>같은 색 로직이 셔터를 누르는 정지 사진, 녹화 중인 동영상, 그리고 Resolve나 Premiere로 내보내는 <code>.cube</code>에도 똑같이 적용됩니다. 서로 비슷할 뿐인 세 개가 아니라, 색의 출처가 하나입니다. 촬영 후 필터는 이 부분을 따라올 수 없습니다. 필터가 돌아갈 때쯤 사진은 이미 확정되어 있기 때문입니다.</p>
+    <p>👉 <em>더 읽어 보기:</em> <a href="/lam/guides/ko/the-double-processing-trap.html">심층 분석: 기본 카메라로 찍고 필터를 입히는 '이중 처리'의 함정</a>.</p>
+  </div>
+
+  <h2>이것이 실제로 중요한 이유</h2>
+  <p>AI나 편집 앱이 본질적으로 나쁘기 때문이 아닙니다. 처리 순서가 최종 광학 품질을 좌우하기 때문입니다. 실제로 담은 순간, 예를 들어 한 끼 식사, 가족과의 저녁, 여행의 한 장면을 지키고 싶다면 대개 사진이 <em>렌즈가 본 것에 충실</em>하길 바랄 것입니다. 기본 카메라가 빛을 인위적으로 균질화하고 그 위에 후보정 필터가 두 번째로 왜곡하는 대신, 진짜 광학적 깊이를 지닌 사진 말입니다.</p>
+
+  <p>LAM에서는 이 규칙이 처음부터 끝까지 일관되게 지켜집니다. 촬영 중 뷰파인더로 보는 프레임은 최종 사진이나 동영상을 저장하는 것과 같은 그레이딩 엔진을 이미 거친 것이며, 나중에 덧붙는 별도의 'AI 처리'는 없습니다. 프레임에 담은 그대로 얻습니다.</p>
+
+  <hr>
+  <footer>
+    <a href="/lam/guides/ko/">← 모든 가이드</a> · <a href="/lam/guides/en/not-a-filter-ai.html" hreflang="en" lang="en">English</a> · <a href="/lam/guides/khong-phai-filter-ai.html" hreflang="vi" lang="vi">Tiếng Việt</a> · <a href="/lam/guides/ja/not-a-filter-ai.html" hreflang="ja" lang="ja">日本語</a> · <a href="/lam/guides/zh-tw/not-a-filter-ai.html" hreflang="zh-Hant" lang="zh-TW">繁體中文</a> · <a href="/lam/">LAM으로 돌아가기</a> · <a href="/lam/compare-ko.html">카메라 앱 비교</a>
+  </footer>
+</div>
+<script src="/lam/telemetry/lam-telemetry.js" defer></script>
+</body>
+</html>
