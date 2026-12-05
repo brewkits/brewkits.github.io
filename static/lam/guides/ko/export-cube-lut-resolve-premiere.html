@@ -67,6 +67,16 @@
 </style>
 <script src="/lam/read-theme.js"></script>
 <link rel="stylesheet" href="/lam/read-theme.css">
+<!--lam-cta-css--><style>
+.lam-cta{margin:40px 0 8px;padding:22px 24px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.lam-cta h2{margin:0 0 6px;font-size:20px}
+.lam-cta p{margin:0 0 16px;color:#d4d4d8}
+.lam-cta .btns{display:flex;flex-wrap:wrap;gap:10px}
+.lam-cta a{display:inline-block;padding:11px 18px;border-radius:10px;border:1px solid var(--primary);color:var(--primary);font-weight:600;text-decoration:none}
+.lam-cta a:first-child{background:var(--primary);color:#000}
+.lam-cta a:hover{text-decoration:none;opacity:.9}
+</style><!--/lam-cta-css-->
+<!--lam-ld--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "LAM에서 Resolve/Premiere용 .cube LUT 내보내기", "description": ".cube는 업계 표준 LUT 형식이며, LAM은 어떤 룩이든 데스크톱용으로 내보낼 수 있습니다. .cube가 실제로 무엇인지, 언제 쓰는지, 그리고 현실적인 한계를 설명합니다.", "inLanguage": "ko", "url": "https://brewkits.dev/lam/guides/ko/export-cube-lut-resolve-premiere.html", "mainEntityOfPage": "https://brewkits.dev/lam/guides/ko/export-cube-lut-resolve-premiere.html", "image": "https://brewkits.dev/lam/img/og.jpg", "author": {"@type": "Organization", "name": "Brewkits", "url": "https://brewkits.dev"}, "publisher": {"@type": "Organization", "name": "Brewkits", "url": "https://brewkits.dev"}}</script><!--/lam-ld-->
 </head>
 <body>
 <div class="wrap">
@@ -99,6 +109,16 @@
   <h2>언제 쓰고, 언제 필요 없는가</h2>
   <p>한 프로젝트에 여러 기기(휴대폰, 별도의 카메라, 드론)의 영상이 섞여 있고 모든 색을 맞추고 싶을 때 가장 유용합니다. LAM에서 LUT를 한 번 내보내 전체 소재에 적용하면 됩니다. 촬영하고 LAM에서 바로 내보내기만 한다면 이 단계는 전혀 필요 없습니다. 색은 이미 기기에서 적용되어 있고, 후반 작업에서 기다리는 것은 아무것도 없기 때문입니다.</p>
 
+      <!--lam-cta-->
+  <aside class="lam-cta" aria-label="LAM">
+    <h2>LAM에서 직접 써 보기</h2>
+    <p>LAM은 iPhone과 Android용 필름 카메라 앱입니다. 무료로 다운로드할 수 있어요.</p>
+    <div class="btns">
+      <a href="https://apps.apple.com/app/id6773256954?pt=127982276&amp;ct=guide-export-cube-lut-resolve-premiere&amp;mt=8" rel="noopener">App Store에서 다운로드</a>
+      <a href="https://play.google.com/store/apps/details?id=dev.brewkits.lam&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dguide%26utm_campaign%3Dguide_export_cube_lut_resolve_premiere" rel="noopener">Google Play에서 받기</a>
+    </div>
+  </aside>
+<!--/lam-cta-->
   <hr>
   <footer>
     <a href="/lam/guides/ko/">← 모든 가이드</a> · <a href="/lam/guides/en/export-cube-lut-resolve-premiere.html" hreflang="en" lang="en">English</a> · <a href="/lam/guides/xuat-lut-cube-resolve-premiere.html" hreflang="vi" lang="vi">Tiếng Việt</a> · <a href="/lam/guides/ja/export-cube-lut-resolve-premiere.html" hreflang="ja" lang="ja">日本語</a> · <a href="/lam/guides/zh-tw/export-cube-lut-resolve-premiere.html" hreflang="zh-Hant" lang="zh-TW">繁體中文</a> · <a href="/lam/">LAM으로 돌아가기</a> · <a href="/lam/compare-ko.html">카메라 앱 비교</a>
