@@ -51,6 +51,8 @@ export default function LibraryPage(): ReactNode {
         <p className={styles.lead}>{lib.summary}</p>
         <dl className={styles.facts}>
           <div><dt>Platform</dt><dd>{lib.platform}</dd></div>
+          <div><dt>Targets</dt><dd>{lib.targets}</dd></div>
+          {lib.requirements && <div><dt>Requirements</dt><dd>{lib.requirements}</dd></div>}
           <div><dt>License</dt><dd>{lib.license}</dd></div>
           <div><dt>Source</dt><dd><a href={lib.repo} rel="noopener">GitHub</a></dd></div>
           <div><dt>Current version</dt><dd><a href={lib.registry.url} rel="noopener">{lib.registry.label}</a></dd></div>
@@ -69,7 +71,7 @@ export default function LibraryPage(): ReactNode {
           <a href={lib.repo} rel="noopener">repository</a>. Found a bug or a security problem? See{' '}
           <Link to="/security">Security</Link> and <Link to="/contributing">Contributing</Link>.
         </p>
-        <p className={styles.note}>Facts on this page were read from the repository on {CHECKED_ON}.</p>
+        <p className={styles.note}>Facts on this page were checked against the repository source (README, build files, license) on {CHECKED_ON}.</p>
       </main>
     </Layout>
   );
