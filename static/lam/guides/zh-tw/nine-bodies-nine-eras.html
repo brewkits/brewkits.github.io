@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>底片 App 裡的「相機機身」是什麼意思 — LAM 底片指南</title>
+<meta name="description" content="相機機身不是濾鏡的名稱，而是鏡頭特性、色彩反應、顆粒結構與預設底片一起改變的組合。透過 LAM 的十七台機身來說明。">
+<link rel="canonical" href="https://brewkits.dev/lam/guides/zh-tw/nine-bodies-nine-eras.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="LAM · Film Camera &amp; Cinema">
+<meta property="og:title" content="底片 App 裡的「相機機身」是什麼意思 — LAM 底片指南">
+<meta property="og:description" content="相機機身不是濾鏡的名稱，而是鏡頭特性、色彩反應、顆粒結構與預設底片一起改變的組合。透過 LAM 的十七台機身來說明。">
+<meta property="og:url" content="https://brewkits.dev/lam/guides/zh-tw/nine-bodies-nine-eras.html">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://brewkits.dev/lam/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/icon.png">
+<link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/nine-bodies-nine-eras.html">
+<link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/9-than-may-9-thoi-dai.html">
+<link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/nine-bodies-nine-eras.html">
+<link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/nine-bodies-nine-eras.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/nine-bodies-nine-eras.html">
+<link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/nine-bodies-nine-eras.html">
+<style>
+  :root{
+    --bg:#000; --fg:#fff; --muted:#a1a1aa; --line:#27272a;
+    --primary:#FFC107; --card:#0a0a0a;
+    --font:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --ms:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);
+    line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:72px 24px 96px}
+  .kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--primary);font-weight:600;margin:0 0 12px}
+  h1{font-size:clamp(30px,6vw,44px);line-height:1.1;font-weight:800;margin:0 0 8px;letter-spacing:-.02em}
+  .meta{color:var(--muted);font-size:14px;margin:0 0 36px;font-family:var(--ms)}
+  h2{font-size:22px;font-weight:700;margin:44px 0 12px;letter-spacing:-.01em;color:#fff}
+  p,li{color:#e4e4e7}
+  a{color:var(--primary);text-decoration:none}
+  a:hover{text-decoration:underline}
+  table{width:100%;border-collapse:collapse;margin:20px 0;font-size:15px}
+  th{text-align:left;color:var(--muted);font-family:var(--ms);font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+    padding:8px 10px;border-bottom:1px solid var(--line)}
+  td{padding:10px 10px;border-bottom:1px solid var(--line);color:#e4e4e7}
+  td:first-child{color:#fff;font-weight:600;white-space:nowrap}
+  .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;vertical-align:middle}
+  strong{color:#fff}
+  .lead{font-size:19px;color:#d4d4d8}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:24px 0}
+  .card p:first-child{margin-top:0}
+  .card p:last-child{margin-bottom:0}
+  hr{border:0;border-top:1px solid var(--line);margin:48px 0}
+  footer{color:var(--muted);font-size:14px;margin-top:48px}
+  footer a{color:var(--muted);text-decoration:underline}
+</style>
+<style>
+@font-face{font-family:'IBM Plex Mono';font-weight:400;font-style:normal;font-display:swap;
+  src:url(../../fonts/ibm-plex-mono-400-latin.woff2) format('woff2');}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;font-style:normal;font-display:swap;
+  src:url(../../fonts/ibm-plex-mono-500-latin.woff2) format('woff2');}
+</style>
+<script src="/lam/read-theme.js"></script>
+<link rel="stylesheet" href="/lam/read-theme.css">
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker"><a href="/lam/guides/zh-tw/">LAM 指南</a> · 底片與機身</p>
+  <h1>底片 App 裡的「相機機身」是什麼意思</h1>
+  <p class="meta">約 5 分鐘閱讀</p>
+
+  <p class="lead">許多 App 把風格預設叫做「相機」，其實只是換了個名字當戲服的濾鏡。真正的相機機身，打包的是好幾項會一起改變的物理特性，而不是在上面蓋一層色彩疊加。</p>
+
+  <h2>切換機身時，究竟改變了什麼</h2>
+  <p>在 LAM 中選擇不同的機身，至少會同時改變四件事：鏡頭特性（暗角衰減、色邊、光暈）、預設底片本身的色彩反應、預設的顆粒結構（高感光度底片呈現的顆粒與低感光度的不同），以及相機本身的行為，包括捲長與計數器、快門延遲與聲音，以及按下快門瞬間觀景窗的反應（依機身而定，可能是白色閃光、反光鏡黑屏、葉片光圈，或 LCD 空白）。切換機身更像是換一台真正的實體相機，而不是換一個色彩預設。</p>
+
+  <h2>LAM 的十七台機身：每一台都是真實的相機類型</h2>
+  <table>
+    <tr><th>機身</th><th>參考</th></tr>
+    <tr><td><span class="dot" style="background:hsl(30,40%,55%)"></span>LAM Classic</td><td>35 mm 旁軸相機 · 1960 年代</td></tr>
+    <tr><td><span class="dot" style="background:hsl(45,40%,55%)"></span>Disposable</td><td>即可拍相機 · 1990 年代</td></tr>
+    <tr><td><span class="dot" style="background:hsl(200,40%,55%)"></span>CCD Digicam</td><td>亞洲 Y2K 數位相機 · 2003 年</td></tr>
+    <tr><td><span class="dot" style="background:hsl(15,40%,55%)"></span>16mm Cine</td><td>16 mm 電影 · 靈感來自越南藝術電影</td></tr>
+    <tr><td><span class="dot" style="background:hsl(330,40%,55%)"></span>Y2K Pink</td><td>粉紅色隨身數位相機 · 1999 年</td></tr>
+    <tr><td><span class="dot" style="background:hsl(10,40%,55%)"></span>Portia Studio</td><td>中片幅專業機 · 1990 年代</td></tr>
+    <tr><td><span class="dot" style="background:hsl(50,40%,55%)"></span>Pocket Instant</td><td>口袋拍立得 · 日本，自 1998 年起</td></tr>
+    <tr><td><span class="dot" style="background:hsl(0,0%,60%)"></span>Photobooth</td><td>四格大頭貼條 · 1960 年代</td></tr>
+    <tr><td><span class="dot" style="background:hsl(35,40%,55%)"></span>Saigon</td><td>西貢熱帶底片 · 1990 年代</td></tr>
+    <tr><td><span class="dot" style="background:hsl(210,40%,55%)"></span>Seoul</td><td>首爾隨身相機 · 2000 年代</td></tr>
+    <tr><td><span class="dot" style="background:hsl(25,40%,55%)"></span>Box 36</td><td>箱型相機 · 1930 年代</td></tr>
+    <tr><td><span class="dot" style="background:hsl(140,40%,55%)"></span>Twin Lens</td><td>雙眼反光相機 · 1950 年代</td></tr>
+    <tr><td><span class="dot" style="background:hsl(260,40%,55%)"></span>Half Frame</td><td>半格隨身相機 · 1960 年代</td></tr>
+    <tr><td><span class="dot" style="background:hsl(0,40%,55%)"></span>SLR 70</td><td>機械式單眼相機 · 1970 年代</td></tr>
+    <tr><td><span class="dot" style="background:hsl(300,40%,55%)"></span>Instant 81</td><td>拍立得相機 · 1981 年</td></tr>
+    <tr><td><span class="dot" style="background:hsl(20,40%,55%)"></span>Super 8</td><td>Super 8 家庭電影 · 1970 年代</td></tr>
+    <tr><td><span class="dot" style="background:hsl(170,40%,55%)"></span>Toy Camera</td><td>玩具相機 · 1980 年代</td></tr>
+  </table>
+
+  <div class="card">
+    <p><strong>為什麼是十七台，而不是一百台？</strong>LAM 的每一台機身都是獨立打造的：鏡頭特性、預設底片、顆粒、畫幅與捲長，並不是改個名字、用幾個滑桿微調而成。新增一台機身，代表要把這些工作重做一遍，而不是複製一個預設。（LAM 推出時有九台，清單後來增加到十七台。）</p>
+  </div>
+
+  <h2>如何為你要拍的題材挑選合適的機身</h2>
+  <p>沒有唯一「最好」的機身，只有適合場景的那一台。CCD 隨身機適合日常的白天快拍。16 mm 電影機身適合有動態與懷舊氛圍的場景。拍立得機身適合你希望拍下當下就覺得完成、不需再調整的時刻。感受差異最快的方法，是用幾台不同的機身拍完全相同的場景：不只是色調，連色彩、顆粒，甚至氛圍都會明顯改變。</p>
+
+  <hr>
+  <footer>
+    <a href="/lam/guides/zh-tw/">← 所有指南</a> · <a href="/lam/guides/en/nine-bodies-nine-eras.html" hreflang="en" lang="en">English</a> · <a href="/lam/guides/9-than-may-9-thoi-dai.html" hreflang="vi" lang="vi">Tiếng Việt</a> · <a href="/lam/guides/ja/nine-bodies-nine-eras.html" hreflang="ja" lang="ja">日本語</a> · <a href="/lam/guides/ko/nine-bodies-nine-eras.html" hreflang="ko" lang="ko">한국어</a> · <a href="/lam/">回到 LAM</a> · <a href="/lam/compare-zh-tw.html">比較相機 App</a>
+  </footer>
+</div>
+<script src="/lam/telemetry/lam-telemetry.js" defer></script>
+</body>
+</html>

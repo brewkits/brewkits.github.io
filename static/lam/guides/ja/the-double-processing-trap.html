@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>「二重処理」の罠：標準カメラで撮ってからフィルターをかける — LAM フィルムガイド</title>
+<meta name="description" content="iPhone や Android の標準カメラで撮影し、後からフィルムプリセットをかけると二重に歪む理由。シャドウの濁り、ろう人形のような肌、白飛びしたハイライト。LAM による画像処理パイプラインの分析です。">
+<link rel="canonical" href="https://brewkits.dev/lam/guides/ja/the-double-processing-trap.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="LAM · Film Camera &amp; Cinema">
+<meta property="og:title" content="「二重処理」の罠：標準カメラで撮ってからフィルターをかける — LAM フィルムガイド">
+<meta property="og:description" content="iPhone や Android の標準カメラで撮影し、後からフィルムプリセットをかけると二重に歪む理由。シャドウの濁り、ろう人形のような肌、白飛びしたハイライト。LAM による画像処理パイプラインの分析です。">
+<meta property="og:url" content="https://brewkits.dev/lam/guides/ja/the-double-processing-trap.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://brewkits.dev/lam/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/icon.png">
+<link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/the-double-processing-trap.html">
+<link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/sai-lech-2-lan-filter-hau-ky.html">
+<link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/the-double-processing-trap.html">
+<link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/the-double-processing-trap.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/the-double-processing-trap.html">
+<link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/the-double-processing-trap.html">
+<style>
+  :root{
+    --bg:#000; --fg:#fff; --muted:#a1a1aa; --line:#27272a;
+    --primary:#FFC107; --card:#0a0a0a;
+    --font:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --ms:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);
+    line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:72px 24px 96px}
+  .kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--primary);font-weight:600;margin:0 0 12px}
+  h1{font-size:clamp(30px,6vw,44px);line-height:1.1;font-weight:800;margin:0 0 8px;letter-spacing:-.02em}
+  .meta{color:var(--muted);font-size:14px;margin:0 0 36px;font-family:var(--ms)}
+  h2{font-size:22px;font-weight:700;margin:44px 0 12px;letter-spacing:-.01em;color:#fff}
+  h3{font-size:18px;font-weight:700;margin:28px 0 8px;color:#fff}
+  p,li{color:#e4e4e7}
+  a{color:var(--primary);text-decoration:none}
+  a:hover{text-decoration:underline}
+  ul{padding-left:22px}
+  li{margin:6px 0}
+  strong{color:#fff}
+  .lead{font-size:19px;color:#d4d4d8}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:24px 0}
+  .card p:first-child{margin-top:0}
+  .card p:last-child{margin-bottom:0}
+  .flow{display:flex;gap:20px;flex-wrap:wrap;margin:28px 0 36px}
+  .flow-col{flex:1;min-width:230px;text-align:center;display:flex;flex-direction:column;align-items:center}
+  .flow-box{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 14px;font-size:14.5px;color:#fff}
+  .flow-box span{display:block;color:var(--muted);font-size:12.5px;margin-top:4px;font-weight:400}
+  .flow-box.bad{border-color:#7f1d1d}
+  .flow-box.good{border-color:#365314}
+  .flow-arrow{color:var(--muted);margin:8px 0;font-size:16px;line-height:1}
+  .flow-label{font-family:var(--ms);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+  .table-wrap{overflow-x:auto;margin:28px 0}
+  table{width:100%;border-collapse:collapse;font-size:15px;text-align:left}
+  th,td{padding:12px 14px;border-bottom:1px solid var(--line)}
+  th{color:#fff;font-weight:600;background:var(--card)}
+  td{color:#d4d4d8}
+  hr{border:0;border-top:1px solid var(--line);margin:48px 0}
+  footer{color:var(--muted);font-size:14px;margin-top:48px}
+  footer a{color:var(--muted);text-decoration:underline}
+</style>
+<style>
+@font-face{font-family:'IBM Plex Mono';font-weight:400;font-style:normal;font-display:swap;
+  src:url(../../fonts/ibm-plex-mono-400-latin.woff2) format('woff2');}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;font-style:normal;font-display:swap;
+  src:url(../../fonts/ibm-plex-mono-500-latin.woff2) format('woff2');}
+</style>
+<script src="/lam/read-theme.js"></script>
+<link rel="stylesheet" href="/lam/read-theme.css">
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker"><a href="/lam/guides/ja/">LAM ガイド</a> · ワークフロー比較</p>
+  <h1>「二重処理」の罠：標準カメラで撮ってからフィルターをかける</h1>
+  <p class="meta">約5分で読めます · 画像処理パイプラインの分析</p>
+
+  <p class="lead">フィルムらしい質感がほしいスマホ写真家の多くは、同じ手順を踏みます。まず iPhone や Android の標準カメラで「無難な」ファイルを撮り、あとから別の編集アプリに取り込んでフィルムプリセットを重ねる。慎重なやり方に思えるかもしれません。しかし画像処理パイプラインの観点では、これは最も破壊的になりうる経路で、画像に<strong>二重の歪み</strong>を与えます。</p>
+
+  <div class="flow">
+    <div class="flow-col">
+      <p class="flow-label">標準カメラ + 後がけフィルター</p>
+      <div class="flow-box">📷 センサーの生データ</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box bad">Smart HDR / Deep Fusion / HDR+<span>コントラストを平坦化し、輪郭を過剰にシャープ化</span></div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box">焼き込み済みの 8ビット JPEG / HEIC ファイル</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box bad">その上にフィルムフィルターをかける<span>すでに傷んだデータの上でトーンカーブを曲げる</span></div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box bad">二重の歪み：濁ったシャドウ、ろう人形のような肌</div>
+    </div>
+    <div class="flow-col">
+      <p class="flow-label">リアルタイム・フィルムエンジン (LAM)</p>
+      <div class="flow-box">📷 センサー、そしてスマホの ISP</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box good">LAM はシャッターの瞬間に一度だけグレーディング<span>再取り込みなし、二重目のグレーディングなし</span></div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box good">しかも撮る前に見えている<span>ファインダーに、これから得られるファイルが映っている</span></div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box good">最終ファイル — 撮影の後ではなく、撮影の前に決まる</div>
+    </div>
+  </div>
+
+  <h2>二つの歪みの正体</h2>
+
+  <h3>第1段階：標準カメラによる強い介入</h3>
+  <p>Apple（Photonic Engine、Deep Fusion、Smart HDR）や Google（HDR+）の標準カメラエンジンは、幅広いユーザーに好まれるよう作られています。複数フレームの露出を合成して<strong>ハイライトを抑え込み</strong>、<strong>シャドウを人工的に持ち上げ</strong>、シーンのどこも白飛びや黒つぶれをしないようにします。</p>
+  <p>同時に、強いアンシャープマスクが被写体の周りに硬いハロー（縁取り）を刻み、ノイズ除去が肌の毛穴を水彩画のような平らな面にならしてしまいます。結果は、トーンの奥行きが不自然に平らになった、焼き込み済みの 8ビット JPEG/HEIC です。</p>
+
+  <h3>第2段階：歪んだデータにフィルムカーブを押しつける</h3>
+  <p>化学フィルムの核心的な光学特性は、感光特性（S字カーブ）です。深く豊かなシャドウのつま先と、なだらかで柔らかいハイライトのショルダー。標準カメラの写真にフィルムプリセットを重ねると、フィルム LUT は、スマホのアルゴリズムが人工的に明るくしたばかりのトーンを引き下げようとします。二つの相反するトーンカーブが、同じピクセル行列の上でぶつかり合うのです。</p>
+
+  <h2>撮影後フィルターで起きる、3つの技術的な破綻</h2>
+
+  <p><strong>1. トーンカーブの衝突：</strong>元の写真で持ち上げられたシャドウには、ノイズ除去でならされた、増幅済みのセンサーノイズが含まれています。フィルムフィルターがそこをシャドウへ押し込んでも、きれいで深い黒は作れません。シャドウは<strong>濁った灰色（マディブラック）</strong>に潰れます。Smart HDR ですでに平らに抑え込まれたハイライトは、自然なハレーションで広がる代わりに、白っぽく汚れた色になります。</p>
+
+  <p><strong>2. エッジのハロー vs 有機的な粒子：</strong>標準カメラのパイプラインは高周波のシャープ化を行い、髪や輪郭の周りに人工的なハローの縁を残します。後処理アプリが疑似粒子をその上に散らすと、粒子はシャープ化されたハローの上に不自然に集まり、なめらかにならされたろう人形のような肌の上に居心地悪く乗ります。ハロゲン化銀の結晶が持つ有機的な質感は、完全に失われます。</p>
+
+  <p><strong>3. 互いを知らない2層のグレーディング：</strong>本当の破綻はここにあり、問題は処理の<em>回数</em>であって、ビット数ではありません。1層目は、あなたが見る前に決まっているスマホのアルゴリズム。2層目は、何時間もあとに重ねるプリセットで、まだ曲げられていない写真向けに作られています。どちらの層も、相手がシャドウとハイライトに何をしたかを知らないため、結果は一つの正しい判断ではなく、二つの食い違う判断の合計になります。</p>
+
+  <div class="card">
+    <p><strong>はっきり言います：LAM には写真の撮り方が2通りあり、設定で選べます。</strong></p>
+    <p><strong>Natural（初期設定でオン）</strong>は、スマホが何枚も重ねる演算合成の画像ではなく、1回の露出で撮ります。iPhone では Bayer RAW の1フレームを LAM 自身が現像するので、Deep Fusion と Smart HDR は関与しません。カメラが RAW を提供しない場合、LAM は通常の写真に切り替え、その旨をお知らせします。Android では、スマホの ISP に最小限の処理（エッジ強調オフ、ノイズ除去は最小）を求め、LAM 独自のハイライト保護合成は撮影に使いません。そのうえで LAM のフィルムルックを一度だけ重ねます。ナイトとバーストは、引き続きあなたが明示的に選ぶものです。</p>
+    <p><strong>Natural をオフにすると</strong>、LAM は他のカメラアプリと同じようにスマホの ISP からフレームを受け取り、iPhone ではデバイスが許す最高設定で Deep Fusion と Smart HDR を要求します。そのフレームのほうがシャドウがきれいで、レンジも広いからです。ここがトレードオフです。Natural は重ねていないフィルムらしい土台を、演算合成フレームはより多くのシャドウのディテールを与えます。</p>
+    <p>どちらの場合も、LAM の違いは、重なった2層ではなく1層のグレーディングであることと、シャッターを押す<em>前</em>にその層をファインダーで見せることです。だから間違った選択はその場で変えられ、帰宅してから気づくことがありません。私たちは、印象的に聞こえることより、本当のことを書きたいと考えています。</p>
+  </div>
+
+
+  <div class="card">
+    <p><strong>よくある質問：「なぜ後がけフィルターは SNS ではそれなりに見えるの？」</strong></p>
+    <p>後がけフィルターが通用するのは、3つの錯覚のおかげです。<strong>(1)</strong> 6インチの小さな画面を3秒眺めるだけでは、ピクセルの欠点が隠れる。<strong>(2)</strong> ノスタルジックな色の変化は、無機質な標準処理よりすぐに「雰囲気がある」と感じられる。<strong>(3)</strong> 平坦な昼間の光では、HDR の介入がほとんど要らない。</p>
+    <p>この錯覚は、難しい光に出会った瞬間に崩れます。コントラストの強い逆光、ネオンの夜景、暖色の室内ポートレート、あるいは iPad やノート PC、プリントで写真を見るときです。</p>
+  </div>
+
+  <h2>詳細比較：二つのアーキテクチャ</h2>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>項目</th>
+          <th>標準カメラ + 後がけフィルター</th>
+          <th>リアルタイム・フィルムエンジン (LAM)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>パイプライン</strong></td>
+          <td>相反する2段階：HDR が平らにし → フィルターが引き戻す</td>
+          <td>ファイルを書き出す前に、カメラストリームへフィルムのグレーディングを1回</td>
+        </tr>
+        <tr>
+          <td><strong>シャドウ</strong></td>
+          <td>ノイズの痕跡がならされた濁った灰色</td>
+          <td>深くきれいな光学的コントラストと豊かな黒</td>
+        </tr>
+        <tr>
+          <td><strong>ハイライト</strong></td>
+          <td>硬い縁を持つ、白っぽい灰色の塊に潰れる</td>
+          <td>なめらかで有機的なハイライトの粘りと、自然なにじみ</td>
+        </tr>
+        <tr>
+          <td><strong>肌と粒子</strong></td>
+          <td>ろう人形のような肌に、ハローの縁の上の人工的な粒子</td>
+          <td>LAM による余計な平滑化なし。光に沿って現れる粒子</td>
+        </tr>
+        <tr>
+          <td><strong>撮影のコントロール</strong></td>
+          <td>見えないまま撮影し、あとで編集してうまくいくことを願う</td>
+          <td>対応するスマホでは、得られるフィルムルックがファインダーに映る</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>LAM の解決策：リアルタイムのセンサーストリームを掌握する</h2>
+  <p>スマホに積極的な HDR パイプラインで写真を歪ませ、あとから取り繕うのではなく、LAM は<strong>カメラストリームのバッファ</strong>に直接介入します。</p>
+
+  <p>フィルムの感光カーブ、ハレーションの拡散、有機的な粒子は、シャッターを押す前に、すべてのフレームでリアルタイムに描画されます。あなたは実際の光でフレーミングし、ファインダーで本当の露出を操作し、撮影後のどんなフィルターにも再現できない、本物の光学的な奥行きを保った画像を保存します。</p>
+
+  <hr>
+  <footer>
+    <a href="/lam/guides/ja/">← ガイド一覧</a> · <a href="/lam/guides/en/the-double-processing-trap.html" hreflang="en" lang="en">English</a> · <a href="/lam/guides/sai-lech-2-lan-filter-hau-ky.html" hreflang="vi" lang="vi">Tiếng Việt</a> · <a href="/lam/guides/ko/the-double-processing-trap.html" hreflang="ko" lang="ko">한국어</a> · <a href="/lam/guides/zh-tw/the-double-processing-trap.html" hreflang="zh-Hant" lang="zh-TW">繁體中文</a> · <a href="/lam/">LAM に戻る</a> · <a href="/lam/compare-ja.html">カメラアプリを比較</a>
+  </footer>
+</div>
+<script src="/lam/telemetry/lam-telemetry.js" defer></script>
+</body>
+</html>

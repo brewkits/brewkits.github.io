@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>LAM에서 .cube LUT 내보내기 — LAM 필름 가이드</title>
+<meta name="description" content=".cube는 업계 표준 LUT 형식이며, LAM은 어떤 룩이든 데스크톱용으로 내보낼 수 있습니다. .cube가 실제로 무엇인지, 언제 쓰는지, 그리고 현실적인 한계를 설명합니다.">
+<link rel="canonical" href="https://brewkits.dev/lam/guides/ko/export-cube-lut-resolve-premiere.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="LAM · Film Camera &amp; Cinema">
+<meta property="og:title" content="LAM에서 .cube LUT 내보내기 — LAM 필름 가이드">
+<meta property="og:description" content=".cube는 업계 표준 LUT 형식이며, LAM은 어떤 룩이든 데스크톱용으로 내보낼 수 있습니다. .cube가 실제로 무엇인지, 언제 쓰는지, 그리고 현실적인 한계를 설명합니다.">
+<meta property="og:url" content="https://brewkits.dev/lam/guides/ko/export-cube-lut-resolve-premiere.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://brewkits.dev/lam/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/icon.png">
+<link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/export-cube-lut-resolve-premiere.html">
+<link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/xuat-lut-cube-resolve-premiere.html">
+<link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/export-cube-lut-resolve-premiere.html">
+<link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/export-cube-lut-resolve-premiere.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/export-cube-lut-resolve-premiere.html">
+<link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/export-cube-lut-resolve-premiere.html">
+<style>
+  :root{
+    --bg:#000; --fg:#fff; --muted:#a1a1aa; --line:#27272a;
+    --primary:#FFC107; --card:#0a0a0a;
+    --font:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --ms:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);
+    line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:72px 24px 96px}
+  .kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--primary);font-weight:600;margin:0 0 12px}
+  h1{font-size:clamp(30px,6vw,44px);line-height:1.1;font-weight:800;margin:0 0 8px;letter-spacing:-.02em}
+  .meta{color:var(--muted);font-size:14px;margin:0 0 36px;font-family:var(--ms)}
+  h2{font-size:22px;font-weight:700;margin:44px 0 12px;letter-spacing:-.01em;color:#fff}
+  p,li{color:#e4e4e7}
+  a{color:var(--primary);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{color:#fff}
+  code{font-family:var(--ms);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--primary)}
+  .lead{font-size:19px;color:#d4d4d8}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:24px 0}
+  .card p:first-child{margin-top:0}
+  .card p:last-child{margin-bottom:0}
+  .flowrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:28px 0 36px}
+  .flowrow .step{flex:1;min-width:130px;background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:16px 12px;text-align:center;font-size:13.5px}
+  .flowrow .step b{display:block;color:#fff;font-size:14.5px;margin-bottom:4px}
+  .flowrow .step span{color:var(--muted);font-size:12px}
+  .flowrow .arrow{color:var(--muted);font-size:20px;flex:0 0 auto}
+  hr{border:0;border-top:1px solid var(--line);margin:48px 0}
+  footer{color:var(--muted);font-size:14px;margin-top:48px}
+  footer a{color:var(--muted);text-decoration:underline}
+</style>
+<style>
+@font-face{font-family:'IBM Plex Mono';font-weight:400;font-style:normal;font-display:swap;
+  src:url(../../fonts/ibm-plex-mono-400-latin.woff2) format('woff2');}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;font-style:normal;font-display:swap;
+  src:url(../../fonts/ibm-plex-mono-500-latin.woff2) format('woff2');}
+</style>
+<script src="/lam/read-theme.js"></script>
+<link rel="stylesheet" href="/lam/read-theme.css">
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker"><a href="/lam/guides/ko/">LAM 가이드</a> · 컬러 그레이딩과 데스크톱</p>
+  <h1>LAM에서 Resolve/Premiere용 .cube LUT 내보내기</h1>
+  <p class="meta">읽는 시간 약 5분</p>
+
+  <p class="lead"><code>.cube</code>는 업계 표준 LUT(컬러 룩업 테이블) 형식으로, 대부분의 전문 편집 소프트웨어에서 읽을 수 있습니다. LAM은 직접 조정한 룩을 포함해 어떤 룩이든 <code>.cube</code> 파일로 내보낼 수 있습니다. 즉, 휴대폰에서 보던 색을 그대로 데스크톱으로 가져가 다른 카메라로 찍은 영상에도 적용할 수 있습니다.</p>
+
+  <div class="flowrow">
+    <div class="step"><b>LAM으로 촬영</b><span>마음에 드는 룩 선택</span></div>
+    <div class="arrow">→</div>
+    <div class="step"><b>.cube 내보내기</b><span>업계 표준 17³ LUT</span></div>
+    <div class="arrow">→</div>
+    <div class="step"><b>편집 소프트웨어로 불러오기</b><span>Resolve / Premiere / Final Cut</span></div>
+    <div class="arrow">→</div>
+    <div class="step"><b>다른 영상에 적용</b><span>카메라, 드론, 짐벌…</span></div>
+  </div>
+
+  <h2>"17³"이 무엇이고 왜 그 숫자가 중요한가</h2>
+  <p>LUT는 기본적으로 룩업 테이블로, 입력 색 값마다 그에 대응하는 출력 색을 돌려줍니다. "17³"은 그 테이블이 세 색 채널(빨강, 초록, 파랑)에 걸쳐 샘플링하는 격자의 크기입니다. 대부분의 실제 영상에서 부드럽게 보간할 만큼 촘촘하며, <code>.cube</code> 파일을 읽는 전문 편집 소프트웨어가 가장 흔히 기대하는 크기입니다.</p>
+
+  <div class="card">
+    <p><strong>내보낸 LUT는 앱이 실행하는 것과 같은 색 연산을</strong> 17³ 격자로 샘플링한 것입니다. 그래서 두 개의 서로 다른 컬러 시스템이 다르게 계산해 어긋나는 대신, 데스크톱에서 적용한 색이 휴대폰에서 본 것과 일치합니다. 담기는 것은 색뿐입니다. 입자, 헐레이션, 피부 보정은 LUT에 담을 수 없습니다.</p>
+  </div>
+
+  <h2>사용하기 전에 알아야 할 현실적인 한계</h2>
+  <p>LUT가 담을 수 있는 것은 <strong>색에서 색으로</strong> 가는 효과(순수한 컬러 그레이드)뿐입니다. 프레임 안의 <em>위치</em>에 따라 달라지는 효과, 즉 입자, 헐레이션, 비네트, 영역별 피부 톤은 색에서 색으로 가는 LUT가 담을 수 있는 범위 밖에 있습니다. LUT는 픽셀이 프레임의 어디에 있는지는 모르고, 그 픽셀이 어떤 색 값을 갖는지만 알기 때문입니다. 다시 말해, 내보낸 LUT는 룩의 <em>색</em>은 충실히 재현하지만 입자나 헐레이션은 재현하지 못합니다. 이 두 레이어를 데스크톱에서 다시 만들고 싶다면 편집 소프트웨어 자체의 도구가 필요합니다.</p>
+
+  <h2>언제 쓰고, 언제 필요 없는가</h2>
+  <p>한 프로젝트에 여러 기기(휴대폰, 별도의 카메라, 드론)의 영상이 섞여 있고 모든 색을 맞추고 싶을 때 가장 유용합니다. LAM에서 LUT를 한 번 내보내 전체 소재에 적용하면 됩니다. 촬영하고 LAM에서 바로 내보내기만 한다면 이 단계는 전혀 필요 없습니다. 색은 이미 기기에서 적용되어 있고, 후반 작업에서 기다리는 것은 아무것도 없기 때문입니다.</p>
+
+  <hr>
+  <footer>
+    <a href="/lam/guides/ko/">← 모든 가이드</a> · <a href="/lam/guides/en/export-cube-lut-resolve-premiere.html" hreflang="en" lang="en">English</a> · <a href="/lam/guides/xuat-lut-cube-resolve-premiere.html" hreflang="vi" lang="vi">Tiếng Việt</a> · <a href="/lam/guides/ja/export-cube-lut-resolve-premiere.html" hreflang="ja" lang="ja">日本語</a> · <a href="/lam/guides/zh-tw/export-cube-lut-resolve-premiere.html" hreflang="zh-Hant" lang="zh-TW">繁體中文</a> · <a href="/lam/">LAM으로 돌아가기</a> · <a href="/lam/compare-ko.html">카메라 앱 비교</a>
+  </footer>
+</div>
+<script src="/lam/telemetry/lam-telemetry.js" defer></script>
+</body>
+</html>

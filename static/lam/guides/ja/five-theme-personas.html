@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>LAM の5つのテーマペルソナが実際に変えるもの — LAM フィルムガイド</title>
+<meta name="description" content="Noir、Sakura、Chrome、Luna、Jade。ボタンの色だけでなく、レイアウト、タイポグラフィ、カメラの初期動作まで変える5つのインターフェースで、それぞれ異なる撮り手のために作られています。">
+<link rel="canonical" href="https://brewkits.dev/lam/guides/ja/five-theme-personas.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="LAM · Film Camera &amp; Cinema">
+<meta property="og:title" content="LAM の5つのテーマペルソナが実際に変えるもの — LAM フィルムガイド">
+<meta property="og:description" content="Noir、Sakura、Chrome、Luna、Jade。ボタンの色だけでなく、レイアウト、タイポグラフィ、カメラの初期動作まで変える5つのインターフェースで、それぞれ異なる撮り手のために作られています。">
+<meta property="og:url" content="https://brewkits.dev/lam/guides/ja/five-theme-personas.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://brewkits.dev/lam/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/icon.png">
+<link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/five-theme-personas.html">
+<link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/5-theme-persona-la-gi.html">
+<link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/five-theme-personas.html">
+<link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/five-theme-personas.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/five-theme-personas.html">
+<link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/five-theme-personas.html">
+<style>
+  :root{
+    --bg:#000; --fg:#fff; --muted:#a1a1aa; --line:#27272a;
+    --primary:#FFC107; --card:#0a0a0a;
+    --font:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --ms:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);
+    line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:72px 24px 96px}
+  .kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--primary);font-weight:600;margin:0 0 12px}
+  h1{font-size:clamp(30px,6vw,44px);line-height:1.1;font-weight:800;margin:0 0 8px;letter-spacing:-.02em}
+  .meta{color:var(--muted);font-size:14px;margin:0 0 36px;font-family:var(--ms)}
+  h2{font-size:22px;font-weight:700;margin:44px 0 12px;letter-spacing:-.01em;color:#fff}
+  p,li{color:#e4e4e7}
+  a{color:var(--primary);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{color:#fff}
+  .lead{font-size:19px;color:#d4d4d8}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:24px 0}
+  .card p:first-child{margin-top:0}
+  .card p:last-child{margin-bottom:0}
+  .persona-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin:28px 0 36px}
+  .persona{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .persona-swatch{height:64px}
+  .persona-body{padding:14px 16px}
+  .persona-body b{display:block;color:#fff;font-size:15.5px;margin-bottom:4px}
+  .persona-body span{display:block;color:var(--muted);font-size:13px;line-height:1.5}
+  hr{border:0;border-top:1px solid var(--line);margin:48px 0}
+  footer{color:var(--muted);font-size:14px;margin-top:48px}
+  footer a{color:var(--muted);text-decoration:underline}
+</style>
+<style>
+@font-face{font-family:'IBM Plex Mono';font-weight:400;font-style:normal;font-display:swap;
+  src:url(../../fonts/ibm-plex-mono-400-latin.woff2) format('woff2');}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;font-style:normal;font-display:swap;
+  src:url(../../fonts/ibm-plex-mono-500-latin.woff2) format('woff2');}
+</style>
+<script src="/lam/read-theme.js"></script>
+<link rel="stylesheet" href="/lam/read-theme.css">
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker"><a href="/lam/guides/ja/">LAM ガイド</a> · 美学とペルソナ</p>
+  <h1>LAM の5つのテーマペルソナが実際に変えるもの</h1>
+  <p class="meta">約4分で読めます</p>
+
+  <p class="lead">多くのアプリでは、テーマを切り替えてもボタンの色が入れ替わるだけです。LAM では、5つのペルソナ（Sakura には Light、Night、Pop があるので、テーマは全部で7つ）から選ぶと、インターフェース全体の見た目、タイポグラフィ、そしてカメラの初期動作のいくつか（最初に使うフィルム、初期の肌トーンモード、UI の動き方）が変わります。ペルソナは単なる配色ではなく、それぞれ異なる撮り手のために作られているからです。</p>
+
+  <div class="persona-grid">
+    <div class="persona">
+      <div class="persona-swatch" style="background:linear-gradient(135deg,#0c0c0e,#d4af37)"></div>
+      <div class="persona-body"><b>Noir</b><span>シネマティックで、深く静か。フィルム純粋主義者のための機械的な精密さ。</span></div>
+    </div>
+    <div class="persona">
+      <div class="persona-swatch" style="background:linear-gradient(135deg,#f7d9df,#fff6ea)"></div>
+      <div class="persona-body"><b>Sakura</b><span>Light、Night、Pop のやわらかな頬紅色のエディトリアル。ビューティーとポートレートを撮る人のための夢見るようなセリフ体。</span></div>
+    </div>
+    <div class="persona">
+      <div class="persona-swatch" style="background:linear-gradient(135deg,#00e5ff,#2b2f36)"></div>
+      <div class="persona-body"><b>Chrome</b><span>電気的なシアンとガンメタル。動画ディレクターのためのすっきりした HUD。</span></div>
+    </div>
+    <div class="persona">
+      <div class="persona-swatch" style="background:linear-gradient(135deg,#c9a7e8,#241b4e)"></div>
+      <div class="persona-body"><b>Luna</b><span>真夜中のライラックと深いインディゴ。夜を撮る人のためのやわらかなムード。</span></div>
+    </div>
+    <div class="persona">
+      <div class="persona-swatch" style="background:linear-gradient(135deg,#4a3427,#5fae7a)"></div>
+      <div class="persona-body"><b>Jade</b><span>エスプレッソとジェイドグリーン。料理と旅の vlog のための、暖かいゴールデンアワー。</span></div>
+    </div>
+  </div>
+
+  <h2>ペルソナが見た目だけでなくカメラの動作も変える理由</h2>
+  <p>主にポートレートを撮る人と、主に料理のコンテンツを撮る人は、ボタンの色が違うだけでなく、たいてい出発点が違います。初期の肌トーンモード、最初に読み込まれるフィルム、モニタリング HUD（ヒストグラム、ゼブラ）を最初からオンにするかどうか、などです。ペルソナはそうした初期値を一つの選択にまとめるので、アプリを開くたびにすべてを一から設定し直す必要がありません。</p>
+
+  <div class="card">
+    <p><strong>ペルソナの選択が適用されるのは、最初に選んだ1回だけ</strong>です。そのあとで調整した設定を、黙ってリセットすることはありません。ペルソナの切り替えは、おすすめの出発点であって、アプリの使い方を縛るものではありません。</p>
+  </div>
+
+  <h2>どのペルソナを選ぶか</h2>
+  <p>「正解」はなく、いちばん多い撮り方に合うものがあるだけです。迷ったら、毎日眺めて楽しい美学を選んでください。LAM のどの機能も5つすべてのペルソナで完全に動作し、どれかが他より機能で劣ることはありません。</p>
+
+  <hr>
+  <footer>
+    <a href="/lam/guides/ja/">← ガイド一覧</a> · <a href="/lam/guides/en/five-theme-personas.html" hreflang="en" lang="en">English</a> · <a href="/lam/guides/5-theme-persona-la-gi.html" hreflang="vi" lang="vi">Tiếng Việt</a> · <a href="/lam/guides/ko/five-theme-personas.html" hreflang="ko" lang="ko">한국어</a> · <a href="/lam/guides/zh-tw/five-theme-personas.html" hreflang="zh-Hant" lang="zh-TW">繁體中文</a> · <a href="/lam/">LAM に戻る</a> · <a href="/lam/compare-ja.html">カメラアプリを比較</a>
+  </footer>
+</div>
+<script src="/lam/telemetry/lam-telemetry.js" defer></script>
+</body>
+</html>

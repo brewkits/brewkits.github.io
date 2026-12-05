@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>「本物のフィルム」と AI フィルターの違い — LAM フィルムガイド</title>
+<meta name="description" content="AI フィルターはピクセルを描き直します。撮影後のプリセットは、スマホがすでに歪めた写真に2層目のグレーディングを重ねます。LAM はシャッターの瞬間に一度だけグレーディングし、撮る前にそれを見せます。">
+<link rel="canonical" href="https://brewkits.dev/lam/guides/ja/not-a-filter-ai.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="LAM · Film Camera &amp; Cinema">
+<meta property="og:title" content="「本物のフィルム」と AI フィルターの違い — LAM フィルムガイド">
+<meta property="og:description" content="AI フィルターはピクセルを描き直します。撮影後のプリセットは、スマホがすでに歪めた写真に2層目のグレーディングを重ねます。LAM はシャッターの瞬間に一度だけグレーディングし、撮る前にそれを見せます。">
+<meta property="og:url" content="https://brewkits.dev/lam/guides/ja/not-a-filter-ai.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://brewkits.dev/lam/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/icon.png">
+<link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/not-a-filter-ai.html">
+<link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/khong-phai-filter-ai.html">
+<link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/not-a-filter-ai.html">
+<link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/not-a-filter-ai.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/not-a-filter-ai.html">
+<link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/not-a-filter-ai.html">
+<style>
+  :root{
+    --bg:#000; --fg:#fff; --muted:#a1a1aa; --line:#27272a;
+    --primary:#FFC107; --card:#0a0a0a;
+    --font:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --ms:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);
+    line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:72px 24px 96px}
+  .kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--primary);font-weight:600;margin:0 0 12px}
+  h1{font-size:clamp(30px,6vw,44px);line-height:1.1;font-weight:800;margin:0 0 8px;letter-spacing:-.02em}
+  .meta{color:var(--muted);font-size:14px;margin:0 0 36px;font-family:var(--ms)}
+  h2{font-size:22px;font-weight:700;margin:44px 0 12px;letter-spacing:-.01em;color:#fff}
+  p,li{color:#e4e4e7}
+  a{color:var(--primary);text-decoration:none}
+  a:hover{text-decoration:underline}
+  ul{padding-left:22px}
+  li{margin:6px 0}
+  strong{color:#fff}
+  .lead{font-size:19px;color:#d4d4d8}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:24px 0}
+  .card p:first-child{margin-top:0}
+  .card p:last-child{margin-bottom:0}
+  .flow{display:flex;gap:20px;flex-wrap:wrap;margin:28px 0 36px}
+  .flow-col{flex:1;min-width:230px;text-align:center;display:flex;flex-direction:column;align-items:center}
+  .flow-box{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 14px;font-size:14.5px;color:#fff}
+  .flow-box span{display:block;color:var(--muted);font-size:12.5px;margin-top:4px;font-weight:400}
+  .flow-box.bad{border-color:#7f1d1d}
+  .flow-box.good{border-color:#365314}
+  .flow-arrow{color:var(--muted);margin:8px 0;font-size:16px;line-height:1}
+  .flow-label{font-family:var(--ms);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+  hr{border:0;border-top:1px solid var(--line);margin:48px 0}
+  footer{color:var(--muted);font-size:14px;margin-top:48px}
+  footer a{color:var(--muted);text-decoration:underline}
+</style>
+<style>
+@font-face{font-family:'IBM Plex Mono';font-weight:400;font-style:normal;font-display:swap;
+  src:url(../../fonts/ibm-plex-mono-400-latin.woff2) format('woff2');}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;font-style:normal;font-display:swap;
+  src:url(../../fonts/ibm-plex-mono-500-latin.woff2) format('woff2');}
+</style>
+<script src="/lam/read-theme.js"></script>
+<link rel="stylesheet" href="/lam/read-theme.css">
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker"><a href="/lam/guides/ja/">LAM ガイド</a> · 基礎</p>
+  <h1>「本物のフィルム」と AI フィルターの違い</h1>
+  <p class="meta">約4分で読めます</p>
+
+  <p class="lead">「AI で補正」ボタンを載せるアプリが増えるなか、はっきり問うておく価値があります。アプリが写真を「よくなった」と言うとき、それはセンサーが捉えたピクセルの色を調整し直しているのでしょうか。それとも、生成モデルで画像の一部を描き直しているのでしょうか。二つは似て聞こえますが、同じではありません。</p>
+
+  <div class="flow">
+    <div class="flow-col">
+      <p class="flow-label">AI フィルター</p>
+      <div class="flow-box">📷 元の写真</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box bad">生成モデル<span>ディテールを推測して描き直す</span></div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box bad">一部が描き直された写真</div>
+    </div>
+    <div class="flow-col">
+      <p class="flow-label">フィルム調のグレーディング (LAM)</p>
+      <div class="flow-box">📷 元の写真</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box good">固定の色変換 (LUT)<span>推測なし、何も創作しない</span></div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box good">撮影したピクセルそのまま</div>
+    </div>
+  </div>
+
+  <h2>AI フィルターが実際にしていること</h2>
+  <p>典型的な「AI で補正」フィルターは、写真を、見栄えのよい版を推測するよう学習されたモデルに通します。肌をなめらかにし、ぼやけた部分にディテールを創作し、ときには露出不足だった領域をまるごと作り直します。モデルは、あなたの部屋の光が実際にどうだったかを知りません。何百万枚もの他の写真が「よく」見える姿を知っているだけで、あなたの写真をそこへ寄せようとします。仕上がりは心地よく見えるかもしれませんが、フレーム内のディテールの一部は、レンズが記録したものではなく、モデルが<strong>創作した</strong>ものです。</p>
+
+  <h2>フィルム調のグレーディングは何が違うのか</h2>
+  <p>フィルムエミュレーションのエンジンは、まったく違う原理で動きます。すでに撮影したピクセルの RGB 値に、固定の色変換（多くは 3D ルックアップテーブル（LUT）の形）を適用します。描き直されるピクセルも、推測されるディテールもありません。シャドウは本物のシャドウのデータのままで、エミュレート対象のフィルムのコントラストカーブに沿って写像し直されるだけです。</p>
+
+  <div class="card">
+    <p><strong>違いを簡単に見分ける方法：</strong>同じシーンを続けて2回撮ってみてください。AI フィルターは、ディテール部分がわずかに異なる2つの結果を返すことがあります（モデルが毎回少しずつ違う「推測」をするため）。フィルム調のグレーディングは、同じ入力に対して常に同じ結果を返します。毎回新しく生成するのではなく、固定された数学的変換だからです。</p>
+  </div>
+
+  <h2>標準カメラで撮ってからフィルターをかける：「二重処理」の罠</h2>
+  <p>多くの写真家は、本能的に iPhone や Android の標準カメラアプリで撮り、写真を編集アプリに取り込んでフィルムプリセットや LUT を重ねます。それが「安全な」ワークフローに感じられるのです。しかし画像処理パイプラインの観点では、これはまさに最も劣化を招き、フィルムの有機的な質感を壊す経路です。</p>
+
+  <p>根本的な問題：写真が<strong>互いに食い違う、破壊的な2回の処理</strong>（二重の歪み）を受けることです。</p>
+
+  <div class="flow">
+    <div class="flow-col">
+      <p class="flow-label">標準カメラ + 後がけフィルター</p>
+      <div class="flow-box">📷 センサーの生データ</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box bad">Smart HDR / Deep Fusion / HDR+<span>コントラストを平坦化し、輪郭を過剰にシャープ化</span></div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box">焼き込み済みの 8ビット JPEG / HEIC ファイル</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box bad">その上にフィルムフィルターをかける<span>すでに傷んだデータの上でトーンカーブを曲げる</span></div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box bad">二重の歪み：濁ったシャドウ、ろう人形のような肌</div>
+    </div>
+    <div class="flow-col">
+      <p class="flow-label">リアルタイム・フィルムエンジン (LAM)</p>
+      <div class="flow-box">📷 センサー、そしてスマホの ISP</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box good">LAM はシャッターの瞬間に一度だけグレーディング<span>再取り込みなし、二重目のグレーディングなし</span></div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box good">しかも撮る前に見えている<span>ファインダーに、これから得られるファイルが映っている</span></div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box good">最終ファイル — 撮影の後ではなく、撮影の前に決まる</div>
+    </div>
+  </div>
+
+  <h2>撮影後フィルターで起きる、3つの技術的な破綻</h2>
+
+  <p><strong>1. トーンカーブの衝突：</strong>現代のスマホの演算フォトグラフィのアルゴリズム（Apple の Photonic Engine、Deep Fusion、Smart HDR、Google の HDR+）は、一般の消費者に好まれるよう調整されています。すみずみまで露出を整えようとして、<strong>ハイライトを強く抑え込み</strong>、<strong>シャドウを不自然に持ち上げます</strong>。これでシーンの光学的な奥行きは平らになります。一方、化学フィルムの魂は自然なコントラストです（深く豊かなシャドウと、なめらかなハイライトのショルダー）。すでに平らになった HDR ファイルにフィルムプリセットを重ねると、フィルムカーブは、スマホが人工的に明るくした領域を引き下げようとします。その結果、シャドウは濁った灰色の泥（マディブラック）に潰れ、ハイライトは白っぽく汚れます。</p>
+
+  <p><strong>2. エッジのハロー vs 有機的な粒子：</strong>小さな画面で写真を「シャープ」に見せるため、標準カメラのパイプラインは強いアンシャープマスクをかけ、髪や高コントラストの輪郭の周りにハローのアーティファクトを生みます。さらに強いノイズ除去が肌の質感を水彩画のような平らな面にならします。後処理アプリがその上に合成のフィルム粒子を散らすと、粒子は人工的なハローの縁に荒く集まり、ろう人形のようになめらかにされた肌の上に居心地悪く乗ります。ハロゲン化銀の結晶が持つ繊細で有機的な質感の代わりに、ざらついたデジタルの乱れが得られます。</p>
+
+  <p><strong>3. 互いを知らない2層のグレーディング：</strong>本当の破綻はここにあり、問題は処理の<em>回数</em>であって、ビット数ではありません。1層目は、あなたが見る前に決まっているスマホのアルゴリズム。2層目は、何時間もあとに重ねるプリセットで、まだ曲げられていない写真向けに作られています。どちらの層も、相手がシャドウとハイライトに何をしたかを知らないため、結果は一つの正しい判断ではなく、二つの食い違う判断の合計になります。</p>
+
+  <div class="card">
+    <p><strong>はっきり言います：LAM には写真の撮り方が2通りあり、設定で選べます。</strong></p>
+    <p><strong>Natural（初期設定でオン）</strong>は、スマホが何枚も重ねる演算合成の画像ではなく、1回の露出で撮ります。iPhone では Bayer RAW の1フレームを LAM 自身が現像するので、Deep Fusion と Smart HDR は関与しません。カメラが RAW を提供しない場合、LAM は通常の写真に切り替え、その旨をお知らせします。Android では、スマホの ISP に最小限の処理（エッジ強調オフ、ノイズ除去は最小）を求め、LAM 独自のハイライト保護合成は撮影に使いません。そのうえで LAM のフィルムルックを一度だけ重ねます。ナイトとバーストは、引き続きあなたが明示的に選ぶものです。</p>
+    <p><strong>Natural をオフにすると</strong>、LAM は他のカメラアプリと同じようにスマホの ISP からフレームを受け取り、iPhone ではデバイスが許す最高設定で Deep Fusion と Smart HDR を要求します。そのフレームのほうがシャドウがきれいで、レンジも広いからです。ここがトレードオフです。Natural は重ねていないフィルムらしい土台を、演算合成フレームはより多くのシャドウのディテールを与えます。</p>
+    <p>どちらの場合も、LAM の違いは、重なった2層ではなく1層のグレーディングであることと、シャッターを押す<em>前</em>にその層をファインダーで見せることです。だから間違った選択はその場で変えられ、帰宅してから気づくことがありません。私たちは、印象的に聞こえることより、本当のことを書きたいと考えています。</p>
+  </div>
+
+
+  <div class="card">
+    <p><strong>LAM のアプローチ：</strong>先に撮ってから、あとで化粧的なフィルターで結果を「修復」しようとするのではなく、LAM は<em>シャッターの前に色を決めます</em>。フィルムの感光カーブ、ハレーション、粒子は<em>ライブプレビューのストリーム</em>上で動くので、ファインダーで見えているものが、これから得られるファイルです。間違った選択は、帰宅してから気づくのではなく、その場で変えられます。写真には、自分が何も知らない先行する層の上に重ねたものではなく、<em>1層だけ</em>のグレーディングが載った状態で保存されます。</p>
+    <p>同じ色のロジックが、シャッターでの静止画、録画中の動画、そして Resolve や Premiere に書き出す <code>.cube</code> にも使われます。互いに似ているだけの3つではなく、色の出どころは一つです。これは撮影後のフィルターには真似できない部分です。フィルターが動く頃には、写真はすでに確定しているからです。</p>
+    <p>👉 <em>詳しくはこちら：</em><a href="/lam/guides/ja/the-double-processing-trap.html">詳細解説：標準カメラで撮ってからフィルターをかける「二重処理」の罠</a>。</p>
+  </div>
+
+  <h2>これが実際に重要な理由</h2>
+  <p>AI や編集アプリが本質的に悪いからではありません。処理の順序が最終的な光学品質を左右するからです。実際に撮った瞬間、つまり食事、家族との夜、旅の一場面を残したいなら、多くの場合、写真は<em>レンズが見たものに忠実</em>であってほしいはずです。標準カメラが光を人工的に均してしまい、そのうえ後がけフィルターが2回目の歪みを加えるのではなく、本物の光学的な奥行きを備えた写真です。</p>
+
+  <p>LAM では、このルールが最初から最後まで一貫しています。撮影中にファインダーで見るフレームは、最終的な写真や動画を保存するのと同じグレーディングエンジンをすでに通っており、あとから付け足される別個の「AI 処理」はありません。フレーミングしたものが、そのまま得られます。</p>
+
+  <hr>
+  <footer>
+    <a href="/lam/guides/ja/">← ガイド一覧</a> · <a href="/lam/guides/en/not-a-filter-ai.html" hreflang="en" lang="en">English</a> · <a href="/lam/guides/khong-phai-filter-ai.html" hreflang="vi" lang="vi">Tiếng Việt</a> · <a href="/lam/guides/ko/not-a-filter-ai.html" hreflang="ko" lang="ko">한국어</a> · <a href="/lam/guides/zh-tw/not-a-filter-ai.html" hreflang="zh-Hant" lang="zh-TW">繁體中文</a> · <a href="/lam/">LAM に戻る</a> · <a href="/lam/compare-ja.html">カメラアプリを比較</a>
+  </footer>
+</div>
+<script src="/lam/telemetry/lam-telemetry.js" defer></script>
+</body>
+</html>

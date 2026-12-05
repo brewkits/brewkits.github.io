@@ -140,18 +140,21 @@ footer .flinks{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margi
   <div class="snav-in">
     <a class="sbrand" href="index.html"><img src="icon-256.png" width="28" height="28" alt="LAM"><span>LAM.</span></a>
     <nav class="slinks" aria-label="Primary">
-      <a href="index.html#simulator" data-t-en="Simulator" data-t-vi="Mô phỏng">Simulator</a>
-      <a href="index.html#films" data-t-en="31 Films" data-t-vi="31 Phim">31 Films</a>
-      <a href="index.html#themes" data-t-en="Themes &amp; Skins" data-t-vi="Giao diện &amp; Da">Themes &amp; Skins</a>
-      <a href="manual.html" class="active" data-t-en="Camera Manual" data-t-vi="Cẩm nang máy">Camera Manual</a>
-      <a href="support.html" data-t-en="Support" data-t-vi="Hỗ trợ">Support</a>
+      <a href="index.html#simulator" data-t-en="Simulator" data-t-ja="シミュレーター" data-t-ko="시뮬레이터" data-t-zh-TW="模擬器" data-t-vi="Mô phỏng">Simulator</a>
+      <a href="index.html#films" data-t-en="31 Films" data-t-ja="31 フィルム" data-t-ko="31개 필름" data-t-zh-TW="31 款底片" data-t-vi="31 Phim">31 Films</a>
+      <a href="index.html#themes" data-t-en="Themes &amp; Skins" data-t-ja="テーマとスキン" data-t-ko="테마와 스킨" data-t-zh-TW="主題與外觀" data-t-vi="Giao diện &amp; Da">Themes &amp; Skins</a>
+      <a href="manual.html" class="active" data-t-en="Camera Manual" data-t-ja="カメラマニュアル" data-t-ko="카메라 매뉴얼" data-t-zh-TW="相機操作手冊" data-t-vi="Cẩm nang máy">Camera Manual</a>
+      <a href="support.html" data-t-en="Support" data-t-ja="サポート" data-t-ko="지원" data-t-zh-TW="支援" data-t-vi="Hỗ trợ">Support</a>
     </nav>
     <div class="sright">
       <div class="lang-toggle" role="group" aria-label="Language">
         <button type="button" data-set-lang="en" class="on">EN</button>
         <button type="button" data-set-lang="vi">VI</button>
+        <button type="button" data-set-lang="ja">JA</button>
+        <button type="button" data-set-lang="ko">KO</button>
+        <button type="button" data-set-lang="zh-TW">繁</button>
       </div>
-      <a class="scta" id="navStoreCta" href="https://apps.apple.com/app/id6773256954?pt=127982276&amp;ct=website_manual_nav&amp;mt=8" target="_blank" rel="noopener" data-t-en="Download" data-t-vi="Tải LAM">Download</a>
+      <a class="scta" id="navStoreCta" href="https://apps.apple.com/app/id6773256954?pt=127982276&amp;ct=website_manual_nav&amp;mt=8" target="_blank" rel="noopener" data-t-en="Download" data-t-ja="ダウンロード" data-t-ko="다운로드" data-t-zh-TW="下載" data-t-vi="Tải LAM">Download</a>
     </div>
   </div>
 </header>
@@ -436,34 +439,490 @@ footer .flinks{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margi
   </main>
 </div>
 
+<!-- ==================== JA ==================== -->
+<div data-lang-block="ja">
+  <section class="mhero">
+    <p class="kicker">ユーザーマニュアル · LAM CAMERA</p>
+    <h1>iPhone と Android での LAM の使い方</h1>
+    <p>カメラボディ、フィルム、レシピ、フルスクリーン Pro モニタリング、フィルムロール、Second Take による再グレーディング、ギャラリーの Quick sort を理解するために必要なことをすべてまとめました。</p>
+  </section>
+
+  <main class="mlayout">
+    <aside class="mtoc" aria-label="このページの内容">
+      <p class="mtoc-title">このページの内容</p>
+      <nav>
+        <a href="#ja-anatomy" class="on">01 · ボディ vs フィルム vs レシピ</a>
+        <a href="#ja-layouts">02 · ブティックとフルスクリーン</a>
+        <a href="#ja-rolls">03 · フィルムロールとフォトブース</a>
+        <a href="#ja-gallery">04 · ギャラリーと Quick sort</a>
+        <a href="#ja-privacy">05 · 位置情報の削除とプライバシー</a>
+        <a href="#ja-luts">06 · .cube LUT とコード</a>
+        <a href="#ja-packs">07 · 無料、Pro、アドオンパック</a>
+      </nav>
+    </aside>
+
+    <div>
+      <section class="msec" id="ja-anatomy">
+        <span class="sec-num">01 · 基本の考え方</span>
+        <h2>カメラボディ vs フィルム vs レシピ</h2>
+        <p>アナログ写真は初めてですか？ LAM は、本物の35mm、中判、インスタントカメラと同じように、物理的なカメラと、その中に入れるフィルムを分けて扱います。</p>
+        <div class="tri-grid">
+          <div class="tri-card">
+            <span class="tag">1 · ハードウェアの層</span>
+            <h4>カメラボディ</h4>
+            <p>手にしている物理的な機械です（例：<strong>LAM Classic</strong>、<strong>Pocket Instant</strong>、<strong>Half Frame</strong>、<strong>16mm Cine</strong>、<strong>Photobooth</strong>）。</p>
+            <div class="owns">制御するもの：アスペクト比 · 紙／フィルムの縁 · 光学的な四隅の周辺減光 · シャッターの感触と音 · ロールの長さ（8〜72枚）。</div>
+          </div>
+          <div class="tri-card">
+            <span class="tag">2 · 乳剤の層</span>
+            <h4>フィルム</h4>
+            <p>ボディの中に入れるフィルムのロールです（例：<strong>Gold 400</strong>、<strong>Cinema 800T</strong>、<strong>Portia 160</strong>、<strong>Silver 400</strong>）。</p>
+            <div class="owns">制御するもの：色の化学特性 · コントラストカーブ · 中間調の銀粒子 · 明るい光の周りの暖かいハレーションの輝き。</div>
+          </div>
+          <div class="tri-card">
+            <span class="tag">3 · プリセットの層</span>
+            <h4>レシピ（8文字のコード）</h4>
+            <p>保存したクリエイティブな組み合わせです（例：<strong>Hoi An Lanterns</strong>、またはご自身のダイヤル設定）。</p>
+            <div class="owns">まとめるもの：フィルム + 粒子 + フィルムの強さ + True Skin モード + 日付スタンプ + フレームスタイルを、8文字のテキストコードに。</div>
+          </div>
+        </div>
+        <div class="callout"><b>ヒント：</b><b>カメラボディ</b>を選ぶと、その時代に合ったフィルムが自動で読み込まれますが、31種のフィルムのうち<em>どれでも</em>、<em>どの</em>ボディにも自由に入れられます（例：白黒の <code>Silver 400</code> を <code>Pocket Instant</code> に入れる）。<a href="index.html#simulator">Web シミュレーターで試す →</a></div>
+      </section>
+
+      <section class="msec" id="ja-layouts">
+        <span class="sec-num">02 · 2つの撮影モード</span>
+        <h2>ブティックの計器 vs フルスクリーン Pro HUD</h2>
+        <p>ライブのカメラ映像を中断せずに、いつでもレイアウトを切り替えられます。切り替えの間もファインダーはそのまま動き続けます。</p>
+        <div class="screen-row">
+          <figure class="screen-fig">
+            <img src="img/ui/en/boutique.webp" width="560" height="1092" alt="LAM ブティックのカメラ画面" loading="lazy">
+            <figcaption>ブティックのレイアウト — 触感のあるダイヤルとレザーの外装</figcaption>
+          </figure>
+          <figure class="screen-fig">
+            <img src="img/ui/en/fullscreen-iso.webp" width="560" height="1092" alt="ISO / シャッターのドックがある LAM のフルスクリーンファインダー" loading="lazy">
+            <figcaption>フルスクリーン HUD — ライブの ISO、シャッター、EV、WB</figcaption>
+          </figure>
+          <figure class="screen-fig">
+            <img src="img/ui/en/fullscreen-pro.webp" width="560" height="1092" alt="LAM のきめ細かなフィルム操作シート" loading="lazy">
+            <figcaption>きめ細かなシート — 音声の粒子、ルック、リーク、ハレーション</figcaption>
+          </figure>
+        </div>
+        <ul>
+          <li><strong>手動操作とモニタリングのツールはすべて無料：</strong>手動 ISO、シャッタースピード（写真シャッター <code>1/4000–1/8 s</code> とブティックの SS/WB コントロール <span class="vpill">1.0.7</span> を含む）、ホワイトバランス（ケルビン／プリセット）、露出補正、AF/AE ロック、<strong>フォーカスピーキング</strong>、<strong>ゼブラ</strong>、<strong>フォルスカラー</strong>、ライブ<strong>ヒストグラム</strong>は、購入不要です。</li>
+          <li><strong>レイアウト切り替えと 48 dp のティアメニュー <span class="vpill">1.0.7</span>：</strong><strong>設定 › ディスプレイ</strong>で<strong>ブティック</strong>と<strong>フルスクリーン</strong>（および操作の密度の<em>シンプル</em>と<em>詳細</em>）を切り替えるか、カメラ／フィルム／レシピのレールをタップして、素早い<em>作成</em>と<em>レシピなし</em>の操作がある、全高の 48 dp の選択行を開きます。</li>
+          <li><strong>180° AUTO シネマシャッター：</strong>自然なモーションブラーのシャッター角を固定し、お住まいの国の室内の商用電源に合わせて、ちらつきのないスピードを自動で選びます（24 fps で、50 Hz の地域では <code>1/50 s</code>、60 Hz の地域では <code>1/40 s</code>）。</li>
+          <li><strong>内蔵プロンプター：</strong>動画モードでプロンプターを開くと、台本をレンズのすぐ隣でスクロールできます。ビームスプリッターガラスのリグ向けに、左右反転にも対応しています。</li>
+        </ul>
+      </section>
+
+      <section class="msec" id="ja-rolls">
+        <span class="sec-num">03 · アナログの儀式</span>
+        <h2>フィルムロールモード、増感／減感、ハーフフレーム、フォトブース</h2>
+        <ul>
+          <li><strong>フィルムロールモードとライトテーブルのコンタクトシート：</strong>ロールモードをオンにすると、実際の撮影枚数をカウントダウンします（35mm は <code>36</code>、ハーフフレームは <code>72</code>、使い切りカメラは <code>27</code>、6×6 二眼は <code>12</code>、インスタントは <code>10</code>）。撮影中と撮り終えたロールは、<strong>ギャラリー → ロール</strong>のライトテーブルで確認できます。任意のコマを長押しすると、<strong>コンタクトシートルーペ</strong> <span class="vpill">1.0.7</span> で銀粒子を観察でき、9:16 のロール動画として書き出すこともできます。</li>
+          <li><strong>ロールの増感／減感（−1〜+2 段） <span class="vpill">1.0.7</span>：</strong>ロール現像のフィルムを、1段遅く（<code>−1</code> 減感：やわらかいコントラスト、持ち上がったシャドウ、細かい粒子）、または1〜2段速く（<code>+1</code> / <code>+2</code> 増感：強いコントラスト、濃いシャドウ、大きな粒子）設定できます。スマホのセンサーを露出不足にすることなく、無料です。</li>
+          <li><strong>ハーフフレーム（ディプティク）：</strong>縦位置の2枚を続けて撮影し、フィルムの縁を表す線で区切って、1つの35mm フレームに左右に並べて焼き付けます。</li>
+          <li><strong>フォトブース（無料のボディ） <span class="vpill">1.0.7</span>：</strong>4枚の連続カウントダウン撮影を、4種類の台紙（<em>Cream</em>、<em>Film</em>、<em>Pastel</em>、<em>Season</em>）で行い、縦の4コマストリップと、9:16 の<strong>アニメーションストリップ</strong>動画の両方を書き出します。</li>
+        </ul>
+      </section>
+
+      <section class="msec" id="ja-gallery">
+        <span class="sec-num">04 · ギャラリーと選別</span>
+        <h2>Second Take、LAM Lab、Quick sort、保存される EXIF</h2>
+        <p>撮影後に、36枚のロールを片手で見返し、再現像し、選別します（<span class="vpill">1.0.7</span> と記された項目は 1.0.7 のアップデートで提供されます）。</p>
+        <table class="gtbl">
+          <thead><tr><th>機能</th><th>LAM ギャラリーでの動作</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Second Take、Save Original、ネガの保存</strong></td><td>LAM は、直近500枚の写真の未加工のオリジナルを端末内に保持するため、非破壊で別のフィルムに再現像したり、<strong>Save Original</strong> でグレーディング前のフレームを無料で書き出したりできます。設定で<strong>ネガを保存</strong>を有効にすると、直近12枚のセンサー DNG も保持されます。</td></tr>
+            <tr><td><strong>LAM Lab（ライブラリ現像） <span class="vpill">1.0.7</span></strong></td><td>スマホのライブラリにある既存の写真を取り込み、カメラに現在セットされているフィルム、True Skin モード、レシピで現像します。100% 端末上で行われます。</td></tr>
+            <tr><td><strong>Quick sort（スワイプ選別） <span class="vpill">1.0.7</span></strong></td><td>写真ビューアで <strong>Quick sort</strong> をオンにします。<strong>下にスワイプ</strong>で<em>お気に入りに登録</em>、<strong>上にスワイプ</strong>で<em>ゴミ箱キューに追加</em>（確認して完全に削除するまで<em>ゴミ箱キュー</em>に安全に保管されます）、<em>残す</em>をタップするとそのまま進みます。<strong>元に戻す / やり直し</strong>にも完全対応です。</td></tr>
+            <tr><td><strong>常時表示の <code>ⓘ</code> EXIF パネル <span class="vpill">1.0.7</span></strong></td><td><code>ⓘ</code> を一度タップすると、<em>ボディ / レンズ</em>、フィルム、増感／減感の EI、レシピコード、<em>露出</em>（ISO、シャッター、絞り）、<em>解像度</em>、<em>ファイルサイズ</em>、<em>ファイル名</em>を確認できます。コマを横にスワイプしても、パネルは<strong>開いたまま</strong>です。</td></tr>
+            <tr><td><strong>グリッドオプション（3 / 4 / 5 列） <span class="vpill">1.0.7</span></strong></td><td><strong>グリッドオプション</strong>を開く（またはピンチする）と、<strong>3、4、5列</strong>を切り替え、サムネイルの<em>お気に入りバッジを表示</em>／<em>フィルムバッジを表示</em>を切り替えられます。</td></tr>
+            <tr><td><strong>ボディ、フィルム、日付範囲のフィルター <span class="vpill">1.0.7</span></strong></td><td><strong>フィルム</strong>、<strong>カメラボディ</strong>（Saigon、CCD Digicam、16mm Cine…）、お気に入り、<strong>日付範囲</strong>（<em>今日</em>、<em>過去7日間</em>、<em>過去30日間</em>、<em>期間を指定</em>）でフィルターを組み合わせられます。</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="msec" id="ja-privacy">
+        <span class="sec-num">05 · 端末内のプライバシーと共有</span>
+        <h2>クラウドへのアップロードなし、フレーム共有、位置情報の削除</h2>
+        <ul>
+          <li><strong>100% 端末上のグレーディングと True Skin：</strong>すべてのフィルムシェーダーと Google MediaPipe の人ごとの肌マスクは、スマホのメモリ上でほんの一瞬だけ動作し、すぐに破棄されます。</li>
+          <li><strong>共有時に位置情報を削除 <span class="vpill">1.0.7</span>：</strong>共有シートで<strong>共有時に位置情報を削除</strong>をオンにすると、送信や投稿の前に、写真、動画、複数項目のまとめから、GPS 座標を取り除いたクリーンなコピーを作ります。</li>
+          <li><strong>ポスタルとカメラの共有フレーム <span class="vpill">1.0.7</span>：</strong>どの写真も、使用中のブティックのレザー、ミシン目入りの<strong>スタンプ</strong>、または地域の<strong>ポストカード</strong>で囲めます。場所のキャプションも任意で付けられます。</li>
+        </ul>
+      </section>
+
+      <section class="msec" id="ja-luts">
+        <span class="sec-num">06 · デスクトップとクリエイターのワークフロー</span>
+        <h2>.cube LUT の読み込み／書き出し、Steal the Look、レシピコード</h2>
+        <ul>
+          <li><strong>8文字のレシピコード：</strong>カスタムルックはすべて、チェックサム付きの8文字のコードになります。レシピストアで友だちのコードを貼ると、同じフィルム、粒子、フィルムの強さ、肌トーンモード、日付スタンプ、フレームスタイルが適用されます。アカウントは不要です。</li>
+          <li><strong>17³ の <code>.cube</code> LUT 書き出しと読み込み（Pro）：</strong>LAM のグレードを、DaVinci Resolve、Premiere Pro、Final Cut Pro 用の標準的な <code>.cube</code> ファイルとして書き出せます。また、自分のスタジオの <code>.cube</code> LUT（最大1 MB、安全確認つき）を、ライブのファインダーにそのまま読み込めます。</li>
+          <li><strong>スティール・ザ・ルック（Pro）：</strong>ライブラリから参考にする写真を選ぶと、LAM が端末上で最も近いアナログフィルムにマッチさせます。</li>
+        </ul>
+      </section>
+
+      <section class="msec" id="ja-packs">
+        <span class="sec-num">07 · 購入と所有</span>
+        <h2>無料、Pro、そして独立した買い切りパック</h2>
+        <ul>
+          <li><strong>ずっと無料（$0）：</strong>7種のカメラボディ（LAM Classic、Disposable、CCD Digicam、Saigon、Toy Camera、Pocket Instant、Photobooth）、11種のフィルム、7つのレシピ、ロールの増感／減感、5種すべての True Skin モード、7種すべてのカメラテーマ、すべての手動操作と HUD スコープ、ND フィルター、28のアプリ内言語 <span class="vpill">1.0.7</span>、最長3分の動画クリップ。</li>
+          <li><strong>LAM Pro（定価 $19.99、1回払い。期間限定のプロモーションがある場合があります）：</strong>17種すべてのカメラボディ、31種すべてのフィルム、アドオンパック以外のすべてのレシピ、Straight（グレーディングなしの撮影）、<code>.cube</code> LUT の読み込み／書き出し、スティール・ザ・ルック、4種すべての Pro レザースキンが解除され、写真に LAM マークが入らず、3分を超えるクリップが撮れます。</li>
+          <li><strong>Lens Pack（$4.99、1回払い） <span class="vpill">1.0.7</span>：</strong>8種のねじ込み式光学フィルター（Star、Black Mist 1/4 と 1/8、Anamorphic Blue と Amber、Prism FX、Soft Diffusion、Fisheye）。<strong>Black Mist と Anamorphic は動画でもライブで動作</strong>し、静止画にも使えます。Pro とは独立しています。</li>
+          <li><strong>Food Pack（$4.99、1回払い） <span class="vpill">1.0.7</span>：</strong><strong>Light lock</strong>（場の光を読み取ります。暖色の電球の下では 3200 K、白い LED の下では光そのものの色）、3×3 の俯瞰グリッド、皿の上でスマホが水平になると自動で撮影するハンズフリーの <strong>Auto Shot</strong>、ワンタップの <strong>Sizzle</strong> スローモーション、<strong>ASMR</strong> マイクブースト、7つの料理レシピ、料理の<strong>レビューカード</strong>（名前、場所、価格、星）、メニュー動画付きの <strong>9:16 Meal Rolls</strong>。Pro とは独立しています。</li>
+          <li><strong>Concert Pack（$4.99、1回払い） <span class="vpill">1.0.7</span>：</strong>ワンタップの <strong>Stage Mode</strong>（スポットライトの露出を <code>−1.5 EV</code> に固定、加えて4つのステージルック）、<strong>10s Backtrack</strong> のプリロール、<strong>Follow</strong>（対応する Android スマホと 8 GB の iPhone）、5色の <strong>Cheer Board</strong>、公演ごとの <strong>Concert Roll</strong>、<strong>Ticket</strong> 共有フレーム（会場が撮影を制限している日本と台湾では、Stage 動画は初期設定でオフ）。Pro とは独立しており、サブスクリプションではありません。</li>
+          <li><strong>購入の復元：</strong>同じ Apple アカウントまたは Google Play アカウントにサインインした状態で、<strong>設定 → 購入を復元</strong>を開いてください。お困りの場合は<a href="support.html">ヘルプと苦情</a>をご覧ください。</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- ==================== KO ==================== -->
+<div data-lang-block="ko">
+  <section class="mhero">
+    <p class="kicker">사용 설명서 · LAM CAMERA</p>
+    <h1>iPhone과 Android에서 LAM 사용하기</h1>
+    <p>카메라 바디, 필름, 레시피, 풀스크린 Pro 모니터링, 필름 롤, Second Take 재그레이딩, 갤러리 Quick sort를 이해하는 데 필요한 모든 것을 담았습니다.</p>
+  </section>
+
+  <main class="mlayout">
+    <aside class="mtoc" aria-label="이 페이지의 내용">
+      <p class="mtoc-title">이 페이지의 내용</p>
+      <nav>
+        <a href="#ko-anatomy" class="on">01 · 바디 vs 필름 vs 레시피</a>
+        <a href="#ko-layouts">02 · 부티크와 풀스크린</a>
+        <a href="#ko-rolls">03 · 필름 롤과 포토부스</a>
+        <a href="#ko-gallery">04 · 갤러리와 Quick sort</a>
+        <a href="#ko-privacy">05 · 위치 정보 제거와 개인정보</a>
+        <a href="#ko-luts">06 · .cube LUT와 코드</a>
+        <a href="#ko-packs">07 · 무료, Pro, 애드온 팩</a>
+      </nav>
+    </aside>
+
+    <div>
+      <section class="msec" id="ko-anatomy">
+        <span class="sec-num">01 · 핵심 개념</span>
+        <h2>카메라 바디 vs 필름 vs 레시피</h2>
+        <p>아날로그 사진이 처음이신가요? LAM은 실제 35mm, 중형, 인스턴트 카메라처럼 물리적인 카메라와 그 안에 넣는 필름을 분리해서 다룹니다.</p>
+        <div class="tri-grid">
+          <div class="tri-card">
+            <span class="tag">1 · 하드웨어 층</span>
+            <h4>카메라 바디</h4>
+            <p>손에 쥔 물리적인 기계입니다(예: <strong>LAM Classic</strong>, <strong>Pocket Instant</strong>, <strong>Half Frame</strong>, <strong>16mm Cine</strong>, <strong>Photobooth</strong>).</p>
+            <div class="owns">제어하는 것: 화면비 · 종이/필름 테두리 · 광학적 모서리 비네트 · 셔터의 느낌과 소리 · 롤 길이(8–72장).</div>
+          </div>
+          <div class="tri-card">
+            <span class="tag">2 · 유제 층</span>
+            <h4>필름</h4>
+            <p>바디 안에 넣는 필름 롤입니다(예: <strong>Gold 400</strong>, <strong>Cinema 800T</strong>, <strong>Portia 160</strong>, <strong>Silver 400</strong>).</p>
+            <div class="owns">제어하는 것: 색 화학 특성 · 대비 곡선 · 중간 톤 은 입자 · 밝은 빛 주변의 따뜻한 헐레이션 빛.</div>
+          </div>
+          <div class="tri-card">
+            <span class="tag">3 · 프리셋 층</span>
+            <h4>레시피(8자리 코드)</h4>
+            <p>저장해 둔 창작 조합입니다(예: <strong>Hoi An Lanterns</strong> 또는 직접 만든 다이얼 설정).</p>
+            <div class="owns">묶는 것: 필름 + 입자 + 필름 강도 + True Skin 모드 + 날짜 스탬프 + 프레임 스타일을 8자리 텍스트 코드로.</div>
+          </div>
+        </div>
+        <div class="callout"><b>팁:</b> <b>카메라 바디</b>를 고르면 그 시대에 맞는 필름이 자동으로 로드되지만, 31종의 필름 중 <em>어느 것이든</em> <em>어떤</em> 바디에든 자유롭게 넣을 수 있습니다(예: 흑백 <code>Silver 400</code>을 <code>Pocket Instant</code>에 넣기). <a href="index.html#simulator">웹 시뮬레이터에서 직접 써 보기 →</a></div>
+      </section>
+
+      <section class="msec" id="ko-layouts">
+        <span class="sec-num">02 · 두 가지 촬영 모드</span>
+        <h2>부티크 계기 vs 풀스크린 Pro HUD</h2>
+        <p>라이브 카메라 영상을 끊지 않고 언제든 레이아웃을 바꿀 수 있습니다. 전환하는 동안에도 뷰파인더는 계속 살아 있습니다.</p>
+        <div class="screen-row">
+          <figure class="screen-fig">
+            <img src="img/ui/en/boutique.webp" width="560" height="1092" alt="LAM 부티크 카메라 화면" loading="lazy">
+            <figcaption>부티크 레이아웃 — 촉감이 느껴지는 다이얼과 가죽 외장</figcaption>
+          </figure>
+          <figure class="screen-fig">
+            <img src="img/ui/en/fullscreen-iso.webp" width="560" height="1092" alt="ISO/셔터 독이 있는 LAM 풀스크린 뷰파인더" loading="lazy">
+            <figcaption>풀스크린 HUD — 실시간 ISO, 셔터, EV, WB</figcaption>
+          </figure>
+          <figure class="screen-fig">
+            <img src="img/ui/en/fullscreen-pro.webp" width="560" height="1092" alt="LAM의 세밀한 필름 조작 시트" loading="lazy">
+            <figcaption>세밀한 시트 — 오디오 입자, 룩, 리크, 헐레이션</figcaption>
+          </figure>
+        </div>
+        <ul>
+          <li><strong>모든 수동 조작과 모니터링 도구는 무료:</strong> 수동 ISO, 셔터 속도(사진 셔터 <code>1/4000–1/8 s</code>와 부티크 SS/WB 컨트롤 <span class="vpill">1.0.7</span> 포함), 화이트 밸런스(켈빈/프리셋), 노출 보정, AF/AE 잠금, <strong>포커스 피킹</strong>, <strong>제브라</strong>, <strong>폴스 컬러</strong>, 실시간 <strong>히스토그램</strong>은 구매가 필요 없습니다.</li>
+          <li><strong>레이아웃 전환과 48 dp 티어 메뉴 <span class="vpill">1.0.7</span>:</strong> <strong>설정 › 디스플레이</strong>에서 <strong>부티크</strong>와 <strong>풀스크린</strong>(그리고 조작 밀도의 <em>간단히</em>와 <em>자세히</em>)을 전환하거나, 카메라 / 필름 / 레시피 레일을 눌러 빠른 <em>만들기</em>와 <em>레시피 없음</em> 동작이 있는 전체 높이의 48 dp 선택 행을 여세요.</li>
+          <li><strong>180° AUTO 시네마 셔터:</strong> 자연스러운 모션 블러의 셔터 각도를 고정하고, 사용하는 나라의 실내 상용 전원에 맞춰 깜박임 없는 속도를 자동으로 고릅니다(24 fps에서 50 Hz 전원망은 <code>1/50 s</code>, 60 Hz 전원망은 <code>1/40 s</code>).</li>
+          <li><strong>내장 텔레프롬프터:</strong> 동영상 모드에서 프롬프터를 열면 대본이 렌즈 바로 옆에서 스크롤됩니다. 빔 스플리터 유리 리그를 위한 좌우 반전도 지원합니다.</li>
+        </ul>
+      </section>
+
+      <section class="msec" id="ko-rolls">
+        <span class="sec-num">03 · 아날로그 의식</span>
+        <h2>필름 롤 모드, 증감/감감, 하프 프레임, 포토부스</h2>
+        <ul>
+          <li><strong>필름 롤 모드와 라이트 테이블 콘택트 시트:</strong> 롤 모드를 켜면 실제 촬영 가능 장수가 줄어듭니다(35mm는 <code>36</code>, 하프 프레임은 <code>72</code>, 일회용은 <code>27</code>, 6×6 이안 카메라는 <code>12</code>, 인스턴트는 <code>10</code>). 진행 중인 롤과 끝난 롤은 <strong>갤러리 → 롤</strong>의 라이트 테이블에서 볼 수 있고, 아무 컷이나 길게 누르면 <strong>콘택트 시트 루페</strong> <span class="vpill">1.0.7</span>로 은 입자를 살펴볼 수 있으며, 9:16 롤 동영상으로 내보낼 수도 있습니다.</li>
+          <li><strong>롤 증감 / 감감(−1에서 +2스톱) <span class="vpill">1.0.7</span>:</strong> 롤 현상한 필름을 1스톱 느리게(<code>−1</code> 감감: 부드러운 대비, 끌어올린 섀도, 고운 입자), 또는 1~2스톱 빠르게(<code>+1</code> / <code>+2</code> 증감: 강한 대비, 짙은 섀도, 굵은 입자) 설정할 수 있습니다. 휴대폰 센서를 노출 부족으로 만들지 않고 무료입니다.</li>
+          <li><strong>하프 프레임(디프티크):</strong> 세로 사진 두 장을 연속으로 찍어 필름 가장자리 선으로 구분해 하나의 35mm 프레임에 나란히 인화합니다.</li>
+          <li><strong>포토부스(무료 바디) <span class="vpill">1.0.7</span>:</strong> 네 가지 스트립 용지(<em>Cream</em>, <em>Film</em>, <em>Pastel</em>, <em>Season</em>)에 4컷 커튼 카운트다운 촬영을 하고, 세로 4컷 스트립과 9:16 <strong>애니메이션 스트립</strong> 동영상을 모두 내보냅니다.</li>
+        </ul>
+      </section>
+
+      <section class="msec" id="ko-gallery">
+        <span class="sec-num">04 · 갤러리와 정리</span>
+        <h2>Second Take, LAM Lab, Quick sort, 유지되는 EXIF</h2>
+        <p>촬영 후 36장짜리 롤을 한 손으로 살펴보고, 다시 현상하고, 골라냅니다(<span class="vpill">1.0.7</span> 표시가 있는 항목은 1.0.7 업데이트로 제공됩니다).</p>
+        <table class="gtbl">
+          <thead><tr><th>기능</th><th>LAM 갤러리에서의 동작</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Second Take, Save Original, 네거티브 보관</strong></td><td>LAM은 최근 500장의 사진을 가공하지 않은 원본으로 기기에 보관하므로, 비파괴로 다른 필름에 다시 현상하거나 <strong>Save Original</strong>로 그레이딩 전 프레임을 무료로 내보낼 수 있습니다. 설정에서 <strong>네거티브 보관</strong>을 켜면 최근 12장의 센서 DNG도 보관합니다.</td></tr>
+            <tr><td><strong>LAM Lab(라이브러리 현상) <span class="vpill">1.0.7</span></strong></td><td>휴대폰 라이브러리의 기존 사진을 가져와 카메라에 지금 로드된 필름, True Skin 모드, 레시피로 현상합니다. 100% 기기에서 처리됩니다.</td></tr>
+            <tr><td><strong>Quick sort(스와이프 정리) <span class="vpill">1.0.7</span></strong></td><td>사진 뷰어에서 <strong>Quick sort</strong>를 켜세요. <strong>아래로 스와이프</strong>하면 <em>즐겨찾기로 표시</em>, <strong>위로 스와이프</strong>하면 <em>휴지통 대기열에 추가</em>(검토하고 영구 삭제를 확인할 때까지 <em>휴지통 대기열</em>에 안전하게 보관됩니다), <em>유지</em>를 누르면 그냥 넘어갑니다. <strong>실행 취소 / 다시 실행</strong>도 모두 지원합니다.</td></tr>
+            <tr><td><strong>항상 열려 있는 <code>ⓘ</code> EXIF 패널 <span class="vpill">1.0.7</span></strong></td><td><code>ⓘ</code>를 한 번 누르면 <em>바디 / 렌즈</em>, 필름, 증감/감감 EI, 레시피 코드, <em>노출</em>(ISO, 셔터, 조리개), <em>해상도</em>, <em>파일 크기</em>, <em>파일 이름</em>을 볼 수 있습니다. 컷을 좌우로 넘겨도 패널은 <strong>열린 채로</strong> 유지됩니다.</td></tr>
+            <tr><td><strong>그리드 옵션(3 / 4 / 5열) <span class="vpill">1.0.7</span></strong></td><td><strong>그리드 옵션</strong>을 열거나(또는 핀치하면) <strong>3, 4, 5열</strong>을 전환하고 썸네일의 <em>즐겨찾기 배지 표시</em> / <em>필름 배지 표시</em>를 켜고 끌 수 있습니다.</td></tr>
+            <tr><td><strong>바디, 필름, 날짜 범위 필터 <span class="vpill">1.0.7</span></strong></td><td><strong>필름</strong>, <strong>카메라 바디</strong>(Saigon, CCD Digicam, 16mm Cine…), 즐겨찾기, <strong>날짜 범위</strong>(<em>오늘</em>, <em>최근 7일</em>, <em>최근 30일</em>, <em>직접 지정</em>)로 필터를 조합할 수 있습니다.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="msec" id="ko-privacy">
+        <span class="sec-num">05 · 기기 내 개인정보와 공유</span>
+        <h2>클라우드 업로드 없음, 프레임 공유, 위치 정보 제거</h2>
+        <ul>
+          <li><strong>100% 기기 내 그레이딩과 True Skin:</strong> 모든 필름 셰이더와 Google MediaPipe의 사람별 피부 마스크는 휴대폰 메모리에서 아주 잠깐 실행되고 즉시 폐기됩니다.</li>
+          <li><strong>공유 시 위치 정보 제거 <span class="vpill">1.0.7</span>:</strong> 공유 시트에서 <strong>공유 시 위치 정보 제거</strong>를 켜면 보내거나 게시하기 전에 사진, 동영상, 여러 항목 묶음의 깨끗한 사본에서 GPS 좌표를 제거합니다.</li>
+          <li><strong>우편 및 카메라 공유 프레임 <span class="vpill">1.0.7</span>:</strong> 어떤 사진이든 사용 중인 부티크 가죽, 톱니 모양의 <strong>우표</strong>, 또는 지역별 <strong>엽서</strong>로 감쌀 수 있으며, 장소 캡션도 선택적으로 넣을 수 있습니다.</li>
+        </ul>
+      </section>
+
+      <section class="msec" id="ko-luts">
+        <span class="sec-num">06 · 데스크톱과 크리에이터 워크플로</span>
+        <h2>.cube LUT 가져오기/내보내기, Steal the Look, 레시피 코드</h2>
+        <ul>
+          <li><strong>8자리 레시피 코드:</strong> 모든 커스텀 룩은 체크섬이 있는 8자리 코드로 만들어집니다. 레시피 스토어에서 친구의 코드를 붙여 넣으면 같은 필름, 입자, 필름 강도, 피부 톤 모드, 날짜 스탬프, 프레임 스타일이 적용됩니다. 계정은 필요 없습니다.</li>
+          <li><strong>17³ <code>.cube</code> LUT 내보내기와 가져오기(Pro):</strong> LAM의 그레이드를 DaVinci Resolve, Premiere Pro, Final Cut Pro용 표준 <code>.cube</code> 파일로 내보내거나, 직접 가진 스튜디오 <code>.cube</code> LUT(최대 1 MB, 안전 검사 포함)를 라이브 뷰파인더로 바로 가져올 수 있습니다.</li>
+          <li><strong>스틸 더 룩(Pro):</strong> 라이브러리에서 참고할 사진을 고르면 LAM이 기기에서 가장 가까운 아날로그 필름에 맞춰 줍니다.</li>
+        </ul>
+      </section>
+
+      <section class="msec" id="ko-packs">
+        <span class="sec-num">07 · 구매와 소유</span>
+        <h2>무료, Pro, 그리고 독립된 1회 구매 팩</h2>
+        <ul>
+          <li><strong>영원히 무료($0):</strong> 7종의 카메라 바디(LAM Classic, Disposable, CCD Digicam, Saigon, Toy Camera, Pocket Instant, Photobooth), 11종의 필름, 7개의 레시피, 롤 증감/감감, 5가지 True Skin 모드 전부, 7가지 카메라 테마 전부, 모든 수동 조작과 HUD 스코프, ND 필터, 28개 앱 내 언어 <span class="vpill">1.0.7</span>, 최대 3분의 동영상 클립.</li>
+          <li><strong>LAM Pro(정가 $19.99, 1회 결제, 기간 한정 프로모션이 있을 수 있음):</strong> 17종의 카메라 바디 전부, 31종의 필름 전부, 애드온 팩 외의 모든 레시피, Straight(그레이딩 없는 촬영), <code>.cube</code> LUT 가져오기/내보내기, 스틸 더 룩, 4종의 Pro 가죽 스킨 전부가 해제되고, 사진에 LAM 마크가 들어가지 않으며, 3분보다 긴 클립을 찍을 수 있습니다.</li>
+          <li><strong>Lens Pack($4.99, 1회 결제) <span class="vpill">1.0.7</span>:</strong> 8종의 나사식 광학 필터(Star, Black Mist 1/4과 1/8, Anamorphic Blue와 Amber, Prism FX, Soft Diffusion, Fisheye). <strong>Black Mist와 Anamorphic은 동영상에서도 실시간으로 작동</strong>하며 정지 사진에도 쓸 수 있습니다. Pro와는 별개입니다.</li>
+          <li><strong>Food Pack($4.99, 1회 결제) <span class="vpill">1.0.7</span>:</strong> <strong>Light lock</strong>(주변 빛을 읽습니다. 따뜻한 전구 아래에서는 3200 K, 흰색 LED 아래에서는 그 빛 자체의 색), 3×3 탑뷰 그리드, 접시 위에서 휴대폰이 수평이 되면 자동으로 찍는 핸즈프리 <strong>Auto Shot</strong>, 원탭 <strong>Sizzle</strong> 슬로 모션, <strong>ASMR</strong> 마이크 부스트, 7개의 요리 레시피, 요리 <strong>리뷰 카드</strong>(이름, 장소, 가격, 별점), 메뉴 동영상이 있는 <strong>9:16 Meal Rolls</strong>. Pro와는 별개입니다.</li>
+          <li><strong>Concert Pack($4.99, 1회 결제) <span class="vpill">1.0.7</span>:</strong> 원탭 <strong>Stage Mode</strong>(스포트라이트 노출을 <code>−1.5 EV</code>로 고정하고 무대 룩 4개 추가), <strong>10s Backtrack</strong> 프리롤, <strong>Follow</strong>(지원되는 Android 휴대폰과 8 GB iPhone), 5색 <strong>Cheer Board</strong>, 공연별 <strong>Concert Roll</strong>, <strong>Ticket</strong> 공유 프레임(공연장이 촬영을 제한하는 일본과 대만에서는 Stage 동영상이 기본으로 꺼져 있습니다). Pro와는 별개이며 구독이 아닙니다.</li>
+          <li><strong>구매 복원:</strong> 같은 Apple 계정 또는 Google Play 계정으로 로그인한 상태에서 <strong>설정 → 구매 복원</strong>을 여세요. 도움이 필요하면 <a href="support.html">도움말 및 불만 접수</a>를 방문하세요.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- ==================== ZH-TW ==================== -->
+<div data-lang-block="zh-TW">
+  <section class="mhero">
+    <p class="kicker">使用手冊 · LAM CAMERA</p>
+    <h1>在 iPhone 與 Android 上使用 LAM</h1>
+    <p>想了解相機機身、底片、配方、全螢幕 Pro 監看、底片捲、Second Take 重新調色，以及相簿 Quick sort，這裡都有說明。</p>
+  </section>
+
+  <main class="mlayout">
+    <aside class="mtoc" aria-label="本頁內容">
+      <p class="mtoc-title">本頁內容</p>
+      <nav>
+        <a href="#zh-tw-anatomy" class="on">01 · 機身 vs 底片 vs 配方</a>
+        <a href="#zh-tw-layouts">02 · 精品與全螢幕</a>
+        <a href="#zh-tw-rolls">03 · 底片捲與 Photobooth</a>
+        <a href="#zh-tw-gallery">04 · 相簿與 Quick sort</a>
+        <a href="#zh-tw-privacy">05 · 移除位置資訊與隱私</a>
+        <a href="#zh-tw-luts">06 · .cube LUT 與代碼</a>
+        <a href="#zh-tw-packs">07 · 免費、Pro 與附加套件</a>
+      </nav>
+    </aside>
+
+    <div>
+      <section class="msec" id="zh-tw-anatomy">
+        <span class="sec-num">01 · 核心概念</span>
+        <h2>相機機身 vs 底片 vs 配方</h2>
+        <p>剛接觸類比攝影嗎？LAM 就像真正的 35mm、中片幅與拍立得相機一樣，把實體相機和裝在裡面的底片分開處理。</p>
+        <div class="tri-grid">
+          <div class="tri-card">
+            <span class="tag">1 · 硬體層</span>
+            <h4>相機機身</h4>
+            <p>你手上的實體機器（例如 <strong>LAM Classic</strong>、<strong>Pocket Instant</strong>、<strong>Half Frame</strong>、<strong>16mm Cine</strong>、<strong>Photobooth</strong>）。</p>
+            <div class="owns">控制：長寬比 · 相紙／底片邊框 · 光學邊角暗角 · 快門手感與聲音 · 底片捲長度（8–72 張）。</div>
+          </div>
+          <div class="tri-card">
+            <span class="tag">2 · 乳劑層</span>
+            <h4>底片</h4>
+            <p>裝進機身裡的那捲底片（例如 <strong>Gold 400</strong>、<strong>Cinema 800T</strong>、<strong>Portia 160</strong>、<strong>Silver 400</strong>）。</p>
+            <div class="owns">控制：色彩化學特性 · 對比曲線 · 中間調銀鹽顆粒 · 亮光周圍的暖色光暈。</div>
+          </div>
+          <div class="tri-card">
+            <span class="tag">3 · 預設層</span>
+            <h4>配方（8 位代碼）</h4>
+            <p>一組儲存下來的創作組合（例如 <strong>Hoi An Lanterns</strong>，或你自己調的轉盤設定）。</p>
+            <div class="owns">打包：底片 + 顆粒 + 底片強度 + True Skin 模式 + 日期戳記 + 畫框樣式，成為一組 8 位文字代碼。</div>
+          </div>
+        </div>
+        <div class="callout"><b>提示：</b>選擇<b>相機機身</b>會自動載入符合那個年代的預設底片，但你可以自由把 31 款底片中的<em>任何一款</em>裝進<em>任何</em>機身（例如把黑白的 <code>Silver 400</code> 裝進 <code>Pocket Instant</code>）。<a href="index.html#simulator">在網頁模擬器中即時試用 →</a></div>
+      </section>
+
+      <section class="msec" id="zh-tw-layouts">
+        <span class="sec-num">02 · 兩種拍攝模式</span>
+        <h2>精品儀器 vs 全螢幕 Pro HUD</h2>
+        <p>隨時都能切換版面，即時的相機畫面不會中斷，切換過程中取景器也會持續運作。</p>
+        <div class="screen-row">
+          <figure class="screen-fig">
+            <img src="img/ui/en/boutique.webp" width="560" height="1092" alt="LAM 精品相機介面" loading="lazy">
+            <figcaption>精品版面 — 有觸感的轉盤與皮革包覆</figcaption>
+          </figure>
+          <figure class="screen-fig">
+            <img src="img/ui/en/fullscreen-iso.webp" width="560" height="1092" alt="帶有 ISO／快門面板的 LAM 全螢幕取景器" loading="lazy">
+            <figcaption>全螢幕 HUD — 即時 ISO、快門、EV、WB</figcaption>
+          </figure>
+          <figure class="screen-fig">
+            <img src="img/ui/en/fullscreen-pro.webp" width="560" height="1092" alt="LAM 細部底片控制面板" loading="lazy">
+            <figcaption>細部面板 — 聲音顆粒、風格、漏光與光暈</figcaption>
+          </figure>
+        </div>
+        <ul>
+          <li><strong>所有手動與監看工具都免費：</strong>手動 ISO、快門速度（包含照片快門 <code>1/4000–1/8 s</code> 與精品版的 SS/WB 控制 <span class="vpill">1.0.7</span>）、白平衡（色溫／預設）、曝光補償、AF/AE 鎖定、<strong>對焦峰值</strong>、<strong>斑馬紋</strong>、<strong>偽色</strong>與即時<strong>直方圖</strong>，都不需要購買。</li>
+          <li><strong>版面切換與 48 dp 分層選單 <span class="vpill">1.0.7</span>：</strong>在<strong>設定 › 顯示</strong>中切換<strong>精品</strong>與<strong>全螢幕</strong>（以及控制項密度的<em>簡易</em>與<em>進階</em>），或點選相機／底片／配方列，開啟全高的 48 dp 選擇列，並有快速的<em>建立</em>與<em>無配方</em>操作。</li>
+          <li><strong>180° AUTO 電影快門：</strong>鎖定自然動態模糊的快門角度，並依你所在國家的室內市電，自動選出不閃爍的速度（24 fps 時，50 Hz 電網用 <code>1/50 s</code>，60 Hz 電網用 <code>1/40 s</code>）。</li>
+          <li><strong>內建提詞機：</strong>在錄影模式開啟提詞機，講稿就在鏡頭旁邊捲動，並支援水平鏡像翻轉，適用於分光鏡玻璃的架設。</li>
+        </ul>
+      </section>
+
+      <section class="msec" id="zh-tw-rolls">
+        <span class="sec-num">03 · 類比儀式</span>
+        <h2>底片捲模式、增感／減感、Half Frame 與 Photobooth</h2>
+        <ul>
+          <li><strong>底片捲模式與燈箱印樣：</strong>開啟捲模式後，會倒數實際可拍張數（35mm 為 <code>36</code>、Half Frame 為 <code>72</code>、即可拍為 <code>27</code>、6×6 雙眼為 <code>12</code>、拍立得為 <code>10</code>）。進行中與已拍完的底片捲，可在<strong>相簿 → 底片捲</strong>的燈箱中查看；長按任一格，可用<strong>印樣放大鏡</strong> <span class="vpill">1.0.7</span> 檢視銀鹽顆粒，也可以匯出 9:16 的底片捲影片。</li>
+          <li><strong>底片捲增感／減感（−1 到 +2 級） <span class="vpill">1.0.7</span>：</strong>可以把整捲沖洗的底片設為慢一級（<code>−1</code> 減感：對比較柔和、暗部提亮、顆粒較細），或快一到兩級（<code>+1</code> / <code>+2</code> 增感：對比較強、暗部較濃、顆粒較粗），而且免費，也不會讓手機感光元件曝光不足。</li>
+          <li><strong>Half Frame（雙聯幅）：</strong>連續拍下兩張直式照片，以片基邊緣線隔開，並排印在同一個 35mm 畫格上。</li>
+          <li><strong>Photobooth（免費機身） <span class="vpill">1.0.7</span>：</strong>在四種相紙（<em>Cream</em>、<em>Film</em>、<em>Pastel</em>、<em>Season</em>）上進行 4 張的簾幕倒數拍攝，並同時匯出直式 4 格照片條與 9:16 的<strong>動態照片條</strong>影片。</li>
+        </ul>
+      </section>
+
+      <section class="msec" id="zh-tw-gallery">
+        <span class="sec-num">04 · 相簿與篩選</span>
+        <h2>Second Take、LAM Lab、Quick sort 與持續顯示的 EXIF</h2>
+        <p>拍完之後，單手就能檢視、重新沖洗並篩選一捲 36 張的底片（標有 <span class="vpill">1.0.7</span> 的項目隨 1.0.7 更新推出）：</p>
+        <table class="gtbl">
+          <thead><tr><th>功能</th><th>在 LAM 相簿中的運作方式</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Second Take、Save Original 與保留底片</strong></td><td>LAM 會在裝置上保留最近 500 張照片未經處理的原始檔，讓你不破壞原檔就能換成另一款底片重新沖洗，或用 <strong>Save Original</strong> 免費匯出未調色的畫面。你也可以在設定中開啟<strong>保留底片</strong>，保留最近 12 張的感光元件 DNG。</td></tr>
+            <tr><td><strong>LAM Lab（相簿沖洗） <span class="vpill">1.0.7</span></strong></td><td>從手機相簿匯入任何現有照片，用相機目前載入的底片、True Skin 模式與配方沖洗，全程 100% 在裝置上完成。</td></tr>
+            <tr><td><strong>Quick sort（滑動篩選） <span class="vpill">1.0.7</span></strong></td><td>在照片檢視器中開啟 <strong>Quick sort</strong>：<strong>向下滑動</strong>可<em>標為最愛</em>，<strong>向上滑動</strong>可<em>加入垃圾桶佇列</em>（在你檢查並確認永久刪除之前，會先安全地放在<em>垃圾桶佇列</em>），點選<em>保留</em>則略過，並完整支援<strong>復原／重做</strong>。</td></tr>
+            <tr><td><strong>持續顯示的 <code>ⓘ</code> EXIF 面板 <span class="vpill">1.0.7</span></strong></td><td>點一下 <code>ⓘ</code>，即可查看<em>機身／鏡頭</em>、底片、增感／減感 EI、配方代碼、<em>曝光</em>（ISO、快門、光圈）、<em>解析度</em>、<em>檔案大小</em>與<em>檔名</em>；左右滑動切換照片時，面板會<strong>保持開啟</strong>。</td></tr>
+            <tr><td><strong>格線選項（3 / 4 / 5 欄） <span class="vpill">1.0.7</span></strong></td><td>開啟<strong>格線選項</strong>（或雙指縮放），即可在 <strong>3、4、5 欄</strong>之間切換，並開關縮圖上的<em>顯示最愛徽章</em>／<em>顯示底片徽章</em>。</td></tr>
+            <tr><td><strong>機身、底片與日期範圍篩選 <span class="vpill">1.0.7</span></strong></td><td>可組合依<strong>底片</strong>、<strong>相機機身</strong>（Saigon、CCD Digicam、16mm Cine…）、最愛與<strong>日期範圍</strong>（<em>今天</em>、<em>過去 7 天</em>、<em>過去 30 天</em>或<em>自訂範圍</em>）篩選。</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="msec" id="zh-tw-privacy">
+        <span class="sec-num">05 · 裝置端隱私與分享</span>
+        <h2>零雲端上傳、分享畫框與移除位置資訊</h2>
+        <ul>
+          <li><strong>100% 裝置端調色與 True Skin：</strong>所有底片著色器與 Google MediaPipe 的逐人膚色遮罩，都只在手機記憶體中執行極短的時間，隨即丟棄。</li>
+          <li><strong>分享時移除位置資訊 <span class="vpill">1.0.7</span>：</strong>在分享面板開啟<strong>分享時移除位置資訊</strong>，就會在傳送或發布前，從照片、影片與多項目批次的乾淨副本中移除 GPS 座標。</li>
+          <li><strong>郵政與相機分享畫框 <span class="vpill">1.0.7</span>：</strong>可用你目前使用的精品皮革、帶有齒孔的<strong>郵票</strong>，或各地風格的<strong>明信片</strong>為任何一張照片加框，還能選擇加上地點說明。</li>
+        </ul>
+      </section>
+
+      <section class="msec" id="zh-tw-luts">
+        <span class="sec-num">06 · 桌面與創作者工作流程</span>
+        <h2>.cube LUT 匯入／匯出、復刻風格與配方代碼</h2>
+        <ul>
+          <li><strong>8 位配方代碼：</strong>每一組自訂風格都會編成帶有校驗碼的 8 位代碼。在配方商店貼上朋友的代碼，就能套用相同的底片、顆粒、底片強度、膚色模式、日期戳記與畫框樣式，不需要帳號。</li>
+          <li><strong>17³ <code>.cube</code> LUT 匯出與匯入（Pro）：</strong>可把任何 LAM 調色匯出成標準 <code>.cube</code> 檔，供 DaVinci Resolve、Premiere Pro 或 Final Cut Pro 使用；也可以把你自己工作室的 <code>.cube</code> LUT（最大 1 MB，有安全檢查）直接匯入即時取景器。</li>
+          <li><strong>復刻風格（Pro）：</strong>從相簿挑選任何一張參考照片，LAM 會在裝置上為它配對最接近的類比底片。</li>
+        </ul>
+      </section>
+
+      <section class="msec" id="zh-tw-packs">
+        <span class="sec-num">07 · 購買與擁有權</span>
+        <h2>免費、Pro 與獨立的一次性購買套件</h2>
+        <ul>
+          <li><strong>永久免費（$0）：</strong>7 款相機機身（LAM Classic、Disposable、CCD Digicam、Saigon、Toy Camera、Pocket Instant、Photobooth）、11 款底片、7 組配方、底片捲增感／減感、全部 5 種 True Skin 模式、全部 7 種相機主題、所有手動控制與 HUD 監看工具、ND 濾鏡、28 種 App 內語言 <span class="vpill">1.0.7</span>，以及最長 3 分鐘的影片。</li>
+          <li><strong>LAM Pro（定價 $19.99，一次付費；可能有限時優惠）：</strong>解鎖全部 17 款相機機身、全部 31 款底片、附加套件以外的所有配方、Straight（未調色拍攝）、<code>.cube</code> LUT 匯入／匯出、復刻風格、全部 4 種 Pro 皮革外觀，照片上不會有 LAM 標記，並可拍攝超過 3 分鐘的影片。</li>
+          <li><strong>Lens Pack（$4.99，一次付費） <span class="vpill">1.0.7</span>：</strong>8 款旋入式光學濾鏡（Star、Black Mist 1/4 與 1/8、Anamorphic Blue 與 Amber、Prism FX、Soft Diffusion、Fisheye），<strong>Black Mist 與 Anamorphic 在影片中也能即時運作</strong>，照片同樣適用。與 Pro 各自獨立。</li>
+          <li><strong>Food Pack（$4.99，一次付費） <span class="vpill">1.0.7</span>：</strong><strong>Light lock</strong>（判讀現場光線：暖色燈泡下為 3200 K，白光 LED 下則用光源本身的顏色）、3×3 俯拍格線、手機在餐盤上方放平時自動拍攝的免持 <strong>Auto Shot</strong>、一鍵 <strong>Sizzle</strong> 慢動作、<strong>ASMR</strong> 麥克風增強、7 組料理配方、料理<strong>評論卡</strong>（名稱、地點、價格、星等），以及附菜單影片的 <strong>9:16 Meal Rolls</strong>。與 Pro 各自獨立。</li>
+          <li><strong>Concert Pack（$4.99，一次付費） <span class="vpill">1.0.7</span>：</strong>一鍵 <strong>Stage Mode</strong>（聚光燈曝光固定在 <code>−1.5 EV</code>，另加 4 種舞台風格）、<strong>10s Backtrack</strong> 預錄、<strong>Follow</strong>（支援的 Android 手機與 8 GB iPhone）、5 色 <strong>Cheer Board</strong>、每場演出專屬的 <strong>Concert Roll</strong>，以及 <strong>Ticket</strong> 分享畫框（場館限制拍攝的日本與台灣，Stage 影片預設為關閉）。與 Pro 各自獨立，也絕不是訂閱制。</li>
+          <li><strong>恢復購買：</strong>登入同一個 Apple 帳號或 Google Play 帳號後，開啟<strong>設定 → 恢復購買</strong>。需要協助嗎？請前往<a href="support.html">協助與申訴</a>。</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+</div>
 <nav class="guides-seo" aria-label="Film guides" style="max-width:880px;margin:28px auto 8px;padding:0 20px;font-size:14px;line-height:1.9;opacity:.9;text-align:center">
-  <strong>Film guides:</strong>
-  <a href="guides/en/not-a-filter-ai.html">Film looks vs AI filters</a> ·
-  <a href="guides/en/grain-halation-light-leak.html">Grain, halation and light leaks</a> ·
-  <a href="guides/en/recipe-code-sharing-a-look.html">What a recipe code is</a> ·
-  <a href="guides/en/the-double-processing-trap.html">The double-processing trap</a> ·
-  <a href="guides/en/export-cube-lut-resolve-premiere.html">Export a .cube LUT</a> ·
-  <a href="guides/en/shutter-speed-on-a-phone.html">Shutter speed on a phone</a> ·
-  <a href="guides/en/">All guides</a>
-  <br><strong>Hướng dẫn tiếng Việt:</strong>
-  <a href="guides/khong-phai-filter-ai.html">Phim thật và filter AI</a> ·
-  <a href="guides/recipe-code-chia-se-look.html">Mã công thức chia sẻ look</a> ·
-  <a href="guides/sai-lech-2-lan-filter-hau-ky.html">Bẫy xử lý hai lần</a> ·
-  <a href="guides/">Tất cả hướng dẫn</a>
+  <div data-guides-lang="en">
+    <strong>Film guides:</strong>
+    <a href="guides/en/not-a-filter-ai.html">Film looks vs AI filters</a> ·
+    <a href="guides/en/grain-halation-light-leak.html">Grain, halation and light leaks</a> ·
+    <a href="guides/en/recipe-code-sharing-a-look.html">What a recipe code is</a> ·
+    <a href="guides/en/the-double-processing-trap.html">The double-processing trap</a> ·
+    <a href="guides/en/export-cube-lut-resolve-premiere.html">Export a .cube LUT</a> ·
+    <a href="guides/en/shutter-speed-on-a-phone.html">Shutter speed on a phone</a> ·
+    <a href="guides/en/">All guides</a>
+  </div>
+  <div data-guides-lang="vi" hidden>
+    <strong>Hướng dẫn:</strong>
+    <a href="guides/khong-phai-filter-ai.html">Phim thật và filter AI</a> ·
+    <a href="guides/grain-halation-light-leak.html">Grain, halation, light leak</a> ·
+    <a href="guides/recipe-code-chia-se-look.html">Recipe code là gì</a> ·
+    <a href="guides/sai-lech-2-lan-filter-hau-ky.html">Bẫy sai lệch hai lần</a> ·
+    <a href="guides/xuat-lut-cube-resolve-premiere.html">Xuất .cube LUT</a> ·
+    <a href="guides/toc-do-man-trap-tren-dien-thoai.html">Tốc độ màn trập trên điện thoại</a> ·
+    <a href="guides/">Tất cả hướng dẫn</a>
+  </div>
+  <div data-guides-lang="ja" hidden>
+    <strong>フィルムガイド：</strong>
+    <a href="guides/ja/not-a-filter-ai.html">本物のフィルムと AI フィルター</a> ·
+    <a href="guides/ja/grain-halation-light-leak.html">粒子、ハレーション、ライトリーク</a> ·
+    <a href="guides/ja/recipe-code-sharing-a-look.html">レシピコードとは</a> ·
+    <a href="guides/ja/the-double-processing-trap.html">二重処理の罠</a> ·
+    <a href="guides/ja/export-cube-lut-resolve-premiere.html">.cube LUT の書き出し</a> ·
+    <a href="guides/ja/shutter-speed-on-a-phone.html">スマホのシャッタースピード</a> ·
+    <a href="guides/ja/">ガイド一覧</a>
+  </div>
+  <div data-guides-lang="ko" hidden>
+    <strong>필름 가이드:</strong>
+    <a href="guides/ko/not-a-filter-ai.html">진짜 필름과 AI 필터</a> ·
+    <a href="guides/ko/grain-halation-light-leak.html">입자, 헐레이션, 라이트 릭</a> ·
+    <a href="guides/ko/recipe-code-sharing-a-look.html">레시피 코드란</a> ·
+    <a href="guides/ko/the-double-processing-trap.html">이중 처리의 함정</a> ·
+    <a href="guides/ko/export-cube-lut-resolve-premiere.html">.cube LUT 내보내기</a> ·
+    <a href="guides/ko/shutter-speed-on-a-phone.html">휴대폰의 셔터 속도</a> ·
+    <a href="guides/ko/">모든 가이드</a>
+  </div>
+  <div data-guides-lang="zh-TW" hidden>
+    <strong>底片指南：</strong>
+    <a href="guides/zh-tw/not-a-filter-ai.html">真正的底片與 AI 濾鏡</a> ·
+    <a href="guides/zh-tw/grain-halation-light-leak.html">顆粒、光暈、漏光</a> ·
+    <a href="guides/zh-tw/recipe-code-sharing-a-look.html">什麼是配方碼</a> ·
+    <a href="guides/zh-tw/the-double-processing-trap.html">二次處理的陷阱</a> ·
+    <a href="guides/zh-tw/export-cube-lut-resolve-premiere.html">匯出 .cube LUT</a> ·
+    <a href="guides/zh-tw/shutter-speed-on-a-phone.html">手機上的快門速度</a> ·
+    <a href="guides/zh-tw/">所有指南</a>
+  </div>
 </nav>
 <footer>
   <div><strong>LAM · Film Camera &amp; Cinema</strong> — Brewkits</div>
   <div class="flinks">
-    <a href="index.html">LAM Home</a>
-    <a href="manual.html">Camera Manual</a>
-    <a href="guides/en/" id="footGuideHref">Photography Guides</a>
-    <a href="compare.html">Compare camera apps</a>
-    <a href="support.html">Help &amp; Complaints</a>
-    <a href="privacy.html">Privacy Policy</a>
-    <a href="terms.html">Terms of Service</a>
+    <a href="index.html" data-t-en="LAM Home" data-t-vi="Trang chủ LAM" data-t-ja="LAM ホーム" data-t-ko="LAM 홈" data-t-zh-TW="LAM 首頁">LAM Home</a>
+    <a href="manual.html" data-t-en="Camera Manual" data-t-vi="Cẩm nang máy" data-t-ja="カメラマニュアル" data-t-ko="카메라 매뉴얼" data-t-zh-TW="相機操作手冊">Camera Manual</a>
+    <a href="guides/en/" id="footGuideHref" data-t-en="Photography Guides" data-t-vi="Hướng dẫn nhiếp ảnh" data-t-ja="撮影ガイド" data-t-ko="촬영 가이드" data-t-zh-TW="攝影指南">Photography Guides</a>
+    <a href="compare.html" data-t-en="Compare camera apps" data-t-vi="So sánh ứng dụng camera" data-t-ja="カメラアプリを比較" data-t-ko="카메라 앱 비교" data-t-zh-TW="比較相機 App">Compare camera apps</a>
+    <a href="support.html" data-t-en="Help &amp; Complaints" data-t-vi="Hỗ trợ &amp; Khiếu nại" data-t-ja="ヘルプと苦情" data-t-ko="도움말 및 불만 접수" data-t-zh-TW="協助與申訴">Help &amp; Complaints</a>
+    <a href="privacy.html" data-t-en="Privacy Policy" data-t-vi="Chính sách quyền riêng tư" data-t-ja="プライバシーポリシー" data-t-ko="개인정보 처리방침" data-t-zh-TW="隱私權政策">Privacy Policy</a>
+    <a href="terms.html" data-t-en="Terms of Service" data-t-vi="Điều khoản dịch vụ" data-t-ja="利用規約" data-t-ko="이용약관" data-t-zh-TW="服務條款">Terms of Service</a>
     <a href="mailto:lam@brewkits.dev">lam@brewkits.dev</a>
   </div>
-  <div>© 2026 Brewkits · NO ADS · NO ACCOUNT REQUIRED</div>
+  <div data-t-en="© 2026 Brewkits · NO ADS · NO ACCOUNT REQUIRED" data-t-vi="© 2026 Brewkits · KHÔNG QUẢNG CÁO · KHÔNG CẦN TÀI KHOẢN" data-t-ja="© 2026 Brewkits · 広告なし · アカウント不要" data-t-ko="© 2026 Brewkits · 광고 없음 · 계정 불필요" data-t-zh-TW="© 2026 Brewkits · 無廣告 · 無需帳號">© 2026 Brewkits · NO ADS · NO ACCOUNT REQUIRED</div>
 </footer>
 
 <script src="telemetry/lam-telemetry.js"></script>
@@ -477,7 +936,7 @@ footer .flinks{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margi
   if (window.LamTelemetry) window.LamTelemetry.updateContext({}, 'manual_reader');
 
   function setLang(lang, byUser) {
-    lang = (lang === 'vi') ? 'vi' : 'en';
+    lang = (['vi', 'ja', 'ko', 'zh-TW'].indexOf(lang) >= 0) ? lang : 'en';
     document.documentElement.lang = lang;
     document.querySelectorAll('[data-lang-block]').forEach(function(el){
       el.classList.toggle('show', el.getAttribute('data-lang-block') === lang);
@@ -486,10 +945,13 @@ footer .flinks{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margi
       b.classList.toggle('on', b.getAttribute('data-set-lang') === lang);
     });
     document.querySelectorAll('[data-t-en]').forEach(function(el){
-      el.textContent = el.getAttribute(lang === 'vi' ? 'data-t-vi' : 'data-t-en');
+      el.textContent = el.getAttribute('data-t-' + lang) || el.getAttribute('data-t-en');
     });
     var fg = document.getElementById('footGuideHref');
-    if (fg) fg.href = (lang === 'vi') ? 'guides/' : 'guides/en/';
+    var GUIDE_DIRS = { 'vi': 'guides/', 'ja': 'guides/ja/', 'ko': 'guides/ko/', 'zh-TW': 'guides/zh-tw/' };
+    if (fg) fg.href = GUIDE_DIRS[lang] || 'guides/en/';
+    var guidesKey = GUIDE_DIRS[lang] ? lang : 'en';
+    document.querySelectorAll('.guides-seo [data-guides-lang]').forEach(function (b) { b.hidden = b.getAttribute('data-guides-lang') !== guidesKey; });
     try { localStorage.setItem('lam_lang', lang); } catch(e){}
     if (byUser && window.LamTelemetry) {
       window.LamTelemetry.refreshStoreLinks();
@@ -529,8 +991,17 @@ footer .flinks{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margi
 
   var q = ''; try { q = new URLSearchParams(location.search).get('lang') || ''; } catch(e){}
   var saved = ''; try { saved = localStorage.getItem('lam_lang') || ''; } catch(e){}
-  var nav = (navigator.language || 'en').slice(0,2).toLowerCase();
-  setLang(q === 'vi' || (!q && (saved === 'vi' || (!saved && nav === 'vi'))) ? 'vi' : 'en');
+  var LANGS = ['en', 'vi', 'ja', 'ko', 'zh-TW'];
+  function fromBrowser() {
+    var n = ((navigator.language || 'en') + '').toLowerCase();
+    if (n.indexOf('vi') === 0) return 'vi';
+    if (n.indexOf('ja') === 0) return 'ja';
+    if (n.indexOf('ko') === 0) return 'ko';
+    if (n === 'zh-tw' || n === 'zh-hk' || n.indexOf('zh-hant') === 0) return 'zh-TW';
+    return 'en';
+  }
+  var qn = (q === 'zh-tw') ? 'zh-TW' : q;
+  setLang(LANGS.indexOf(qn) >= 0 ? qn : (LANGS.indexOf(saved) >= 0 ? saved : fromBrowser()));
 })();
 </script>
 </body>

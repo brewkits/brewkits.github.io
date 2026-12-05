@@ -108,6 +108,9 @@
     <nav class="langbar" aria-label="Language">
       <button data-lang="en" class="on">EN</button>
       <button data-lang="vi">VI</button>
+      <button data-lang="ja">JA</button>
+      <button data-lang="ko">KO</button>
+      <button data-lang="zh-TW">繁</button>
     </nav>
   </div>
 </header>
@@ -304,14 +307,306 @@
   </footer>
 </div>
 
+<!-- ───────────────────────── JA ───────────────────────── -->
+<div class="wrap" data-lang-content="ja">
+  <p class="kicker">Brewkits · LAM</p>
+  <p class="meta">この日本語版は読みやすさのための翻訳です。内容に食い違いがある場合は、英語版が優先します。</p>
+  <h1>プライバシーポリシー</h1>
+  <p class="meta">最終更新：2026年12月2日 · iOS と Android 向けの <strong>LAM · Film Camera &amp; Cinema</strong> アプリに適用されます。</p>
+
+  <p class="lead">LAM は、「あなたの写真と動画はあなたのもの」という一つの原則で作られたカメラアプリです。画像と音声の処理は<strong>お使いの端末上</strong>で行われます。広告識別子は使用せず、アプリをまたいであなたを追跡することもなく、データを販売することも決してありません。</p>
+
+  <div class="card">
+    <span class="tag">デフォルトで端末内処理</span>
+    <span class="tag">広告 ID なし</span>
+    <span class="tag">アプリ間トラッキングなし</span>
+    <span class="tag">データの販売なし</span>
+    <span class="tag">通信中は暗号化</span>
+  </div>
+
+  <h2>1. 私たちについて</h2>
+  <p>LAM は <strong>Brewkits</strong> が開発・公開しています。Brewkits は、本ポリシーに記載された限定的なデータのデータ管理者です。プライバシーに関するご質問やご請求は、<a href="mailto:lam@brewkits.dev">lam@brewkits.dev</a> までご連絡ください。</p>
+
+  <h2>2. 端末上だけで処理されるデータ</h2>
+  <p>以下は端末の外に出ることはなく、当社や第三者に送信されることもありません。</p>
+  <ul>
+    <li>撮影した<strong>写真と動画</strong> — 端末のギャラリーに保存されます。当社にサーバーはなく、アップロードすることはありません。</li>
+    <li><strong>録画中のマイク音声</strong> — フィルム粒子の効果をリアルタイムに変調するために使われ、動画ファイルに記録されます。ストリーミング、別途の保存、送信は行いません。</li>
+    <li><strong>アプリ内の設定</strong> — フィルム、肌トーンの設定、Pro モードの解除状態などの設定は、端末内にのみ保存されます。</li>
+    <li><strong>写真・動画のカラーグレーディングのみに使う顔の位置</strong> — 構図を決めている間、LAM は画面上の顔の位置を一時的に検出します（外接する矩形のみ。顔のランドマーク、顔認識、本人を特定する情報は一切ありません）。検出には、Apple の端末内 Vision フレームワーク（iOS）または Google の端末内 ML Kit（Android）を使います。この位置は、フレームのその領域により自然な肌トーンの表現を適用するためだけに使われます。現在のプレビューフレームの間だけメモリに保持され、保存されることも、写真や動画のファイルに埋め込まれることも、ログに記録されることも、端末の外に送信されることもありません。次のフレームが解析されるか、アプリが閉じられると、すぐに破棄されます。</li>
+    <li><strong>写真・動画のカラーグレーディングと人数カウントのための肌の領域</strong> — カラーのフィルムルックが有効なとき（True Skin はすべてのカラールックに含まれます。白黒フィルムでは省略されます）、LAM はアプリに組み込まれた画像セグメンテーションモデル（Google の MediaPipe "Selfie Multiclass"、すべて端末上で実行）を、フレームや写真の小さなコピーに対して実行し、どのピクセルが肌（顔、首、腕）か、そして複数の人が写っているときはどの肌の領域が同じ人のものかを見つけます。これにより、一人ひとりの肌トーンをそれぞれ自然に表現できます。同じマップは、初回起動時のフィルム選択画面に、フレームに何人写っているかも伝えます。これは数字だけです。生成されるのは、人ごとにまとめた肌ピクセルの粗いマップだけで、顔のランドマークも、顔認識（アプリは誰が誰かを判別することも、複数の写真で同じ人を見分けることもできません）も、本人を特定する情報も、あなたを特定しうるものも含みません。このマップは、写真が処理されている間、または現在のプレビューの間だけメモリに保持され、保存されることも、写真や動画のファイルに埋め込まれることも、ログに記録されることも、端末の外に送信されることもありません。</li>
+  </ul>
+
+  <h2>3. 端末の外で収集されるデータ（以下の制限つき）</h2>
+  <table>
+    <tr><th>データ</th><th>処理者</th><th>目的</th></tr>
+    <tr><td>クラッシュと診断のログ</td><td>Firebase Crashlytics（Google）</td><td>クラッシュの診断と修正のため。アプリ内の同意画面で分析を承諾した<strong>後にのみ</strong>収集されます。</td></tr>
+    <tr><td>匿名の利用／アプリ操作イベント</td><td>Firebase Analytics（Google）</td><td>どの機能が使われているかを把握するため。任意で、同じ同意画面で制御されます。</td></tr>
+    <tr><td>おおよその位置情報（国／市区町村レベル）</td><td>Firebase Analytics（Google）</td><td>通信のマスクされた IP アドレスから Google が導き出します。GPS は使わず、番地レベルでもありません。地域別の利用状況を読むために使われます。任意で、同じ同意画面で制御されます。</td></tr>
+    <tr><td>アプリのパフォーマンストレース（起動、撮影、描画の所要時間）</td><td>Firebase Performance Monitoring（Google）</td><td>実機で遅い処理や熱によるもたつきを見つけるため。任意で、同じ同意画面で制御されます。</td></tr>
+    <tr><td>購入履歴</td><td>RevenueCat と Apple/Google の課金</td><td>アプリ内の買い切り購入（Pro Mode、Lens Pack、Food Pack、Concert Pack）を検証し、お使いの端末間で復元するため。氏名やメールアドレスではなく、<strong>仮名化された</strong> ID に紐づきます。</td></tr>
+    <tr><td>仮名化されたアプリ識別子</td><td>Firebase インストール ID、RevenueCat ユーザー ID</td><td>上記のイベントを1つのインストールにまとめるため。<strong>広告 ID ではなく</strong>、IDFA でもありません。</td></tr>
+    <tr><td>アプリのバージョン確認</td><td>Brewkits（brewkits.dev、GitHub Pages で配信）</td><td>オンボーディング完了後、起動時に新しいバージョンがあるかを確認します。アカウントや端末の識別子は送信されず、これは分析の同意画面の対象では<strong>ありません</strong>。分析を断っても、利用可能なアップデートをお知らせできます。このファイルは GitHub Pages で配信されるため、どの Web ホストでもそうであるように、IP アドレスを含むリクエストを GitHub のサーバーが受け取ります。LAM はそこに識別子を加えません。</td></tr>
+    <tr><td>ML Kit ライブラリの利用統計（Android のみ）</td><td>Google ML Kit</td><td>端末内の顔検出ライブラリは、独自の利用統計を Google に報告します。ライブラリのバージョン、端末モデル、OS バージョン、アプリとシステムの言語、国、モバイルネットワークコード、ランダムなインストール識別子です。<strong>写真、動画フレーム、顔のデータは含まれません</strong>。これはライブラリ自身が送信するもので、分析の同意画面では制御<strong>されません</strong>。iOS では使用されません（Apple の Vision フレームワークは何も送信しません）。</td></tr>
+  </table>
+  <p>当社は、お客様の氏名、メールアドレス、住所、電話番号、連絡先、<strong>正確な（GPS）位置情報</strong>、生体認証による本人情報を収集<strong>しません</strong>。LAM は顔認識を行わず、検出された顔が誰のものかを識別、確認、追跡することもありません。LAM が行う、端末上での本人を特定しない唯一の顔検出の使い方については、上記の顔の位置の項目をご覧ください。LAM が位置情報の権限を求めることは決してありません。上記のおおよその位置情報は、マスクされた IP アドレスから Google が推定するもので、市区町村より細かくは特定されません。肌トーンは端末内の表現設定であり、分析に送信されることはありません。</p>
+
+  <div class="flow">
+    <div class="box">
+      <h3>お使いの端末</h3>
+      <p>写真、動画、マイク音声、アプリ内の設定。ここにとどまり、アップロードされません。</p>
+    </div>
+    <div class="arrow">→</div>
+    <div class="box">
+      <h3>Firebase（Google）</h3>
+      <p>クラッシュログ、端末 ID、おおよその位置情報、パフォーマンストレース — 仮名化されたインストール ID に紐づき、氏名には紐づきません。</p>
+    </div>
+    <div class="arrow">→</div>
+    <div class="box">
+      <h3>RevenueCat</h3>
+      <p>仮名化されたアプリユーザー ID に紐づく購入履歴 — 氏名、メールアドレス、カード番号はありません。</p>
+    </div>
+  </div>
+  <p class="meta" style="margin:0 0 20px">処理者の規約の全文：<a href="https://firebase.google.com/terms/data-processing-terms" target="_blank" rel="noopener">Firebase Data Processing and Security Terms</a> · <a href="https://www.revenuecat.com/dpa" target="_blank" rel="noopener">RevenueCat Data Processing Addendum</a>。</p>
+
+  <h2>4. 同意（GDPR / ePrivacy）</h2>
+  <p>初回起動時、分析とクラッシュレポートは<strong>無効</strong>です。LAM は同意画面を表示し、Firebase Analytics、Crashlytics、Performance Monitoring は、承諾した場合にのみ有効になります。いつでも気持ちを変えられます。断った場合（または撤回した場合）も、アプリは完全に機能し、任意の診断がなくなるだけです。</p>
+
+  <h2>5. トラッキング</h2>
+  <p>LAM はあなたを追跡<strong>しません</strong>。広告 SDK も、IDFA の使用も、アプリ間やサイト間のトラッキングもありません。広告用のプロファイルは作成せず、データブローカーとデータを共有することもありません。</p>
+
+  <h2>6. 第三者の処理者</h2>
+  <ul>
+    <li><strong>Google Firebase</strong>（Crashlytics、Analytics、Performance Monitoring） — <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">プライバシー</a> · <a href="https://firebase.google.com/terms/data-processing-terms" target="_blank" rel="noopener">DPA</a></li>
+    <li><strong>RevenueCat</strong>（購入の検証） — <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">プライバシー</a> · <a href="https://www.revenuecat.com/dpa" target="_blank" rel="noopener">DPA</a></li>
+    <li><strong>Apple App Store / Google Play</strong>（課金） — それぞれのプライバシーポリシーに従います。</li>
+  </ul>
+
+  <h2>7. セキュリティと保持</h2>
+  <p>端末の外に送信されるデータはすべて、通信中に暗号化されます（TLS）。端末上のコンテンツは、お客様が保持する限り端末に残り、ギャラリーから写真や動画を削除すれば消えます。当社の処理者が保持する診断データは、各社の標準的な保持期間に従って保持されます。</p>
+
+  <h2>8. お客様の権利とデータの削除</h2>
+  <p><strong>LAM はアカウントの作成を提供も要求もしません</strong>。オンラインのアカウント、ログイン、プロフィールはないため、削除すべきアカウントもありません。お客様のインストールに関連する、限定的な診断データと購入データへのアクセスや削除は、<a href="mailto:lam@brewkits.dev">lam@brewkits.dev</a> にメールでご請求いただけます。端末上の写真や動画は当社に送信されないため、端末上で削除することでお客様が直接管理できます。アプリをアンインストールすれば、そのローカルデータも削除されます。</p>
+
+  <h2>9. 子どもと年齢制限</h2>
+  <p>LAM には年齢制限の対象となるコンテンツはなく、全年齢向けとして評価されています。子ども向けではなく、16歳未満の方から個人データを意図的に収集することもありません。16歳未満の方が当社にデータを提供したと思われる場合は、<a href="mailto:lam@brewkits.dev">lam@brewkits.dev</a> までご連絡ください。削除いたします。</p>
+
+  <h2>10. 変更</h2>
+  <p>本ポリシーに重要な変更があった場合は、上記の日付を更新し、適切な場合にはアプリ内でお知らせします。最新版は常に <a href="privacy.html">brewkits.dev/lam/privacy.html</a> にあります。</p>
+
+  <h2 id="website">11. 本ウェブサイト（brewkits.dev/lam）</h2>
+  <p><strong>分析用 Cookie は、お客様の許可がある場合のみ。</strong>訪問を計測するページ（下記）では、分析用 Cookie を許可するかどうかを小さなバーで一度だけおたずねします。<em>許可</em>を選ぶと、Google Analytics 4 が brewkits.dev に自社（ファーストパーティ）の Cookie（<code>_ga</code>、およびこのサイト用の <code>_ga_*</code>。既定では最長2年間有効）を設定し、訪問者とリピーターを数えられるようにします。IP アドレスは匿名化され、Google シグナル、広告機能、広告のパーソナライズはオフのままです。<em>いいえ</em>を選ぶか、回答しなかった場合は、以下に説明する Cookie を使わないモードから何も変わりません。選択はお使いのブラウザのローカルストレージ（<code>lam_stats_consent</code>）に保存され、それらのページの下部にある<em>Cookie 設定</em>のリンクからいつでも変更できます。そこで<em>いいえ</em>を選ぶと、それ以降の Cookie の使用が止まります（ブラウザの設定で Cookie を削除することもできます）。</p>
+  <p>その許可とは別に、LAM のウェブサイトのページ（<code>/lam/*</code>）は、<strong>Cookie を設定せず</strong>、<strong>広告 SDK を読み込まず</strong>、フォントを自社のオリジンから配信します。ページは、お使いの言語と、読み物のページではライトかダークかの選択を、お使いの端末のブラウザのローカルストレージに記憶します。これは Cookie ではなく、当社に送信されることもありません。法務とサポートのページ（<code>privacy.html</code>、<code>terms.html</code>、<code>support.html</code>）は、<strong>第三者のホストへのリクエストを一切行わない</strong>ため、本ポリシーを読んでも、お客様の IP アドレスが分析ベンダーに渡ることはありません。製品、言語、比較、マニュアル、ガイド、レシピ共有のページ（<code>/lam/</code>、<code>/lam/ja.html</code>、<code>/lam/ko.html</code>、<code>/lam/zh-tw.html</code>、<code>/lam/compare*.html</code>、<code>/lam/manual.html</code>、<code>/lam/guides/*</code>、<code>/lam/r/*</code>）は、Consent Mode v2 のストレージを無効にして設定した Google Analytics 4（<code>analytics_storage: 'denied'</code>、<code>ad_storage: 'denied'</code>、<code>client_storage: 'none'</code>）を通じて、<strong>Cookie を使わない匿名の集計イベント</strong>を送信します。目的は、ページビュー、どのセクションが読まれたか、ページ上でどのリンクやカメラ、フィルム、スタジオの操作が使われたか、ダウンロードボタンのクリック、そして Cookie の選択そのものの計測に限ります。許可がない場合、これらの送信には識別子が含まれないため、特定の訪問者や、誰かのアプリの利用と結びつけることはできません。Web シミュレーターでプレビューした写真は、100% お使いのブラウザの RAM/GPU 上で実行され、アップロードされることはありません。App Store または Google Play のダウンロードバッジをクリックすると、標準的なストアのキャンペーン計測パラメータとともに Apple または Google が開きます。パラメータは、どのボタンがクリックされたか、最後にページのどの部分が表示されていたか、そしてページの言語です。Google Play はこれらを Android 上のアプリに渡し、アプリ内で分析を承諾した場合にのみ記録されます。</p>
+
+  <hr>
+  <footer>
+    <p>ご質問は <a href="mailto:lam@brewkits.dev">lam@brewkits.dev</a> · <a href="index.html">LAM ホーム</a> · <a href="manual.html">カメラマニュアル</a> · <a href="support.html">ヘルプと苦情</a> · <a href="terms.html">利用規約</a> · <a href="https://brewkits.dev">Brewkits</a></p>
+  </footer>
+</div>
+
+<!-- ───────────────────────── KO ───────────────────────── -->
+<div class="wrap" data-lang-content="ko">
+  <p class="kicker">Brewkits · LAM</p>
+  <p class="meta">이 한국어판은 이해를 돕기 위한 번역입니다. 내용이 서로 다를 경우 영어판이 우선합니다.</p>
+  <h1>개인정보 처리방침</h1>
+  <p class="meta">최종 업데이트: 2026년 12월 2일 · iOS와 Android용 <strong>LAM · Film Camera &amp; Cinema</strong> 앱에 적용됩니다.</p>
+
+  <p class="lead">LAM은 "사진과 동영상은 이용자의 것"이라는 하나의 원칙으로 만든 카메라 앱입니다. 이미지와 오디오 처리는 <strong>이용자의 기기에서</strong> 이루어집니다. 광고 식별자를 사용하지 않고, 앱 간에 이용자를 추적하지 않으며, 데이터를 판매하는 일도 결코 없습니다.</p>
+
+  <div class="card">
+    <span class="tag">기본적으로 기기 내 처리</span>
+    <span class="tag">광고 ID 없음</span>
+    <span class="tag">앱 간 추적 없음</span>
+    <span class="tag">데이터 판매 없음</span>
+    <span class="tag">전송 중 암호화</span>
+  </div>
+
+  <h2>1. 운영 주체</h2>
+  <p>LAM은 <strong>Brewkits</strong>가 개발하고 배포합니다. Brewkits는 이 방침에 설명된 제한적인 데이터의 개인정보 처리자(데이터 컨트롤러)입니다. 개인정보 관련 문의나 요청은 <a href="mailto:lam@brewkits.dev">lam@brewkits.dev</a>로 연락해 주세요.</p>
+
+  <h2>2. 기기에서만 처리되는 데이터</h2>
+  <p>아래 항목은 기기를 떠나지 않으며 당사나 제3자에게 전송되지 않습니다.</p>
+  <ul>
+    <li>촬영한 <strong>사진과 동영상</strong> — 기기의 갤러리에 저장됩니다. 당사에는 서버가 없으며 업로드하지 않습니다.</li>
+    <li><strong>녹화 중의 마이크 오디오</strong> — 필름 입자 효과를 실시간으로 조절하는 데 쓰이고 동영상 파일에 기록됩니다. 스트리밍하거나 따로 저장하거나 전송하지 않습니다.</li>
+    <li><strong>앱 내 설정</strong> — 필름, 피부 톤 설정, Pro 모드 해제 여부 및 그 밖의 설정은 기기에만 저장됩니다.</li>
+    <li><strong>사진/동영상 컬러 그레이딩에만 쓰이는 얼굴 위치</strong> — 구도를 잡는 동안 LAM은 화면에서 얼굴의 위치를 잠깐 감지합니다(경계 사각형만이며, 얼굴 랜드마크도 안면 인식도 신원 정보도 없습니다). 감지에는 Apple의 기기 내 Vision 프레임워크(iOS) 또는 Google의 기기 내 ML Kit(Android)를 사용합니다. 이 위치는 프레임의 해당 영역에 더 자연스러운 피부 톤 표현을 적용하는 데에만 쓰입니다. 현재 미리보기 프레임 동안만 메모리에 유지되며, 저장되지 않고, 사진이나 동영상 파일에 삽입되지 않고, 로그에 기록되지 않고, 기기 밖으로 전송되지 않습니다. 다음 프레임이 분석되거나 앱이 닫히면 즉시 폐기됩니다.</li>
+    <li><strong>사진/동영상 컬러 그레이딩과 인원 수 계산을 위한 피부 영역</strong> — 컬러 필름 룩이 켜져 있을 때마다(True Skin은 모든 컬러 룩에 포함되며, 흑백 필름은 건너뜁니다), LAM은 앱에 내장된 이미지 분할 모델(Google의 MediaPipe "Selfie Multiclass", 전부 기기에서 실행)을 프레임이나 사진의 작은 사본에 실행해, 어떤 픽셀이 피부(얼굴, 목, 팔)인지, 그리고 여러 사람이 프레임에 있을 때 어떤 피부 영역이 같은 사람의 것인지 찾습니다. 그래야 한 사람 한 사람의 피부 톤을 각각 자연스럽게 표현할 수 있습니다. 같은 맵은 처음 실행할 때의 필름 선택 화면에도 프레임에 몇 명이 있는지 알려 줍니다. 숫자일 뿐입니다. 만들어지는 것은 사람별로 묶은 피부 픽셀의 거친 맵뿐이며, 얼굴 랜드마크도, 안면 인식(앱은 누가 누구인지 알아볼 수도, 여러 사진에서 같은 사람을 알아볼 수도 없습니다)도, 신원 정보도, 이용자를 식별할 수 있는 어떤 것도 포함하지 않습니다. 이 맵은 사진이 처리되는 동안 또는 현재 미리보기 동안만 메모리에 유지되며, 저장되지 않고, 사진이나 동영상 파일에 삽입되지 않고, 로그에 기록되지 않고, 기기 밖으로 전송되지 않습니다.</li>
+  </ul>
+
+  <h2>3. 기기 밖에서 수집되는 데이터(아래의 제한이 있는 경우에만)</h2>
+  <table>
+    <tr><th>데이터</th><th>처리하는 곳</th><th>목적</th></tr>
+    <tr><td>충돌 및 진단 로그</td><td>Firebase Crashlytics (Google)</td><td>충돌을 진단하고 고치기 위해. 앱 내 동의 화면에서 분석을 수락한 <strong>이후에만</strong> 수집됩니다.</td></tr>
+    <tr><td>익명의 사용/앱 활동 이벤트</td><td>Firebase Analytics (Google)</td><td>어떤 기능이 쓰이는지 파악하기 위해. 선택 사항이며 같은 동의 화면으로 제어됩니다.</td></tr>
+    <tr><td>대략적인 위치(국가/도시 수준)</td><td>Firebase Analytics (Google)</td><td>연결의 마스킹된 IP 주소에서 Google이 도출합니다. GPS가 아니며 번지 수준도 아닙니다. 지역별 사용 현황을 읽는 데 쓰입니다. 선택 사항이며 같은 동의 화면으로 제어됩니다.</td></tr>
+    <tr><td>앱 성능 추적(시작, 촬영, 렌더링 소요 시간)</td><td>Firebase Performance Monitoring (Google)</td><td>실제 기기에서 느린 경로와 열로 인한 지연을 찾기 위해. 선택 사항이며 같은 동의 화면으로 제어됩니다.</td></tr>
+    <tr><td>구매 내역</td><td>RevenueCat 및 Apple/Google 결제</td><td>앱 내 1회 구매(Pro Mode, Lens Pack, Food Pack, Concert Pack)를 검증하고 기기 간에 복원하기 위해. 이름이나 이메일이 아니라 <strong>가명</strong> ID에 연결됩니다.</td></tr>
+    <tr><td>가명 앱 식별자</td><td>Firebase 설치 ID, RevenueCat 사용자 ID</td><td>위의 이벤트를 하나의 설치로 묶기 위해. <strong>광고 ID가 아니며</strong> IDFA도 아닙니다.</td></tr>
+    <tr><td>앱 버전 확인</td><td>Brewkits (brewkits.dev, GitHub Pages로 제공)</td><td>온보딩을 마친 뒤 실행할 때 새 앱 버전이 있는지 확인합니다. 계정이나 기기 식별자는 전송되지 않으며, 이것은 분석 동의 화면의 대상이 <strong>아닙니다</strong>. 분석을 거부해도 사용 가능한 업데이트를 알 수 있습니다. 이 파일은 GitHub Pages로 제공되므로, 어느 웹 호스트나 그렇듯 GitHub의 서버가 IP 주소를 포함한 요청을 받습니다. LAM은 여기에 식별자를 더하지 않습니다.</td></tr>
+    <tr><td>ML Kit 라이브러리 사용 통계(Android만 해당)</td><td>Google ML Kit</td><td>기기 내 얼굴 감지 라이브러리는 자체 사용 통계를 Google에 보고합니다. 라이브러리 버전, 기기 모델, OS 버전, 앱 및 시스템 언어, 국가, 이동통신망 코드, 무작위 설치 식별자입니다. <strong>사진, 동영상 프레임, 얼굴 데이터는 포함되지 않습니다</strong>. 이것은 라이브러리 자체가 전송하는 것이며 분석 동의 화면으로 제어되지 <strong>않습니다</strong>. iOS에서는 사용되지 않습니다(Apple의 Vision 프레임워크는 아무것도 전송하지 않습니다).</td></tr>
+  </table>
+  <p>당사는 이용자의 이름, 이메일, 주소, 전화번호, 연락처, <strong>정확한(GPS) 위치</strong>, 생체 신원 정보를 수집하지 <strong>않습니다</strong>. LAM은 안면 인식을 하지 않으며, 감지된 얼굴이 누구의 것인지 식별, 확인, 추적하지 않습니다. LAM이 하는 기기 내의 신원을 특정하지 않는 유일한 얼굴 감지 사용에 대해서는 위의 얼굴 위치 항목을 참고하세요. LAM은 위치 권한을 요청하지 않습니다. 위의 대략적인 위치는 Google이 마스킹된 IP 주소에서 추정하는 것이며 도시보다 세밀하게는 특정되지 않습니다. 피부 톤은 기기 내 표현 설정이며 분석으로 전송되지 않습니다.</p>
+
+  <div class="flow">
+    <div class="box">
+      <h3>이용자의 기기</h3>
+      <p>사진, 동영상, 마이크 오디오, 앱 내 설정. 여기에 머물며 업로드되지 않습니다.</p>
+    </div>
+    <div class="arrow">→</div>
+    <div class="box">
+      <h3>Firebase (Google)</h3>
+      <p>충돌 로그, 기기 ID, 대략적인 위치, 성능 추적 — 가명 설치 ID에 연결되며 이름에는 연결되지 않습니다.</p>
+    </div>
+    <div class="arrow">→</div>
+    <div class="box">
+      <h3>RevenueCat</h3>
+      <p>가명 앱 사용자 ID에 연결된 구매 내역 — 이름, 이메일, 카드 번호 없음.</p>
+    </div>
+  </div>
+  <p class="meta" style="margin:0 0 20px">처리자 약관 전문: <a href="https://firebase.google.com/terms/data-processing-terms" target="_blank" rel="noopener">Firebase Data Processing and Security Terms</a> · <a href="https://www.revenuecat.com/dpa" target="_blank" rel="noopener">RevenueCat Data Processing Addendum</a>.</p>
+
+  <h2>4. 동의(GDPR / ePrivacy)</h2>
+  <p>처음 실행할 때 분석과 충돌 보고는 <strong>꺼져</strong> 있습니다. LAM은 동의 화면을 보여 주며, Firebase Analytics, Crashlytics, Performance Monitoring은 수락한 경우에만 활성화됩니다. 언제든 마음을 바꿀 수 있습니다. 거부하거나 철회해도 앱은 완전히 동작하며, 선택적인 진단만 없어질 뿐입니다.</p>
+
+  <h2>5. 추적</h2>
+  <p>LAM은 이용자를 추적하지 <strong>않습니다</strong>. 광고 SDK도, IDFA 사용도, 앱 간 또는 사이트 간 추적도 없습니다. 광고 프로필을 만들지 않으며 데이터 브로커와 데이터를 공유하지 않습니다.</p>
+
+  <h2>6. 제3자 처리자</h2>
+  <ul>
+    <li><strong>Google Firebase</strong>(Crashlytics, Analytics, Performance Monitoring) — <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">개인정보</a> · <a href="https://firebase.google.com/terms/data-processing-terms" target="_blank" rel="noopener">DPA</a></li>
+    <li><strong>RevenueCat</strong>(구매 검증) — <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">개인정보</a> · <a href="https://www.revenuecat.com/dpa" target="_blank" rel="noopener">DPA</a></li>
+    <li><strong>Apple App Store / Google Play</strong>(결제) — 각 회사의 개인정보 처리방침에 따릅니다.</li>
+  </ul>
+
+  <h2>7. 보안 및 보관</h2>
+  <p>기기 밖으로 전송되는 모든 데이터는 전송 중에 암호화됩니다(TLS). 기기 내 콘텐츠는 이용자가 보관하는 한 기기에 남으며, 갤러리에서 사진이나 동영상을 삭제하면 사라집니다. 당사의 처리자가 보유한 진단 데이터는 각 회사의 표준 보관 기간에 따라 보관됩니다.</p>
+
+  <h2>8. 이용자의 권리 및 데이터 삭제</h2>
+  <p><strong>LAM은 계정 생성을 제공하지도 요구하지도 않습니다.</strong> 온라인 계정, 로그인, 프로필이 없으므로 삭제할 계정도 없습니다. 이용자의 설치와 관련된 제한적인 진단 및 구매 데이터의 열람이나 삭제는 <a href="mailto:lam@brewkits.dev">lam@brewkits.dev</a>로 이메일을 보내 요청할 수 있습니다. 기기 내 사진과 동영상은 당사로 전송되지 않으므로, 기기에서 삭제하여 직접 관리할 수 있습니다. 앱을 삭제하면 앱의 로컬 데이터도 삭제됩니다.</p>
+
+  <h2>9. 아동 및 연령 제한</h2>
+  <p>LAM에는 연령 제한 대상 콘텐츠가 없으며 전체 이용가로 등급이 매겨져 있습니다. 아동을 대상으로 하지 않으며, 16세 미만의 누구에게서도 개인 데이터를 알면서 수집하지 않습니다. 16세 미만의 누군가가 당사에 데이터를 제공했다고 생각되면 <a href="mailto:lam@brewkits.dev">lam@brewkits.dev</a>로 연락해 주세요. 삭제하겠습니다.</p>
+
+  <h2>10. 변경</h2>
+  <p>이 방침에 중요한 변경이 있으면 위의 날짜를 갱신하고, 적절한 경우 앱 안에서 알려 드립니다. 최신 버전은 항상 <a href="privacy.html">brewkits.dev/lam/privacy.html</a>에 있습니다.</p>
+
+  <h2 id="website">11. 이 웹사이트(brewkits.dev/lam)</h2>
+  <p><strong>분석 쿠키는 이용자의 허락이 있을 때만.</strong> 방문을 측정하는 페이지(아래에 나열)에서는 작은 바가 분석 쿠키를 허용할지 한 번 묻습니다. <em>허용</em>을 선택하면 Google Analytics 4가 brewkits.dev에 자체(퍼스트파티) 쿠키(<code>_ga</code>, 그리고 이 사이트용 <code>_ga_*</code>. 기본적으로 최대 2년간 유지됨)를 설정해 방문자와 다시 찾아온 독자를 셀 수 있게 합니다. IP 주소는 익명화되며 Google 신호, 광고 기능, 광고 맞춤 설정은 꺼진 채로 유지됩니다. <em>괜찮아요</em>를 선택하거나 답하지 않으면, 아래에 설명하는 쿠키 없는 모드에서 달라지는 것이 없습니다. 선택은 브라우저의 로컬 스토리지(<code>lam_stats_consent</code>)에 저장되며, 해당 페이지 하단의 <em>쿠키 설정</em> 링크로 언제든 바꿀 수 있습니다. 거기서 <em>괜찮아요</em>를 선택하면 이후의 쿠키 사용이 중단됩니다(브라우저 설정에서 쿠키를 삭제할 수도 있습니다).</p>
+  <p>그 허락과 별개로, LAM 웹사이트 페이지(<code>/lam/*</code>)는 <strong>쿠키를 설정하지 않고</strong>, <strong>광고 SDK를 불러오지 않으며</strong>, 글꼴을 자체 오리진에서 제공합니다. 페이지는 이용자의 언어와, 읽기 페이지에서는 라이트 또는 다크 선택을 이용자 기기의 브라우저 로컬 스토리지에 기억합니다. 이것은 쿠키가 아니며 당사로 전송되지 않습니다. 법률 및 지원 페이지(<code>privacy.html</code>, <code>terms.html</code>, <code>support.html</code>)는 <strong>제3자 호스트로 어떤 요청도 보내지 않으므로</strong>, 이 방침을 읽어도 이용자의 IP 주소가 분석 업체에 넘어가지 않습니다. 제품, 언어, 비교, 매뉴얼, 가이드, 레시피 공유 페이지(<code>/lam/</code>, <code>/lam/ja.html</code>, <code>/lam/ko.html</code>, <code>/lam/zh-tw.html</code>, <code>/lam/compare*.html</code>, <code>/lam/manual.html</code>, <code>/lam/guides/*</code>, <code>/lam/r/*</code>)는 Consent Mode v2 스토리지를 비활성화해 구성한 Google Analytics 4(<code>analytics_storage: 'denied'</code>, <code>ad_storage: 'denied'</code>, <code>client_storage: 'none'</code>)를 통해 <strong>쿠키 없는 익명의 집계 이벤트</strong>를 보냅니다. 목적은 페이지 조회, 어떤 섹션이 읽히는지, 페이지에서 어떤 링크와 카메라, 필름, 스튜디오 컨트롤이 쓰이는지, 다운로드 버튼 클릭, 그리고 쿠키 선택 자체를 측정하는 것뿐입니다. 허락이 없으면 이 전송에는 식별자가 없으므로 한 명의 방문자나 누군가의 앱 사용과 연결할 수 없습니다. 웹 시뮬레이터에서 미리 본 사진은 100% 브라우저의 RAM/GPU에서 실행되며 업로드되지 않습니다. App Store 또는 Google Play 다운로드 배지를 클릭하면 표준 스토어 캠페인 귀속 매개변수와 함께 Apple 또는 Google이 열립니다. 매개변수는 어떤 버튼을 클릭했는지, 마지막으로 페이지의 어느 부분을 봤는지, 그리고 페이지 언어입니다. Google Play는 이를 Android의 앱에 전달하며, 앱에서 분석을 수락한 경우에만 기록됩니다.</p>
+
+  <hr>
+  <footer>
+    <p>문의는 <a href="mailto:lam@brewkits.dev">lam@brewkits.dev</a> · <a href="index.html">LAM 홈</a> · <a href="manual.html">카메라 매뉴얼</a> · <a href="support.html">도움말 및 불만 접수</a> · <a href="terms.html">이용약관</a> · <a href="https://brewkits.dev">Brewkits</a></p>
+  </footer>
+</div>
+
+<!-- ───────────────────────── ZH-TW ───────────────────────── -->
+<div class="wrap" data-lang-content="zh-TW">
+  <p class="kicker">Brewkits · LAM</p>
+  <p class="meta">本繁體中文版為方便閱讀的翻譯。若內容有差異，以英文版為準。</p>
+  <h1>隱私權政策</h1>
+  <p class="meta">最後更新：2026 年 12 月 2 日 · 適用於 iOS 與 Android 的 <strong>LAM · Film Camera &amp; Cinema</strong> App。</p>
+
+  <p class="lead">LAM 是一款圍繞單一原則打造的相機 App：你的照片和影片屬於你。影像與音訊的處理都在<strong>你的裝置上</strong>進行。我們不使用廣告識別碼，不會跨 App 追蹤你，也絕不出售你的資料。</p>
+
+  <div class="card">
+    <span class="tag">預設在裝置端處理</span>
+    <span class="tag">沒有廣告 ID</span>
+    <span class="tag">沒有跨 App 追蹤</span>
+    <span class="tag">不出售資料</span>
+    <span class="tag">傳輸中加密</span>
+  </div>
+
+  <h2>1. 我們是誰</h2>
+  <p>LAM 由 <strong>Brewkits</strong> 開發並發行。Brewkits 是本政策所述有限資料的資料控制者。如有任何隱私問題或請求，請聯絡 <a href="mailto:lam@brewkits.dev">lam@brewkits.dev</a>。</p>
+
+  <h2>2. 完全在你的裝置上處理的資料</h2>
+  <p>以下資料絕不會離開你的裝置，也絕不會傳送給我們或任何第三方：</p>
+  <ul>
+    <li>你拍攝的<strong>照片與影片</strong> — 儲存在你裝置的相簿中。我們沒有伺服器，也從不上傳。</li>
+    <li><strong>錄影時的麥克風音訊</strong> — 即時用來調變底片顆粒效果，並錄入你的影片檔案。不會被串流、另外儲存或傳送。</li>
+    <li><strong>你在 App 內的偏好設定</strong> — 底片、膚色設定、Pro Mode 解鎖狀態與其他設定，僅儲存在你的裝置本機。</li>
+    <li><strong>僅用於照片／影片調色的臉部位置</strong> — 在你取景時，LAM 會短暫偵測畫面上臉部的位置（僅是一個邊界矩形，沒有臉部特徵點、沒有人臉辨識，也沒有身分資訊），使用 Apple 的裝置端 Vision 框架（iOS）或 Google 的裝置端 ML Kit（Android）。這個位置只用來對畫面該區域套用更自然的膚色呈現。它只在目前預覽影格期間保存在記憶體中，不會被儲存、不會嵌入你的照片或影片檔案、不會被記錄，也不會傳出你的裝置；一旦分析下一個影格或關閉 App，就會立即丟棄。</li>
+    <li><strong>用於照片／影片調色與人數統計的皮膚區域</strong> — 只要啟用了彩色底片風格（True Skin 是每一種彩色風格的一部分；黑白底片會略過），LAM 就會對影格或照片的小型副本，執行內建於 App 的影像分割模型（Google 的 MediaPipe "Selfie Multiclass"，完全在你的裝置上執行），找出哪些像素是皮膚（臉、頸、手臂），以及當畫面中有多人時，哪些皮膚區域屬於同一個人，這樣每個人的膚色都能各自自然呈現。同一張圖也會告訴首次啟動時的底片選擇畫面畫面中有幾個人，只是一個數字。它只產生依人分組的粗略皮膚像素圖，不含臉部特徵點，沒有人臉辨識（App 無法辨別誰是誰，也無法跨照片認出同一個人），沒有身分資訊，也沒有任何可以識別你的東西。這張圖只在照片處理期間或目前預覽期間保存在記憶體中，不會被儲存、不會嵌入你的照片或影片檔案、不會被記錄，也不會傳出你的裝置。</li>
+  </ul>
+
+  <h2>3. 在裝置外收集的資料（僅限下列限制）</h2>
+  <table>
+    <tr><th>資料</th><th>處理者</th><th>原因</th></tr>
+    <tr><td>當機與診斷記錄</td><td>Firebase Crashlytics（Google）</td><td>診斷並修復當機。在你於 App 內的同意提示中接受分析<strong>之後才</strong>收集。</td></tr>
+    <tr><td>匿名的使用／App 活動事件</td><td>Firebase Analytics（Google）</td><td>了解哪些功能被使用。屬選用，受同一個同意提示控制。</td></tr>
+    <tr><td>大致位置（國家／城市層級）</td><td>Firebase Analytics（Google）</td><td>由 Google 從你連線的遮罩後 IP 位址推得，絕不是 GPS，也不到街道層級。用來按地區解讀使用狀況。屬選用，受同一個同意提示控制。</td></tr>
+    <tr><td>App 效能追蹤（啟動、拍攝與繪製的耗時）</td><td>Firebase Performance Monitoring（Google）</td><td>在真實裝置上找出緩慢的路徑與因發熱造成的卡頓。屬選用，受同一個同意提示控制。</td></tr>
+    <tr><td>購買紀錄</td><td>RevenueCat 與 Apple/Google 帳務</td><td>驗證你的 App 內一次性購買（Pro Mode、Lens Pack、Food Pack、Concert Pack），並在你的裝置之間恢復購買。綁定的是一個<strong>化名</strong> ID，而不是你的姓名或電子郵件。</td></tr>
+    <tr><td>化名的 App 識別碼</td><td>Firebase 安裝 ID、RevenueCat 使用者 ID</td><td>把上述事件歸到同一次安裝。<strong>不是廣告 ID</strong>，也不是 IDFA。</td></tr>
+    <tr><td>App 版本檢查</td><td>Brewkits（brewkits.dev，由 GitHub Pages 提供）</td><td>完成新手引導後，在啟動時檢查是否有較新的 App 版本。不會傳送任何帳號或裝置識別碼，而且這<strong>不</strong>受分析同意提示控制，所以即使拒絕分析，仍能得知有可用的更新。這個檔案由 GitHub Pages 提供，因此和任何網站主機一樣，GitHub 的伺服器會收到包含你 IP 位址的請求；LAM 不會在其中加入任何識別碼。</td></tr>
+    <tr><td>ML Kit 函式庫使用統計（僅限 Android）</td><td>Google ML Kit</td><td>裝置端的臉部偵測函式庫會把自己的使用統計回報給 Google：函式庫版本、裝置型號、作業系統版本、App 與系統語言、國家、行動網路代碼，以及一個隨機的安裝識別碼。<strong>不包含照片、影片影格或臉部資料</strong>。這是由函式庫本身傳送的，<strong>不</strong>受分析同意提示控制。iOS 上不使用（Apple 的 Vision 框架不會傳送任何東西）。</td></tr>
+  </table>
+  <p>我們<strong>不</strong>收集你的姓名、電子郵件、地址、電話號碼、聯絡人、<strong>精確（GPS）位置</strong>，或任何生物特徵身分資訊。LAM 不進行人臉辨識，也不會識別、驗證或追蹤偵測到的臉屬於誰；LAM 對臉部偵測唯一的一種裝置端、不涉及識別身分的用法，請見上方的臉部位置項目。LAM 從不要求定位權限；上述大致位置是由 Google 從遮罩後的 IP 位址推斷的，精細度不會超過你所在的城市。膚色是本機的呈現偏好，絕不會傳送到分析。</p>
+
+  <div class="flow">
+    <div class="box">
+      <h3>你的裝置</h3>
+      <p>照片、影片、麥克風音訊、App 內設定。留在這裡，絕不上傳。</p>
+    </div>
+    <div class="arrow">→</div>
+    <div class="box">
+      <h3>Firebase（Google）</h3>
+      <p>當機記錄、裝置 ID、大致位置、效能追蹤 — 綁定化名的安裝 ID，絕不綁定你的姓名。</p>
+    </div>
+    <div class="arrow">→</div>
+    <div class="box">
+      <h3>RevenueCat</h3>
+      <p>綁定化名 App 使用者 ID 的購買紀錄 — 沒有姓名、沒有電子郵件、沒有卡號。</p>
+    </div>
+  </div>
+  <p class="meta" style="margin:0 0 20px">處理者條款全文：<a href="https://firebase.google.com/terms/data-processing-terms" target="_blank" rel="noopener">Firebase Data Processing and Security Terms</a> · <a href="https://www.revenuecat.com/dpa" target="_blank" rel="noopener">RevenueCat Data Processing Addendum</a>。</p>
+
+  <h2>4. 同意（GDPR / ePrivacy）</h2>
+  <p>首次啟動時，分析與當機回報是<strong>停用</strong>的。LAM 會顯示同意提示；只有在你接受時，才會啟用 Firebase Analytics、Crashlytics 與 Performance Monitoring。你隨時可以改變主意，拒絕（或撤回）後 App 仍能完整運作，只是少了選用的診斷。</p>
+
+  <h2>5. 追蹤</h2>
+  <p>LAM <strong>不會</strong>追蹤你。沒有廣告 SDK，沒有使用 IDFA，也沒有跨 App 或跨網站的追蹤。我們不建立廣告輪廓，也不與資料中介商共享資料。</p>
+
+  <h2>6. 第三方處理者</h2>
+  <ul>
+    <li><strong>Google Firebase</strong>（Crashlytics、Analytics、Performance Monitoring） — <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">隱私權</a> · <a href="https://firebase.google.com/terms/data-processing-terms" target="_blank" rel="noopener">DPA</a></li>
+    <li><strong>RevenueCat</strong>（購買驗證） — <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">隱私權</a> · <a href="https://www.revenuecat.com/dpa" target="_blank" rel="noopener">DPA</a></li>
+    <li><strong>Apple App Store / Google Play</strong>（帳務） — 依各自的隱私權政策。</li>
+  </ul>
+
+  <h2>7. 安全與保存</h2>
+  <p>所有傳出裝置的資料在傳輸過程中都會加密（TLS）。裝置上的內容只要你保留就會留在裝置上；從相簿刪除照片或影片即可移除。我們的處理者所持有的診斷資料，依其標準保存期限保存。</p>
+
+  <h2>8. 你的權利與資料刪除</h2>
+  <p><strong>LAM 不提供也不要求建立帳號</strong>，沒有線上帳號、登入或個人檔案，所以也沒有帳號可以刪除。你可以寄電子郵件到 <a href="mailto:lam@brewkits.dev">lam@brewkits.dev</a>，請求存取或刪除與你的安裝相關的有限診斷與購買資料。由於裝置上的照片與影片從不傳送給我們，你可以直接在裝置上刪除來掌控它們；解除安裝 App 會移除其本機資料。</p>
+
+  <h2>9. 兒童與年齡限制</h2>
+  <p>LAM 不含受年齡限制的內容，分級為適合所有年齡。它並非針對兒童，我們也不會在知情的情況下收集 16 歲以下任何人的個人資料。如果你認為有 16 歲以下的人提供了資料給我們，請聯絡 <a href="mailto:lam@brewkits.dev">lam@brewkits.dev</a>，我們會刪除。</p>
+
+  <h2>10. 變更</h2>
+  <p>如果本政策有重大變更，我們會更新上方的日期，並在適當時於 App 內通知你。最新版本一律位於 <a href="privacy.html">brewkits.dev/lam/privacy.html</a>。</p>
+
+  <h2 id="website">11. 本網站（brewkits.dev/lam）</h2>
+  <p><strong>僅在你許可時才使用分析 Cookie。</strong>在量測造訪的頁面（列於下方）上，會有一個小列詢問一次是否允許分析 Cookie。如果你選擇<em>允許</em>，Google Analytics 4 會在 brewkits.dev 設定自己的第一方 Cookie（<code>_ga</code>，以及本網站的 <code>_ga_*</code>；預設最長保存 2 年），讓我們能計算訪客與回訪的讀者；IP 位址會被匿名化，Google 訊號、廣告功能與廣告個人化維持關閉。如果你選擇<em>不用了</em>，或從未回答，一切就與下面所述的無 Cookie 模式相同。你的選擇保存在瀏覽器的本機儲存空間（<code>lam_stats_consent</code>），你可以隨時透過這些頁面底部的<em>Cookie 設定</em>連結更改；在那裡選擇<em>不用了</em>就會停止後續的 Cookie 使用（你也可以在瀏覽器設定中刪除 Cookie）。</p>
+  <p>除了這項許可之外，LAM 網站頁面（<code>/lam/*</code>）<strong>不設定任何 Cookie</strong>、<strong>不載入任何廣告 SDK</strong>，並從我們自己的來源在本機提供字型。頁面會把你的語言，以及在閱讀頁面上你選擇的淺色或深色，記在你自己裝置上的瀏覽器本機儲存空間；那不是 Cookie，也絕不會傳送給我們。法律與支援頁面（<code>privacy.html</code>、<code>terms.html</code>、<code>support.html</code>）<strong>不會向任何第三方主機發出請求</strong>，所以閱讀本政策絕不會把你的 IP 位址交給分析供應商。產品、語言、比較、手冊、指南與配方分享頁面（<code>/lam/</code>、<code>/lam/ja.html</code>、<code>/lam/ko.html</code>、<code>/lam/zh-tw.html</code>、<code>/lam/compare*.html</code>、<code>/lam/manual.html</code>、<code>/lam/guides/*</code>、<code>/lam/r/*</code>）會透過停用 Consent Mode v2 儲存空間所設定的 Google Analytics 4（<code>analytics_storage: 'denied'</code>、<code>ad_storage: 'denied'</code>、<code>client_storage: 'none'</code>），傳送<strong>無 Cookie 的匿名彙總事件</strong>，唯一目的是量測頁面瀏覽、哪些章節被閱讀、頁面上使用了哪些連結與相機、底片或工作室控制、下載按鈕的點擊，以及 Cookie 的選擇本身。在沒有你許可的情況下，這些傳送不帶任何識別碼，所以無法連結到某一位訪客或任何人的 App 使用。你在網頁模擬器中預覽的任何照片，都 100% 在你瀏覽器的 RAM/GPU 中執行，絕不上傳。點擊 App Store 或 Google Play 的下載徽章，會帶著標準的商店活動歸因參數開啟 Apple 或 Google：被點擊的是哪個按鈕、最後檢視的是頁面的哪個部分，以及頁面語言。Google Play 會把這些傳給 Android 上的 App，只有在你於 App 內接受分析時才會被記錄。</p>
+
+  <hr>
+  <footer>
+    <p>有問題嗎？<a href="mailto:lam@brewkits.dev">lam@brewkits.dev</a> · <a href="index.html">LAM 首頁</a> · <a href="manual.html">相機操作手冊</a> · <a href="support.html">協助與申訴</a> · <a href="terms.html">服務條款</a> · <a href="https://brewkits.dev">Brewkits</a></p>
+  </footer>
+</div>
+
 <script>
   // No language mixing: exactly ONE full-language block is shown at a time.
-  // Shares the landing's `lam_lang` choice. Legal pages exist in EN + VI only;
-  // any other locale (zh/ja/ko) falls back to the complete EN block.
+  // Shares the landing's `lam_lang` choice. Legal pages exist in EN, VI, JA, KO and zh-TW;
+  // any other locale falls back to the complete EN block. First visit: the browser language decides.
   (function(){
+    var LANGS = ['en', 'vi', 'ja', 'ko', 'zh-TW'];
     var btns = document.querySelectorAll('.langbar button');
     function show(lang){
-      if(lang !== 'vi') lang = 'en';            // EN is default + fallback
+      if(LANGS.indexOf(lang) < 0) lang = 'en';  // EN is default + fallback
       document.documentElement.lang = lang;
       document.querySelectorAll('[data-lang-content]').forEach(function(el){
         el.classList.toggle('show', el.getAttribute('data-lang-content') === lang);
@@ -319,9 +614,17 @@
       btns.forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-lang') === lang); });
       try { localStorage.setItem('lam_lang', lang); } catch(e){}
     }
+    function fromBrowser(){
+      var n = ((navigator.language || 'en') + '').toLowerCase();
+      if(n.indexOf('vi') === 0) return 'vi';
+      if(n.indexOf('ja') === 0) return 'ja';
+      if(n.indexOf('ko') === 0) return 'ko';
+      if(n === 'zh-tw' || n === 'zh-hk' || n.indexOf('zh-hant') === 0) return 'zh-TW';
+      return 'en';
+    }
     var saved; try { saved = localStorage.getItem('lam_lang'); } catch(e){}
     btns.forEach(function(b){ b.addEventListener('click', function(){ show(b.getAttribute('data-lang')); }); });
-    show(saved === 'vi' ? 'vi' : 'en');
+    show(LANGS.indexOf(saved) >= 0 ? saved : fromBrowser());
   })();
 </script>
 </body>

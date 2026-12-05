@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>입자, 헐레이션, 라이트 릭 — 진짜 필름처럼 보이게 하는 것 — LAM 필름 가이드</title>
+<meta name="description" content="실제 필름 소재의 물리 현상을 모델링한 세 가지 효과: 입자, 헐레이션(하이라이트 주변의 번짐), 라이트 릭. 각각이 무엇인지, 가짜 필름 룩을 알아보는 방법까지.">
+<link rel="canonical" href="https://brewkits.dev/lam/guides/ko/grain-halation-light-leak.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="LAM · Film Camera &amp; Cinema">
+<meta property="og:title" content="입자, 헐레이션, 라이트 릭 — 진짜 필름처럼 보이게 하는 것 — LAM 필름 가이드">
+<meta property="og:description" content="실제 필름 소재의 물리 현상을 모델링한 세 가지 효과: 입자, 헐레이션(하이라이트 주변의 번짐), 라이트 릭. 각각이 무엇인지, 가짜 필름 룩을 알아보는 방법까지.">
+<meta property="og:url" content="https://brewkits.dev/lam/guides/ko/grain-halation-light-leak.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://brewkits.dev/lam/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/icon.png">
+<link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/grain-halation-light-leak.html">
+<link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/grain-halation-light-leak.html">
+<link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/grain-halation-light-leak.html">
+<link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/grain-halation-light-leak.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/grain-halation-light-leak.html">
+<link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/grain-halation-light-leak.html">
+<style>
+  :root{
+    --bg:#000; --fg:#fff; --muted:#a1a1aa; --line:#27272a;
+    --primary:#FFC107; --card:#0a0a0a;
+    --font:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --ms:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);
+    line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:72px 24px 96px}
+  .kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--primary);font-weight:600;margin:0 0 12px}
+  h1{font-size:clamp(30px,6vw,44px);line-height:1.1;font-weight:800;margin:0 0 8px;letter-spacing:-.02em}
+  .meta{color:var(--muted);font-size:14px;margin:0 0 36px;font-family:var(--ms)}
+  h2{font-size:22px;font-weight:700;margin:44px 0 12px;letter-spacing:-.01em;color:#fff}
+  h3{font-size:17px;font-weight:700;margin:28px 0 8px;color:var(--primary)}
+  p,li{color:#e4e4e7}
+  a{color:var(--primary);text-decoration:none}
+  a:hover{text-decoration:underline}
+  ul{padding-left:22px}
+  li{margin:6px 0}
+  strong{color:#fff}
+  .lead{font-size:19px;color:#d4d4d8}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:24px 0}
+  .card p:first-child{margin-top:0}
+  .card p:last-child{margin-bottom:0}
+  .diagram{margin:28px 0 0}
+  .diagram svg{width:100%;height:auto;display:block}
+  .diagram-caps{display:flex;gap:16px;margin:12px 0 36px}
+  .diagram-caps div{flex:1;min-width:0;text-align:center;font-size:13px;color:var(--muted)}
+  .diagram-caps b{display:block;color:#fff;font-size:14px;margin-bottom:2px}
+  hr{border:0;border-top:1px solid var(--line);margin:48px 0}
+  footer{color:var(--muted);font-size:14px;margin-top:48px}
+  footer a{color:var(--muted);text-decoration:underline}
+</style>
+<style>
+@font-face{font-family:'IBM Plex Mono';font-weight:400;font-style:normal;font-display:swap;
+  src:url(../../fonts/ibm-plex-mono-400-latin.woff2) format('woff2');}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;font-style:normal;font-display:swap;
+  src:url(../../fonts/ibm-plex-mono-500-latin.woff2) format('woff2');}
+</style>
+<script src="/lam/read-theme.js"></script>
+<link rel="stylesheet" href="/lam/read-theme.css">
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker"><a href="/lam/guides/ko/">LAM 가이드</a> · 필름 효과</p>
+  <h1>입자, 헐레이션, 라이트 릭 — 사진을 필름처럼 보이게 만드는 것</h1>
+  <p class="meta">읽는 시간 약 6분</p>
+
+  <p class="lead">많은 '빈티지' 필터가 하는 일은 딱 하나입니다. 채도를 낮추고 프레임 전체에 무작위 노이즈 레이어를 덮는 것입니다. 오래된 느낌은 나지만 진짜 필름처럼 보이지는 않습니다. 필름 입자는 프레임 전체에서 균일하지 않고, 단순한 필터가 결코 모델링하지 않는 현상이 적어도 두 가지 더 있기 때문입니다. 바로 헐레이션과 라이트 릭입니다. 이 세 가지를 알면 가짜 필름 룩이 어디에서 무너지는지 알아볼 수 있습니다.</p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 720 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="세 가지 필름 효과: 입자, 헐레이션, 라이트 릭">
+      <defs>
+        <pattern id="grainSparse2" width="6" height="6" patternUnits="userSpaceOnUse">
+          <circle cx="3" cy="3" r="0.5" fill="#fff" opacity="0.28"/>
+        </pattern>
+        <pattern id="grainDense2" width="3" height="3" patternUnits="userSpaceOnUse">
+          <circle cx="1.5" cy="1.5" r="0.6" fill="#fff" opacity="0.4"/>
+        </pattern>
+        <radialGradient id="halationGlow2" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffe6b8" stop-opacity="0.95"/>
+          <stop offset="35%" stop-color="#ffb347" stop-opacity="0.5"/>
+          <stop offset="100%" stop-color="#ffb347" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="leakGrad2" x1="0%" y1="100%" x2="65%" y2="10%">
+          <stop offset="0%" stop-color="#ff7a3d" stop-opacity="0.85"/>
+          <stop offset="100%" stop-color="#ff7a3d" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <g>
+        <rect x="0" y="0" width="220" height="160" rx="10" fill="#1a1410"/>
+        <rect x="0" y="0" width="220" height="80" fill="url(#grainSparse2)"/>
+        <rect x="0" y="80" width="220" height="80" fill="url(#grainDense2)"/>
+        <line x1="0" y1="80" x2="220" y2="80" stroke="#3a3a3a" stroke-dasharray="3,3"/>
+      </g>
+      <g transform="translate(250,0)">
+        <rect x="0" y="0" width="220" height="160" rx="10" fill="#14100e"/>
+        <circle cx="165" cy="50" r="72" fill="url(#halationGlow2)"/>
+        <circle cx="165" cy="50" r="9" fill="#fff8e6"/>
+      </g>
+      <g transform="translate(500,0)">
+        <rect x="0" y="0" width="220" height="160" rx="10" fill="#151210"/>
+        <rect x="0" y="0" width="220" height="160" rx="10" fill="url(#leakGrad2)"/>
+      </g>
+    </svg>
+    <div class="diagram-caps">
+      <div><b>입자</b>하이라이트에서는 입자가 적고 섀도에서는 많음</div>
+      <div><b>헐레이션</b>밝은 빛 주변으로 번지는 부드러운 번짐</div>
+      <div><b>라이트 릭</b>무작위 위치에 나타나는 제멋대로의 색 줄무늬</div>
+    </div>
+  </div>
+
+  <h2>1. 입자 — 고르지 않고, 완전히 무작위도 아님</h2>
+  <p>실제 필름에서 입자는 유제 속 할로겐화은 알갱이가 빛을 받아 고르지 않게 현상되면서 생깁니다. 대부분의 필터가 틀리는 부분은 <strong>입자의 양이 프레임의 밝은 영역과 어두운 영역에서 같지 않다</strong>는 점입니다. 하이라이트와 섀도에서는 보통 입자의 양이 다르고, 감도가 높은(고 ISO) 필름은 낮은 필름보다 입자가 더 많으며, 눈에 보이는 입자는 국소적인 밝기에 따라 달라집니다. 많은 필터가 지름길로 택하는, 프레임 전체에 고르게 바른 평평한 노이즈 레이어와는 다릅니다.</p>
+
+  <div class="card">
+    <p><strong>가짜 필름 룩을 알아보는 방법:</strong> 사진에서 가장 어두운 부분과 가장 밝은 부분을 보세요. '노이즈'가 양쪽에서 똑같아 보인다면, 실제 밝기에 맞춰 모델링된 입자가 아니라 단순한 노이즈 오버레이일 가능성이 높습니다.</p>
+  </div>
+
+  <h2>2. 헐레이션 — 바깥으로 번지는 하이라이트</h2>
+  <p>헐레이션은 강한 빛(전구, 태양, 네온사인)이 필름 유제를 통과해 뒷면 층에서 반사되고, 그 광원 주변으로 부드러운 번짐이 되어 바깥으로 다시 흩어질 때 생깁니다. 보통 따뜻한 빨강이나 주황 기운을 띱니다. 그래서 밤의 네온사인을 담은 필름 사진에는 각 불빛 주변에 따뜻한 헤일로가 나타납니다. 일반적인 디지털 사진에서는 밝은 점이 헤일로 없이 그냥 흰색으로 날아가 버립니다.</p>
+  <p>헐레이션은 <em>위치에 의존하는</em> 효과(프레임 안의 어디에 밝은 점이 있는지에 달려 있음)이므로, 프레임 전체에 대한 단일 색 조정으로는 모델링할 수 없습니다. 올바른 픽셀을 번지게 하려면 어떤 픽셀이 밝은지 정확히 알아야 합니다.</p>
+
+  <h2>3. 라이트 릭 — 롤의 가장자리로 새어 드는 빛</h2>
+  <p>실제 필름 카메라(특히 오래된 것, 플라스틱 바디, 손으로 필름을 장전하는 것)에서는 필름실의 틈으로 빛이 새어 들어 프레임의 일부를 가로지르는 예측할 수 없는 색 줄무늬(보통 주황, 빨강, 노랑)를 만들 수 있습니다. 모양도 위치도 무작위여서 같은 모습이 두 번 나타나지 않습니다. 한때는 아무도 원하지 않는 결함으로 여겨졌지만, 일회용 카메라와 로모그래피 스타일 필름 사진을 대표하는 룩의 일부가 되었습니다.</p>
+
+  <h3>이 세 가지를 하나로 섞은 필터가 아니라 따로 두어야 하는 이유</h3>
+  <p>입자는 국소적인 밝기에 달려 있습니다. 헐레이션은 밝은 점이 어디에 있는지에 달려 있습니다. 라이트 릭은 이미지 내용과 전혀 상관없는 독립적인 오버레이입니다. 세 가지는 서로 다른 메커니즘입니다. 그래서 LAM은 이를 하나의 '빈티지' 필터로 한 번에 처리하지 않고 세 개의 별도 레이어로 계산해, 물리적으로 올바른 순서(컬러 그레이드 → 피부 톤 → 헐레이션 → 라이트 릭 → 입자)로 더합니다. 그래야 한 장의 사진이 세 가지 특성을 모두 지니면서도 서로 부딪치지 않습니다.</p>
+
+  <hr>
+  <footer>
+    <a href="/lam/guides/ko/">← 모든 가이드</a> · <a href="/lam/guides/en/grain-halation-light-leak.html" hreflang="en" lang="en">English</a> · <a href="/lam/guides/grain-halation-light-leak.html" hreflang="vi" lang="vi">Tiếng Việt</a> · <a href="/lam/guides/ja/grain-halation-light-leak.html" hreflang="ja" lang="ja">日本語</a> · <a href="/lam/guides/zh-tw/grain-halation-light-leak.html" hreflang="zh-Hant" lang="zh-TW">繁體中文</a> · <a href="/lam/">LAM으로 돌아가기</a> · <a href="/lam/compare-ko.html">카메라 앱 비교</a>
+  </footer>
+</div>
+<script src="/lam/telemetry/lam-telemetry.js" defer></script>
+</body>
+</html>

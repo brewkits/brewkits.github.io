@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>LAM から .cube LUT を書き出す — LAM フィルムガイド</title>
+<meta name="description" content=".cube は業界標準の LUT 形式で、LAM はどのルックでもデスクトップ用に書き出せます。.cube とは実際に何か、いつ使うか、そして本当の限界について。">
+<link rel="canonical" href="https://brewkits.dev/lam/guides/ja/export-cube-lut-resolve-premiere.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="LAM · Film Camera &amp; Cinema">
+<meta property="og:title" content="LAM から .cube LUT を書き出す — LAM フィルムガイド">
+<meta property="og:description" content=".cube は業界標準の LUT 形式で、LAM はどのルックでもデスクトップ用に書き出せます。.cube とは実際に何か、いつ使うか、そして本当の限界について。">
+<meta property="og:url" content="https://brewkits.dev/lam/guides/ja/export-cube-lut-resolve-premiere.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://brewkits.dev/lam/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/icon.png">
+<link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/export-cube-lut-resolve-premiere.html">
+<link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/xuat-lut-cube-resolve-premiere.html">
+<link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/export-cube-lut-resolve-premiere.html">
+<link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/export-cube-lut-resolve-premiere.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/export-cube-lut-resolve-premiere.html">
+<link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/export-cube-lut-resolve-premiere.html">
+<style>
+  :root{
+    --bg:#000; --fg:#fff; --muted:#a1a1aa; --line:#27272a;
+    --primary:#FFC107; --card:#0a0a0a;
+    --font:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --ms:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);
+    line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:72px 24px 96px}
+  .kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--primary);font-weight:600;margin:0 0 12px}
+  h1{font-size:clamp(30px,6vw,44px);line-height:1.1;font-weight:800;margin:0 0 8px;letter-spacing:-.02em}
+  .meta{color:var(--muted);font-size:14px;margin:0 0 36px;font-family:var(--ms)}
+  h2{font-size:22px;font-weight:700;margin:44px 0 12px;letter-spacing:-.01em;color:#fff}
+  p,li{color:#e4e4e7}
+  a{color:var(--primary);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{color:#fff}
+  code{font-family:var(--ms);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--primary)}
+  .lead{font-size:19px;color:#d4d4d8}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:24px 0}
+  .card p:first-child{margin-top:0}
+  .card p:last-child{margin-bottom:0}
+  .flowrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:28px 0 36px}
+  .flowrow .step{flex:1;min-width:130px;background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:16px 12px;text-align:center;font-size:13.5px}
+  .flowrow .step b{display:block;color:#fff;font-size:14.5px;margin-bottom:4px}
+  .flowrow .step span{color:var(--muted);font-size:12px}
+  .flowrow .arrow{color:var(--muted);font-size:20px;flex:0 0 auto}
+  hr{border:0;border-top:1px solid var(--line);margin:48px 0}
+  footer{color:var(--muted);font-size:14px;margin-top:48px}
+  footer a{color:var(--muted);text-decoration:underline}
+</style>
+<style>
+@font-face{font-family:'IBM Plex Mono';font-weight:400;font-style:normal;font-display:swap;
+  src:url(../../fonts/ibm-plex-mono-400-latin.woff2) format('woff2');}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;font-style:normal;font-display:swap;
+  src:url(../../fonts/ibm-plex-mono-500-latin.woff2) format('woff2');}
+</style>
+<script src="/lam/read-theme.js"></script>
+<link rel="stylesheet" href="/lam/read-theme.css">
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker"><a href="/lam/guides/ja/">LAM ガイド</a> · カラーグレーディングとデスクトップ</p>
+  <h1>LAM から Resolve/Premiere 用に .cube LUT を書き出す</h1>
+  <p class="meta">約5分で読めます</p>
+
+  <p class="lead"><code>.cube</code> は業界標準の LUT（カラールックアップテーブル）形式で、多くのプロ向け編集ソフトで読み込めます。LAM はどのルックでも、自分で調整したものも含めて <code>.cube</code> ファイルに書き出せます。つまり、スマホで見ている色をそのままデスクトップに持っていき、別のカメラで撮った映像にも適用できます。</p>
+
+  <div class="flowrow">
+    <div class="step"><b>LAM で撮る</b><span>好きなルックを選ぶ</span></div>
+    <div class="arrow">→</div>
+    <div class="step"><b>.cube を書き出す</b><span>業界標準の 17³ LUT</span></div>
+    <div class="arrow">→</div>
+    <div class="step"><b>編集ソフトに読み込む</b><span>Resolve / Premiere / Final Cut</span></div>
+    <div class="arrow">→</div>
+    <div class="step"><b>他の映像に適用する</b><span>カメラ、ドローン、ジンバル…</span></div>
+  </div>
+
+  <h2>「17³」とは何か、なぜその数字が重要なのか</h2>
+  <p>LUT は基本的にルックアップテーブルで、入力の色の値ごとに、対応する出力の色を返します。「17³」は、そのテーブルが3つの色チャンネル（赤、緑、青）にわたってサンプリングする格子のサイズです。多くの実際の映像でなめらかに補間できる細かさがあり、<code>.cube</code> ファイルを読み込むプロ向け編集ソフトがもっともよく想定するサイズです。</p>
+
+  <div class="card">
+    <p><strong>書き出された LUT は、アプリが実行するのと同じ色の計算を</strong>17³ の格子でサンプリングしたものです。そのため、デスクトップで適用した色は、2つの別々のカラーシステムが違う計算をしてずれるのではなく、スマホで見たものと一致します。載るのは色だけです。粒子、ハレーション、肌の補正は LUT には入れられません。</p>
+  </div>
+
+  <h2>使う前に知っておくべき本当の限界</h2>
+  <p>LUT が表現できるのは<strong>色から色への変換</strong>（純粋なカラーグレード）だけです。フレーム内の<em>位置</em>に依存する効果、つまり粒子、ハレーション、ヴィネット、領域ごとの肌トーンは、色から色への LUT が運べる範囲の外にあります。LUT はピクセルがフレームのどこにあるかを知らず、そのピクセルがどんな色の値を持つかしか知らないからです。言い換えると、書き出された LUT はルックの<em>色</em>を忠実に再現しますが、粒子やハレーションは再現しません。この2つの層をデスクトップで再現したい場合は、編集ソフト自身のツールが必要です。</p>
+
+  <h2>使うべきときと、必要ないとき</h2>
+  <p>いちばん役立つのは、1つのプロジェクトに複数の機器（スマホ、別のカメラ、ドローン）の映像が混在し、すべての色をそろえたいときです。LAM から LUT を一度書き出して、全素材に適用します。撮影して LAM からそのまま書き出すだけなら、この手順はまったく必要ありません。色はすでに端末上で適用されており、後処理で待っているものは何もないからです。</p>
+
+  <hr>
+  <footer>
+    <a href="/lam/guides/ja/">← ガイド一覧</a> · <a href="/lam/guides/en/export-cube-lut-resolve-premiere.html" hreflang="en" lang="en">English</a> · <a href="/lam/guides/xuat-lut-cube-resolve-premiere.html" hreflang="vi" lang="vi">Tiếng Việt</a> · <a href="/lam/guides/ko/export-cube-lut-resolve-premiere.html" hreflang="ko" lang="ko">한국어</a> · <a href="/lam/guides/zh-tw/export-cube-lut-resolve-premiere.html" hreflang="zh-Hant" lang="zh-TW">繁體中文</a> · <a href="/lam/">LAM に戻る</a> · <a href="/lam/compare-ja.html">カメラアプリを比較</a>
+  </footer>
+</div>
+<script src="/lam/telemetry/lam-telemetry.js" defer></script>
+</body>
+</html>

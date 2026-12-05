@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>シャッタースピード：知っておきたい数値と、スマホの限界 — LAM フィルムガイド</title>
+<meta name="description" content="被写体別のシャッタースピード、手持ちの「1/焦点距離」ルール、動画の180°ルール、そしてスマホが露出時間でできること・できないこと。">
+<link rel="canonical" href="https://brewkits.dev/lam/guides/ja/shutter-speed-on-a-phone.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="LAM · Film Camera &amp; Cinema">
+<meta property="og:title" content="シャッタースピード：知っておきたい数値と、スマホの限界 — LAM フィルムガイド">
+<meta property="og:description" content="被写体別のシャッタースピード、手持ちの「1/焦点距離」ルール、動画の180°ルール、そしてスマホが露出時間でできること・できないこと。">
+<meta property="og:url" content="https://brewkits.dev/lam/guides/ja/shutter-speed-on-a-phone.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://brewkits.dev/lam/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/icon.png">
+<link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/shutter-speed-on-a-phone.html">
+<link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/toc-do-man-trap-tren-dien-thoai.html">
+<link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/shutter-speed-on-a-phone.html">
+<link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/shutter-speed-on-a-phone.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/shutter-speed-on-a-phone.html">
+<link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/shutter-speed-on-a-phone.html">
+<style>
+  :root{
+    --bg:#000; --fg:#fff; --muted:#a1a1aa; --line:#27272a;
+    --primary:#FFC107; --card:#0a0a0a;
+    --font:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --ms:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);
+    line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:72px 24px 96px}
+  .kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--primary);font-weight:600;margin:0 0 12px}
+  h1{font-size:clamp(30px,6vw,44px);line-height:1.1;font-weight:800;margin:0 0 8px;letter-spacing:-.02em}
+  .meta{color:var(--muted);font-size:14px;margin:0 0 36px;font-family:var(--ms)}
+  h2{font-size:22px;font-weight:700;margin:44px 0 12px;letter-spacing:-.01em;color:#fff}
+  h3{font-size:17px;font-weight:700;margin:28px 0 8px;color:var(--primary)}
+  p,li{color:#e4e4e7}
+  a{color:var(--primary);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{color:#fff}
+  .lead{font-size:19px;color:#d4d4d8}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:24px 0}
+  .card p:first-child{margin-top:0}
+  .card p:last-child{margin-bottom:0}
+  .diagram{margin:28px 0 0}
+  .diagram svg{width:100%;height:auto;display:block}
+  .diagram-caps{display:flex;gap:16px;margin:12px 0 36px}
+  .diagram-caps div{flex:1;min-width:0;text-align:center;font-size:13px;color:var(--muted)}
+  .diagram-caps b{display:block;color:#fff;font-size:14px;margin-bottom:2px}
+  hr{border:0;border-top:1px solid var(--line);margin:48px 0}
+  footer{color:var(--muted);font-size:14px;margin-top:48px}
+  footer a{color:var(--muted);text-decoration:underline}
+</style>
+<style>
+@font-face{font-family:'IBM Plex Mono';font-weight:400;font-style:normal;font-display:swap;
+  src:url(../../fonts/ibm-plex-mono-400-latin.woff2) format('woff2');}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;font-style:normal;font-display:swap;
+  src:url(../../fonts/ibm-plex-mono-500-latin.woff2) format('woff2');}
+</style>
+<style>
+  table{width:100%;border-collapse:collapse;margin:20px 0 8px;font-size:15px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-family:var(--ms);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+  td b{color:#fff}
+  .tag{display:inline-block;font-family:var(--ms);font-size:11px;padding:1px 6px;border-radius:4px;border:1px solid var(--line);color:var(--muted);margin-left:4px}
+  .tag.free{color:#a9e8b8;border-color:rgba(150,230,170,.4)}
+  .warn{border-color:rgba(255,193,7,.45)}
+  @media (max-width:640px){table{font-size:14px}th,td{padding:8px 6px}}
+</style>
+<script src="/lam/read-theme.js"></script>
+<link rel="stylesheet" href="/lam/read-theme.css">
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker"><a href="/lam/guides/ja/">LAM ガイド</a> · プロ向けツール</p>
+  <h1>シャッタースピード：知っておきたい数値と、スマホの限界</h1>
+  <p class="meta">約6分で読めます</p>
+
+  <p class="lead">シャッタースピードとは、センサーが1枚の写真のために光を集める時間の長さです。写真の明るさと、動きが止まるか流れるかという2つを同時に決めます。このガイドは、カメラの古典的なシャッタースピードをまとめたうえで、スマホにできること・できないことを正直にお伝えします。</p>
+
+  <h2>被写体別のシャッタースピード</h2>
+  <table>
+    <tr><th>撮りたいもの</th><th>目安のスピード</th></tr>
+    <tr><td>手持ち、静止した場面、ブレなし</td><td>1/50 – 1/60 s</td></tr>
+    <tr><td>歩く人</td><td>1/125 s</td></tr>
+    <tr><td>雨粒、水滴を止める</td><td>1/250 s</td></tr>
+    <tr><td>スポーツ、ランナー</td><td>1/500 – 1/1000 s</td></tr>
+    <tr><td>走る車</td><td>1/800 s</td></tr>
+    <tr><td>飛ぶ鳥</td><td>1/2000 s</td></tr>
+    <tr><td>流れる水を筋にする</td><td>1/10 – 2 s</td></tr>
+    <tr><td>もやのような水、車のライトの軌跡</td><td>2 – 10 s</td></tr>
+    <tr><td>天の川</td><td>20 – 30 s</td></tr>
+    <tr><td>星の軌跡</td><td>10分以上</td></tr>
+  </table>
+  <p>時間が倍になるたび（1/250 → 1/125）に光は倍になり、これを1<strong>段</strong>と呼びます。スピードを変えても同じ明るさを保つには、ISO（カメラに絞りがあれば絞りも）で補います。</p>
+
+  <h2>手持ちのルール：1/焦点距離</h2>
+  <p>古いフィルムカメラのルールです。手ブレを起こさずに構えられる最も遅いスピードは、<strong>1 /（35mm 判換算の焦点距離）</strong>です。多くのスマホのメインカメラは換算約24〜26mm なので、目安は 1/25 秒付近です。5倍の望遠（約110mm）なら約 1/100 秒が必要です。光学式手ブレ補正（OIS）で数段分稼げるため、手ブレ補正付きのメインカメラは通常、これより遅いスピードでも保持できます。</p>
+  <p>注意：このルールが扱うのは<em>あなたの手</em>だけです。動く被写体には、やはり表のスピードが必要です。</p>
+
+  <h2>スマホがカメラと違う点</h2>
+  <ul>
+    <li><strong>絞りは固定。</strong>スマホのレンズは通常、絞りを変えられません（Pixel 6 Pro のメインカメラは f/1.85）。そのため、露出の調整手段はシャッタースピードと ISO だけです。</li>
+    <li><strong>長時間露光にはハードウェアの限界があります。</strong>Pixel 6 Pro で測ったところ、センサーが許すのはメインカメラで最長約<strong>8.3秒</strong>、超広角で約16秒でした。30秒の天の川や10分の星の軌跡は、<strong>1回の露光では撮れません</strong>。</li>
+    <li><strong>ナイトモードはフレームを重ねます。</strong>スマホの夜景や星空の撮影は、短いフレームをたくさん撮って合成することで作られ、シャッターを長く開けておくわけではありません。</li>
+  </ul>
+
+  <h2>LAM では</h2>
+  <ul>
+    <li><strong>Auto</strong> が初期設定です。明るい光ではとても速いスピードも含めて、スマホがスピードを選びます。日なたのスポーツや交通の撮影には十分です。</li>
+    <li><strong>Pro モード</strong>では、動画のシャッターを手動で（<strong>1/30〜1/240</strong>）、写真のシャッターを <strong>1/4000 から 1/8 秒まで</strong>設定でき、ISO も手動です。動画では1フレームより長くなることはありません。</li>
+    <li><strong>動画と180°ルール：</strong>フレーム時間の半分のシャッターで、フィルムらしいモーションブラーが得られます（24 fps なら 1/48、30 なら 1/60）。LAM の「180° AUTO」プリセットは、現在のフレームレートと電源周波数に従い（光のちらつきを避けるため、24 fps では 1/50 や 1/40 になります）、1フレームより長いスピード（360° を超えるもの）は提示しません。</li>
+    <li><strong>手ブレ防止シャッター</strong>（Quick · Normal · Patient）：シャッターを押すと、LAM はスマホが静止するまで待ってから撮影します。室内の遅いスピードで役立ちます。</li>
+  </ul>
+
+  <div class="card">
+    <p><strong>まとめ：</strong>昼間は Auto のままにし、室内やシネマティックな動画では、Pro モードで 1/48〜1/60 に設定し、手ブレ防止シャッターをオンにします。天の川や星の軌跡には、スマホ本来の星空モードを使ってください。これはハードウェアの限界であり、どのアプリでも超えられません。</p>
+  </div>
+
+  <hr>
+  <footer>
+    <a href="/lam/guides/ja/">← ガイド一覧</a> · <a href="/lam/guides/en/shutter-speed-on-a-phone.html" hreflang="en" lang="en">English</a> · <a href="/lam/guides/toc-do-man-trap-tren-dien-thoai.html" hreflang="vi" lang="vi">Tiếng Việt</a> · <a href="/lam/guides/ko/shutter-speed-on-a-phone.html" hreflang="ko" lang="ko">한국어</a> · <a href="/lam/guides/zh-tw/shutter-speed-on-a-phone.html" hreflang="zh-Hant" lang="zh-TW">繁體中文</a> · <a href="/lam/">LAM に戻る</a> · <a href="/lam/compare-ja.html">カメラアプリを比較</a>
+  </footer>
+</div>
+<script src="/lam/telemetry/lam-telemetry.js" defer></script>
+</body>
+</html>
