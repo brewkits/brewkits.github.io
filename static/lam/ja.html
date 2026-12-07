@@ -1671,7 +1671,7 @@ function setUiShots(lang) {
   document.querySelectorAll('img[data-ui]').forEach(function (i) {
     var target = 'img/ui/' + l + '/' + i.getAttribute('data-ui') + '.webp';
     i.onerror = function () {
-      if (this.src.indexOf('/en/') === -1) this.src = 'img/ui/en/' + this.getAttribute('data-ui') + '.webp';
+      if (this.src.indexOf('img/ui/en/') === -1) this.src = 'img/ui/en/' + this.getAttribute('data-ui') + '.webp';
     };
     if (i.getAttribute('data-loaded-src') !== target) {
       i.setAttribute('data-loaded-src', target);

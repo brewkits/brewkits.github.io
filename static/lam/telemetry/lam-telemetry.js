@@ -210,21 +210,24 @@
       track('guide_referral_landing', { guide_slug: refGuide });
     }
 
-    // Tag internal Guide -> /lam/ links with ?from_guide=<slug> (cookieless attribution across pages)
+    // Tag internal Guide -> /lam/ links with ?from_guide=<slug> ONLY on trusted user click (never mutate static/rendered
+    // DOM href on load, which caused Googlebot to crawl 75 duplicate /lam/?from_guide=... alternate canonical URLs).
     if (cleanPath.indexOf('/lam/guides/') === 0) {
-      var slug = cleanToken(cleanPath.replace(/^\/lam\/guides\/(?:en\/)?/, '').replace(/\.html$/, '') || 'index', 40);
-      var isEnGuide = cleanPath.indexOf('/lam/guides/en/') === 0;
-      track('guide_view', { guide_slug: slug, guide_lang: isEnGuide ? 'en' : 'vi' });
+      var langMatch = cleanPath.match(/^\/lam\/guides\/(en|ja|ko|zh-tw)\//);
+      var guideLang = langMatch ? langMatch[1] : 'vi';
+      var slug = cleanToken(cleanPath.replace(/^\/lam\/guides\/(?:(?:en|ja|ko|zh-tw)\/)?/, '').replace(/\.html$/, '') || 'index', 40);
+      track('guide_view', { guide_slug: slug, guide_lang: guideLang });
       var homeLinks = document.querySelectorAll('a[href="/lam/"], a[href="../"], a[href="../../"]');
       for (var i = 0; i < homeLinks.length; i++) {
-        var hl = homeLinks[i];
-        var rawH = hl.getAttribute('href') || '';
-        if (rawH === '/lam/') {
-          hl.setAttribute('href', '/lam/?from_guide=' + encodeURIComponent(slug));
-        }
-        hl.addEventListener('click', function () {
-          track('guide_to_landing_click', { guide_slug: slug, transport_type: 'beacon' });
-        });
+        (function (hl) {
+          var rawH = hl.getAttribute('href') || '';
+          hl.addEventListener('click', function (e) {
+            if (e && e.isTrusted && rawH === '/lam/') {
+              hl.setAttribute('href', '/lam/?from_guide=' + encodeURIComponent(slug));
+            }
+            track('guide_to_landing_click', { guide_slug: slug, transport_type: 'beacon' });
+          });
+        })(homeLinks[i]);
       }
     }
 
