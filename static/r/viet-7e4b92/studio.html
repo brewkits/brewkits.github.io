@@ -11,6 +11,11 @@
 .paper section{margin-top:1.4rem}.paper h2{font-size:.89rem;letter-spacing:.09em;text-transform:uppercase;margin:0 0 .75rem;color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:.35rem}
 .paper h3{font-size:1.02rem;line-height:1.32;margin:0 0 .15em}.paper p,.paper ul{font-size:1rem;line-height:1.52;margin:.3rem 0}.paper ul{padding-left:1.25em}.paper li{margin:.18rem 0}.paper article+article{margin-top:1.1rem}
 .paper .meta,.paper .stack{font-size:.88rem;color:#395457}.paper .meta{margin:.15em 0 .45em}.paper .stack{margin:.4em 0 0}.paper .pre{white-space:pre-line}
+.paper a{color:var(--accent)}
+.paper[data-template="modern"] header{border-left:5px solid var(--accent);padding-left:1em;border-bottom:0}
+.paper[data-template="modern"] h1,.paper[data-template="compact"] h1{font-family:Arial,sans-serif;letter-spacing:-.035em}
+.paper[data-template="compact"] section{margin-top:.65em}.paper[data-template="compact"] article+article{margin-top:.5em}
+.paper[data-template="compact"] h2{border:0;letter-spacing:.035em;padding:0}.paper[data-template="compact"] header{padding-bottom:.65em}
 @page{size:A4;margin:12mm 13mm}
 @media print{html,body{background:white!important;color:black}.paper{display:block!important;max-width:none!important;width:100%!important;margin:0!important;padding:0!important;box-shadow:none!important}.paper h1{font-size:28pt}.paper header{padding-bottom:7pt}.paper section{margin-top:9pt}.paper h2{font-size:10pt;padding-bottom:2pt;margin-bottom:4pt}.paper h3{font-size:10.5pt}.paper p,.paper ul,.paper .contact,.paper .headline{font-size:10pt;line-height:1.27}.paper .meta,.paper .stack{font-size:9pt}.paper li{margin:1pt 0}.paper article+article{margin-top:6pt}.paper article{break-inside:avoid}.paper h2,.paper h3{break-after:avoid}.paper a{color:inherit;text-decoration:none}}
 @media print{.paper p,.paper ul{margin:1.5pt 0;line-height:1.21}.paper .meta,.paper .stack{margin:1pt 0}.paper article+article{margin-top:4pt}.paper section{margin-top:7pt}.paper li{margin:.6pt 0}}
@@ -26,7 +31,7 @@ button,select,input,textarea{font:inherit}button,select{cursor:pointer}button,se
 </head>
 <body>
 <header class="chrome"><div class="brand">CV Studio</div><div class="toolbar"><select id="role" aria-label="Phiên bản ứng tuyển"><option value="senior">Senior Mobile Developer</option><option value="principal">Principal Mobile Engineer</option><option value="lead">Mobile Team Leader</option></select><a id="published" href="https://brewkits.dev/r/viet-7e4b92/senior.html" target="_blank" rel="noopener">Xem bản đã đăng</a><button id="print" class="main">In / PDF</button><select id="export" aria-label="Xuất hoặc sao lưu"><option value="">Xuất / Sao lưu…</option><option value="docx">Tải Word (.docx)</option><option value="txt">Tải văn bản ATS (.txt)</option><option value="html">Tải CV để chia sẻ (.html)</option><option value="json">Sao lưu dữ liệu (.json)</option><option value="app">Tải Web App (.html)</option></select></div></header>
-<main class="workspace"><aside class="panel"><div class="panelHead"><h2>Biên tập hồ sơ</h2><select id="section" aria-label="Mục cần biên tập"></select></div><div id="form" class="formArea"></div><div class="foot"><button id="import">Nhập bản sao lưu</button><input type="file" id="file" accept=".json,.md,.markdown,application/json,text/markdown" hidden style="display:none"></div></aside><div class="preview"><div class="previewTop"><h2 class="previewTitle">Bản ứng tuyển</h2><span class="status" id="status" role="status" aria-live="polite"></span></div><div id="paper" class="paper" lang="en"></div></div></main>
+<main class="workspace"><aside class="panel"><div class="panelHead"><h2>Biên tập hồ sơ</h2><select id="section" aria-label="Mục cần biên tập"></select></div><div id="form" class="formArea"></div><div class="foot"><button id="designBtn">Mẫu và màu</button><button id="historyBtn">Lịch sử phiên bản</button><button id="import">Nhập bản sao lưu</button><input type="file" id="file" accept=".json,.md,.markdown,application/json,text/markdown" hidden style="display:none"></div></aside><div class="preview"><div class="previewTop"><h2 class="previewTitle">Bản ứng tuyển</h2><span class="status" id="status" role="status" aria-live="polite"></span></div><div id="paper" class="paper" lang="en"></div></div></main>
 <script id="seed" type="application/json">{"profile": {"fullName": "Nguyen Tuan Viet", "title": "Senior Mobile Engineer | Android & Kotlin Multiplatform", "email": "vietnguyentuan@gmail.com", "phone": "+84 919 335 898", "location": "Ho Chi Minh City, Vietnam", "linkedin": "https://www.linkedin.com/in/viet-nguyen-tuan/", "github": "https://github.com/brewkits", "portfolio": "https://brewkits.dev/", "summary": "Mobile engineer building Android software since 2008. Designed payment SDK components in Kotlin and Swift for HDBank, built real-time messaging SDKs and shipped a film camera app for Android and iOS. Maintains Kotlin Multiplatform and Flutter libraries through BrewKits.", "coreResponsibilities": "", "jobObjective": ""}, "employment": [{"id": "emp-0a", "role": "Independent Mobile Engineer & Open-Source Author (side project)", "company": "BrewKits", "period": "Oct 2025 – Present", "location": "Ho Chi Minh City", "technologies": "Kotlin Multiplatform, Compose Multiplatform, Flutter, Maven Central, pub.dev", "bullets": ["Published mobile libraries for background jobs, permissions (Grant), UI command delivery (KRelay) and rich-text rendering (hyper_render).", "Built KMP-VisionX, a proprietary camera SDK that passes native frame buffers without copying them."]}, {"id": "emp-0b", "role": "Mobile Team Leader", "company": "TechX Vietnam", "period": "Jul 2025 – Apr 2026", "location": "Ho Chi Minh City", "technologies": "Kotlin, Java, Flutter, Kotlin Multiplatform, Fastlane, Firebase Crashlytics", "bullets": ["Led four mobile engineers delivering a recruitment platform for a Japanese enterprise client. Owned the architecture, reviewed code and managed CI/CD releases.", "Standardized Flutter and Kotlin Multiplatform libraries across internal projects. Designed call-audio capture for company-managed Android devices."]}, {"id": "emp-0c", "role": "Senior Mobile / Android Developer", "company": "HDBank", "period": "Jan 2025 – Jun 2025", "location": "Ho Chi Minh City", "technologies": "Kotlin, Swift, React Native, Flutter, R8", "bullets": ["Designed and built a native payment SDK in Kotlin and Swift for partners including VinApp and Vietjet Air. Worked with partner engineers on integration contracts, error handling and backward compatibility across native, React Native and Flutter apps.", "Developed sign-in, registration, electronic identity verification (eKYC) and home-screen features for Đi HDBank."]}, {"id": "client-reader", "company": "All Document Reader Tool", "role": "Mobile Developer (concurrent freelance contract)", "period": "May 2023 – Oct 2025", "location": "Ho Chi Minh City", "bullets": ["Built PDF Reader: Ebook & PDF Viewer, Task, To Do & Private Diary, and To-Do List: Smart Task Planner. Monitored document rendering and memory issues with Crashlytics and LeakCanary."], "technologies": "Kotlin, Android, Flutter, Crashlytics, LeakCanary"}, {"id": "client-tekmedi", "company": "Tekmedi", "role": "Mobile Developer (concurrent freelance contract)", "period": "Jan 2023 – Mar 2025", "location": "Ho Chi Minh City", "bullets": ["Developed appointment booking and cashless payments for TEKMEDI and maintained TEK.BTC, a hospital kiosk app for check-in and queue management."], "technologies": "Java, Android, React Native"}, {"id": "emp-3", "role": "Senior Android Developer, Core & SDK", "company": "Netacom", "period": "Sep 2020 – May 2023", "location": "Ho Chi Minh City", "technologies": "Kotlin, Java, C++, WebSocket, WebRTC, Signal Protocol", "bullets": ["Built shared Android messaging components for NetAlo, Hura and Dlink as part of a five-person team. Integrated real-time calling and end-to-end encrypted messaging.", "Developed and supported chat and calling SDKs for partner integrations, including VNDirect and Grab."]}, {"id": "emp-4", "role": "Senior Android Developer", "company": "Silicon Prime Labs", "period": "Nov 2018 – Jul 2020", "location": "Ho Chi Minh City", "technologies": "Kotlin, Java, C++, JUnit, Espresso", "bullets": ["Built live social games for pop.in: It’s Game Night! and the WEtv quiz app We pop Q. Worked with clients on system design and SDK integrations, and with performance engineers to locate bottlenecks."]}, {"id": "emp-5", "role": "Android Team Leader", "company": "Pure Projects", "period": "Oct 2016 – Oct 2018", "location": "Ho Chi Minh City", "technologies": "Android, Kotlin, Java, Cordova", "bullets": ["Led a three-person Android team and wrote technical specifications with an Australian construction consultancy. Built PURE App for drawings, submittals, defects and project health reporting.", "Developed daily contractor safety checks and maintained leasing, reporting and tenancy coordination in PM&TC."]}, {"id": "emp-6", "role": "Android Team Leader (previously Senior Android Developer)", "company": "NEC Vietnam", "period": "Nov 2011 – Jul 2016", "location": "Ho Chi Minh City", "technologies": "Android OS, Java, C/C++, RDP, Tesseract OCR", "bullets": ["Jan 2014 – Jul 2016 · Android Team Leader. Scheduled work for 4–10 engineers, reviewed designs and code, and supported other mobile teams on Honda’s navigation system.", "Customized Android OS and built roughly ten in-car applications, including GPS, AcuraLink, digital radio and the dashboard.", "Nov 2011 – Dec 2013 · Senior Android Developer. Led a four-person R&D team, mentored interns from Vietnam and Japan, and delivered an Android remote desktop client, a Japanese hotel booking app and an OCR prototype for Firefox OS."]}, {"id": "emp-8", "role": "Mobile Game Developer", "company": "Gameloft", "period": "Dec 2008 – Dec 2010", "location": "Ho Chi Minh City", "technologies": "Java, C/C++, Android, Symbian, J2ME, BREW", "bullets": ["Ported and debugged mobile games across Android, Symbian, J2ME and BREW devices. Titles included Prince of Persia, Asphalt Urban GT, Dungeon Hunter and Real Soccer 2010."]}], "skills": [{"id": "sk-1", "category": "Languages", "items": ["Kotlin", "Java", "Swift", "C/C++", "Dart", "TypeScript"]}, {"id": "sk-2", "category": "Android & cross-platform", "items": ["Jetpack Compose", "Kotlin Multiplatform", "Coroutines", "Flow", "MVVM", "Hilt", "Flutter", "React Native"]}, {"id": "sk-3", "category": "Data & communication", "items": ["Room", "SQLite", "Firebase", "WebSocket", "WebRTC", "Signal Protocol"]}, {"id": "sk-4", "category": "Testing & delivery", "items": ["JUnit", "Espresso", "Detekt", "Kover", "GitHub Actions", "Fastlane", "Crashlytics", "LeakCanary", "R8"]}], "education": [{"id": "edu-1", "school": "Ho Chi Minh City University of Technology", "degree": "Master of Science in Computer Science", "period": "Aug 2008 - Apr 2011"}, {"id": "edu-2", "school": "Posts and Telecommunications Institute of Technology HCMC", "degree": "Bachelor of Information Technology", "period": "Sep 2002 - Dec 2007"}], "courses": [{"id": "crs-1", "name": "The AI Practitioner Course", "provider": "VTC Academy Plus", "period": "Oct 2019 - Dec 2019"}], "projects": [{"id": "pr-lam", "name": "LAM · Film Camera & Cinema", "description": "Released an Android and iOS camera app with live film color, grain and halation in the viewfinder and up to 4K video on supported devices.", "url": "https://brewkits.dev/lam/"}, {"id": "pr-kmp", "name": "KMP WorkManager", "description": "Designed one Kotlin API for Android WorkManager, AlarmManager and iOS BGTaskScheduler. Added checksum validation to detect corruption in the persisted work queue. The project includes over 1,400 automated tests.", "url": "https://github.com/brewkits/kmpworkmanager"}, {"id": "pr-flutter", "name": "native_workmanager", "description": "Built 25+ native Kotlin and Swift workers that run background tasks for Flutter apps without starting a Flutter engine.", "url": "https://pub.dev/packages/native_workmanager"}], "variants": {"senior": {"title": "Senior Mobile Engineer | Android & Kotlin Multiplatform", "summary": "Mobile engineer building Android software since 2008. Designed payment SDK components in Kotlin and Swift for HDBank, built real-time messaging SDKs and shipped a film camera app for Android and iOS. Maintains Kotlin Multiplatform and Flutter libraries through BrewKits."}, "principal": {"title": "Principal Mobile Engineer | Android & SDK Architecture", "summary": "Mobile engineer specializing in SDKs that other teams integrate. Designed native payment interfaces for React Native, Flutter and native apps at HDBank, built shared mobile libraries at TechX, and published Kotlin Multiplatform infrastructure through BrewKits. Earlier work spans Android OS customization and real-time messaging."}, "lead": {"title": "Mobile Team Lead | Android & Cross-Platform Engineering", "summary": "Led mobile teams of four at TechX and up to ten at NEC Vietnam. Owned architecture, code review and release quality for a Japanese enterprise recruitment platform. Planned delivery for an automotive Android team, mentored interns from Vietnam and Japan, and worked directly with client and SDK integration teams."}}}</script>
 <script>
 'use strict';
@@ -35,10 +40,12 @@ const seed=JSON.parse($('seed').textContent);
 let baseSource;
 document.addEventListener('DOMContentLoaded',()=>{baseSource=document.documentElement.outerHTML});
 const sections={summary:'Professional Summary',skills:'Technical Skills',employment:'Professional Experience',projects:'Selected Projects',education:'Education',courses:'Professional Development',extra:'Additional Information'};
-const vi={profile:'Thông tin cá nhân',employment:'Kinh nghiệm',skills:'Kỹ năng',projects:'Dự án',education:'Học vấn',courses:'Khóa học',extra:'Mục tự chọn',layout:'Bố cục',summary:'Tóm tắt'};
+const vi={design:'Mẫu và màu',history:'Lịch sử phiên bản',profile:'Thông tin cá nhân',employment:'Kinh nghiệm',skills:'Kỹ năng',projects:'Dự án',education:'Học vấn',courses:'Khóa học',extra:'Mục tự chọn',layout:'Bố cục',summary:'Tóm tắt'};
 const fields={profile:['fullName','title','email','phone','location','linkedin','github','portfolio','summary','coreResponsibilities','jobObjective'],employment:['role','company','period','location','bullets','technologies'],skills:['category','items'],projects:['name','description','url'],education:['degree','school','period'],courses:['name','provider','period'],extra:['name','description']};
 const labels={fullName:'Họ tên',title:'Chức danh ứng tuyển',email:'Email',phone:'Điện thoại',location:'Địa điểm',linkedin:'LinkedIn',github:'GitHub',portfolio:'Portfolio',summary:'Tóm tắt nghề nghiệp',coreResponsibilities:'Phạm vi trách nhiệm',jobObjective:'Mục tiêu',role:'Chức danh',company:'Công ty',period:'Thời gian',bullets:'Thành tựu · mỗi dòng một ý',technologies:'Công nghệ',category:'Nhóm kỹ năng',items:'Kỹ năng · mỗi dòng một mục',name:'Tên',description:'Mô tả',url:'Liên kết',degree:'Bằng cấp',school:'Trường',provider:'Đơn vị đào tạo'};
 const arrayFields=['bullets','items'], longFields=['summary','bullets','items','description','technologies','coreResponsibilities','jobObjective'];
+const templates={classic:'Cổ điển',modern:'Hiện đại',compact:'Gọn một cột'};
+const palette={teal:['Xanh cổ vịt','11615D'],navy:['Xanh hải quân','203C68'],wine:['Đỏ rượu','803451'],ink:['Than chì','303439']};
 const roles=['senior','principal','lead'];
 const clone=value=>JSON.parse(JSON.stringify(value));
 const storeKey='cvstudio.v11:'+location.pathname;
@@ -55,13 +62,65 @@ function prepare(raw){
  for(const role of roles){d.variants[role]??={title:d.profile.title,summary:d.profile.summary};validate(d.variants[role],['title','summary'])}
  const order=Array.isArray(d.layout?.order)?d.layout.order:[],hidden=Array.isArray(d.layout?.hidden)?d.layout.hidden:[];
  d.layout={order:[...new Set([...order,...Object.keys(sections)])].filter(k=>Object.hasOwn(sections,k)),hidden:hidden.filter(k=>Object.hasOwn(sections,k))};
+ for(const role of roles){
+  const v=d.variants[role];
+  if(!Object.hasOwn(templates,v.template))v.template='classic';
+  if(!Object.hasOwn(palette,v.theme))v.theme='teal';
+ }
  return d
 }
 function note(msg){$('status').textContent=msg}
-try{const saved=JSON.parse(localStorage.getItem(storeKey));if(saved){data=prepare(saved.data);mode=roles.includes(saved.mode)?saved.mode:'senior'}}catch{}
-data??=prepare(seed); if(!localStorageAvailable())note('Lưu bằng bản sao JSON');else note('Lưu trên thiết bị');
-function localStorageAvailable(){try{return !!localStorage}catch{return false}}
-function save(){try{localStorage.setItem(storeKey,JSON.stringify({data,mode}));note('Đã lưu trên thiết bị')}catch{note('Chưa lưu · hãy tải bản sao JSON')}}
+let versions=[],lastStored=null;
+function readVersions(list=[]){
+ if(!Array.isArray(list))throw Error('Lịch sử phiên bản không hợp lệ.');
+ return list.map(v=>{
+  if(!v||typeof v.name!=='string'||typeof v.date!=='string'||!Number.isFinite(Date.parse(v.date))||!roles.includes(v.mode))throw Error('Mốc lưu không hợp lệ.');
+  return {name:v.name,date:v.date,mode:v.mode,data:prepare(v.data)};
+ });
+}
+try{
+ lastStored=localStorage.getItem(storeKey);
+ if(lastStored){
+  const saved=JSON.parse(lastStored);
+  data=prepare(saved.data);versions=readVersions(saved.versions);mode=roles.includes(saved.mode)?saved.mode:'senior';
+ }
+ note('Lưu trên trình duyệt này');
+}catch{note('Không đọc được bản lưu trên thiết bị · hãy dùng bản sao JSON')}
+data??=prepare(seed);
+function save(){
+ try{
+  if(localStorage.getItem(storeKey)!==lastStored){note('Dữ liệu đã đổi ở tab khác · tải JSON để giữ bản đang mở, rồi tải lại trang');return false}
+  const value=JSON.stringify({data,mode,versions});
+  localStorage.setItem(storeKey,value);lastStored=value;note('Đã lưu trên thiết bị');return true;
+ }catch{note('Chưa lưu được trên thiết bị · hãy tải bản sao JSON');return false}
+}
+function snapshot(name){return {name,date:new Date().toISOString(),mode,data:clone(data)}}
+function openSection(key){active=key;$('section').value=key;renderForm()}
+function historyForm(box){
+ const hint=document.createElement('p');hint.className='hint';hint.textContent='Mỗi mốc giữ cả ba vai trò và giao diện. Tải JSON để mang bản hiện tại và lịch sử sang máy khác.';box.append(hint);
+ const name=document.createElement('input');name.placeholder='Ví dụ: Principal gửi công ty A';name.setAttribute('aria-label','Tên mốc phiên bản');
+ box.append(name,btn('Lưu mốc',()=>{if(!name.value.trim()){name.focus();return}versions.unshift(snapshot(name.value.trim()));const ok=save();renderForm();if(ok)note('Đã lưu mốc phiên bản')}));
+ versions.forEach(v=>{
+  const row=div('item'),label=document.createElement('strong'),meta=document.createElement('p');
+  label.textContent=v.name;meta.className='hint';meta.textContent=new Date(v.date).toLocaleString('vi-VN')+' · '+v.data.variants[v.mode].title;
+  row.append(label,meta,btn('Khôi phục',()=>{
+   if(!confirm('Khôi phục mốc này cho cả ba vai trò? Bản hiện tại sẽ được giữ trong lịch sử.'))return;
+   versions.unshift(snapshot('Trước khi khôi phục'));data=clone(v.data);mode=v.mode;refresh();
+  }));box.append(row);
+ });
+}
+function designForm(box){
+ const v=data.variants[mode];
+ for(const [key,label,options] of [['template','Mẫu trình bày',templates],['theme','Màu chủ đạo',palette]]){
+  const wrap=document.createElement('label'),select=document.createElement('select');wrap.className='field';wrap.append(label,' ');
+  for(const [id,value] of Object.entries(options))select.add(new Option(Array.isArray(value)?value[0]:value,id));
+  select.value=v[key];select.onchange=()=>{v[key]=select.value;save();paint()};wrap.append(select);box.append(wrap);
+ }
+}
+function presentation(){
+ const v=data.variants[mode];
+ return '--accent:#'+palette[v.theme][1]+';';
+}
 function webLink(url){try{const u=new URL(url);if(['https:','http:'].includes(u.protocol))return u.href}catch{}return ''}
 function anchor(url,label){return webLink(url)?'<a href="'+E(webLink(url))+'">'+E(label||url)+'</a>':E(label||url)}
 function heading(s){return '<h3>'+E(s)+'</h3>'}
@@ -82,10 +141,10 @@ function contentHTML(){
  };
  return header+data.layout.order.filter(k=>!data.layout.hidden.includes(k)).map(k=>{if(k==='extra')return data.extra.map(x=>x.name||x.description?'<section><h2>'+E(x.name||sections.extra)+'</h2>'+p(x.description,'pre')+'</section>':'').join('');const b=blocks[k]();return b?'<section><h2>'+sections[k]+'</h2>'+b+'</section>':''}).join('')
 }
-function paint(){$('published').href='https://brewkits.dev/r/viet-7e4b92/'+mode+'.html';$('paper').innerHTML=contentHTML();$('role').value=mode}
-function publicHTML(){return '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow, noarchive"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+E(data.profile.fullName)+' | '+E(data.variants[mode].title)+'</title><style>'+$('cv-style').textContent+'</style></head><body><main class="paper">'+contentHTML()+'</main></body></html>'}
+function paint(){$('paper').dataset.template=data.variants[mode].template;$('paper').style.cssText=presentation();$('published').href='https://brewkits.dev/r/viet-7e4b92/'+mode+'.html';$('paper').innerHTML=contentHTML();$('role').value=mode}
+function publicHTML(){return '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow, noarchive"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+E(data.profile.fullName)+' | '+E(data.variants[mode].title)+'</title><style>'+$('cv-style').textContent+'</style></head><body><main class="paper" data-template="'+data.variants[mode].template+'" style="'+presentation()+'">'+contentHTML()+'</main></body></html>'}
 function textCV(){const temp=document.createElement('div');temp.innerHTML=contentHTML();temp.querySelectorAll('h1,h2,h3,p,li,span').forEach(el=>{if(el.tagName==='LI')el.prepend('• ');el.append('\n')});temp.querySelectorAll('header,article,section').forEach(el=>el.append('\n'));return temp.textContent.replace(/\n[ \t]+/g,'\n').replace(/\n{3,}/g,'\n\n').trim()+'\n'}
-function wordHTML(){return publicHTML().replace('<main class="paper">','<div class="paper">').replace('</main>','</div>')}
+function wordHTML(){return publicHTML().replace('<main class="paper"','<div class="paper"').replace('</main>','</div>')}
 function selectRole(r){if(!roles.includes(r))return;mode=r;save();renderForm();paint()}
 window.cvStudio={publicHTML,text:textCV,wordHTML,selectRole};
 function btn(label,action,disabled=false){const b=document.createElement('button');b.type='button';b.textContent=label;b.disabled=disabled;b.onclick=action;return b}
@@ -94,7 +153,7 @@ function field(form,key,obj,sync){const l=document.createElement('label');l.clas
 function move(arr,i,j){if(j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]];refresh()}
 function refresh(){save();renderForm();paint()}
 function renderForm(openIndex){
- const box=$('form');box.replaceChildren();if(active==='profile'){for(const k of fields.profile){const varied=['summary','title'].includes(k);field(box,k,varied?data.variants[mode]:data.profile,()=>{if(varied&&mode==='senior')data.profile[k]=data.variants.senior[k]})}return}
+ const box=$('form');box.replaceChildren();if(active==='design')return designForm(box);if(active==='history')return historyForm(box);if(active==='profile'){for(const k of fields.profile){const varied=['summary','title'].includes(k);field(box,k,varied?data.variants[mode]:data.profile,()=>{if(varied&&mode==='senior')data.profile[k]=data.variants.senior[k]})}return}
  if(active==='layout'){for(const [i,k] of data.layout.order.entries()){const row=div('layoutRow'),l=document.createElement('label'),c=document.createElement('input');l.className='check';c.type='checkbox';c.checked=!data.layout.hidden.includes(k);c.onchange=()=>{data.layout.hidden=data.layout.hidden.filter(x=>x!==k);if(!c.checked)data.layout.hidden.push(k);save();paint()};l.append(c,vi[k]);const a=div('actions');a.append(btn('Lên',()=>move(data.layout.order,i,i-1),!i),btn('Xuống',()=>move(data.layout.order,i,i+1),i===data.layout.order.length-1));row.append(l,a);box.append(row)}return}
  const list=data[active],keys=fields[active];
  list.forEach((obj,i)=>{const item=document.createElement('details'),s=document.createElement('summary');item.className='item';item.open=i===openIndex;
@@ -103,14 +162,19 @@ function renderForm(openIndex){
  a.append(btn('Lên',()=>move(list,i,i-1),!i),btn('Xuống',()=>move(list,i,i+1),i===list.length-1),btn('Xóa',()=>{if(confirm('Xóa mục “'+s.textContent+'”?')){list.splice(i,1);refresh()}}));item.append(s,inputs,a);box.append(item)});
  const a=div('actions');a.append(btn('Thêm mục',()=>{const obj={id:'item-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8)};keys.forEach(k=>obj[k]=arrayFields.includes(k)?[]:'');list.push(obj);save();renderForm(list.length-1);paint();box.querySelector('details[open] input, details[open] textarea')?.focus()}));box.append(a)
 }
-for(const k of ['profile','employment','skills','projects','education','courses','extra','layout'])$('section').add(new Option(vi[k],k));
+for(const k of ['profile','employment','skills','projects','education','courses','extra','layout','design','history'])$('section').add(new Option(vi[k],k));
 $('section').onchange=e=>{active=e.target.value;renderForm()};
 $('role').onchange=e=>selectRole(e.target.value);$('print').onclick=()=>window.print();
 function download(name,s,type){const url=URL.createObjectURL(new Blob([s],{type})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}
 function editorHTML(){const doc=new DOMParser().parseFromString(baseSource,'text/html');doc.getElementById('seed').textContent=JSON.stringify(data).replace(/</g,'\\u003c');doc.getElementById('seed').dataset.role=mode;for(const id of ['form','paper','section','status'])doc.getElementById(id).replaceChildren();return '<!doctype html>\n'+doc.documentElement.outerHTML}
-$('export').onchange=e=>{const k=e.target.value;e.target.value='';const name=(data.profile.fullName||'CV').replace(/[^\p{L}\p{N}_-]/gu,'')+'_'+mode+'_CV';switch(k){case 'docx':window.downloadDocx();break;case 'txt':download(name+'.txt',textCV(),'text/plain;charset=utf-8');break;case 'html':download('index.html',publicHTML(),'text/html;charset=utf-8');break;case 'json':download(name+'.json',JSON.stringify(data,null,2),'application/json');break;case 'app':download('NguyenTuanViet_CV_Studio.html',editorHTML(),'text/html;charset=utf-8');break}};
+$('export').onchange=e=>{const k=e.target.value;e.target.value='';const name=(data.profile.fullName||'CV').replace(/[^\p{L}\p{N}_-]/gu,'')+'_'+mode+'_CV';switch(k){case 'docx':window.downloadDocx();break;case 'txt':download(name+'.txt',textCV(),'text/plain;charset=utf-8');break;case 'html':download('index.html',publicHTML(),'text/html;charset=utf-8');break;case 'json':download(name+'.json',JSON.stringify({format:'brewkits-cv',schema:1,data,mode,versions},null,2),'application/json');break;case 'app':download('NguyenTuanViet_CV_Studio.html',editorHTML(),'text/html;charset=utf-8');break}};
+$('designBtn').onclick=()=>openSection('design');
+$('historyBtn').onclick=()=>openSection('history');
 $('import').onclick=()=>$('file').click();
-$('file').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;try{const t=(await file.text()).replace(/^\uFEFF/,'');const m=t.match(/`{3}json\s*([\s\S]*?)`{3}/i);const next=prepare(JSON.parse(m?m[1]:t));if(!confirm('Thay dữ liệu hiện tại bằng nội dung từ '+file.name+'?'))return;data=next;mode='senior';active='profile';$('section').value=active;refresh()}catch(err){note('Không thể nhập · '+err.message)}};
+$('file').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;try{const t=(await file.text()).replace(/^\uFEFF/,'');const m=t.match(/`{3}json\s*([\s\S]*?)`{3}/i);const raw=JSON.parse(m?m[1]:t),bundle=raw?.format==='brewkits-cv';
+ if(bundle&&raw.schema!==1)throw Error('Định dạng bản sao chưa được hỗ trợ.');
+ const next=prepare(bundle?raw.data:raw),incoming=bundle?readVersions(raw.versions):[];if(!confirm('Thay dữ liệu hiện tại bằng nội dung từ '+file.name+'?'))return;const merged=new Map([snapshot('Trước khi nhập'),...incoming,...versions].map(v=>[JSON.stringify(v),v]));
+ versions=[...merged.values()];data=next;mode=bundle&&roles.includes(raw.mode)?raw.mode:'senior';active='profile';$('section').value=active;refresh()}catch(err){note('Không thể nhập · '+err.message)}};
 renderForm();paint();
 </script>
 <script>
@@ -152,11 +216,12 @@ renderForm();paint();
     const doc=new DOMParser().parseFromString(window.cvStudio.publicHTML(),'text/html');
     const root=doc.querySelector('main')||doc.querySelector('article')||doc.body;
     const ns='http://schemas.openxmlformats.org/', rel=ns+'officeDocument/2006/relationships';
+    const accent=palette[data.variants[mode].theme][1],template=data.variants[mode].template;
     const targets=[], paragraphs=[];
     let runs=[];
     const run=(s,bold=false,href='')=>{
       if(!s) return;
-      let r='<w:r><w:rPr>'+(bold?'<w:b/>':'')+(href?'<w:color w:val="21685D"/><w:u w:val="single"/>':'')+'</w:rPr><w:t xml:space="preserve">'+xml(s)+'</w:t></w:r>';
+      let r='<w:r><w:rPr>'+(bold?'<w:b/>':'')+(href?'<w:color w:val="'+accent+'"/><w:u w:val="single"/>':'')+'</w:rPr><w:t xml:space="preserve">'+xml(s)+'</w:t></w:r>';
       if(href){targets.push(href);r='<w:hyperlink r:id="l'+targets.length+'">'+r+'</w:hyperlink>';}
       runs.push(r);
     };
@@ -183,19 +248,21 @@ renderForm();paint();
     const w=ns+'wordprocessingml/2006/main', pk=ns+'package/2006/relationships';
     const prefix='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
     function style(id,size,color,before,after,bold,extra=''){
-      return '<w:style w:type="paragraph" w:styleId="'+id+'"><w:name w:val="'+id+'"/><w:pPr>'+extra+'<w:spacing w:before="'+before+'" w:after="'+after+'"/></w:pPr><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/>'+(bold?'<w:b/>':'')+'<w:color w:val="'+color+'"/><w:sz w:val="'+size+'"/></w:rPr></w:style>';
+      const face=id==='Title'&&template==='classic'?'Georgia':template==='modern'?'Arial':'Calibri';
+      if(template==='compact'){before=Math.round(before*.55);after=Math.round(after*.65)}
+      return '<w:style w:type="paragraph" w:styleId="'+id+'"><w:name w:val="'+id+'"/><w:pPr>'+extra+'<w:spacing w:before="'+before+'" w:after="'+after+'"/></w:pPr><w:rPr><w:rFonts w:ascii="'+face+'" w:hAnsi="'+face+'"/>'+(bold?'<w:b/>':'')+'<w:color w:val="'+color+'"/><w:sz w:val="'+size+'"/></w:rPr></w:style>';
     }
     return archive({
       '[Content_Types].xml':prefix+'<Types xmlns="'+ns+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>',
       '_rels/.rels':prefix+'<Relationships xmlns="'+pk+'"><Relationship Id="doc" Type="'+rel+'/officeDocument" Target="word/document.xml"/></Relationships>',
       'word/document.xml':prefix+'<w:document xmlns:w="'+w+'" xmlns:r="'+rel+'"><w:body>'+paragraphs.join('')+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="750" w:right="900" w:bottom="750" w:left="900"/></w:sectPr></w:body></w:document>',
-      'word/styles.xml':prefix+'<w:styles xmlns:w="'+w+'">'+style('Normal',21,'213738',0,40,false)+style('List',21,'213738',0,40,false,'<w:ind w:left="240" w:hanging="240"/>')+style('Title',41,'173B38',0,80,true,'<w:keepNext/>')+style('Heading1',26,'21685D',180,65,true,'<w:keepNext/>')+style('Heading2',23,'173B38',100,30,true,'<w:keepNext/>')+'</w:styles>',
+      'word/styles.xml':prefix+'<w:styles xmlns:w="'+w+'">'+style('Normal',21,'213738',0,40,false)+style('List',21,'213738',0,40,false,'<w:ind w:left="240" w:hanging="240"/>')+style('Title',41,'173B38',0,80,true,'<w:keepNext/>')+style('Heading1',26,accent,180,65,true,'<w:keepNext/>')+style('Heading2',23,'173B38',100,30,true,'<w:keepNext/>')+'</w:styles>',
       'word/_rels/document.xml.rels':prefix+'<Relationships xmlns="'+pk+'"><Relationship Id="style" Type="'+rel+'/styles" Target="styles.xml"/>'+targets.map((url,i)=>'<Relationship Id="l'+(i+1)+'" Type="'+rel+'/hyperlink" Target="'+xml(url)+'" TargetMode="External"/>').join('')+'</Relationships>'
     });
   };
   window.downloadDocx=()=>{
     const url=URL.createObjectURL(window.cvDocxBlob()), a=document.createElement('a');
-    a.href=url;a.download='NguyenTuanViet_CV.docx';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
+    a.href=url;a.download=(data.profile.fullName||'CV')+'_'+mode+'.docx';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
   };
 })();
 
