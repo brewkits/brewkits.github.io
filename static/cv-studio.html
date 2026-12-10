@@ -30,8 +30,8 @@ button,select,input,textarea{font:inherit}button,select{cursor:pointer}button,se
 </style>
 </head>
 <body>
-<header class="chrome"><div class="brand">CV Studio</div><div class="toolbar"><select id="role" aria-label="Phiên bản ứng tuyển"><option value="senior">Senior Mobile Developer</option><option value="principal">Principal Mobile Engineer</option><option value="lead">Mobile Team Leader</option></select><a id="published" href="https://brewkits.dev/r/viet-7e4b92/senior.html" target="_blank" rel="noopener">Xem bản đã đăng</a><button id="print" class="main">In / PDF</button><select id="export" aria-label="Xuất hoặc sao lưu"><option value="">Xuất / Sao lưu…</option><option value="docx">Tải Word (.docx)</option><option value="txt">Tải văn bản ATS (.txt)</option><option value="html">Tải CV để chia sẻ (.html)</option><option value="json">Sao lưu dữ liệu (.json)</option><option value="app">Tải Web App (.html)</option></select></div></header>
-<main class="workspace"><aside class="panel"><div class="panelHead"><h2>Biên tập hồ sơ</h2><select id="section" aria-label="Mục cần biên tập"></select></div><div id="form" class="formArea"></div><div class="foot"><button id="designBtn">Mẫu và màu</button><button id="historyBtn">Lịch sử phiên bản</button><button id="import">Nhập bản sao lưu</button><input type="file" id="file" accept=".json,.md,.markdown,application/json,text/markdown" hidden style="display:none"></div></aside><div class="preview"><div class="previewTop"><h2 class="previewTitle">Bản ứng tuyển</h2><span class="status" id="status" role="status" aria-live="polite"></span></div><div id="paper" class="paper" lang="en"></div></div></main>
+<header class="chrome"><div class="brand">CV Studio</div><div class="toolbar"><select id="documents" aria-label="CV đang chỉnh" style="max-width:100%"></select><button id="duplicate">Tạo bản cho công ty</button><select id="role" aria-label="Phiên bản ứng tuyển"><option value="senior">Senior Mobile Developer</option><option value="principal">Principal Mobile Engineer</option><option value="lead">Mobile Team Leader</option></select><a id="published" href="https://brewkits.dev/r/viet-7e4b92/senior.html" target="_blank" rel="noopener">Xem bản đã đăng</a><button id="print" class="main">In / PDF</button><select id="export" aria-label="Xuất hoặc sao lưu"><option value="">Xuất / Sao lưu…</option><option value="docx">Tải Word (.docx)</option><option value="txt">Tải văn bản ATS (.txt)</option><option value="html">Tải CV để chia sẻ (.html)</option><option value="json">Sao lưu dữ liệu (.json)</option><option value="app">Tải Web App (.html)</option></select></div></header>
+<main class="workspace"><aside class="panel"><div class="panelHead"><h2>Biên tập hồ sơ</h2><select id="section" aria-label="Mục cần biên tập"></select></div><div id="form" class="formArea"></div><div class="foot"><button id="jdBtn">Đối chiếu JD</button><button id="designBtn">Mẫu và màu</button><button id="historyBtn">Lịch sử phiên bản</button><button id="import">Nhập bản sao lưu</button><input type="file" id="file" accept=".json,.md,.markdown,application/json,text/markdown" hidden style="display:none"></div></aside><div class="preview"><div class="previewTop"><h2 class="previewTitle">Bản ứng tuyển</h2><span class="status" id="status" role="status" aria-live="polite"></span></div><div id="paper" class="paper" lang="en"></div></div></main>
 <script id="seed" type="application/json">{"profile": {"fullName": "Nguyen Tuan Viet", "title": "Senior Mobile Engineer | Android & Kotlin Multiplatform", "email": "vietnguyentuan@gmail.com", "phone": "+84 919 335 898", "location": "Ho Chi Minh City, Vietnam", "linkedin": "https://www.linkedin.com/in/viet-nguyen-tuan/", "github": "https://github.com/brewkits", "portfolio": "https://brewkits.dev/", "summary": "Mobile engineer building Android software since 2008. Designed payment SDK components in Kotlin and Swift for HDBank, built real-time messaging SDKs and shipped a film camera app for Android and iOS. Maintains Kotlin Multiplatform and Flutter libraries through BrewKits.", "coreResponsibilities": "", "jobObjective": ""}, "employment": [{"id": "emp-0a", "role": "Independent Mobile Engineer & Open-Source Author (side project)", "company": "BrewKits", "period": "Oct 2025 – Present", "location": "Ho Chi Minh City", "technologies": "Kotlin Multiplatform, Compose Multiplatform, Flutter, Maven Central, pub.dev", "bullets": ["Published mobile libraries for background jobs, permissions (Grant), UI command delivery (KRelay) and rich-text rendering (hyper_render).", "Built KMP-VisionX, a proprietary camera SDK that passes native frame buffers without copying them."]}, {"id": "emp-0b", "role": "Mobile Team Leader", "company": "TechX Vietnam", "period": "Jul 2025 – Apr 2026", "location": "Ho Chi Minh City", "technologies": "Kotlin, Java, Flutter, Kotlin Multiplatform, Fastlane, Firebase Crashlytics", "bullets": ["Led four mobile engineers delivering a recruitment platform for a Japanese enterprise client. Owned the architecture, reviewed code and managed CI/CD releases.", "Standardized Flutter and Kotlin Multiplatform libraries across internal projects. Designed call-audio capture for company-managed Android devices."]}, {"id": "emp-0c", "role": "Senior Mobile / Android Developer", "company": "HDBank", "period": "Jan 2025 – Jun 2025", "location": "Ho Chi Minh City", "technologies": "Kotlin, Swift, React Native, Flutter, R8", "bullets": ["Designed and built a native payment SDK in Kotlin and Swift for partners including VinApp and Vietjet Air. Worked with partner engineers on integration contracts, error handling and backward compatibility across native, React Native and Flutter apps.", "Developed sign-in, registration, electronic identity verification (eKYC) and home-screen features for Đi HDBank."]}, {"id": "client-reader", "company": "All Document Reader Tool", "role": "Mobile Developer (concurrent freelance contract)", "period": "May 2023 – Oct 2025", "location": "Ho Chi Minh City", "bullets": ["Built PDF Reader: Ebook & PDF Viewer, Task, To Do & Private Diary, and To-Do List: Smart Task Planner. Monitored document rendering and memory issues with Crashlytics and LeakCanary."], "technologies": "Kotlin, Android, Flutter, Crashlytics, LeakCanary"}, {"id": "client-tekmedi", "company": "Tekmedi", "role": "Mobile Developer (concurrent freelance contract)", "period": "Jan 2023 – Mar 2025", "location": "Ho Chi Minh City", "bullets": ["Developed appointment booking and cashless payments for TEKMEDI and maintained TEK.BTC, a hospital kiosk app for check-in and queue management."], "technologies": "Java, Android, React Native"}, {"id": "emp-3", "role": "Senior Android Developer, Core & SDK", "company": "Netacom", "period": "Sep 2020 – May 2023", "location": "Ho Chi Minh City", "technologies": "Kotlin, Java, C++, WebSocket, WebRTC, Signal Protocol", "bullets": ["Built shared Android messaging components for NetAlo, Hura and Dlink as part of a five-person team. Integrated real-time calling and end-to-end encrypted messaging.", "Developed and supported chat and calling SDKs for partner integrations, including VNDirect and Grab."]}, {"id": "emp-4", "role": "Senior Android Developer", "company": "Silicon Prime Labs", "period": "Nov 2018 – Jul 2020", "location": "Ho Chi Minh City", "technologies": "Kotlin, Java, C++, JUnit, Espresso", "bullets": ["Built live social games for pop.in: It’s Game Night! and the WEtv quiz app We pop Q. Worked with clients on system design and SDK integrations, and with performance engineers to locate bottlenecks."]}, {"id": "emp-5", "role": "Android Team Leader", "company": "Pure Projects", "period": "Oct 2016 – Oct 2018", "location": "Ho Chi Minh City", "technologies": "Android, Kotlin, Java, Cordova", "bullets": ["Led a three-person Android team and wrote technical specifications with an Australian construction consultancy. Built PURE App for drawings, submittals, defects and project health reporting.", "Developed daily contractor safety checks and maintained leasing, reporting and tenancy coordination in PM&TC."]}, {"id": "emp-6", "role": "Android Team Leader (previously Senior Android Developer)", "company": "NEC Vietnam", "period": "Nov 2011 – Jul 2016", "location": "Ho Chi Minh City", "technologies": "Android OS, Java, C/C++, RDP, Tesseract OCR", "bullets": ["Jan 2014 – Jul 2016 · Android Team Leader. Scheduled work for 4–10 engineers, reviewed designs and code, and supported other mobile teams on Honda’s navigation system.", "Customized Android OS and built roughly ten in-car applications, including GPS, AcuraLink, digital radio and the dashboard.", "Nov 2011 – Dec 2013 · Senior Android Developer. Led a four-person R&D team, mentored interns from Vietnam and Japan, and delivered an Android remote desktop client, a Japanese hotel booking app and an OCR prototype for Firefox OS."]}, {"id": "emp-8", "role": "Mobile Game Developer", "company": "Gameloft", "period": "Dec 2008 – Dec 2010", "location": "Ho Chi Minh City", "technologies": "Java, C/C++, Android, Symbian, J2ME, BREW", "bullets": ["Ported and debugged mobile games across Android, Symbian, J2ME and BREW devices. Titles included Prince of Persia, Asphalt Urban GT, Dungeon Hunter and Real Soccer 2010."]}], "skills": [{"id": "sk-1", "category": "Languages", "items": ["Kotlin", "Java", "Swift", "C/C++", "Dart", "TypeScript"]}, {"id": "sk-2", "category": "Android & cross-platform", "items": ["Jetpack Compose", "Kotlin Multiplatform", "Coroutines", "Flow", "MVVM", "Hilt", "Flutter", "React Native"]}, {"id": "sk-3", "category": "Data & communication", "items": ["Room", "SQLite", "Firebase", "WebSocket", "WebRTC", "Signal Protocol"]}, {"id": "sk-4", "category": "Testing & delivery", "items": ["JUnit", "Espresso", "Detekt", "Kover", "GitHub Actions", "Fastlane", "Crashlytics", "LeakCanary", "R8"]}], "education": [{"id": "edu-1", "school": "Ho Chi Minh City University of Technology", "degree": "Master of Science in Computer Science", "period": "Aug 2008 - Apr 2011"}, {"id": "edu-2", "school": "Posts and Telecommunications Institute of Technology HCMC", "degree": "Bachelor of Information Technology", "period": "Sep 2002 - Dec 2007"}], "courses": [{"id": "crs-1", "name": "The AI Practitioner Course", "provider": "VTC Academy Plus", "period": "Oct 2019 - Dec 2019"}], "projects": [{"id": "pr-lam", "name": "LAM · Film Camera & Cinema", "description": "Released an Android and iOS camera app with live film color, grain and halation in the viewfinder and up to 4K video on supported devices.", "url": "https://brewkits.dev/lam/"}, {"id": "pr-kmp", "name": "KMP WorkManager", "description": "Designed one Kotlin API for Android WorkManager, AlarmManager and iOS BGTaskScheduler. Added checksum validation to detect corruption in the persisted work queue. The project includes over 1,400 automated tests.", "url": "https://github.com/brewkits/kmpworkmanager"}, {"id": "pr-flutter", "name": "native_workmanager", "description": "Built 25+ native Kotlin and Swift workers that run background tasks for Flutter apps without starting a Flutter engine.", "url": "https://pub.dev/packages/native_workmanager"}], "variants": {"senior": {"title": "Senior Mobile Engineer | Android & Kotlin Multiplatform", "summary": "Mobile engineer building Android software since 2008. Designed payment SDK components in Kotlin and Swift for HDBank, built real-time messaging SDKs and shipped a film camera app for Android and iOS. Maintains Kotlin Multiplatform and Flutter libraries through BrewKits."}, "principal": {"title": "Principal Mobile Engineer | Android & SDK Architecture", "summary": "Mobile engineer specializing in SDKs that other teams integrate. Designed native payment interfaces for React Native, Flutter and native apps at HDBank, built shared mobile libraries at TechX, and published Kotlin Multiplatform infrastructure through BrewKits. Earlier work spans Android OS customization and real-time messaging."}, "lead": {"title": "Mobile Team Lead | Android & Cross-Platform Engineering", "summary": "Led mobile teams of four at TechX and up to ten at NEC Vietnam. Owned architecture, code review and release quality for a Japanese enterprise recruitment platform. Planned delivery for an automotive Android team, mentored interns from Vietnam and Japan, and worked directly with client and SDK integration teams."}}}</script>
 <script>
 'use strict';
@@ -40,7 +40,7 @@ const seed=JSON.parse($('seed').textContent);
 let baseSource;
 document.addEventListener('DOMContentLoaded',()=>{baseSource=document.documentElement.outerHTML});
 const sections={summary:'Professional Summary',skills:'Technical Skills',employment:'Professional Experience',projects:'Selected Projects',education:'Education',courses:'Professional Development',extra:'Additional Information'};
-const vi={design:'Mẫu và màu',history:'Lịch sử phiên bản',profile:'Thông tin cá nhân',employment:'Kinh nghiệm',skills:'Kỹ năng',projects:'Dự án',education:'Học vấn',courses:'Khóa học',extra:'Mục tự chọn',layout:'Bố cục',summary:'Tóm tắt'};
+const vi={jd:'Đối chiếu JD',design:'Mẫu và màu',history:'Lịch sử phiên bản',profile:'Thông tin cá nhân',employment:'Kinh nghiệm',skills:'Kỹ năng',projects:'Dự án',education:'Học vấn',courses:'Khóa học',extra:'Mục tự chọn',layout:'Bố cục',summary:'Tóm tắt'};
 const fields={profile:['fullName','title','email','phone','location','linkedin','github','portfolio','summary','coreResponsibilities','jobObjective'],employment:['role','company','period','location','bullets','technologies'],skills:['category','items'],projects:['name','description','url'],education:['degree','school','period'],courses:['name','provider','period'],extra:['name','description']};
 const labels={fullName:'Họ tên',title:'Chức danh ứng tuyển',email:'Email',phone:'Điện thoại',location:'Địa điểm',linkedin:'LinkedIn',github:'GitHub',portfolio:'Portfolio',summary:'Tóm tắt nghề nghiệp',coreResponsibilities:'Phạm vi trách nhiệm',jobObjective:'Mục tiêu',role:'Chức danh',company:'Công ty',period:'Thời gian',bullets:'Thành tựu · mỗi dòng một ý',technologies:'Công nghệ',category:'Nhóm kỹ năng',items:'Kỹ năng · mỗi dòng một mục',name:'Tên',description:'Mô tả',url:'Liên kết',degree:'Bằng cấp',school:'Trường',provider:'Đơn vị đào tạo'};
 const arrayFields=['bullets','items'], longFields=['summary','bullets','items','description','technologies','coreResponsibilities','jobObjective'];
@@ -71,6 +71,95 @@ function prepare(raw){
 }
 function note(msg){$('status').textContent=msg}
 let versions=[],lastStored=null;
+let documents=[],currentId='original',company='CV gốc',jd='';
+function currentDocument(){return {id:currentId,name:company,jd,data,mode,versions}}
+function library(){return documents.map(doc=>doc.id===currentId?currentDocument():doc)}
+function readLibrary(raw){
+ if(!Array.isArray(raw.documents)||!raw.documents.length)throw Error('Thiếu danh sách CV.');
+ const ids=new Set();
+ const docs=raw.documents.map(doc=>{
+  if(!doc||typeof doc.id!=='string'||ids.has(doc.id)||typeof doc.name!=='string'||typeof doc.jd!=='string'||!roles.includes(doc.mode))throw Error('Bản ứng tuyển không hợp lệ.');
+  ids.add(doc.id);
+  return {...doc,data:prepare(doc.data),versions:readVersions(doc.versions)};
+ });
+ if(!ids.has(raw.currentId))throw Error('Thiếu bản đang chỉnh.');
+ return docs;
+}
+function activate(doc){
+ currentId=doc.id;company=doc.name;jd=doc.jd;data=doc.data;mode=doc.mode;versions=doc.versions;
+}
+function chooseDocument(id){
+ documents=library();activate(documents.find(doc=>doc.id===id));
+ openSection('profile');refresh();
+}
+function updatePicker(){
+ const picker=$('documents');
+ picker.replaceChildren(...documents.map(doc=>new Option(doc.name,doc.id)));
+ picker.value=currentId;
+ $('published').hidden=currentId!=='original';
+}
+function duplicate(){
+ const input=prompt('Tên bản mới (ví dụ: FPT – Principal Mobile)');
+ if(!input?.trim())return;
+ const name=input.trim();
+ if(documents.some(doc=>doc.name.toLocaleLowerCase()===name.toLocaleLowerCase())){note('Tên này đã có trong danh sách CV');return}
+ const doc={id:crypto.randomUUID(),name,data:clone(data),mode,versions:[],jd:''};
+ documents=library();documents.push(doc);activate(doc);openSection('profile');refresh();
+}
+function differenceRows(v){
+ const result=document.createElement('div');
+ const pretty={...vi,...labels,variants:'Vai trò',senior:'Senior',principal:'Principal',lead:'Lead',template:'Mẫu',theme:'Màu',order:'Thứ tự',hidden:'Mục ẩn',mode:'Vai trò đang chọn'};
+ function walk(a,b,path=[]){
+  if(JSON.stringify(a)===JSON.stringify(b))return;
+  if((a&&typeof a==='object')||(b&&typeof b==='object')){
+   for(const k of new Set([...Object.keys(a||{}),...Object.keys(b||{})])){
+    if(k!=='id')walk(a?.[k],b?.[k],[...path,/^\d+$/.test(k)?'#'+(Number(k)+1):pretty[k]||k]);
+   }
+   return;
+  }
+  const row=document.createElement('p'),title=document.createElement('strong');
+  title.textContent=path.join(' › ');row.append(title);
+  for(const [prefix,value] of [['Hiện tại',a],['Trong mốc',b]]){
+   const line=document.createElement('div');line.textContent=prefix+' · '+(value??'—');row.append(line);
+  }
+  result.append(row);
+ }
+ walk(data,v.data);walk(mode,v.mode,['Vai trò đang chọn']);
+ if(!result.childElementCount)result.textContent='Mốc này giống CV đang mở.';
+ return result;
+}
+const terms=[
+ 'Android','iOS','Kotlin','Swift','SwiftUI','Objective-C','Java','Dart','Flutter','React Native',
+ 'Jetpack Compose','UIKit','Coroutines','Flow','TypeScript','GraphQL','REST|RESTful','Git','GitHub Actions','Firebase','SQL','Room','MVVM','MVI','Clean Architecture',
+ 'Kotlin Multiplatform|KMP|KMM','CI/CD|CI CD','Unit testing|unit tests|unit test|kiểm thử đơn vị','Performance|hiệu năng','Architecture|kiến trúc',
+ 'Mentoring|mentorship|mentor|mentored|hướng dẫn','Team leadership|team lead|team leader|quản lý nhóm|dẫn dắt nhóm','Code review|code reviews','Accessibility|trợ năng','Security|bảo mật'
+];
+function containsTerm(line,term){
+ const words=s=>' '+s.toLocaleLowerCase().normalize('NFC').replace(/[^\p{L}\p{N}]+/gu,' ').trim()+' ';
+ return term.split('|').some(alias=>words(line).includes(words(alias)));
+}
+function jdForm(box){
+ const label=document.createElement('label'),input=document.createElement('textarea'),results=document.createElement('div');
+ label.className='field';label.textContent='Dán mô tả công việc (JD)';input.rows=7;input.value=jd;label.append(input);
+ input.oninput=()=>{jd=input.value;save();results.replaceChildren()};
+ function compare(){
+  results.replaceChildren();
+  const cv=document.createElement('div');cv.innerHTML=contentHTML();
+  const lines=[...cv.querySelectorAll('header .headline,section h3,section p,section li')].map(el=>el.textContent.trim()).filter(Boolean);
+  const matched=terms.filter(t=>containsTerm(jd,t));
+  if(!matched.length){results.textContent=jd.trim()?'Chưa nhận ra từ khóa mobile trong JD này.':'Dán JD để đối chiếu với bản CV đang mở.';return}
+  for(const term of matched){
+   const evidence=lines.find(line=>containsTerm(line,term));
+   const row=document.createElement('p'),title=document.createElement('strong');
+   title.textContent=term.split('|')[0]+' · '+(evidence?'Có trong CV':'Chưa thấy trong CV');row.append(title);
+   if(evidence)row.append(document.createElement('br'),evidence);
+   results.append(row);
+  }
+ }
+ box.append(label,btn('Đối chiếu từ khóa',compare),results);
+ if(jd)compare();
+}
+
 function readVersions(list=[]){
  if(!Array.isArray(list))throw Error('Lịch sử phiên bản không hợp lệ.');
  return list.map(v=>{
@@ -82,15 +171,16 @@ try{
  lastStored=localStorage.getItem(storeKey);
  if(lastStored){
   const saved=JSON.parse(lastStored);
-  data=prepare(saved.data);versions=readVersions(saved.versions);mode=roles.includes(saved.mode)?saved.mode:'senior';
+  if(saved.documents){documents=readLibrary(saved);activate(documents.find(doc=>doc.id===saved.currentId))}else{data=prepare(saved.data);versions=readVersions(saved.versions);mode=roles.includes(saved.mode)?saved.mode:'senior'}
  }
  note('Lưu trên trình duyệt này');
 }catch{note('Không đọc được bản lưu trên thiết bị · hãy dùng bản sao JSON')}
 data??=prepare(seed);
+if(!documents.length)documents=[currentDocument()];
 function save(){
  try{
   if(localStorage.getItem(storeKey)!==lastStored){note('Dữ liệu đã đổi ở tab khác · tải JSON để giữ bản đang mở, rồi tải lại trang');return false}
-  const value=JSON.stringify({data,mode,versions});
+  const value=JSON.stringify({documents:library(),currentId});
   localStorage.setItem(storeKey,value);lastStored=value;note('Đã lưu trên thiết bị');return true;
  }catch{note('Chưa lưu được trên thiết bị · hãy tải bản sao JSON');return false}
 }
@@ -103,10 +193,13 @@ function historyForm(box){
  versions.forEach(v=>{
   const row=div('item'),label=document.createElement('strong'),meta=document.createElement('p');
   label.textContent=v.name;meta.className='hint';meta.textContent=new Date(v.date).toLocaleString('vi-VN')+' · '+v.data.variants[v.mode].title;
-  row.append(label,meta,btn('Khôi phục',()=>{
+  const details=document.createElement('details'),summary=document.createElement('summary');
+  summary.textContent='Xem thay đổi';details.append(summary);
+  details.ontoggle=()=>{if(details.open&&details.childElementCount===1)details.append(differenceRows(v))};
+  const restore=btn('Khôi phục',()=>{
    if(!confirm('Khôi phục mốc này cho cả ba vai trò? Bản hiện tại sẽ được giữ trong lịch sử.'))return;
    versions.unshift(snapshot('Trước khi khôi phục'));data=clone(v.data);mode=v.mode;refresh();
-  }));box.append(row);
+  });row.append(label,meta,details,restore);box.append(row);
  });
 }
 function designForm(box){
@@ -141,7 +234,7 @@ function contentHTML(){
  };
  return header+data.layout.order.filter(k=>!data.layout.hidden.includes(k)).map(k=>{if(k==='extra')return data.extra.map(x=>x.name||x.description?'<section><h2>'+E(x.name||sections.extra)+'</h2>'+p(x.description,'pre')+'</section>':'').join('');const b=blocks[k]();return b?'<section><h2>'+sections[k]+'</h2>'+b+'</section>':''}).join('')
 }
-function paint(){$('paper').dataset.template=data.variants[mode].template;$('paper').style.cssText=presentation();$('published').href='https://brewkits.dev/r/viet-7e4b92/'+mode+'.html';$('paper').innerHTML=contentHTML();$('role').value=mode}
+function paint(){updatePicker();$('paper').dataset.template=data.variants[mode].template;$('paper').style.cssText=presentation();$('published').href='https://brewkits.dev/r/viet-7e4b92/'+mode+'.html';$('paper').innerHTML=contentHTML();$('role').value=mode}
 function publicHTML(){return '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow, noarchive"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+E(data.profile.fullName)+' | '+E(data.variants[mode].title)+'</title><style>'+$('cv-style').textContent+'</style></head><body><main class="paper" data-template="'+data.variants[mode].template+'" style="'+presentation()+'">'+contentHTML()+'</main></body></html>'}
 function textCV(){const temp=document.createElement('div');temp.innerHTML=contentHTML();temp.querySelectorAll('h1,h2,h3,p,li,span').forEach(el=>{if(el.tagName==='LI')el.prepend('• ');el.append('\n')});temp.querySelectorAll('header,article,section').forEach(el=>el.append('\n'));return temp.textContent.replace(/\n[ \t]+/g,'\n').replace(/\n{3,}/g,'\n\n').trim()+'\n'}
 function wordHTML(){return publicHTML().replace('<main class="paper"','<div class="paper"').replace('</main>','</div>')}
@@ -153,7 +246,7 @@ function field(form,key,obj,sync){const l=document.createElement('label');l.clas
 function move(arr,i,j){if(j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]];refresh()}
 function refresh(){save();renderForm();paint()}
 function renderForm(openIndex){
- const box=$('form');box.replaceChildren();if(active==='design')return designForm(box);if(active==='history')return historyForm(box);if(active==='profile'){for(const k of fields.profile){const varied=['summary','title'].includes(k);field(box,k,varied?data.variants[mode]:data.profile,()=>{if(varied&&mode==='senior')data.profile[k]=data.variants.senior[k]})}return}
+ const box=$('form');box.replaceChildren();if(active==='jd')return jdForm(box);if(active==='design')return designForm(box);if(active==='history')return historyForm(box);if(active==='profile'){for(const k of fields.profile){const varied=['summary','title'].includes(k);field(box,k,varied?data.variants[mode]:data.profile,()=>{if(varied&&mode==='senior')data.profile[k]=data.variants.senior[k]})}return}
  if(active==='layout'){for(const [i,k] of data.layout.order.entries()){const row=div('layoutRow'),l=document.createElement('label'),c=document.createElement('input');l.className='check';c.type='checkbox';c.checked=!data.layout.hidden.includes(k);c.onchange=()=>{data.layout.hidden=data.layout.hidden.filter(x=>x!==k);if(!c.checked)data.layout.hidden.push(k);save();paint()};l.append(c,vi[k]);const a=div('actions');a.append(btn('Lên',()=>move(data.layout.order,i,i-1),!i),btn('Xuống',()=>move(data.layout.order,i,i+1),i===data.layout.order.length-1));row.append(l,a);box.append(row)}return}
  const list=data[active],keys=fields[active];
  list.forEach((obj,i)=>{const item=document.createElement('details'),s=document.createElement('summary');item.className='item';item.open=i===openIndex;
@@ -162,16 +255,32 @@ function renderForm(openIndex){
  a.append(btn('Lên',()=>move(list,i,i-1),!i),btn('Xuống',()=>move(list,i,i+1),i===list.length-1),btn('Xóa',()=>{if(confirm('Xóa mục “'+s.textContent+'”?')){list.splice(i,1);refresh()}}));item.append(s,inputs,a);box.append(item)});
  const a=div('actions');a.append(btn('Thêm mục',()=>{const obj={id:'item-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8)};keys.forEach(k=>obj[k]=arrayFields.includes(k)?[]:'');list.push(obj);save();renderForm(list.length-1);paint();box.querySelector('details[open] input, details[open] textarea')?.focus()}));box.append(a)
 }
-for(const k of ['profile','employment','skills','projects','education','courses','extra','layout','design','history'])$('section').add(new Option(vi[k],k));
+for(const k of ['profile','employment','skills','projects','education','courses','extra','layout','design','history','jd'])$('section').add(new Option(vi[k],k));
 $('section').onchange=e=>{active=e.target.value;renderForm()};
 $('role').onchange=e=>selectRole(e.target.value);$('print').onclick=()=>window.print();
 function download(name,s,type){const url=URL.createObjectURL(new Blob([s],{type})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}
-function editorHTML(){const doc=new DOMParser().parseFromString(baseSource,'text/html');doc.getElementById('seed').textContent=JSON.stringify(data).replace(/</g,'\\u003c');doc.getElementById('seed').dataset.role=mode;for(const id of ['form','paper','section','status'])doc.getElementById(id).replaceChildren();return '<!doctype html>\n'+doc.documentElement.outerHTML}
-$('export').onchange=e=>{const k=e.target.value;e.target.value='';const name=(data.profile.fullName||'CV').replace(/[^\p{L}\p{N}_-]/gu,'')+'_'+mode+'_CV';switch(k){case 'docx':window.downloadDocx();break;case 'txt':download(name+'.txt',textCV(),'text/plain;charset=utf-8');break;case 'html':download('index.html',publicHTML(),'text/html;charset=utf-8');break;case 'json':download(name+'.json',JSON.stringify({format:'brewkits-cv',schema:1,data,mode,versions},null,2),'application/json');break;case 'app':download('NguyenTuanViet_CV_Studio.html',editorHTML(),'text/html;charset=utf-8');break}};
+function editorHTML(){const doc=new DOMParser().parseFromString(baseSource,'text/html');doc.getElementById('seed').textContent=JSON.stringify(data).replace(/</g,'\\u003c');doc.getElementById('seed').dataset.role=mode;for(const id of ['form','paper','section','status','documents'])doc.getElementById(id).replaceChildren();return '<!doctype html>\n'+doc.documentElement.outerHTML}
+$('export').onchange=e=>{const k=e.target.value;e.target.value='';const name=(data.profile.fullName||'CV').replace(/[^\p{L}\p{N}_-]/gu,'')+'_'+mode+'_CV';switch(k){case 'docx':window.downloadDocx();break;case 'txt':download(name+'.txt',textCV(),'text/plain;charset=utf-8');break;case 'html':download('index.html',publicHTML(),'text/html;charset=utf-8');break;case 'json':download(name+'.json',JSON.stringify({format:'brewkits-cv',schema:2,documents:library(),currentId},null,2),'application/json');break;case 'app':download('NguyenTuanViet_CV_Studio.html',editorHTML(),'text/html;charset=utf-8');break}};
+$('documents').onchange=e=>chooseDocument(e.target.value);
+$('duplicate').onclick=duplicate;
+$('jdBtn').onclick=()=>openSection('jd');
 $('designBtn').onclick=()=>openSection('design');
 $('historyBtn').onclick=()=>openSection('history');
 $('import').onclick=()=>$('file').click();
 $('file').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;try{const t=(await file.text()).replace(/^\uFEFF/,'');const m=t.match(/`{3}json\s*([\s\S]*?)`{3}/i);const raw=JSON.parse(m?m[1]:t),bundle=raw?.format==='brewkits-cv';
+ if(bundle&&raw.schema===2){
+  const docs=readLibrary(raw);
+  if(!confirm('Nhập '+docs.length+' bản CV từ tệp sao lưu? Các bản trùng sẽ được cập nhật và giữ mốc trước khi nhập.'))return;
+  for(const old of library()){
+   const next=docs.find(doc=>doc.id===old.id);
+   if(!next){docs.push(old);continue}
+   const history=[...next.versions,...old.versions];
+   if(JSON.stringify(next.data)!==JSON.stringify(old.data)||next.mode!==old.mode)
+    history.unshift({name:'Trước khi nhập',date:new Date().toISOString(),mode:old.mode,data:old.data});
+   next.versions=[...new Map(history.map(v=>[JSON.stringify(v),v])).values()];
+  }
+  documents=docs;activate(docs.find(doc=>doc.id===raw.currentId));openSection('profile');refresh();return;
+ }
  if(bundle&&raw.schema!==1)throw Error('Định dạng bản sao chưa được hỗ trợ.');
  const next=prepare(bundle?raw.data:raw),incoming=bundle?readVersions(raw.versions):[];if(!confirm('Thay dữ liệu hiện tại bằng nội dung từ '+file.name+'?'))return;const merged=new Map([snapshot('Trước khi nhập'),...incoming,...versions].map(v=>[JSON.stringify(v),v]));
  versions=[...merged.values()];data=next;mode=bundle&&roles.includes(raw.mode)?raw.mode:'senior';active='profile';$('section').value=active;refresh()}catch(err){note('Không thể nhập · '+err.message)}};
