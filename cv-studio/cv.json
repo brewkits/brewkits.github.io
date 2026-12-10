@@ -8,7 +8,7 @@
     "linkedin": "https://www.linkedin.com/in/viet-nguyen-tuan/",
     "github": "https://github.com/brewkits",
     "portfolio": "https://brewkits.dev/",
-    "summary": "I develop Android apps and maintain Flutter packages. At HDBank, I worked on a Kotlin and Swift payment SDK and helped partners integrate it into their apps.",
+    "summary": "I build mobile apps with Android, Flutter and Kotlin Multiplatform.",
     "coreResponsibilities": "",
     "jobObjective": ""
   },
@@ -231,15 +231,15 @@
   "variants": {
     "senior": {
       "title": "Senior Mobile Developer | Android & Flutter",
-      "summary": "I develop Android apps and maintain Flutter packages. At HDBank, I worked on a Kotlin and Swift payment SDK and helped partners integrate it into their apps."
+      "summary": "I build mobile apps with Android, Flutter and Kotlin Multiplatform."
     },
     "principal": {
       "title": "Target role: Principal Mobile Engineer | Android, Flutter & SDKs",
-      "summary": "I work on SDKs and libraries used by mobile teams. At HDBank, I helped partners integrate a payment SDK into Flutter and native apps. At BrewKits, I maintain libraries for background work on Android and iOS."
+      "summary": "I work on mobile SDKs and shared libraries for Android, Flutter and Kotlin Multiplatform."
     },
     "lead": {
       "title": "Mobile Team Lead | Android & Flutter",
-      "summary": "At TechX Vietnam, I led four mobile engineers working on a recruitment app. I reviewed code, coordinated releases and worked on shared Flutter and Kotlin Multiplatform libraries."
+      "summary": "I develop mobile apps and lead teams working with Android and Flutter."
     }
   }
 }
