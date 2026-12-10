@@ -12,17 +12,41 @@
 .paper h3{font-size:1.02rem;line-height:1.32;margin:0 0 .15em}.paper p,.paper ul{font-size:1rem;line-height:1.52;margin:.3rem 0}.paper ul{padding-left:1.25em}.paper li{margin:.18rem 0}.paper article+article{margin-top:1.1rem}
 .paper .meta,.paper .stack{font-size:.88rem;color:#395457}.paper .meta{margin:.15em 0 .45em}.paper .stack{margin:.4em 0 0}.paper .pre{white-space:pre-line}
 .paper a{color:var(--accent)}
-.paper[data-template="modern"] header{border-left:5px solid var(--accent);padding-left:1em;border-bottom:0}
-.paper[data-template="modern"] h1,.paper[data-template="compact"] h1{font-family:Arial,sans-serif;letter-spacing:-.035em}
-.paper[data-template="compact"] section{margin-top:.65em}.paper[data-template="compact"] article+article{margin-top:.5em}
-.paper[data-template="compact"] h2{border:0;letter-spacing:.035em;padding:0}.paper[data-template="compact"] header{padding-bottom:.65em}
+.paper{color:#242c33}.paper .contact{color:#49535d;font-variant-numeric:tabular-nums}.paper .contact a{text-decoration:none}.paper .contact a:hover{text-decoration:underline}
+.paper header{margin-bottom:1.35em}.paper li::marker{color:var(--accent)}.paper h3{letter-spacing:-.012em}.paper h3+.meta{font-variant-numeric:tabular-nums}
+.paper[data-template="classic"] header{text-align:center;border-top:1px solid var(--accent);border-bottom:3px double var(--accent);padding:1.2em 0}
+.paper[data-template="classic"] .contact{justify-content:center}
+.paper[data-template="classic"] h1,.paper[data-template="classic"] h2{font-family:"Baskervville",Georgia,serif}
+.paper[data-template="classic"] h2{text-transform:none;font-size:1.35em;font-weight:normal;letter-spacing:-.025em;border-bottom:1px solid #d0d4d6}
+.paper[data-template="modern"] header{border:0;padding:0 0 .15em}
+.paper[data-template="modern"] header::before{content:"";display:block;width:3.5em;height:0;border-top:4px solid var(--accent);margin-bottom:.85em}
+.paper[data-template="modern"] h1,.paper[data-template="compact"] h1{font-family:"Inter","Helvetica Neue",Arial,sans-serif;font-weight:700;letter-spacing:-.05em}
+.paper[data-template="modern"] h2{display:flex;align-items:center;gap:.9em;border:0;font-weight:700}
+.paper[data-template="modern"] h2::after{content:"";height:0;flex:1;border-top:1px solid #c9cfd2}
+.paper[data-template="compact"] header{border-top:3px solid var(--accent);border-bottom:1px solid #b7bfc1;padding:.75em 0}
+.paper[data-template="compact"] h1{font-size:clamp(2rem,3.3vw,2.9rem)}.paper[data-template="compact"] .headline{margin-bottom:.45em}
+.paper[data-template="compact"] section{margin-top:.85em}.paper[data-template="compact"] article+article{margin-top:.6em}
+.paper[data-template="compact"] h2{display:block;border:0;border-left:3px solid var(--accent);padding:0 0 0 .65em;letter-spacing:.06em;margin-bottom:.45em}
 @page{size:A4;margin:12mm 13mm}
 @media print{html,body{background:white!important;color:black}.paper{display:block!important;max-width:none!important;width:100%!important;margin:0!important;padding:0!important;box-shadow:none!important}.paper h1{font-size:28pt}.paper header{padding-bottom:7pt}.paper section{margin-top:9pt}.paper h2{font-size:10pt;padding-bottom:2pt;margin-bottom:4pt}.paper h3{font-size:10.5pt}.paper p,.paper ul,.paper .contact,.paper .headline{font-size:10pt;line-height:1.27}.paper .meta,.paper .stack{font-size:9pt}.paper li{margin:1pt 0}.paper article+article{margin-top:6pt}.paper article{break-inside:avoid}.paper h2,.paper h3{break-after:avoid}.paper a{color:inherit;text-decoration:none}}
 @media print{.paper p,.paper ul{margin:1.5pt 0;line-height:1.21}.paper .meta,.paper .stack{margin:1pt 0}.paper article+article{margin-top:4pt}.paper section{margin-top:7pt}.paper li{margin:.6pt 0}}
+@media print{
+ .paper header{margin-bottom:8pt}.paper[data-template="classic"] header{padding:7pt 0}
+ .paper[data-template="classic"] h2{font-size:13pt}
+ .paper[data-template="modern"] header{padding:0}.paper[data-template="modern"] header::before{margin-bottom:7pt}
+ .paper[data-template="compact"] h1{font-size:25pt}
+ .paper[data-template="compact"] header{padding:6pt 0}
+ .paper[data-template="compact"] section{margin-top:6pt}
+ .paper[data-template="compact"] article+article{margin-top:3pt}
+ .paper li{break-inside:avoid}.paper article:has(li){break-inside:auto}.paper h3+.meta{break-after:avoid}
+}
 </style>
 <style>
 .chrome{background:#112e31;color:#f3faf8;padding:16px clamp(18px,3vw,48px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-family:Georgia,serif;font-size:1.65rem;letter-spacing:-.04em}.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 button,select,input,textarea{font:inherit}button,select{cursor:pointer}button,select,.fileButton{border:1px solid #c3d2cf;border-radius:7px;background:#fff;color:var(--ink);padding:.5rem .72rem;line-height:1.3}.toolbar button,.toolbar select{background:#244547;border-color:#577271;color:white}.toolbar .main{background:#d0e9dd;color:#103733;border-color:#d0e9dd}button:hover{filter:brightness(.95)}button:disabled{opacity:.38;cursor:default}:focus-visible{outline:3px solid #cf9036;outline-offset:2px}
+.designChoices{border:0;padding:0;margin:0 0 1rem;display:grid;gap:6px;min-width:0}.designChoices legend{font-weight:700;margin-bottom:.45rem}
+.designChoices label{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:2px 10px;background:white;border:1px solid #cad4d1;padding:.65rem;border-radius:6px;cursor:pointer}
+.designChoices input{width:auto;margin:0;accent-color:#17605d}.designChoices small{grid-column:2/-1}.designChoices label:has(:checked){border-color:#206c60;background:#edf5f1}.swatch::after{content:"";width:1rem;height:1rem;border-radius:50%;background:var(--swatch)}
 .workspace{max-width:1640px;margin:auto;padding:28px clamp(16px,2.7vw,48px);display:grid;grid-template-columns:minmax(300px,.64fr) minmax(0,1.36fr);gap:clamp(18px,2.6vw,44px);align-items:start}
 .panel{background:#f9fcfb;border:1px solid var(--line);border-radius:12px;overflow:hidden}.panelHead{padding:18px 20px;border-bottom:1px solid var(--line)}.panelHead h2,.previewTitle{font:normal 1.55rem Georgia,serif;letter-spacing:-.035em;margin:0}.panelHead select{margin-top:10px;width:100%}.formArea{padding:16px 20px;max-height:72vh;overflow:auto}.field{display:block;margin-bottom:12px}.field>span,.small{display:block;font-size:.88rem;margin-bottom:5px;color:#456362;font-weight:600}input,textarea{display:block;width:100%;border:1px solid #c7d3d0;color:#152d32;border-radius:6px;padding:.6rem;background:white}textarea{resize:vertical;min-height:5rem;line-height:1.45}.actions{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.item{border-bottom:1px solid var(--line);padding:8px 0}.item summary{padding:6px 0;font-weight:600;cursor:pointer;overflow-wrap:anywhere}.item .fields{padding-top:7px}.previewTop{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:0 0 12px}.status{font-size:.87rem;color:#37625e}.foot{display:flex;flex-wrap:wrap;gap:8px;padding:14px 20px;border-top:1px solid var(--line)}.check{display:flex;align-items:center;gap:7px}.check input{width:auto}.layoutRow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0}.layoutRow .actions{flex-wrap:nowrap}.layoutRow button{padding:.25rem .45rem}.hint{font-size:.9rem;line-height:1.45;color:#405955}
 @media(max-width:850px){.workspace{grid-template-columns:1fr}.formArea{max-height:48vh}.paper{padding:26px}.chrome{padding:14px}.toolbar button,.toolbar select{font-size:.9rem}.toolbar{gap:5px}}
@@ -44,7 +68,7 @@ const vi={jd:'Đối chiếu JD',design:'Mẫu và màu',history:'Lịch sử ph
 const fields={profile:['fullName','title','email','phone','location','linkedin','github','portfolio','summary','coreResponsibilities','jobObjective'],employment:['role','company','period','location','bullets','technologies'],skills:['category','items'],projects:['name','description','url'],education:['degree','school','period'],courses:['name','provider','period'],extra:['name','description']};
 const labels={fullName:'Họ tên',title:'Chức danh ứng tuyển',email:'Email',phone:'Điện thoại',location:'Địa điểm',linkedin:'LinkedIn',github:'GitHub',portfolio:'Portfolio',summary:'Tóm tắt nghề nghiệp',coreResponsibilities:'Phạm vi trách nhiệm',jobObjective:'Mục tiêu',role:'Chức danh',company:'Công ty',period:'Thời gian',bullets:'Thành tựu · mỗi dòng một ý',technologies:'Công nghệ',category:'Nhóm kỹ năng',items:'Kỹ năng · mỗi dòng một mục',name:'Tên',description:'Mô tả',url:'Liên kết',degree:'Bằng cấp',school:'Trường',provider:'Đơn vị đào tạo'};
 const arrayFields=['bullets','items'], longFields=['summary','bullets','items','description','technologies','coreResponsibilities','jobObjective'];
-const templates={classic:'Cổ điển',modern:'Hiện đại',compact:'Gọn một cột'};
+const templates={classic:'Executive',modern:'Modern',compact:'Compact'};
 const palette={teal:['Xanh cổ vịt','11615D'],navy:['Xanh hải quân','203C68'],wine:['Đỏ rượu','803451'],ink:['Than chì','303439']};
 const roles=['senior','principal','lead'];
 const clone=value=>JSON.parse(JSON.stringify(value));
@@ -64,7 +88,7 @@ function prepare(raw){
  d.layout={order:[...new Set([...order,...Object.keys(sections)])].filter(k=>Object.hasOwn(sections,k)),hidden:hidden.filter(k=>Object.hasOwn(sections,k))};
  for(const role of roles){
   const v=d.variants[role];
-  if(!Object.hasOwn(templates,v.template))v.template='classic';
+  if(!Object.hasOwn(templates,v.template))v.template={senior:'modern',principal:'compact',lead:'classic'}[role];
   if(!Object.hasOwn(palette,v.theme))v.theme='teal';
  }
  return d
@@ -204,10 +228,20 @@ function historyForm(box){
 }
 function designForm(box){
  const v=data.variants[mode];
+ const descriptions={classic:'Tên căn giữa, tiêu đề serif.',modern:'Tên đậm, đường kẻ ngang mảnh.',compact:'Một cột gọn cho nhiều kinh nghiệm.'};
  for(const [key,label,options] of [['template','Mẫu trình bày',templates],['theme','Màu chủ đạo',palette]]){
-  const wrap=document.createElement('label'),select=document.createElement('select');wrap.className='field';wrap.append(label,' ');
-  for(const [id,value] of Object.entries(options))select.add(new Option(Array.isArray(value)?value[0]:value,id));
-  select.value=v[key];select.onchange=()=>{v[key]=select.value;save();paint()};wrap.append(select);box.append(wrap);
+  const group=document.createElement('fieldset'),legend=document.createElement('legend');
+  group.className='designChoices';legend.textContent=label;group.append(legend);
+  for(const [id,value] of Object.entries(options)){
+   const item=document.createElement('label'),radio=document.createElement('input'),title=document.createElement('strong');
+   radio.type='radio';radio.name=key;radio.value=id;radio.checked=v[key]===id;
+   radio.onchange=()=>{v[key]=id;save();paint()};
+   title.textContent=key==='template'?value:value[0];item.append(radio,title);
+   if(key==='template'){const detail=document.createElement('small');detail.textContent=descriptions[id];item.append(detail)}
+   else{item.style.setProperty('--swatch','#'+value[1]);item.className='swatch'}
+   group.append(item);
+  }
+  box.append(group);
  }
 }
 function presentation(){
