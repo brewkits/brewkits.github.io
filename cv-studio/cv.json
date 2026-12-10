@@ -1,21 +1,21 @@
 {
   "profile": {
     "fullName": "Nguyen Tuan Viet",
-    "title": "Senior Mobile Engineer | Android & Kotlin Multiplatform",
+    "title": "Senior Mobile Developer | Android & Flutter",
     "email": "vietnguyentuan@gmail.com",
     "phone": "+84 919 335 898",
     "location": "Ho Chi Minh City, Vietnam",
     "linkedin": "https://www.linkedin.com/in/viet-nguyen-tuan/",
     "github": "https://github.com/brewkits",
     "portfolio": "https://brewkits.dev/",
-    "summary": "Mobile engineer building Android software since 2008. Designed payment SDK components in Kotlin and Swift for HDBank, built real-time messaging SDKs and shipped a film camera app for Android and iOS. Maintains Kotlin Multiplatform and Flutter libraries through BrewKits.",
+    "summary": "I develop Android apps and maintain Flutter packages. At HDBank, I worked on a Kotlin and Swift payment SDK and helped partners integrate it into their apps.",
     "coreResponsibilities": "",
     "jobObjective": ""
   },
   "employment": [
     {
       "id": "emp-0a",
-      "role": "Independent Mobile Engineer & Open-Source Author (side project)",
+      "role": "Mobile Developer (side project)",
       "company": "BrewKits",
       "period": "Oct 2025 – Present",
       "location": "Ho Chi Minh City",
@@ -33,8 +33,8 @@
       "location": "Ho Chi Minh City",
       "technologies": "Kotlin, Java, Flutter, Kotlin Multiplatform, Fastlane, Firebase Crashlytics",
       "bullets": [
-        "Led four mobile engineers delivering a recruitment platform for a Japanese enterprise client. Owned the architecture, reviewed code and managed CI/CD releases.",
-        "Standardized Flutter and Kotlin Multiplatform libraries across internal projects. Designed call-audio capture for company-managed Android devices."
+        "Led a team of four mobile engineers working on a recruitment platform for a Japanese client. Reviewed code and coordinated releases.",
+        "Worked on shared Flutter and Kotlin Multiplatform libraries and designed call-audio capture for company-managed Android devices."
       ]
     },
     {
@@ -45,7 +45,7 @@
       "location": "Ho Chi Minh City",
       "technologies": "Kotlin, Swift, React Native, Flutter, R8",
       "bullets": [
-        "Designed and built a native payment SDK in Kotlin and Swift for partners including VinApp and Vietjet Air. Worked with partner engineers on integration contracts, error handling and backward compatibility across native, React Native and Flutter apps.",
+        "Worked on a payment SDK in Kotlin and Swift. Helped partners, including VinApp and Vietjet Air, integrate it into native, React Native and Flutter apps.",
         "Developed sign-in, registration, electronic identity verification (eKYC) and home-screen features for Đi HDBank."
       ]
     },
@@ -149,12 +149,12 @@
       "category": "Android & cross-platform",
       "items": [
         "Jetpack Compose",
+        "Flutter",
         "Kotlin Multiplatform",
         "Coroutines",
         "Flow",
         "MVVM",
         "Hilt",
-        "Flutter",
         "React Native"
       ]
     },
@@ -218,28 +218,28 @@
     {
       "id": "pr-kmp",
       "name": "KMP WorkManager",
-      "description": "Designed one Kotlin API for Android WorkManager, AlarmManager and iOS BGTaskScheduler. Added checksum validation to detect corruption in the persisted work queue. The project includes over 1,400 automated tests.",
+      "description": "Maintained a Kotlin API for scheduling background work on Android and iOS. Added checks for corrupted tasks in the work queue.",
       "url": "https://github.com/brewkits/kmpworkmanager"
     },
     {
       "id": "pr-flutter",
       "name": "native_workmanager",
-      "description": "Built 25+ native Kotlin and Swift workers that run background tasks for Flutter apps without starting a Flutter engine.",
+      "description": "Maintained a Flutter plugin that runs background tasks using Kotlin on Android and Swift on iOS.",
       "url": "https://pub.dev/packages/native_workmanager"
     }
   ],
   "variants": {
     "senior": {
-      "title": "Senior Mobile Engineer | Android & Kotlin Multiplatform",
-      "summary": "Mobile engineer building Android software since 2008. Designed payment SDK components in Kotlin and Swift for HDBank, built real-time messaging SDKs and shipped a film camera app for Android and iOS. Maintains Kotlin Multiplatform and Flutter libraries through BrewKits."
+      "title": "Senior Mobile Developer | Android & Flutter",
+      "summary": "I develop Android apps and maintain Flutter packages. At HDBank, I worked on a Kotlin and Swift payment SDK and helped partners integrate it into their apps."
     },
     "principal": {
-      "title": "Principal Mobile Engineer | Android & SDK Architecture",
-      "summary": "Mobile engineer specializing in SDKs that other teams integrate. Designed native payment interfaces for React Native, Flutter and native apps at HDBank, built shared mobile libraries at TechX, and published Kotlin Multiplatform infrastructure through BrewKits. Earlier work spans Android OS customization and real-time messaging."
+      "title": "Target role: Principal Mobile Engineer | Android, Flutter & SDKs",
+      "summary": "I work on SDKs and libraries used by mobile teams. At HDBank, I helped partners integrate a payment SDK into Flutter and native apps. At BrewKits, I maintain libraries for background work on Android and iOS."
     },
     "lead": {
-      "title": "Mobile Team Lead | Android & Cross-Platform Engineering",
-      "summary": "Led mobile teams of four at TechX and up to ten at NEC Vietnam. Owned architecture, code review and release quality for a Japanese enterprise recruitment platform. Planned delivery for an automotive Android team, mentored interns from Vietnam and Japan, and worked directly with client and SDK integration teams."
+      "title": "Mobile Team Lead | Android & Flutter",
+      "summary": "At TechX Vietnam, I led four mobile engineers working on a recruitment app. I reviewed code, coordinated releases and worked on shared Flutter and Kotlin Multiplatform libraries."
     }
   }
 }
