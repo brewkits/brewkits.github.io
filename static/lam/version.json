@@ -1,10 +1,10 @@
 {
-  "latestVersionCode": 34,
+  "latestVersionCode": 36,
   "minVersionCode": 1,
-  "latestVersionCodeIos": 31,
+  "latestVersionCodeIos": 32,
   "minVersionCodeIos": 1,
-  "latestVersionName": "1.0.8",
+  "latestVersionName": "1.0.9",
   "storeUrl": "market://details?id=dev.brewkits.lam",
   "storeUrlIos": "itms-apps://apps.apple.com/app/id6773256954",
-  "latestVersionNameIos": "1.0.8"
+  "latestVersionNameIos": "1.0.9"
 }
