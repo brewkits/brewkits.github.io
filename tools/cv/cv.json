@@ -14,7 +14,7 @@
     {
       "id": "hl-sdk",
       "title": "SDKs partners ship on",
-      "text": "Payment SDK for VinApp and Vietjet Air; chat and calling SDKs for VNDirect and Grab.",
+      "text": "Onboarding SDK for VinApp and Vietjet Air; chat and calling SDKs for VNDirect and Grab.",
       "tags": [
         "sdk"
       ]
@@ -133,12 +133,12 @@
       "bullets": [
         {
           "id": "hdbank-1",
-          "text": "Worked on a payment SDK in Kotlin and Swift and helped partners, including VinApp and Vietjet Air, integrate it into native, React Native and Flutter apps.",
+          "text": "Worked on an onboarding SDK in Kotlin and Swift and helped partners, including VinApp and Vietjet Air, integrate it into native, React Native and Flutter apps.",
           "tags": [
             "sdk",
             "android",
             "ios",
-            "payments"
+            "onboarding"
           ]
         },
         {
@@ -489,7 +489,7 @@
       "id": "main",
       "name": "Bản chính (brewkits.dev/cv)",
       "title": "Senior / Lead Mobile Engineer · Kotlin Multiplatform · Flutter · Android",
-      "summary": "Senior mobile engineer with 15+ years across Android, Kotlin Multiplatform and Flutter (3 years), including four roles leading teams of 3–10 engineers. I build shared mobile architecture and SDKs that other teams and partners ship on: a payment SDK integrated by VinApp and Vietjet Air, chat and calling SDKs with end-to-end encryption, and six open-source KMP and Flutter libraries with 400+ GitHub stars. I also built and released LAM, a film camera app on iOS and Android.",
+      "summary": "Senior mobile engineer with 15+ years across Android, Kotlin Multiplatform and Flutter (3 years), including four roles leading teams of 3–10 engineers. I build shared mobile architecture and SDKs that other teams and partners ship on: an onboarding SDK integrated by VinApp and Vietjet Air, chat and calling SDKs with end-to-end encryption, and six open-source KMP and Flutter libraries with 400+ GitHub stars. I also built and released LAM, a film camera app on iOS and Android.",
       "template": "brewkits",
       "theme": "brewkits",
       "layout": {
