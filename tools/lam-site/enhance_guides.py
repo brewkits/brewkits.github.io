@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Idempotently add (1) a store call-to-action with per-page campaign tags and (2) Article JSON-LD to every
-LAM guide article under static/lam/guides/. Re-run after regenerating guide pages. Index pages are skipped.
+LAM guide article under static/lam/guides/. Re-run after regenerating guide pages. Index pages get the call-to-action
+only (since 13/12/2026), with ct=guides-<folder>: `python3 enhance_guides.py --index` touches only them.
 Markers: <!--lam-cta--> ... <!--/lam-cta-->, <!--lam-ld--> ... <!--/lam-ld-->, <!--lam-cta-css--> ... <!--/lam-cta-css-->.
 No dates are written: the pages carry none, and inventing datePublished would be fabricated metadata."""
 import glob, html, json, os, re, sys
@@ -28,6 +29,25 @@ CSS = """<!--lam-cta-css--><style>
 
 def strip(s, tag):
     return re.sub(r'<!--%s-->.*?<!--/%s-->\n?' % (tag, tag), '', s, flags=re.S)
+
+def cta_html(lang, ct, ca):
+    h, sub, b1, b2 = TXT[lang]
+    return ('<!--lam-cta-->\n  <aside class="lam-cta" aria-label="LAM">\n    <h2>%s</h2>\n    <p>%s</p>\n    <div class="btns">\n'
+            '      <a href="%s" rel="noopener">%s</a>\n      <a href="%s" rel="noopener">%s</a>\n    </div>\n  </aside>\n<!--/lam-cta-->\n'
+            % (h, sub, html.escape(APPLE.format(ct=ct)), b1, html.escape(PLAY.format(ca=ca)), b2))
+
+def process_index(path):
+    s = open(path, encoding='utf-8').read()
+    lang = re.search(r'<html lang="([^"]+)"', s).group(1)
+    if lang not in TXT: return 'skip-lang'
+    s = strip(strip(s, 'lam-cta'), 'lam-cta-css')
+    folder = os.path.basename(os.path.dirname(path))
+    folder = 'vi' if folder == 'guides' else folder
+    assert s.count('</head>') == 1 and s.count('<hr>\n  <footer>') == 1, path
+    s = s.replace('</head>', CSS + '\n</head>')
+    s = s.replace('<hr>\n  <footer>', cta_html(lang, 'guides-' + folder, 'guides_index_' + folder.replace('-', '_')) + '  <hr>\n  <footer>')
+    open(path, 'w', encoding='utf-8').write(s)
+    return 'ok'
 
 def process(path):
     s = open(path, encoding='utf-8').read()
@@ -58,6 +78,11 @@ def process(path):
 
 res = {}
 for p in sorted(glob.glob(ROOT + '/*.html') + glob.glob(ROOT + '/*/*.html')):
-    if os.path.basename(p) == 'index.html': continue
-    r = process(p); res[r] = res.get(r, 0) + 1
+    if os.path.basename(p) == 'index.html':
+        r = 'index-' + process_index(p)
+    elif '--index' in sys.argv:
+        continue
+    else:
+        r = process(p)
+    res[r] = res.get(r, 0) + 1
 print(res)

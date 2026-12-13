@@ -40,6 +40,7 @@ html[data-theme="light"] .flow-box.bad{border-color:#b04a4a}
 html[data-theme="light"] .flow-box.good{border-color:#5a7a2a}
 html[data-theme="light"] .tag.free{color:#2d6a3e;border-color:rgba(45,106,62,.45)}
 html[data-theme="light"] .warn{border-color:rgba(122,90,20,.5)}
+html[data-theme="light"] .lam-cta a:first-child{color:#fff}
 html[data-theme="light"] .subnav{background:rgba(243,236,223,.92)}
 html[data-theme="light"] .langbar{background:rgba(251,247,238,.85)}
 html[data-theme="light"] .subnav .langbar{background:rgba(26,21,16,.05)}
