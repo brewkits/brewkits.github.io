@@ -27,6 +27,29 @@
 .paper[data-template="compact"] h1{font-size:clamp(2rem,3.3vw,2.9rem)}.paper[data-template="compact"] .headline{margin-bottom:.45em}
 .paper[data-template="compact"] section{margin-top:.85em}.paper[data-template="compact"] article+article{margin-top:.6em}
 .paper[data-template="compact"] h2{display:block;border:0;border-left:3px solid var(--accent);padding:0 0 0 .65em;letter-spacing:.06em;margin-bottom:.45em}
+.paper[data-template="brewkits"]{font-family:Inter,"Helvetica Neue",Arial,system-ui,sans-serif;color:#1f252e;font-size:15px;line-height:1.5}
+.paper[data-template="brewkits"] header{border:0;border-bottom:1px solid #d9d4c7;padding:0 0 1.1rem;margin:0}
+.paper[data-template="brewkits"] .namerow{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.paper[data-template="brewkits"] h1{margin:0;font-family:Newsreader,"Iowan Old Style",Georgia,serif;font-weight:600;font-size:clamp(2.1rem,4.5vw,2.9rem);line-height:1.05;letter-spacing:-.01em;color:#14181f}
+.paper[data-template="brewkits"] .bar{width:56px;height:3px;background:#a8823a;margin-bottom:.6rem;flex:none}
+.paper[data-template="brewkits"] .headline{margin:.55rem 0 .5rem;font-weight:600;color:var(--accent);font-size:1.05rem}
+.paper[data-template="brewkits"] .contact{gap:.25em 1em;font-size:.86rem;color:#4a5361}.paper[data-template="brewkits"] .contact a{color:#4a5361}
+.paper[data-template="brewkits"] section{margin-top:1.5rem}
+.paper[data-template="brewkits"] h2{display:block;margin:0 0 .6rem;padding:0;border:0;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.paper[data-template="brewkits"] .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.paper[data-template="brewkits"] .card{background:#f6f4ef;border-radius:8px;padding:.85rem 1rem}.paper[data-template="brewkits"] .card p{margin:0;font-size:.88rem;line-height:1.5;color:#3b4452}
+.paper[data-template="brewkits"] .card .card-t{font-family:Newsreader,"Iowan Old Style",Georgia,serif;font-size:1.05rem;font-weight:600;color:#14181f;margin-bottom:.25rem}
+.paper[data-template="brewkits"] article+article{margin-top:1.05rem}.paper[data-template="brewkits"] .row{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.paper[data-template="brewkits"] h3{margin:0;font-size:1rem;font-weight:600;letter-spacing:0;color:#14181f}.paper[data-template="brewkits"] .co{color:var(--accent)}.paper[data-template="brewkits"] .muted{color:#4a5361;font-weight:400}
+.paper[data-template="brewkits"] .date{margin:0;font-size:.86rem;color:#4a5361;white-space:nowrap;font-variant-numeric:tabular-nums}
+.paper[data-template="brewkits"] p,.paper[data-template="brewkits"] ul{font-size:1em;line-height:1.5}
+.paper[data-template="brewkits"] .meta{margin:.15rem 0 0;font-size:.86rem;color:#4a5361}.paper[data-template="brewkits"] ul{margin:.35rem 0 0;padding-left:1.15em}.paper[data-template="brewkits"] li{margin:.15rem 0}.paper[data-template="brewkits"] li::marker{color:#a8823a}
+.paper[data-template="brewkits"] .stack{margin:.3rem 0 0;font-size:.82rem;color:#4a5361}
+.paper[data-template="brewkits"] section>p{margin:.3rem 0}.paper[data-template="brewkits"] dl{display:grid;grid-template-columns:170px minmax(0,1fr);gap:.25rem 1rem;margin:0}.paper[data-template="brewkits"] dt{font-weight:600;color:#14181f}.paper[data-template="brewkits"] dd{margin:0}
+.paper[data-template="brewkits"] .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.paper[data-template="brewkits"] .two section{margin-top:0}.paper[data-template="brewkits"] .two p{margin:.2rem 0}
+.paper[data-template="brewkits"] strong{color:#14181f;font-weight:600}
+@media (max-width:640px){.paper[data-template="brewkits"] .cards,.paper[data-template="brewkits"] .two{grid-template-columns:1fr}.paper[data-template="brewkits"] .row{flex-direction:column;gap:0}.paper[data-template="brewkits"] dl{grid-template-columns:1fr}.paper[data-template="brewkits"] .bar{display:none}}
+@media print{.paper[data-template="brewkits"]{font-size:10pt;line-height:1.4}.paper[data-template="brewkits"] h1{font-size:26pt}.paper[data-template="brewkits"] header{padding-bottom:7pt}.paper[data-template="brewkits"] section{margin-top:10pt}.paper[data-template="brewkits"] p,.paper[data-template="brewkits"] ul{line-height:1.36}.paper[data-template="brewkits"] section>p{margin:2pt 0}.paper[data-template="brewkits"] article+article{margin-top:6pt}.paper[data-template="brewkits"] .cards{gap:8pt}.paper[data-template="brewkits"] .card{padding:6pt 8pt;break-inside:avoid}.paper[data-template="brewkits"] article{break-inside:avoid}.paper[data-template="brewkits"] .row{flex-direction:row}.paper[data-template="brewkits"] .cards{grid-template-columns:repeat(3,minmax(0,1fr))}.paper[data-template="brewkits"] .two{grid-template-columns:repeat(2,minmax(0,1fr))}.paper[data-template="brewkits"] dl{grid-template-columns:150px minmax(0,1fr)}}
 @page{size:A4;margin:12mm 13mm}
 @media print{html,body{background:white!important;color:black}.paper{display:block!important;max-width:none!important;width:100%!important;margin:0!important;padding:0!important;box-shadow:none!important}.paper h1{font-size:28pt}.paper header{padding-bottom:7pt}.paper section{margin-top:9pt}.paper h2{font-size:10pt;padding-bottom:2pt;margin-bottom:4pt}.paper h3{font-size:10.5pt}.paper p,.paper ul,.paper .contact,.paper .headline{font-size:10pt;line-height:1.27}.paper .meta,.paper .stack{font-size:9pt}.paper li{margin:1pt 0}.paper article+article{margin-top:6pt}.paper article{break-inside:avoid}.paper h2,.paper h3{break-after:avoid}.paper a{color:inherit;text-decoration:none}}
 @media print{.paper p,.paper ul{margin:1.5pt 0;line-height:1.21}.paper .meta,.paper .stack{margin:1pt 0}.paper article+article{margin-top:4pt}.paper section{margin-top:7pt}.paper li{margin:.6pt 0}}
@@ -40,6 +63,13 @@
  .paper[data-template="compact"] article+article{margin-top:3pt}
  .paper li{break-inside:avoid}.paper article:has(li){break-inside:auto}.paper h3+.meta{break-after:avoid}
 }
+.paper[data-doc="letter"] .letter{margin-top:1.8rem;max-width:42em}
+.paper[data-doc="letter"] .letter p{margin:0 0 .9em;line-height:1.6}
+.paper[data-doc="letter"] .letter ul{margin:0 0 .9em;padding-left:1.15em}.paper[data-doc="letter"] .letter li{margin:.2em 0;line-height:1.5}
+.paper[data-doc="letter"] .letter p.lead{margin-bottom:.35em}.paper[data-doc="letter"] .ldate{color:#4a5361}.paper[data-doc="letter"] .re{margin-top:1.2em}
+.paper[data-doc="letter"] .closing{margin-top:1.3em}.paper[data-doc="letter"] .letter .sign{margin-top:2em;font-family:Newsreader,"Iowan Old Style",Georgia,serif;font-size:1.2rem;font-weight:600;color:#14181f}
+.paper .empty{color:#8a6d3b;font-style:italic}
+@media print{.paper[data-doc="letter"]{font-size:10.5pt}.paper[data-doc="letter"] .letter{margin-top:16pt;max-width:none}.paper[data-doc="letter"] .letter p{margin:0 0 8pt;line-height:1.45}.paper[data-doc="letter"] .letter p.lead{margin-bottom:3pt}.paper[data-doc="letter"] .letter ul{margin:0 0 8pt}.paper[data-doc="letter"] .letter li{margin:1.5pt 0;line-height:1.4}.paper[data-doc="letter"] .letter .sign{margin-top:20pt;font-size:13pt}.paper .empty{display:none}}
 </style>
 <style>
 .chrome{background:#112e31;color:#f3faf8;padding:16px clamp(18px,3vw,48px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-family:Georgia,serif;font-size:1.65rem;letter-spacing:-.04em}.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
@@ -53,6 +83,7 @@ button,select,input,textarea{font:inherit}button,select{cursor:pointer}button,se
 @media print{.chrome,.panel,.previewTop{display:none!important}.workspace,.preview{display:block;margin:0;padding:0;max-width:none}}
 </style>
 <style>
+.docSwitch{display:inline-flex;border:1px solid #577271;border-radius:8px;overflow:hidden}.toolbar .docSwitch button{border:0;border-radius:0}.toolbar .docSwitch button[aria-pressed="true"]{background:#d0e9dd;color:#103733}
 .toolbar a{color:#d0e9dd;font-size:.95rem}.toolbar a[hidden]{display:none}
 .panelHead select optgroup{font-weight:700}
 .hint{margin:.2rem 0 .7rem}.count{font-size:.88rem;color:#37625e;margin:.2rem 0 .6rem;font-weight:600}
@@ -63,11 +94,22 @@ button,select,input,textarea{font:inherit}button,select{cursor:pointer}button,se
 .tagbar{display:flex;flex-wrap:wrap;gap:6px;margin:.3rem 0 .4rem}.tagbar label{display:flex;align-items:center;gap:5px;border:1px solid #c7d3d0;border-radius:99px;padding:.18rem .65rem;background:#fff;font-size:.85rem;cursor:pointer}.tagbar input{width:auto;margin:0;accent-color:#17605d}
 .rewrite summary{font-size:.82rem;color:#456362;cursor:pointer;margin-top:2px}.rewrite textarea{margin-top:4px;min-height:3.5rem}
 .bullet{border-left:3px solid #d5e3df;padding:4px 0 4px 10px;margin:8px 0}.bullet .field{margin-bottom:6px}
+.pages{font-size:.88rem;color:#37625e;margin-left:auto}.pages.warn{color:#a4471f;font-weight:600}
+#paper{position:relative;overflow:hidden}#paper .pageBreak{position:relative}
+#paper .pageBreak::before{content:"";position:absolute;left:-400px;right:-400px;top:-.45em;border-top:1.5px dashed #c8643c;pointer-events:none}
+#paper .pageBreak::after{content:attr(data-page);position:absolute;right:0;top:-1.35em;font:600 .68rem/1 "DM Sans",Arial,sans-serif;color:#c8643c;background:#fff;padding:0 .35em;pointer-events:none}
+@media print{#paper .pageBreak::before,#paper .pageBreak::after{display:none}#paper{overflow:visible}}
+#measure{position:absolute;left:-10000px;top:0;width:184mm;visibility:hidden;pointer-events:none}#measure .probe{position:absolute;width:1px;height:273mm}
+.field.sent input{max-width:12rem}
+.jdRow{margin:.45rem 0;line-height:1.4}.jdRow .where{display:block;font-size:.84rem;color:#4b6462;overflow-wrap:anywhere}.jdRow button{margin-top:4px;font-size:.85rem;padding:.3rem .6rem}
+.chip.miss{background:#f6e7df;color:#7a3a1d}
+.check{padding:7px 0;border-bottom:1px solid #e1e9e7}.check strong{font-weight:600}.check.ok strong{color:#1f6b4f}.check.bad strong{color:#a4471f}.check.info strong{color:#33557a}.check .hint{margin:.2rem 0 0}.check button{margin-top:6px;display:block}
+.atsText{white-space:pre-wrap;font:.78rem/1.45 ui-monospace,Menlo,Consolas,monospace;background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px;max-height:42vh;overflow:auto;margin:.3rem 0}
 </style>
 </head>
 <body>
-<header class="chrome"><div class="brand">CV Studio</div><div class="toolbar"><select id="documents" aria-label="Bản ứng tuyển đang mở" style="max-width:100%"></select><button id="duplicate">Tạo bản mới</button><a id="published" href="https://brewkits.dev/cv" target="_blank" rel="noopener">Xem trang /cv</a><button id="print" class="main">In / PDF</button><select id="export" aria-label="Xuất hoặc sao lưu"><option value="">Xuất / Sao lưu…</option><option value="docx">Tải Word (.docx)</option><option value="txt">Tải văn bản ATS (.txt)</option><option value="html">Tải CV để chia sẻ (.html)</option><option value="cvjson">Tải cv.json (để dựng trang /cv)</option><option value="json">Sao lưu đầy đủ kèm lịch sử (.json)</option><option value="app">Tải Web App (.html)</option></select></div></header>
-<main class="workspace"><aside class="panel"><div class="panelHead"><h2>Biên tập hồ sơ</h2><select id="section" aria-label="Phần cần biên tập"></select></div><div id="form" class="formArea"></div><div class="foot"><button id="jdBtn">Đối chiếu JD</button><button id="designBtn">Mẫu và màu</button><button id="historyBtn">Lịch sử phiên bản</button><button id="import">Nhập tệp JSON</button><input type="file" id="file" accept=".json,.md,.markdown,application/json,text/markdown" hidden style="display:none"></div></aside><div class="preview"><div class="previewTop"><h2 class="previewTitle">Bản ứng tuyển</h2><span class="status" id="status" role="status" aria-live="polite"></span></div><div id="paper" class="paper" lang="en"></div></div></main>
+<header class="chrome"><div class="brand">CV Studio</div><div class="toolbar"><span class="docSwitch" role="group" aria-label="Tài liệu"><button id="docCv" type="button" aria-pressed="true">CV</button><button id="docLetter" type="button" aria-pressed="false">Thư xin việc</button></span><select id="documents" aria-label="Bản ứng tuyển đang mở" style="max-width:100%"></select><button id="duplicate">Tạo bản mới</button><a id="published" href="https://brewkits.dev/cv" target="_blank" rel="noopener">Xem trang /cv</a><button id="print" class="main">In / PDF</button><select id="export" aria-label="Xuất hoặc sao lưu"><option value="">Xuất / Sao lưu…</option><option value="docx">Tải Word (.docx)</option><option value="txt">Tải văn bản ATS (.txt)</option><option value="md">Tải Markdown (.md)</option><option value="jsonresume">Tải JSON Resume (.json)</option><option value="html">Tải CV để chia sẻ (.html)</option><option value="letterdocx">Tải thư xin việc Word (.docx)</option><option value="lettertxt">Tải thư xin việc (.txt)</option><option value="cvjson">Tải cv.json (để dựng trang /cv)</option><option value="json">Sao lưu đầy đủ kèm lịch sử (.json)</option><option value="app">Tải Web App (.html)</option></select></div></header>
+<main class="workspace"><aside class="panel"><div class="panelHead"><h2>Biên tập hồ sơ</h2><select id="section" aria-label="Phần cần biên tập"></select></div><div id="form" class="formArea"></div><div class="foot"><button id="jdBtn">Đối chiếu JD</button><button id="designBtn">Mẫu và màu</button><button id="historyBtn">Lịch sử phiên bản</button><button id="import">Nhập tệp JSON</button><button id="atsBtn">ATS thấy gì</button><input type="file" id="file" accept=".json,.md,.markdown,application/json,text/markdown" hidden style="display:none"></div></aside><div class="preview"><div class="previewTop"><h2 class="previewTitle">Bản ứng tuyển</h2><span class="pages" id="pages" role="status" aria-live="polite"></span><span class="status" id="status" role="status" aria-live="polite"></span></div><div id="paper" class="paper" lang="en"></div></div></main>
 <script id="seed" type="application/json">{}</script>
 <script>
 'use strict';
@@ -81,8 +123,9 @@ const FIELDS={profile:['fullName','location','email','phone','linkedin','github'
 const ARRAY_FIELDS=['items','tags'],LONG_FIELDS=['text','description','note','technologies','items','summary'];
 const TAG_FILTERED=['highlights','projects'];
 const LABELS={fullName:'Họ tên',location:'Địa điểm',email:'Email',phone:'Điện thoại',linkedin:'LinkedIn',github:'GitHub',portfolio:'Portfolio',title:'Tiêu đề',text:'Nội dung',tags:'Tag · cách nhau bằng dấu phẩy',role:'Chức danh',company:'Công ty',type:'Hình thức (ví dụ part-time)',period:'Thời gian',note:'Ghi chú dưới chức danh',technologies:'Công nghệ',name:'Tên',description:'Mô tả',url:'Liên kết',category:'Nhóm kỹ năng',items:'Kỹ năng · mỗi dòng một mục',degree:'Bằng cấp',school:'Trường',level:'Trình độ',provider:'Đơn vị đào tạo',summary:'Tóm tắt nghề nghiệp'};
-const TEMPLATES={classic:'Executive',modern:'Modern',compact:'Compact'};
-const PALETTE={teal:['Xanh cổ vịt','11615D'],navy:['Xanh hải quân','203C68'],wine:['Đỏ rượu','803451'],ink:['Than chì','303439']};
+const LETTER_FIELDS=['to','company','address','role','date','greeting','body','closing'];
+const TEMPLATES={brewkits:'BrewKits 2026',classic:'Executive',modern:'Modern',compact:'Compact'};
+const PALETTE={brewkits:['Navy và đồng','22385C'],teal:['Xanh cổ vịt','11615D'],navy:['Xanh hải quân','203C68'],wine:['Đỏ rượu','803451'],ink:['Than chì','303439']};
 const STORE='cvstudio.v12:'+location.pathname,LEGACY='cvstudio.v11:'+location.pathname,HISTORY_LIMIT=40;
 const PUBLISHED_URL='https://brewkits.dev/cv';
 const clone=value=>JSON.parse(JSON.stringify(value));
@@ -121,9 +164,11 @@ function normalize(raw){
   const rewrite={};
   if(v.rewrite&&typeof v.rewrite==='object'&&!Array.isArray(v.rewrite))for(const [k,t] of Object.entries(v.rewrite))if(typeof t==='string'&&t.trim())rewrite[k]=t;
   const result={id:vid,name:str(v.name,'name')||'Bản không tên',title:str(v.title,'title'),summary:str(v.summary,'summary'),
-   template:Object.hasOwn(TEMPLATES,v.template)?v.template:'modern',theme:Object.hasOwn(PALETTE,v.theme)?v.theme:'teal',
+   template:Object.hasOwn(TEMPLATES,v.template)?v.template:'brewkits',theme:Object.hasOwn(PALETTE,v.theme)?v.theme:'brewkits',
    layout:{order:[...new Set([...order,...Object.keys(SECTIONS)])].filter(k=>Object.hasOwn(SECTIONS,k)),hidden:(Array.isArray(layout.hidden)?layout.hidden:[]).filter(k=>Object.hasOwn(SECTIONS,k))},
    off:[...new Set(strs(v.off,'off'))],rewrite,jd:str(v.jd,'jd')};
+  if(/^\d{4}-\d{2}-\d{2}$/.test(v.sent))result.sent=v.sent;
+  if(v.letter&&typeof v.letter==='object'&&!Array.isArray(v.letter)){const l={};for(const k of LETTER_FIELDS)l[k]=str(v.letter[k],'letter.'+k);if(LETTER_FIELDS.some(k=>l[k].trim()))result.letter=l}
   if(v.publish===true)result.publish=true;
   return result;
  });
@@ -207,6 +252,7 @@ function values(...args){return args.filter(Boolean).join(' · ')}
 function article(body){return body?'<article>'+body+'</article>':''}
 const langLine=list=>list.map(l=>l.level?l.name+' ('+l.level+')':l.name).filter(Boolean).join(' · ');
 function contentHTML(v=ver()){
+ if(v.template==='brewkits')return brewkitsHTML(v);
  const f=cv.profile,d=view(v);
  const contact=[E(f.location),f.email?'<a href="mailto:'+E(encodeURIComponent(f.email).replace('%40','@'))+'">'+E(f.email)+'</a>':'',f.phone?'<a href="tel:'+E(f.phone.replace(/[^0-9+]/g,''))+'">'+E(f.phone)+'</a>':'',...[f.linkedin,f.github,f.portfolio].filter(Boolean).map(u=>anchor(u))].filter(Boolean).map(x=>'<span>'+x+'</span>').join(' ');
  const header='<header><h1>'+E(f.fullName)+'</h1>'+p(v.title,'headline')+'<div class="contact">'+contact+'</div></header>';
@@ -232,13 +278,23 @@ function updatePicker(){
  picker.value=currentId;
  $('published').hidden=!ver().publish;
 }
-function paint(){const v=ver();updatePicker();$('paper').dataset.template=v.template;$('paper').style.cssText=presentation();$('published').href=PUBLISHED_URL;$('paper').innerHTML=contentHTML()}
+function docHTML(v=ver()){return doc==='letter'?letterHTML(v):contentHTML(v)}
+function paint(){
+ const v=ver(),paper=$('paper');updatePicker();
+ paper.dataset.template=doc==='letter'?'brewkits':v.template;paper.dataset.doc=doc;paper.style.cssText=presentation();$('published').href=PUBLISHED_URL;paper.innerHTML=docHTML(v);
+ $('docCv').setAttribute('aria-pressed',doc==='cv');$('docLetter').setAttribute('aria-pressed',doc==='letter');
+ document.querySelector('.previewTitle').textContent=doc==='letter'?'Thư xin việc':'Bản ứng tuyển';
+ try{const want=location.pathname+location.search+(doc==='letter'?'#letter':'');if(location.pathname+location.search+location.hash!==want)window.history.replaceState(null,'',want)}catch{}
+ schedulePages();
+}
 function publicHTML(){const v=ver();return '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow, noarchive"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+E(cv.profile.fullName)+' | '+E(v.title)+'</title><style>'+$('cv-style').textContent+'</style></head><body><main class="paper" data-template="'+v.template+'" style="'+presentation()+'">'+contentHTML()+'</main></body></html>'}
-function textCV(){const temp=document.createElement('div');temp.innerHTML=contentHTML();temp.querySelectorAll('h1,h2,h3,p,li,span').forEach(el=>{if(el.tagName==='LI')el.prepend('• ');el.append('\n')});temp.querySelectorAll('header,article,section').forEach(el=>el.append('\n'));return temp.textContent.replace(/\n[ \t]+/g,'\n').replace(/\n{3,}/g,'\n\n').trim()+'\n'}
+function textCV(){return docText(ver())}
 function wordHTML(){return publicHTML().replace('<main class="paper"','<div class="paper"').replace('</main>','</div>')}
 function fileName(){return ((cv.profile.fullName||'CV').replace(/[^\p{L}\p{N}_-]/gu,'')+'_'+ver().name.replace(/[^\p{L}\p{N}_-]+/gu,'-')+'_CV').replace(/-+_/g,'_')}
+function letterName(){return fileName().replace(/_CV$/,'')+'_Cover-letter'}
 function selectVersion(id){if(!cv.versions.some(v=>v.id===id))return;currentId=id;save();renderForm();paint()}
-window.cvStudio={publicHTML,text:textCV,wordHTML,selectVersion,accent:()=>PALETTE[ver().theme][1],template:()=>ver().template,fileName};
+function model(v=ver()){return {profile:cv.profile,view:view(v),order:v.layout.order.filter(k=>!v.layout.hidden.includes(k)),title:v.title,summary:v.summary,accent:PALETTE[v.theme][1]}}
+window.cvStudio={letterModel:()=>letterModel(),letterText:()=>letterText(),letterHTML:()=>letterHTML(),doc:()=>doc,setDoc:k=>setDoc(k),publicHTML,text:textCV,markdown:()=>docText(ver(),true),jsonResume:()=>jsonResume(),wordHTML,selectVersion,model,accent:()=>PALETTE[ver().theme][1],template:()=>ver().template,fileName,letterName,pages:()=>lastPages};
 
 // ---------- form helpers
 function btn(label,action,disabled=false){const b=document.createElement('button');b.type='button';b.textContent=label;b.disabled=disabled;b.onclick=action;return b}
@@ -256,7 +312,7 @@ function field(form,key,obj,sync){
 }
 function move(arr,i,j){if(j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]];refresh()}
 function refresh(openIndex){save();renderForm(openIndex);paint()}
-function openSection(key){active=key;$('section').value=key;renderForm()}
+function openSection(key){active=key;$('section').value=key;renderForm();paint()}
 function itemLabel(key,x){
  return {employment:()=>values([x.role,x.company].filter(Boolean).join(' · '),x.period),highlights:()=>x.title,projects:()=>x.name,skills:()=>x.category,education:()=>x.degree,languages:()=>x.name,courses:()=>x.name,extra:()=>x.name}[key]()||'Mục chưa đặt tên';
 }
@@ -334,7 +390,7 @@ function layoutForm(box){
 }
 function designForm(box){
  const v=ver();
- const descriptions={classic:'Tên căn giữa, tiêu đề serif.',modern:'Tên đậm, đường kẻ ngang mảnh.',compact:'Một cột gọn cho nhiều kinh nghiệm.'};
+ const descriptions={brewkits:'Giống trang brewkits.dev/cv: tên serif, vạch đồng, ô nổi bật.',classic:'Tên căn giữa, tiêu đề serif.',modern:'Tên đậm, đường kẻ ngang mảnh.',compact:'Một cột gọn cho nhiều kinh nghiệm.'};
  for(const [key,label,options] of [['template','Mẫu trình bày',TEMPLATES],['theme','Màu chủ đạo',PALETTE]]){
   const group=document.createElement('fieldset'),legend=document.createElement('legend');group.className='designChoices';legend.textContent=label;group.append(legend);
   for(const [id,value] of Object.entries(options)){
@@ -348,41 +404,456 @@ function designForm(box){
   box.append(group);
  }
 }
-const TERMS=[
- 'Android','iOS','Kotlin','Swift','SwiftUI','Objective-C','Java','Dart','Flutter','React Native',
- 'Jetpack Compose','UIKit','Coroutines','Flow','TypeScript','GraphQL','REST|RESTful','Git','GitHub Actions','Firebase','SQL','Room','MVVM','MVI','Clean Architecture',
- 'Kotlin Multiplatform|KMP|KMM','CI/CD|CI CD','Unit testing|unit tests|unit test|kiểm thử đơn vị','Performance|hiệu năng','Architecture|kiến trúc',
- 'Mentoring|mentorship|mentor|mentored|hướng dẫn','Team leadership|team lead|team leader|quản lý nhóm|dẫn dắt nhóm','Code review|code reviews','Accessibility|trợ năng','Security|bảo mật'
+// ---------- JD matching
+// One entry per skill: the name first, then other names. A leading = means the word must match with the same capital letters.
+const DICT=[
+ 'Kotlin','Java','=Swift','Objective-C|ObjC|Obj-C','=Dart','C++|C/C++','C#','TypeScript|=TS','JavaScript|=JS','Python','Golang|Go language','=Rust','SQL','Bash|shell scripting',
+ 'Android','Android SDK','Jetpack Compose|Compose UI','Android Jetpack|Jetpack','Coroutines|Kotlin Coroutines','=Flow|Kotlin Flow|StateFlow|SharedFlow','RxJava|RxKotlin|ReactiveX|RxSwift','LiveData','ViewModel',
+ '=Room|Room database|Jetpack Room','WorkManager','Hilt','Dagger|Dagger 2','=Koin','Retrofit','OkHttp','Gradle|Gradle KTS','R8|ProGuard','Android NDK|=NDK|=JNI','Material Design|Material 3',
+ 'Android Automotive|Android Auto|AAOS|in-car|infotainment','AOSP|Android OS|Android framework','Paging 3|Paging library','Navigation Component','DataStore','Glide|Coil','ExoPlayer|Media3','CameraX|Camera2','Google Play|Play Console',
+ 'iOS','SwiftUI','UIKit','=Combine','Core Data','Swift Concurrency|async/await','Xcode','CocoaPods','Swift Package Manager|=SPM','AVFoundation','=Metal','App Store|App Store Connect','TestFlight',
+ 'Kotlin Multiplatform|=KMP|=KMM|Kotlin Multiplatform Mobile','Compose Multiplatform|=CMP','Ktor','SQLDelight','Flutter','BLoC|flutter_bloc|Cubit','Riverpod','GetX','Dio','React Native|=RN','=Expo','Redux','Xamarin|.NET MAUI|=MAUI','Ionic|Cordova|Capacitor','=Unity',
+ 'MVVM','MVI','MVP','Clean Architecture','Modularization|modular architecture|multi-module','Dependency injection|=DI','Design patterns','SOLID','Offline-first|offline first','Domain-driven design|=DDD','Microservices',
+ 'REST|RESTful|REST API|REST APIs','GraphQL','gRPC|protobuf|Protocol Buffers','WebSocket|WebSockets','WebRTC','Firebase','Firestore','Push notifications|=FCM|Firebase Cloud Messaging|APNs','SQLite','Realm','Node.js|NodeJS','Spring Boot',
+ '=AWS|Amazon Web Services','Google Cloud|=GCP','=Azure','Docker','Kubernetes|K8s','Supabase','MQTT','Bluetooth|=BLE|Bluetooth Low Energy','=NFC','Google Maps|Mapbox|MapKit','In-app purchase|in-app purchases|=IAP|Google Play Billing|StoreKit','Analytics|Firebase Analytics|Mixpanel|Amplitude',
+ 'Security|secure coding|bảo mật','Encryption|end-to-end encryption|=E2EE|encrypted','Signal Protocol','OAuth|OAuth2|OAuth 2.0|OpenID Connect|=OIDC','Biometric authentication|biometrics|Face ID|fingerprint','eKYC|=KYC','Keychain|Keystore','OWASP','Certificate pinning|SSL pinning',
+ 'Payments|payment|payment SDK|thanh toán','PCI DSS|=PCI',
+ 'Unit testing|unit test|unit tests|kiểm thử đơn vị','UI testing|UI tests|instrumentation tests','Integration testing|integration tests','=TDD|test-driven development','JUnit','Espresso','Mockito|MockK','XCTest|XCUITest','Detox|Appium|Maestro',
+ 'Code coverage|Kover|JaCoCo','Detekt|ktlint|Android Lint|SwiftLint','SonarQube','Crashlytics|Firebase Crashlytics|=Sentry','LeakCanary|memory leaks|memory leak','Performance|performance optimization|hiệu năng','Profiling|Android Profiler|Instruments',
+ 'Accessibility|a11y|trợ năng','Localization|i18n|l10n',
+ 'CI/CD|continuous integration|continuous delivery|continuous deployment','GitHub Actions','GitLab CI|GitLab','Jenkins','Bitrise','Codemagic','Fastlane','Git','Release management|app releases|store releases','Feature flags|Remote Config','A/B testing|A/B tests',
+ 'Agile','Scrum','Kanban','Jira',
+ 'Team leadership|team lead|team leader|tech lead|technical lead|leading teams|led a team|quản lý nhóm|dẫn dắt nhóm','Mentoring|mentorship|mentor|mentored|coaching|hướng dẫn','Code review|code reviews|reviewing code|reviewed code',
+ 'Hiring|recruiting|interviewing|tuyển dụng','Architecture|software architecture|system design|technical design|kiến trúc','Stakeholders|stakeholder|cross-functional','Technical specifications|technical specs|tech specs',
+ 'Open source|open-source|=OSS','SDK|SDKs|SDK development|library development','English|tiếng Anh',
+ 'Machine learning|=ML|=AI|LLM|LLMs','TensorFlow Lite|TFLite|ML Kit|Core ML','OpenGL|OpenGL ES|GLSL','Camera|camera app','Video streaming|video playback|video processing',
+ 'Fintech|banking|ngân hàng','E-commerce|ecommerce','Healthcare|health tech'
 ];
-function containsTerm(line,term){
- const words=s=>' '+s.toLocaleLowerCase().normalize('NFC').replace(/[^\p{L}\p{N}]+/gu,' ').trim()+' ';
- return term.split('|').some(alias=>words(line).includes(words(alias)));
+const STOP=new Set(`a an the and or of to in on for with as at by from is are be been being will would should must can could may might you your we our us they their them this that these those it its he she his her
+have has had do does did not no nor but if then than so such too very also any all both each few more most other some own same only into over under about above below up down out off again further once here there when where why how what which who whom whose while within without through during before after
+use using used via per etc e.g i.e plus nice bonus preferred required requirement requirements qualification qualifications responsibilities responsibility role roles job jobs position candidate candidates company companies team teams
+work working works worked year years experience experiences experienced strong good great excellent solid deep proven knowledge understanding familiar familiarity skills skill ability able including include includes included
+new well like make makes making ensure help helps build builds building develop develops developing development developer developers engineer engineers engineering software mobile application applications app apps
+product products based related least minimum level high quality best practices practice solution solutions feature features across multiple closely time day days part full remote office hybrid world people user users
+client clients customer customers project projects environment opportunity opportunities join benefits salary contribute collaborate collaboration communication communicate looking seeking want need needs fast paced
+one two three four five six seven eight nine ten first other others way ways end key large small big global international local within across between both drive driven lead leading
+và của các có là trong với cho được về để từ một những người theo khi đã không này năm kinh nghiệm làm việc công ty ứng viên yêu cầu phát triển khả năng tốt biết hiểu sử dụng kỹ thuật trình vị trí mức lương quyền lợi môi trường
+tham gia hoặc như cũng thì sẽ đến nhiều ít nhất trên dưới tại hơn các những mới cao chế độ ưu tiên`.split(/\s+/));
+function tokens(s){return String(s??'').normalize('NFC').replace(/\+(?=[\p{L}\p{N}])/gu,' ').replace(/[^\p{L}\p{N}+#]+/gu,' ').trim().split(' ').filter(Boolean)}
+function prep(s){const t=tokens(s).join(' ');return {cs:' '+t+' ',lo:' '+t.toLocaleLowerCase()+' '}}
+function makeTerm(entry){
+ const aliases=entry.split('|').map(a=>{const cs=a.startsWith('=');const t=tokens(cs?a.slice(1):a).join(' ');return {cs,w:' '+(cs?t:t.toLocaleLowerCase())+' '}}).filter(a=>a.w.trim());
+ return {name:entry.split('|')[0].replace(/^=/,''),aliases};
 }
-function linesOf(v){const el=document.createElement('div');el.innerHTML=contentHTML(v);return [...el.querySelectorAll('header .headline,section h3,section p,section li')].map(x=>x.textContent.trim()).filter(Boolean)}
+const TERMS=DICT.map(makeTerm);
+function hasTerm(p,term){return term.aliases.some(a=>(a.cs?p.cs:p.lo).includes(a.w))}
+// Every piece of the master CV, with what must be switched on for it to show in version v.
+function sources(v){
+ const out=[],hidden=new Set(v.layout.hidden),off=new Set(v.off);
+ const add=(section,text,ids,label)=>{if(String(text).trim())out.push({section,ids,label,text,p:prep(text),shown:!hidden.has(section)&&ids.every(id=>!off.has(id))})};
+ out.push({section:'title',ids:[],label:'Chức danh',text:v.title,p:prep(v.title),shown:true});
+ add('summary',v.summary,[],'Tóm tắt');
+ for(const h of cv.highlights)add('highlights',h.title+'. '+h.text,[h.id],'Điểm nổi bật');
+ for(const e of cv.employment){
+  const job=[e.role,e.company].filter(Boolean).join(' · ');
+  add('employment',[e.role,e.company,e.type,e.note,e.technologies].filter(Boolean).join(' · '),[e.id],job);
+  for(const b of e.bullets)add('employment',v.rewrite[b.id]||b.text,[e.id,b.id],job);
+ }
+ for(const x of cv.projects)add('projects',[x.name,x.description].join(' · '),[x.id],'Dự án');
+ for(const x of cv.skills)add('skills',x.category+': '+x.items.join(', '),[x.id],'Kỹ năng');
+ for(const x of cv.education)add('education',[x.degree,x.school].join(' · '),[x.id],'Học vấn');
+ for(const x of cv.languages)add('languages',[x.name,x.level].join(' '),[x.id],'Ngoại ngữ');
+ for(const x of cv.courses)add('courses',[x.name,x.provider].join(' · '),[x.id],'Khóa học');
+ for(const x of cv.extra)add('extra',[x.name,x.description].join(' · '),[x.id],x.name||'Mục tự chọn');
+ return out;
+}
+function placeOf(list,term){const here=list.find(s=>s.shown&&hasTerm(s.p,term));return here?{here}:{there:list.find(s=>!s.shown&&hasTerm(s.p,term))}}
+// Words the JD repeats, or that look like a tool name, which the dictionary does not know.
+function phrases(text,found,list){
+ const words=tokens(text),lower=words.map(w=>w.toLocaleLowerCase()),known=p=>TERMS.some(t=>hasTerm(prep(p),t));
+ const useful=w=>w.length>2&&!STOP.has(w)&&!/^\d+$/.test(w);
+ const count=new Map(),show=new Map(),bump=(k,label)=>{count.set(k,(count.get(k)||0)+1);if(!show.has(k))show.set(k,label)};
+ lower.forEach((w,i)=>{
+  if(useful(w))bump(w,words[i]);
+  if(i&&useful(w)&&useful(lower[i-1]))bump(lower[i-1]+' '+w,words[i-1]+' '+words[i]);
+ });
+ const toolLike=w=>/^[A-Za-z][A-Za-z0-9.+#]*$/.test(w)&&(/[a-z][A-Z]|[0-9+#]/.test(w)||/^[A-Z]{2,6}$/.test(w))&&!STOP.has(w.toLowerCase());
+ const picked=[],taken=new Set();
+ const take=(k,raw)=>{const label=show.get(k)||raw||k;if(taken.has(k)||known(label))return;taken.add(k);picked.push({label,count:count.get(k)||1})};
+ [...count].filter(([k,n])=>k.includes(' ')&&n>=2).sort((a,b)=>b[1]-a[1]).forEach(([k])=>{take(k);k.split(' ').forEach(w=>taken.add(w))});
+ [...count].filter(([k,n])=>!k.includes(' ')&&n>=3).sort((a,b)=>b[1]-a[1]).forEach(([k])=>take(k));
+ words.filter(toolLike).forEach(w=>take(w.toLocaleLowerCase(),w));
+ return picked.slice(0,14).map(x=>({...x,...placeOf(list,makeTerm(x.label))}));
+}
+function analyse(v){
+ // Longest names first, and each match is blanked out of the JD, so "Kotlin Multiplatform" does not also count as "Kotlin".
+ const jd=prep(v.jd),cs=[...jd.cs],lo=[...jd.lo],list=sources(v),found=[];
+ const longest=t=>Math.max(...t.aliases.map(a=>a.w.length));
+ for(const t of [...TERMS].sort((a,b)=>longest(b)-longest(a))){
+  const p={cs:cs.join(''),lo:lo.join('')};if(!hasTerm(p,t))continue;found.push(t);
+  for(const a of t.aliases){const hay=a.cs?p.cs:p.lo;let i=hay.indexOf(a.w);while(i>=0){for(let k=i+1;k<i+a.w.length-1;k++){cs[k]=lo[k]=' '}cs[i+1]=lo[i+1]='#';i=hay.indexOf(a.w,i+1)}}
+ }
+ found.sort((a,b)=>TERMS.indexOf(a)-TERMS.indexOf(b));
+ return {rows:found.map(t=>({term:t,...placeOf(list,t)})),extra:v.jd.trim()?phrases(cs.join(''),found,list):[]};
+}
+function enable(v,source){for(const id of source.ids)setOn(v,id,true);v.layout.hidden=v.layout.hidden.filter(k=>k!==source.section)}
+function where(source){const s=document.createElement('span');s.className='where';let t=source.text.replace(/\s+/g,' ');if(t.startsWith(source.label))t=t.slice(source.label.length).replace(/^ · /,'');s.textContent=source.label+(t?' · '+(t.length>150?t.slice(0,147)+'…':t):'');return s}
 function jdForm(box){
  const v=ver();
- const label=document.createElement('label'),input=document.createElement('textarea'),results=document.createElement('div');
- label.className='field';label.textContent='Dán mô tả công việc (JD) cho bản “'+v.name+'”';input.rows=7;input.value=v.jd;label.append(input);
- input.oninput=()=>{v.jd=input.value;save();results.replaceChildren()};
- function compare(){
+ box.append(hint('Dán JD của công việc bạn ứng tuyển. CV Studio tự nhận từ khóa trong JD và so với bản “'+v.name+'”. Từ khóa chưa có trong CV chỉ để bạn cân nhắc, CV Studio không tự chèn vào.'));
+ const label=document.createElement('label'),input=document.createElement('textarea'),results=div('jdResults');
+ label.className='field';label.textContent='JD cho bản “'+v.name+'”';input.rows=8;input.value=v.jd;label.append(input);
+ const sent=document.createElement('label'),date=document.createElement('input');sent.className='field sent';sent.textContent='Ngày gửi bản này';date.type='date';date.value=v.sent||'';sent.append(date);
+ date.onchange=()=>{if(date.value)v.sent=date.value;else delete v.sent;save()};
+ const keep=btn('Lưu bản đã gửi vào Lịch sử',()=>{
+  if(!v.sent){v.sent=new Date().toISOString().slice(0,10);date.value=v.sent}
+  history.unshift(snapshot('Đã gửi · '+v.name+' · '+v.sent));if(save())note('Đã lưu nội dung đã gửi kèm JD vào Lịch sử phiên bản');
+ });
+ let timer;input.oninput=()=>{v.jd=input.value;save();clearTimeout(timer);timer=setTimeout(render,250)};
+ box.append(label,sent,keep,hint('Mốc này giữ đúng nội dung bạn gửi cùng JD, để xem lại trước buổi phỏng vấn.'),results);
+ function group(name,rows,fill){
+  if(!rows.length)return;results.append(title(name+' · '+rows.length));
+  for(const r of rows){const row=div('jdRow'),t=document.createElement('strong');t.textContent=r.term?r.term.name:r.label;row.append(t,...fill(r));results.append(row)}
+ }
+ function render(){
   results.replaceChildren();
-  const shown=linesOf(v),all=linesOf({...v,off:[],rewrite:{},layout:{order:v.layout.order,hidden:[]}});
-  const matched=TERMS.filter(t=>containsTerm(v.jd,t));
-  if(!matched.length){results.textContent=v.jd.trim()?'Chưa nhận ra từ khóa mobile trong JD này.':'Dán JD để đối chiếu với bản đang mở.';return}
-  for(const term of matched){
-   const here=shown.find(line=>containsTerm(line,term)),there=here?'':all.find(line=>containsTerm(line,term));
-   const row=document.createElement('p'),t=document.createElement('strong');
-   t.textContent=term.split('|')[0]+' · '+(here?'Có trong bản này':there?'Có trong bản gốc nhưng đang tắt':'Chưa thấy trong CV');row.append(t);
-   if(here||there)row.append(document.createElement('br'),here||there);
-   results.append(row);
+  if(!v.jd.trim())return;
+  const {rows,extra}=analyse(v),here=rows.filter(r=>r.here),off=rows.filter(r=>r.there),missing=rows.filter(r=>!r.here&&!r.there);
+  const score=div('count');
+  score.textContent=rows.length?'Bản này có '+here.length+'/'+rows.length+' từ khóa nhận ra trong JD'+(off.length?' · bật thêm được '+off.length:''):'Chưa nhận ra từ khóa kỹ thuật nào trong JD này.';
+  results.append(score);
+  if(rows.length)results.append(hint('Không cần đủ 100%. CV khớp vừa phải mà nội dung thật vẫn tốt hơn CV nhồi từ khóa.'));
+  group('Có trong bản này',here,r=>[where(r.here)]);
+  group('Có trong bản gốc nhưng đang tắt',off,r=>[where(r.there),btn('Bật trong bản này',()=>{enable(v,r.there);refresh();note('Đã bật “'+(r.there.label)+'” trong bản '+v.name)})]);
+  if(missing.length){
+   results.append(title('Chưa thấy trong CV · '+missing.length));
+   const bar=div('tagbar');for(const r of missing){const c=document.createElement('span');c.className='chip miss';c.textContent=r.term.name;bar.append(c)}
+   results.append(bar,hint('Chỉ thêm vào bản gốc nếu đúng là việc bạn đã làm, để CV không nói quá kinh nghiệm thật.'));
+  }
+  if(extra.length){
+   results.append(title('JD nhắc nhiều lần hoặc giống tên công nghệ'));
+   for(const x of extra){const row=div('jdRow'),t=document.createElement('strong');t.textContent=x.label+(x.count>1?' ×'+x.count:'');row.append(t);
+    if(x.here)row.append(where(x.here));else if(x.there)row.append(where(x.there),btn('Bật trong bản này',()=>{enable(v,x.there);refresh()}));else{const s=document.createElement('span');s.className='where';s.textContent='Chưa thấy trong CV';row.append(s)}
+    results.append(row)}
   }
  }
- box.append(label,btn('Đối chiếu từ khóa',compare),results);
- if(v.jd)compare();
+ render();
 }
+
+// ---------- plain text, Markdown and JSON Resume
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function dateOf(x){
+ x=x.trim();if(/^(present|now|current|today|nay|hiện tại|hiện nay)$/i.test(x))return 'present';
+ let m=x.match(/^([A-Za-z]{3})[a-z]*\.?\s+(\d{4})$/);if(m){const i=MONTHS.findIndex(n=>n.toLowerCase()===m[1].toLowerCase());if(i>=0)return m[2]+'-'+String(i+1).padStart(2,'0')}
+ m=x.match(/^(\d{1,2})[/.](\d{4})$/);if(m&&+m[1]>=1&&+m[1]<=12)return m[2]+'-'+m[1].padStart(2,'0');
+ m=x.match(/^(\d{4})-(\d{2})$/);if(m&&+m[2]>=1&&+m[2]<=12)return x;
+ return /^\d{4}$/.test(x)?x:null;
+}
+function parsePeriod(s){
+ const parts=String(s||'').trim().split(/\s*[–—]\s*|\s+-\s+|\s+to\s+|\s+đến\s+/i);if(!parts[0]||parts.length>2)return null;
+ const a=dateOf(parts[0]);if(!a||a==='present')return null;if(parts.length===1)return {start:a,end:a};
+ const b=dateOf(parts[1]);return b?{start:a,end:b==='present'?'':b}:null;
+}
+function formatDate(d){const m=String(d||'').match(/^(\d{4})(?:-(\d{2}))?/);return !m?String(d||''):m[2]&&+m[2]>=1&&+m[2]<=12?MONTHS[m[2]-1]+' '+m[1]:m[1]}
+function periodOf(start,end){const a=formatDate(start),b=end?formatDate(end):a?'Present':'';return a&&b&&a!==b?a+' – '+b:a||b}
+const ATS_HEAD={summary:'Summary',highlights:'Highlights',employment:'Experience',projects:'Projects',skills:'Skills',education:'Education',languages:'Languages',courses:'Certifications and Training'};
+function docText(v=ver(),md=false){
+ const f=cv.profile,d=view(v),out=[],M=s=>md?String(s).replace(/([\\`*_[\]#<>|])/g,'\\$1'):String(s);
+ const url=u=>md&&webLink(u)?'['+M(shortUrl(u))+']('+webLink(u)+')':shortUrl(u);
+ const line=(...xs)=>xs.filter(Boolean).join(md?' · ':' | ');
+ out.push(md?'# '+M(f.fullName):f.fullName);if(v.title)out.push(md?'**'+M(v.title)+'**':v.title);
+ out.push(line(M(f.location),M(f.email),M(f.phone),...[f.linkedin,f.github,f.portfolio].filter(Boolean).map(url)));
+ const section=(name,lines)=>{if(lines.length)out.push('',md?'## '+M(name):name.toUpperCase(),...(md?['']:[]),...lines)};
+ const blocks={
+  summary:()=>v.summary.trim()?[M(v.summary.trim())]:[],
+  highlights:()=>d.highlights.map(h=>md?'- **'+M(h.title)+':** '+M(h.text):'• '+h.title+': '+h.text),
+  employment:()=>d.employment.flatMap((e,i)=>{
+   const head=[e.role,e.company].filter(Boolean).join(', ')+(e.type?' ('+e.type+')':''),when=line(e.period,e.location);
+   const top=[md?'### '+M(head):head,md?(when?'*'+M(when)+'*':''):when,M(e.note)].filter(Boolean);
+   const list=e.bullets.map(b=>(md?'- ':'• ')+M(b.text)),tech=e.technologies?[(md?'*Technologies:* ':'Technologies: ')+M(e.technologies)]:[];
+   return [...(i?['']:[]),...top,...(md&&list.length?['',...list,'']:list),...tech];
+  }),
+  projects:()=>d.projects.flatMap(x=>[md?'- **'+M(x.name)+'**'+(x.description?' · '+M(x.description):'')+(x.url?' · '+url(x.url):''):[x.name,x.description,x.url&&shortUrl(x.url)].filter(Boolean).join(' · ')]),
+  skills:()=>d.skills.map(x=>(md?'- **'+M(x.category)+':** ':x.category+': ')+M(x.items.filter(Boolean).join(', '))),
+  education:()=>d.education.map(x=>(md?'- **'+M(x.degree)+'**, ':x.degree+', ')+M([x.school,x.period].filter(Boolean).join(', '))),
+  languages:()=>d.languages.length?[M(langLine(d.languages))]:[],
+  courses:()=>d.courses.map(x=>(md?'- **'+M(x.name)+'**, ':x.name+', ')+M([x.provider,x.period].filter(Boolean).join(', ')))
+ };
+ for(const k of v.layout.order.filter(k=>!v.layout.hidden.includes(k))){
+  if(k==='extra'){for(const x of d.extra)if(x.name||x.description)section(x.name||'Additional Information',x.description?[M(x.description)]:[]);continue}
+  section(ATS_HEAD[k],blocks[k]());
+ }
+ return out.join('\n').replace(/\n{3,}/g,'\n\n').trim()+'\n';
+}
+function jsonResume(v=ver()){
+ const f=cv.profile,d=view(v),shown=k=>!v.layout.hidden.includes(k);
+ const dates=s=>{const p=parsePeriod(s);return p?{startDate:p.start,endDate:p.end||undefined}:{}};
+ const profiles=[['LinkedIn',f.linkedin],['GitHub',f.github]].filter(x=>x[1]).map(([network,url])=>({network,username:shortUrl(url).split('/').filter(Boolean).pop(),url}));
+ const r={$schema:'https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json',
+  basics:{name:f.fullName,label:v.title,email:f.email||undefined,phone:f.phone||undefined,url:f.portfolio||undefined,summary:shown('summary')&&v.summary||undefined,location:f.location?{address:f.location}:undefined,profiles},
+  work:shown('employment')?d.employment.map(e=>({name:e.company,position:e.role,location:e.location||undefined,...dates(e.period),summary:e.note||undefined,highlights:e.bullets.map(b=>b.text),'x-period':e.period||undefined,'x-type':e.type||undefined,'x-technologies':e.technologies||undefined})):undefined,
+  projects:shown('projects')?d.projects.map(x=>({name:x.name,description:x.description||undefined,url:x.url||undefined})):undefined,
+  skills:shown('skills')?d.skills.map(x=>({name:x.category,keywords:x.items.filter(Boolean)})):undefined,
+  education:shown('education')?d.education.map(x=>({institution:x.school,studyType:x.degree,...dates(x.period),'x-period':x.period||undefined})):undefined,
+  languages:shown('languages')?d.languages.map(x=>({language:x.name,fluency:x.level||undefined})):undefined,
+  certificates:shown('courses')?d.courses.map(x=>({name:x.name,issuer:x.provider||undefined,date:parsePeriod(x.period)?.start,'x-period':x.period||undefined})):undefined,
+  'x-highlights':shown('highlights')&&d.highlights.length?d.highlights.map(h=>({title:h.title,text:h.text})):undefined,
+  'x-extra':shown('extra')&&d.extra.length?d.extra.map(x=>({name:x.name,description:x.description})):undefined,
+  meta:{version:'v1.0.0',lastModified:new Date().toISOString().slice(0,19),'x-generator':'CV Studio'}};
+ return JSON.parse(JSON.stringify(r));
+}
+function fromJSONResume(r){
+ const s=x=>typeof x==='string'?x.trim():'',arr=x=>Array.isArray(x)?x.filter(i=>i&&typeof i==='object'):[],b=r.basics&&typeof r.basics==='object'?r.basics:{};
+ const net=n=>s(arr(b.profiles).find(p=>s(p.network).toLowerCase()===n)?.url);
+ const loc=b.location,location=typeof loc==='string'?loc:loc&&typeof loc==='object'?[loc.address,loc.city,loc.region,loc.countryCode].map(s).filter(Boolean).join(', '):'';
+ const period=x=>s(x['x-period'])||periodOf(s(x.startDate),s(x.endDate));
+ if(!s(b.name))throw Error('JSON Resume thiếu basics.name.');
+ return normalize({format:'brewkits-cv',schema:3,
+  profile:{fullName:s(b.name),location,email:s(b.email),phone:s(b.phone),linkedin:net('linkedin'),github:net('github'),portfolio:s(b.url)},
+  highlights:arr(r['x-highlights']).map(h=>({title:s(h.title),text:s(h.text)})),
+  employment:arr(r.work).map(x=>({role:s(x.position),company:s(x.name),type:s(x['x-type']),period:period(x),location:s(x.location),note:s(x.summary),technologies:s(x['x-technologies']),bullets:(Array.isArray(x.highlights)?x.highlights:[]).map(s).filter(Boolean)})),
+  projects:arr(r.projects).map(x=>({name:s(x.name),description:[s(x.description),...(Array.isArray(x.highlights)?x.highlights:[]).map(s)].filter(Boolean).join('\n'),url:s(x.url)})),
+  skills:arr(r.skills).map(x=>({category:s(x.name),items:(Array.isArray(x.keywords)?x.keywords:[]).map(s).filter(Boolean)})),
+  education:arr(r.education).map(x=>({degree:[s(x.studyType),s(x.area)].filter(Boolean).join(', '),school:s(x.institution),period:period(x)})),
+  languages:arr(r.languages).map(x=>({name:s(x.language),level:s(x.fluency)})),
+  courses:arr(r.certificates).map(x=>({name:s(x.name),provider:s(x.issuer),period:s(x['x-period'])||formatDate(s(x.date))})),
+  extra:[...arr(r['x-extra']).map(x=>({name:s(x.name),description:s(x.description)})),...arr(r.awards).map(x=>({name:s(x.title),description:[s(x.awarder),formatDate(s(x.date)),s(x.summary)].filter(Boolean).join(' · ')}))],
+  versions:[{id:'json-resume',name:'Nhập từ JSON Resume',title:s(b.label),summary:s(b.summary),template:'brewkits',theme:'brewkits',publish:true}]});
+}
+
+// ---------- what an ATS reads
+const STANDARD_HEADINGS=new Set(['summary','professional summary','profile','experience','work experience','professional experience','employment','projects','selected projects','skills','technical skills','education','languages','certifications','certifications and training','certificates','courses','training','awards','publications','volunteering','volunteer experience','interests','additional information','references']);
+function atsChecks(v){
+ const f=cv.profile,d=view(v),shown=k=>!v.layout.hidden.includes(k),rows=[],add=(good,text,detail='')=>rows.push({good,text,detail});
+ const email=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim()),phone=f.phone.replace(/\D/g,'').length>=8;
+ add(email&&phone,email&&phone?'Email và số điện thoại nằm ngay trong nội dung':'Thiếu '+[!email&&'email hợp lệ',!phone&&'số điện thoại'].filter(Boolean).join(' và '),'ATS đọc thông tin liên hệ từ phần chữ của CV, không đọc được từ ảnh hay phần đầu trang của Word.');
+ add(!!v.title.trim(),v.title.trim()?'Có chức danh ứng tuyển dưới tên':'Chưa có chức danh ứng tuyển dưới tên');
+ add(shown('summary')&&!!v.summary.trim(),shown('summary')&&v.summary.trim()?'Có phần tóm tắt':'Chưa có phần tóm tắt, hoặc phần này đang ẩn');
+ const custom=shown('extra')?d.extra.filter(x=>x.name&&!STANDARD_HEADINGS.has(x.name.trim().toLowerCase())).map(x=>x.name):[];
+ add(!custom.length,custom.length?'Mục có tên riêng: '+custom.join(', '):'Tiêu đề các mục là tên chuẩn (Summary, Experience, Skills, Education…)',custom.length?'ATS có thể không xếp đúng mục có tên riêng. Cân nhắc tên chuẩn như Awards hay Additional Information.':'');
+ const jobs=shown('employment')?d.employment:[],incomplete=jobs.filter(e=>!e.role.trim()||!e.company.trim()||!e.period.trim());
+ add(!incomplete.length,incomplete.length?'Công việc thiếu chức danh, công ty hoặc thời gian: '+incomplete.map(e=>e.company||e.role||'chưa đặt tên').join(', '):'Mỗi công việc có chức danh, công ty và thời gian');
+ const dated=[...jobs.map(e=>[e.company||e.role,e.period]),...(shown('education')?d.education.map(x=>[x.school||x.degree,x.period]):[]),...(shown('courses')?d.courses.map(x=>[x.name,x.period]):[])].filter(x=>x[1].trim());
+ const unreadable=dated.filter(x=>!parsePeriod(x[1])).map(x=>x[0]),monthKinds=new Set(jobs.filter(e=>parsePeriod(e.period)).map(e=>/^\d{4}-\d{2}$/.test(parsePeriod(e.period).start)));
+ const dashes=new Set(dated.map(x=>x[1].includes('–')?'en':/\s-\s/.test(x[1])?'hyphen':'').filter(Boolean));
+ const dateOk=!unreadable.length&&monthKinds.size<2&&dashes.size<2;
+ add(dateOk,dateOk?'Ngày tháng cùng một kiểu (ví dụ Jul 2025 – Apr 2026)':'Ngày tháng chưa cùng một kiểu',
+  [unreadable.length&&'Không đọc được thời gian ở: '+unreadable.join(', ')+'.',monthKinds.size>1&&'Có công việc ghi cả tháng, có công việc chỉ ghi năm.',dashes.size>1&&'Có chỗ dùng gạch ngắn “-”, có chỗ dùng gạch dài “–”.'].filter(Boolean).join(' '));
+ const text=docText(v),words=(text.match(/[\p{L}\p{N}][\p{L}\p{N}'’.+#/-]*/gu)||[]).length,bullets=jobs.reduce((n,e)=>n+e.bullets.length,0);
+ const long=lastPages?lastPages>2:words>1100;
+ add(!long,(lastPages?'Khoảng '+lastPages+' trang A4 · ':'')+words+' từ · '+bullets+' ý kinh nghiệm',long?'Với vị trí senior hoặc lead, người tuyển dụng thường chỉ đọc kỹ 1–2 trang. Tắt bớt ý ít liên quan ở “Chọn nội dung cho bản này”.':'');
+ const longBullets=jobs.flatMap(e=>e.bullets).filter(b=>b.text.trim().split(/\s+/).length>40);
+ add(!longBullets.length,longBullets.length?longBullets.length+' ý dài hơn 40 từ':'Không có ý nào dài quá 40 từ',longBullets.length?'Ý ngắn, mở đầu bằng động từ, dễ đọc hơn với cả ATS và người đọc.':'');
+ if(v.template==='brewkits'&&shown('highlights')&&d.highlights.length)add(null,'Mẫu BrewKits 2026 xếp điểm nổi bật thành 3 cột khi in PDF','Đa số ATS vẫn đọc đúng thứ tự. Với hệ thống cũ, gửi kèm bản Word hoặc chọn mẫu Modern một cột.');
+ return rows;
+}
+function atsForm(box){
+ const v=ver();
+ box.append(hint('Đây là cách hệ thống lọc hồ sơ (ATS) đọc bản “'+v.name+'”: chỉ phần chữ, từ trên xuống. Bản .txt và .md xuất ra theo đúng nội dung này.'));
+ for(const r of atsChecks(v)){
+  const row=div('check '+(r.good===true?'ok':r.good===false?'bad':'info')),t=document.createElement('strong');
+  t.textContent=(r.good===true?'✓ ':r.good===false?'! ':'i ')+r.text;row.append(t);if(r.detail)row.append(hint(r.detail));box.append(row);
+ }
+ if(v.jd.trim()){
+  const {rows}=analyse(v),here=rows.filter(r=>r.here).length,row=div('check info'),t=document.createElement('strong');
+  t.textContent='i JD đã lưu: bản này có '+here+'/'+rows.length+' từ khóa nhận ra';row.append(t,btn('Mở đối chiếu JD',()=>openSection('jd')));box.append(row);
+ }
+ box.append(title('Văn bản ATS đọc được'));
+ const pre=document.createElement('pre');pre.className='atsText';pre.textContent=docText(v);box.append(pre);
+ const a=div('actions');
+ a.append(btn('Sao chép',async()=>{try{await navigator.clipboard.writeText(pre.textContent);note('Đã sao chép văn bản')}catch{note('Trình duyệt chưa cho sao chép · hãy chọn và sao chép thủ công')}}),
+  btn('Tải .txt',()=>download(fileName()+'.txt',docText(v),'text/plain;charset=utf-8')));
+ box.append(a);
+}
+
+// ---------- the BrewKits 2026 template (same layout as brewkits.dev/cv)
+function brewkitsHTML(v){
+ const f=cv.profile,d=view(v),shown=k=>!v.layout.hidden.includes(k),header=headerHTML(v);
+ const bottom=()=>{
+  const edu=shown('education')?d.education.map(x=>'<p><strong>'+E(x.degree)+'</strong>'+E([x.school,x.period].filter(Boolean).map(t=>', '+t).join(''))+'</p>').join(''):'';
+  const langs=shown('languages')?langLine(d.languages):'',crs=shown('courses')?d.courses.map(x=>'<p><strong>'+E(x.name)+'</strong>'+E([x.provider,x.period].filter(Boolean).map(t=>', '+t).join(''))+'</p>').join(''):'';
+  const parts=[];
+  if(edu)parts.push('<section><h2>Education</h2>'+edu+'</section>');
+  if(langs||crs)parts.push('<section><h2>'+(langs&&crs?'Languages &amp; development':langs?'Languages':'Professional development')+'</h2>'+(langs?'<p>'+E(langs)+'</p>':'')+crs+'</section>');
+  return parts.length?'<section class="two">'+parts.join('')+'</section>':'';
+ };
+ const blocks={
+  summary:()=>v.summary?'<section><h2>Summary</h2>'+p(v.summary,'pre')+'</section>':'',
+  highlights:()=>d.highlights.length?'<section class="cards">'+d.highlights.map(h=>'<div class="card"><p class="card-t">'+E(h.title)+'</p><p>'+E(h.text)+'</p></div>').join('')+'</section>':'',
+  employment:()=>d.employment.length?'<section><h2>Experience</h2>'+d.employment.map(e=>'<article><div class="row"><h3>'+E(e.role)+(e.role&&e.company?' · ':'')+'<span class="co">'+E(e.company)+'</span>'+(e.type?' <span class="muted">· '+E(e.type)+'</span>':'')+'</h3><p class="date">'+E(e.period)+'</p></div>'+p(e.note,'meta')+(e.bullets.length?'<ul>'+e.bullets.map(b=>'<li>'+E(b.text)+'</li>').join('')+'</ul>':'')+p(e.technologies,'stack')+'</article>').join('')+'</section>':'',
+  projects:()=>d.projects.length?'<section><h2>Selected projects</h2>'+d.projects.map(x=>'<p><strong>'+E(x.name)+'</strong>'+(x.description?' · '+E(x.description):'')+(x.url?' '+anchor(x.url):'')+'</p>').join('')+'</section>':'',
+  skills:()=>d.skills.length?'<section><h2>Skills</h2><dl>'+d.skills.map(x=>'<dt>'+E(x.category)+'</dt><dd>'+E(x.items.filter(Boolean).join(', '))+'</dd>').join('')+'</dl></section>':'',
+  extra:()=>d.extra.map(x=>x.name||x.description?'<section><h2>'+E(x.name||'Additional information')+'</h2>'+p(x.description,'pre')+'</section>':'').join('')
+ };
+ let body='',bottomDone=false;
+ for(const k of v.layout.order.filter(shown)){
+  if(['education','languages','courses'].includes(k)){if(!bottomDone){body+=bottom();bottomDone=true}continue}
+  body+=blocks[k]();
+ }
+ return header+body;
+}
+
+// ---------- cover letter
+let doc=location.hash==='#letter'?'letter':'cv';
+const CV_SECTIONS=new Set(['content','headline','layout','ats',...LISTS]);
+const LONG_MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function longDate(iso){const m=String(iso||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?Number(m[3])+' '+LONG_MONTHS[m[2]-1]+' '+m[1]:''}
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+// The letter is only stored once something is typed, so opening it leaves the data as it was.
+function letterOf(v){return v.letter||Object.fromEntries(LETTER_FIELDS.map(k=>[k,'']))}
+const BULLET=/^[-•*]\s+/;
+// Paragraphs are split by an empty line; lines that start with "- " at the end of a paragraph become a list.
+function letterBlocks(body){
+ return String(body||'').split(/\n\s*\n/).map(x=>x.split('\n').map(l=>l.trim()).filter(Boolean)).filter(x=>x.length).map(lines=>{
+  const at=lines.findIndex(l=>BULLET.test(l));
+  return at>=0&&lines.slice(at).every(l=>BULLET.test(l))?{lines:lines.slice(0,at),list:lines.slice(at).map(l=>l.replace(BULLET,''))}:{lines,list:[]};
+ });
+}
+// "Senior engineer with…" reads as a CV line; in a letter it becomes "I am a senior engineer with…".
+function asSentence(text){
+ const t=text.trim();if(!t||/^(I|I'm|I’m|My|As|With|Over|For|After|Since|Having)\b/.test(t))return t;
+ const w=t.split(/\s/)[0];if(w.length>1&&w===w.toUpperCase())return t;
+ return 'I am '+(/^[aeiou]/i.test(t)?'an ':'a ')+t[0].toLowerCase()+t.slice(1);
+}
+function letterModel(v=ver()){
+ const L=v.letter||{},to=[L.to,L.company,...String(L.address||'').split('\n')].map(x=>(x||'').trim()).filter(Boolean);
+ return {profile:cv.profile,title:v.title,accent:PALETTE[v.theme][1],date:longDate(L.date||today()),to,
+  re:L.role?'Application for '+L.role.trim()+(L.company?.trim()?' at '+L.company.trim():''):'',
+  greeting:L.greeting?.trim()||'Dear '+(L.to?.trim()||'Hiring Manager')+',',blocks:letterBlocks(L.body),closing:L.closing?.trim()||'Kind regards,'};
+}
+function headerHTML(v){
+ const f=cv.profile,links=[f.email?'<a href="mailto:'+E(encodeURIComponent(f.email).replace('%40','@'))+'">'+E(f.email)+'</a>':'',f.phone?'<a href="tel:'+E(f.phone.replace(/[^0-9+]/g,''))+'">'+E(f.phone)+'</a>':'',...[f.linkedin,f.github,f.portfolio].filter(Boolean).map(u=>anchor(u))].filter(Boolean);
+ return '<header><div class="namerow"><h1>'+E(f.fullName)+'</h1><div class="bar"></div></div>'+p(v.title,'headline')+'<div class="contact">'+[f.location?E(f.location):'',...links].filter(Boolean).map(x=>'<span>'+x+'</span>').join(' ')+'</div></header>';
+}
+function letterHTML(v=ver()){
+ const m=letterModel(v);
+ const body=m.blocks.length?m.blocks.map(b=>(b.lines.length?'<p'+(b.list.length?' class="lead"':'')+'>'+b.lines.map(E).join('<br>')+'</p>':'')+(b.list.length?'<ul>'+b.list.map(x=>'<li>'+E(x)+'</li>').join('')+'</ul>':'')).join(''):'<p class="empty">Viết nội dung thư ở khung bên trái, hoặc bấm “Tạo bản nháp từ CV”.</p>';
+ return headerHTML(v)+'<section class="letter"><p class="ldate">'+E(m.date)+'</p>'+(m.to.length?'<p class="to">'+m.to.map(E).join('<br>')+'</p>':'')
+  +(m.re?'<p class="re"><strong>'+E(m.re)+'</strong></p>':'')+'<p>'+E(m.greeting)+'</p>'+body+'<p class="closing">'+E(m.closing)+'</p><p class="sign">'+E(cv.profile.fullName)+'</p></section>';
+}
+function letterText(v=ver()){
+ const m=letterModel(v),f=cv.profile,out=[f.fullName];
+ if(m.title)out.push(m.title);
+ out.push([f.location,f.email,f.phone,...[f.linkedin,f.github,f.portfolio].filter(Boolean).map(shortUrl)].filter(Boolean).join(' | '),'',m.date);
+ if(m.to.length)out.push('',...m.to);
+ if(m.re)out.push('',m.re);
+ out.push('',m.greeting);
+ for(const b of m.blocks)out.push('',...b.lines,...b.list.map(x=>'- '+x));
+ out.push('',m.closing,f.fullName);
+ return out.join('\n')+'\n';
+}
+const words=s=>(String(s).match(/[\p{L}\p{N}][\p{L}\p{N}'’.+#-]*/gu)||[]).length;
+// Sentences already in the CV, ranked by how many JD terms each one names.
+function letterPicks(v){
+ const d=view(v),items=[];
+ for(const h of d.highlights)if(h.text)items.push({text:(h.title?h.title+': ':'')+h.text,from:'Điểm nổi bật · '+h.title});
+ for(const e of d.employment)for(const b of e.bullets)items.push({text:b.text,from:[e.role,e.company].filter(Boolean).join(' · ')});
+ for(const x of d.projects)if(x.description)items.push({text:x.name+': '+x.description,from:'Dự án'});
+ const terms=v.jd.trim()?analyse(v).rows.map(r=>r.term):[];
+ return items.map((x,i)=>{const pp=prep(x.text),hit=terms.filter(t=>hasTerm(pp,t)).map(t=>t.name);return {...x,hit,i}})
+  .sort((a,b)=>b.hit.length-a.hit.length||a.i-b.i);
+}
+// A sentence picked from the CV goes at the end of the letter's list, or before its last paragraph.
+function insertPoint(body,text){
+ const paras=String(body||'').trim().split(/\n\s*\n/).filter(x=>x.trim());
+ for(let i=paras.length-1;i>=0;i--)if(paras[i].split('\n').some(l=>BULLET.test(l.trim())))return paras.map((x,k)=>k===i?x.trimEnd()+'\n- '+text:x).join('\n\n');
+ if(paras.length>1)paras.splice(paras.length-1,0,text);else paras.push(text);
+ return paras.join('\n\n');
+}
+function draftLetter(v,L=letterOf(v)){
+ const role=L.role.trim()||'[role]',company=L.company.trim()||'[company]',picks=letterPicks(v);
+ const chosen=(v.jd.trim()?picks.filter(x=>x.hit.length):picks.filter(x=>x.from.startsWith('Điểm nổi bật'))).slice(0,3);
+ const parts=['I am writing to apply for the '+role+' position at '+company+'.'];
+ if(v.summary.trim())parts.push(asSentence(v.summary));
+ if(chosen.length)parts.push('Some of my work that fits this role:\n'+chosen.map(x=>'- '+x.text).join('\n'));
+ parts.push('I would welcome the chance to talk about how I could contribute to '+company+'. Thank you for your time and consideration.');
+ return parts.join('\n\n');
+}
+function letterForm(box){
+ const v=ver(),L=letterOf(v),keep=()=>{v.letter=L;save();paint();update()};
+ box.append(hint('Thư cho bản “'+v.name+'”, dùng chung thông tin liên hệ, màu và JD của bản này. Bản nháp chỉ ghép từ những câu đã có trong CV; phần còn lại do bạn viết.'));
+ const count=div('count'),warn=hint('');
+ const update=()=>{const n=words(L.body),gaps=(L.body.match(/\[[^\]\n]{1,40}\]/g)||[]);count.textContent=n+' từ trong thân thư'+(n?(n<200?' · hơi ngắn':n>420?' · nên gọn lại':' · độ dài vừa'):'');warn.textContent=gaps.length?'Còn chỗ cần điền: '+[...new Set(gaps)].join(', '):'';warn.hidden=!gaps.length};
+ const input=(key,label,o={})=>{
+  const l=document.createElement('label'),cap=document.createElement('span'),i=document.createElement(o.rows?'textarea':'input');
+  l.className='field';cap.textContent=label;if(o.rows)i.rows=o.rows;if(o.type)i.type=o.type;if(o.placeholder)i.placeholder=o.placeholder;i.value=L[key]||'';
+  i.oninput=()=>{L[key]=i.value;keep()};l.append(cap,i);box.append(l);return i;
+ };
+ input('to','Người nhận',{placeholder:'Ví dụ: Ms Lan Nguyen (để trống là Hiring Manager)'});
+ input('company','Công ty');
+ input('address','Địa chỉ công ty (không bắt buộc)',{rows:2});
+ input('role','Vị trí ứng tuyển',{placeholder:'Ví dụ: Senior Mobile Engineer'});
+ input('date','Ngày trên thư (để trống là ngày hôm nay)',{type:'date'}).onchange=e=>{L.date=e.target.value;keep()};
+ input('greeting','Lời chào',{placeholder:'Dear Hiring Manager,'});
+ const body=input('body','Nội dung thư · mỗi đoạn cách nhau một dòng trống, dòng bắt đầu bằng “- ” thành gạch đầu dòng',{rows:14});
+ input('closing','Lời kết',{placeholder:'Kind regards,'});
+ box.append(count,warn);update();
+ box.append(btn('Tạo bản nháp từ CV',()=>{
+  if(L.body.trim()&&!confirm('Thay nội dung thư đang có bằng bản nháp mới? Nội dung hiện tại được giữ trong lịch sử.'))return;
+  if(L.body.trim())history.unshift(snapshot('Trước khi tạo lại thư · '+v.name));
+  L.body=draftLetter(v,L);body.value=L.body;keep();note('Đã tạo bản nháp thư từ CV · nhớ đọc lại và viết theo giọng của bạn');
+ }));
+ box.append(title('Ý trong CV nên nhắc trong thư'));
+ if(!v.jd.trim()){box.append(hint('Dán JD ở mục Đối chiếu JD để xem câu nào trong CV khớp với công việc này.'),btn('Mở Đối chiếu JD',()=>openSection('jd')));return}
+ const picks=letterPicks(v).filter(x=>x.hit.length).slice(0,6);
+ if(!picks.length){box.append(hint('Chưa có câu nào trong bản này nhắc tới từ khóa của JD.'));return}
+ for(const x of picks){
+  const row=div('jdRow'),t=document.createElement('strong'),s=document.createElement('span');
+  t.textContent=x.hit.join(', ');s.className='where';s.textContent=x.from+' · '+x.text;
+  row.append(t,s,btn('Chèn vào thư',()=>{L.body=insertPoint(L.body,x.text);body.value=L.body;keep()}));box.append(row);
+ }
+}
+function setDoc(next,open=true){
+ doc=next;
+ if(open&&doc==='letter'&&active!=='letter')return openSection('letter');
+ if(open&&doc==='cv'&&active==='letter')return openSection('content');
+ paint();
+}
+
+// ---------- A4 pages
+let lastPages=0,pageTimer,printCSS=null;
+// The print rules of the CV, applied to a hidden copy so it can be measured on screen.
+function printRules(){
+ if(printCSS!==null)return printCSS;
+ const src=$('cv-style').textContent,out=[];let i=0;
+ while((i=src.indexOf('@media print',i))>=0){
+  const open=src.indexOf('{',i);let k=open+1,depth=1;
+  while(k<src.length&&depth){if(src[k]==='{')depth++;else if(src[k]==='}')depth--;k++}
+  for(const rule of src.slice(open+1,k-1).split('}')){
+   const at=rule.indexOf('{');if(at<0)continue;
+   const sels=rule.slice(0,at).split(',').map(x=>x.trim()).filter(x=>x.startsWith('.paper'));
+   if(sels.length)out.push(sels.map(x=>'#measure '+x).join(',')+'{'+rule.slice(at+1)+'}');
+  }
+  i=k;
+ }
+ return printCSS=out.join('\n');
+}
+function measureBox(){
+ let m=$('measure');if(m)return m;
+ m=document.createElement('div');m.id='measure';m.setAttribute('aria-hidden','true');
+ m.innerHTML='<style>'+printRules()+'</style><div class="probe"></div><div class="paper"></div>';
+ document.body.append(m);return m;
+}
+function schedulePages(){clearTimeout(pageTimer);pageTimer=setTimeout(updatePages,150)}
+function updatePages(){
+ const v=ver(),m=measureBox(),copy=m.querySelector('.paper'),label=$('pages');
+ copy.dataset.template=doc==='letter'?'brewkits':v.template;copy.dataset.doc=doc;copy.style.cssText=presentation(v);copy.innerHTML=docHTML(v);
+ const pageH=m.querySelector('.probe').getBoundingClientRect().height,box=copy.getBoundingClientRect();
+ if(!pageH||!box.height){lastPages=0;label.textContent='';label.className='pages';return}
+ const sel='h2,h3,li,p,dt,dd,.card',items=[...copy.querySelectorAll(sel)],shown=[...$('paper').querySelectorAll(sel)];
+ let page=1,start=0;
+ items.forEach((el,i)=>{
+  const r=el.getBoundingClientRect(),top=r.top-box.top,bottom=r.bottom-box.top;
+  while(bottom>start+pageH+.5&&r.height<pageH){page++;start=Math.max(top,start+pageH);const t=shown[i];if(t&&!t.classList.contains('pageBreak')){t.classList.add('pageBreak');t.dataset.page='Trang '+page}}
+ });
+ while(box.height>start+pageH+.5){page++;start+=pageH}
+ lastPages=page;
+ const limit=doc==='letter'?1:2;label.textContent='Khoảng '+page+' trang A4'+(page>limit?(doc==='letter'?' · thư nên gọn trong 1 trang':' · nên gọn lại còn 2 trang'):'');label.className='pages'+(page>limit?' warn':'');
+}
+
 function differenceRows(a,b){
  const result=document.createElement('div');
- const pretty={...SECTION_VI,...LABELS,profile:'Thông tin liên hệ',versions:'Bản',bullets:'Ý',off:'Mục tắt',rewrite:'Viết lại',layout:'Bố cục',order:'Thứ tự',hidden:'Mục ẩn',template:'Mẫu',theme:'Màu',jd:'JD',publish:'Bản đăng'};
+ const pretty={...SECTION_VI,...LABELS,profile:'Thông tin liên hệ',versions:'Bản',bullets:'Ý',off:'Mục tắt',rewrite:'Viết lại',layout:'Bố cục',order:'Thứ tự',hidden:'Mục ẩn',template:'Mẫu',theme:'Màu',jd:'JD',sent:'Ngày gửi',publish:'Bản đăng',letter:'Thư xin việc',to:'Người nhận',address:'Địa chỉ',role:'Vị trí',date:'Ngày',greeting:'Lời chào',body:'Nội dung',closing:'Lời kết'};
  function walk(x,y,path=[]){
   if(JSON.stringify(x)===JSON.stringify(y))return;
   if((x&&typeof x==='object')||(y&&typeof y==='object')){
@@ -457,35 +928,46 @@ function listForm(box,openIndex){
 }
 function renderForm(openIndex){
  const box=$('form');box.replaceChildren();
- const forms={content:contentForm,headline:headlineForm,layout:layoutForm,design:designForm,jd:jdForm,history:historyForm,profile:profileForm};
+ if(active==='letter')doc='letter';else if(CV_SECTIONS.has(active))doc='cv';
+ const forms={letter:letterForm,content:contentForm,headline:headlineForm,layout:layoutForm,design:designForm,jd:jdForm,ats:atsForm,history:historyForm,profile:profileForm};
  if(forms[active])return forms[active](box);
  listForm(box,openIndex);
 }
 
 // ---------- toolbar and files
-const MENU=[['Bản đang chọn',[['content','Chọn nội dung cho bản này'],['headline','Chức danh và tóm tắt'],['layout','Bố cục'],['design','Mẫu và màu'],['jd','Đối chiếu JD']]],
+const MENU=[['Bản đang chọn',[['content','Chọn nội dung cho bản này'],['headline','Chức danh và tóm tắt'],['layout','Bố cục'],['design','Mẫu và màu'],['jd','Đối chiếu JD'],['ats','ATS thấy gì'],['letter','Thư xin việc']]],
  ['Bản gốc · dùng chung',[['profile','Thông tin liên hệ'],...LISTS.map(k=>[k,SECTION_VI[k]])]],['Khác',[['history','Lịch sử phiên bản']]]];
 for(const [group,items] of MENU){const g=document.createElement('optgroup');g.label=group;for(const [k,l] of items)g.append(new Option(l,k));$('section').append(g)}
-$('section').onchange=e=>{active=e.target.value;renderForm()};
+$('section').onchange=e=>{active=e.target.value;renderForm();paint()};
 $('documents').onchange=e=>selectVersion(e.target.value);
 $('duplicate').onclick=()=>{
  const input=prompt('Tên bản mới (ví dụ: FPT – Principal Mobile)');if(!input?.trim())return;
  const name=input.trim();if(cv.versions.some(v=>v.name.toLocaleLowerCase()===name.toLocaleLowerCase())){note('Tên này đã có trong danh sách bản');return}
- const v={...clone(ver()),id:uid('v'),name,jd:''};delete v.publish;cv.versions.push(v);currentId=v.id;openSection('content');refresh();
+ const v={...clone(ver()),id:uid('v'),name,jd:''};delete v.publish;delete v.sent;delete v.letter;cv.versions.push(v);currentId=v.id;openSection('content');refresh();
 };
-$('print').onclick=()=>window.print();
+// The browser names the PDF after the page title.
+$('print').onclick=()=>{const t=document.title;document.title=doc==='letter'?letterName():fileName();window.print();document.title=t};
 function download(name,s,type){const url=URL.createObjectURL(new Blob([s],{type})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}
-function editorHTML(){const doc=new DOMParser().parseFromString(baseSource,'text/html');doc.getElementById('seed').textContent=JSON.stringify(cv).replace(/</g,'\\u003c');for(const id of ['form','paper','section','status','documents'])doc.getElementById(id).replaceChildren();return '<!doctype html>\n'+doc.documentElement.outerHTML}
+function editorHTML(){const doc=new DOMParser().parseFromString(baseSource,'text/html');doc.getElementById('seed').textContent=JSON.stringify(cv).replace(/</g,'\\u003c');for(const id of ['form','paper','section','status','pages','documents'])doc.getElementById(id).replaceChildren();return '<!doctype html>\n'+doc.documentElement.outerHTML}
 $('export').onchange=e=>{const k=e.target.value;e.target.value='';const name=fileName();switch(k){
  case 'docx':window.downloadDocx();break;
+ case 'letterdocx':window.downloadDocx('letter');break;
+ case 'lettertxt':download(letterName()+'.txt',letterText(),'text/plain;charset=utf-8');break;
  case 'txt':download(name+'.txt',textCV(),'text/plain;charset=utf-8');break;
+ case 'md':download(name+'.md',docText(ver(),true),'text/markdown;charset=utf-8');break;
+ case 'jsonresume':download(name+'_json-resume.json',JSON.stringify(jsonResume(),null,2)+'\n','application/json');break;
  case 'html':download('index.html',publicHTML(),'text/html;charset=utf-8');break;
  case 'cvjson':download('cv.json',JSON.stringify(cv,null,2)+'\n','application/json');break;
  case 'json':download(name+'_sao-luu.json',JSON.stringify({...cv,studio:{currentId,history}},null,2),'application/json');break;
  case 'app':download('CV_Studio.html',editorHTML(),'text/html;charset=utf-8');break}};
 $('jdBtn').onclick=()=>openSection('jd');
+$('docCv').onclick=()=>setDoc('cv');
+$('docLetter').onclick=()=>setDoc('letter');
+if(doc==='letter')active='letter';
 $('designBtn').onclick=()=>openSection('design');
 $('historyBtn').onclick=()=>openSection('history');
+$('atsBtn').onclick=()=>openSection('ats');
+document.fonts?.ready?.then(schedulePages);
 $('import').onclick=()=>$('file').click();
 $('file').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;try{
  const t=(await file.text()).replace(/^﻿/,''),m=t.match(/`{3}json\s*([\s\S]*?)`{3}/i),raw=JSON.parse(m?m[1]:t);
@@ -494,6 +976,11 @@ $('file').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!
   if(!confirm('Thay dữ liệu đang mở bằng nội dung từ '+file.name+'? Dữ liệu hiện tại được giữ trong lịch sử.'))return;
   const merged=new Map([snapshot('Trước khi nhập'),...incoming,...history].map(h=>[JSON.stringify(h),h]));
   history=[...merged.values()];cv=next;currentId=next.versions.some(v=>v.id===raw.studio?.currentId)?raw.studio.currentId:defaultVersion(next);storeLocked=false;lastStored=localStorage.getItem(STORE);openSection('content');refresh();return;
+ }
+ if(raw?.basics&&typeof raw.basics==='object'&&raw.format!=='brewkits-cv'){
+  const next=fromJSONResume(raw);
+  if(!confirm('Nhập CV từ JSON Resume trong '+file.name+'? Dữ liệu đang mở được giữ trong Lịch sử phiên bản. JSON Resume không có tag và bản cắt, nên bản nhập chỉ có một bản.'))return;
+  history.unshift(snapshot('Trước khi nhập JSON Resume'));cv=next;currentId=defaultVersion(next);storeLocked=false;lastStored=localStorage.getItem(STORE);openSection('content');refresh();return;
  }
  if(raw?.format==='brewkits-cv'&&![1,2].includes(raw.schema))throw Error('Định dạng bản sao chưa được hỗ trợ.');
  const entries=legacyHistory(raw);if(!entries.length)throw Error('Không đọc được nội dung CV trong tệp.');
@@ -538,57 +1025,98 @@ $('section').value=active;renderForm();paint();
     end.setUint32(12,directory.reduce((n,x)=>n+x.byteLength,0),true);end.setUint32(16,offset,true);
     return new Blob([...parts,...directory,end.buffer],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
   }
-  window.cvDocxBlob=()=>{
-    const doc=new DOMParser().parseFromString(window.cvStudio.publicHTML(),'text/html');
-    const root=doc.querySelector('main')||doc.querySelector('article')||doc.body;
+  // Same layout as the Word file on brewkits.dev/cv (tools/cv/build.py): A4, Cambria name, Calibri text, brass rule under the contact line.
+  const build=kind=>{
+    const letter=kind==='letter', m=window.cvStudio.model(), f=m.profile, d=m.view, accent=m.accent;
+    const INK='1F252E', MUTED='4A5361', HEAD='14181F', BRASS='A8823A', SERIF='Cambria', SANS='Calibri';
+    const W=11906, H=16838, LR=1020, TOP=907, BOTTOM=794, width=W-2*LR;
     const ns='http://schemas.openxmlformats.org/', rel=ns+'officeDocument/2006/relationships';
-    const accent=window.cvStudio.accent(),template=window.cvStudio.template();
-    const targets=[], paragraphs=[];
-    let runs=[];
-    const run=(s,bold=false,href='')=>{
-      if(!s) return;
-      let r='<w:r><w:rPr>'+(bold?'<w:b/>':'')+(href?'<w:color w:val="'+accent+'"/><w:u w:val="single"/>':'')+'</w:rPr><w:t xml:space="preserve">'+xml(s)+'</w:t></w:r>';
-      if(href){targets.push(href);r='<w:hyperlink r:id="l'+targets.length+'">'+r+'</w:hyperlink>';}
-      runs.push(r);
+    const targets=[], body=[];
+    const rpr=o=>{const font=o.font||SANS;return '<w:rPr><w:rFonts w:ascii="'+font+'" w:hAnsi="'+font+'" w:eastAsia="'+font+'" w:cs="'+font+'"/>'+(o.bold?'<w:b/>':'')+(o.italic?'<w:i/>':'')+'<w:color w:val="'+(o.color||INK)+'"/>'+(o.spacing?'<w:spacing w:val="'+o.spacing+'"/>':'')+'<w:sz w:val="'+Math.round((o.size||10)*2)+'"/><w:szCs w:val="'+Math.round((o.size||10)*2)+'"/></w:rPr>'};
+    const run=(text,o={})=>text?'<w:r>'+rpr(o)+String(text).split('\t').map((t,i)=>(i?'<w:tab/>':'')+(t?'<w:t xml:space="preserve">'+xml(t)+'</w:t>':'')).join('')+'</w:r>':'';
+    const link=(text,url,size=9.5)=>{
+      if(!/^(https?:|mailto:|tel:)/i.test(url))return run(text,{size,color:MUTED});
+      targets.push(url);return '<w:hyperlink r:id="l'+targets.length+'">'+run(text,{size,color:MUTED})+'</w:hyperlink>';
     };
-    const flush=(style='Normal')=>{
-      if(runs.length) paragraphs.push('<w:p><w:pPr><w:pStyle w:val="'+style+'"/></w:pPr>'+runs.join('')+'</w:p>');
-      runs=[];
+    const para=(runs,o={})=>{
+      body.push('<w:p><w:pPr>'+(o.style?'<w:pStyle w:val="'+o.style+'"/>':'')+(o.keep?'<w:keepNext/>':'')+(o.list?'<w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr>':'')
+        +(o.border?'<w:pBdr><w:bottom w:val="single" w:sz="8" w:space="4" w:color="'+BRASS+'"/></w:pBdr>':'')+(o.tab?'<w:tabs><w:tab w:val="right" w:pos="'+width+'"/></w:tabs>':'')
+        +'<w:spacing w:before="'+Math.round((o.before||0)*20)+'" w:after="'+Math.round((o.after??2)*20)+'" w:line="'+Math.round((o.line||1.12)*240)+'" w:lineRule="auto"/></w:pPr>'+runs.join('')+'</w:p>');
     };
-    function visit(node,bold=false,href='',style='Normal'){
-      if(node.nodeType===3){const s=node.textContent.replace(/\s+/g,' ');if(s.trim()||runs.length)run(s,bold,href);return;}
-      if(node.nodeType!==1)return;
-      const tag=node.tagName;
-      if(['STYLE','SCRIPT','BUTTON','NAV','NOSCRIPT'].includes(tag)||node.hidden)return;
-      if(tag==='BR'){flush(style);return;}
-      const block=/^(H[1-6]|P|DIV|LI|UL|OL|SECTION|HEADER|ADDRESS|FOOTER|ARTICLE|MAIN|ASIDE)$/.test(tag);
-      if(block)flush(style);
-      const nextStyle=tag==='H1'?'Title':tag==='H2'?'Heading1':/^H[3-6]$/.test(tag)?'Heading2':tag==='LI'?'List':style;
-      if(tag==='LI')run('•  ');
-      const link=tag==='A'&&/^(https?:|mailto:|tel:)/i.test(node.getAttribute('href')||'')?node.getAttribute('href'):href;
-      for(const child of node.childNodes)visit(child,bold||['B','STRONG'].includes(tag),link,nextStyle);
-      if(tag==='A'||tag==='SPAN'||tag==='TIME')run(' ');
-      if(block)flush(nextStyle);
+    const heading=text=>para([run(text.toUpperCase(),{size:9,bold:true,color:accent,spacing:24})],{before:10,after:4});
+    const label=u=>u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'');
+    const joined=(...xs)=>xs.filter(Boolean).map(x=>', '+x).join('');
+
+    para([run(f.fullName,{size:26,bold:true,color:HEAD,font:SERIF})],{after:2,line:1});
+    if(m.title)para([run(m.title,{size:11.5,bold:true,color:accent})],{after:3});
+    const contacts=[...(f.email?[[f.email,'mailto:'+f.email]]:[]),...(f.phone?[[f.phone,'tel:'+f.phone.replace(/[^0-9+]/g,'')]]:[]),...[f.linkedin,f.github,f.portfolio].filter(Boolean).map(u=>[label(u),u])];
+    para([f.location?run(f.location+(contacts.length?' · ':''),{size:9.5,color:MUTED}):'',...contacts.flatMap(([t,u],i)=>[link(t,u),i<contacts.length-1?run(' · ',{size:9.5,color:MUTED}):''])],{after:0,border:true});
+
+    if(letter){
+      const L=window.cvStudio.letterModel(), size=10.5;
+      para([run(L.date,{size,color:MUTED})],{before:16,after:10});
+      L.to.forEach((x,i)=>para([run(x,{size})],{after:i===L.to.length-1?10:0}));
+      if(L.re)para([run(L.re,{size,bold:true,color:HEAD})],{after:10});
+      para([run(L.greeting,{size})],{after:8,line:1.25});
+      for(const b of L.blocks){
+        if(b.lines.length)para(b.lines.flatMap((x,i)=>[i?'<w:r><w:br/></w:r>':'',run(x,{size})]),{after:b.list.length?3:8,line:1.25,keep:!!b.list.length});
+        b.list.forEach((x,i)=>para([run(x,{size})],{style:'ListBullet',list:true,after:i===b.list.length-1?8:2,line:1.2}));
+      }
+      para([run(L.closing,{size})],{before:6,after:24});
+      para([run(f.fullName,{size:13,bold:true,color:HEAD,font:SERIF})],{after:0});
     }
-    visit(root);flush();
+    const blocks={
+      summary(){if(m.summary){heading('Summary');para([run(m.summary,{size:10})])}},
+      highlights(){if(d.highlights.length){heading('Highlights');for(const h of d.highlights)para([run(h.title+': ',{size:10,bold:true,color:HEAD}),run(h.text,{size:10})],{after:1})}},
+      employment(){
+        if(!d.employment.length)return;heading('Experience');
+        for(const e of d.employment){
+          para([run(e.role+(e.role&&e.company?' · ':''),{size:10.5,bold:true,color:HEAD}),run(e.company,{size:10.5,bold:true,color:accent}),e.type?run(' · '+e.type,{size:10.5,color:MUTED}):'',run('\t'+e.period,{size:9.5,color:MUTED})],{before:5,after:1,keep:true,tab:true});
+          if(e.note)para([run(e.note,{size:9.5,color:MUTED})],{after:1,keep:true});
+          for(const b of e.bullets)para([run(b.text,{size:10})],{style:'ListBullet',list:true,after:1,line:1.1,keep:true});
+          if(e.technologies)para([run(e.technologies,{size:9,color:MUTED,italic:true})],{after:1});
+        }
+      },
+      projects(){if(d.projects.length){heading('Selected projects');for(const x of d.projects)para([run(x.name+' · ',{size:10,bold:true,color:HEAD}),run(x.description+' ',{size:10}),x.url?link(label(x.url),x.url,10):''])}},
+      skills(){if(d.skills.length){heading('Skills');for(const x of d.skills)para([run(x.category+': ',{size:10,bold:true,color:HEAD}),run(x.items.filter(Boolean).join(', '),{size:10})],{after:1})}},
+      education(){if(d.education.length){heading('Education');for(const x of d.education)para([run(x.degree,{size:10,bold:true,color:HEAD}),run(joined(x.school,x.period),{size:10})],{after:1})}},
+      langCourses(showLang,showCourses){
+        const langs=showLang?d.languages.map(l=>l.level?l.name+' ('+l.level+')':l.name).filter(Boolean).join(' · '):'',courses=showCourses?d.courses:[];
+        if(!langs&&!courses.length)return;
+        heading(langs&&courses.length?'Languages & development':langs?'Languages':'Professional development');
+        if(langs)para([run(langs,{size:10})],{after:1});
+        for(const c of courses)para([run(c.name,{size:10,bold:true,color:HEAD}),run(joined(c.provider,c.period),{size:10})],{after:1});
+      },
+      extra(){for(const x of d.extra)if(x.name||x.description){heading(x.name||'Additional information');para([run(x.description,{size:10})])}}
+    };
+    let both=false;
+    if(!letter)for(const k of m.order){
+      if(k==='languages'||k==='courses'){if(!both){blocks.langCourses(m.order.includes('languages'),m.order.includes('courses'));both=true}continue}
+      blocks[k]();
+    }
+
     const w=ns+'wordprocessingml/2006/main', pk=ns+'package/2006/relationships';
     const prefix='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
-    function style(id,size,color,before,after,bold,extra=''){
-      const face=id==='Title'&&template==='classic'?'Georgia':template==='modern'?'Arial':'Calibri';
-      if(template==='compact'){before=Math.round(before*.55);after=Math.round(after*.65)}
-      return '<w:style w:type="paragraph" w:styleId="'+id+'"><w:name w:val="'+id+'"/><w:pPr>'+extra+'<w:spacing w:before="'+before+'" w:after="'+after+'"/></w:pPr><w:rPr><w:rFonts w:ascii="'+face+'" w:hAnsi="'+face+'"/>'+(bold?'<w:b/>':'')+'<w:color w:val="'+color+'"/><w:sz w:val="'+size+'"/></w:rPr></w:style>';
-    }
+    const font='<w:rFonts w:ascii="'+SANS+'" w:hAnsi="'+SANS+'" w:eastAsia="'+SANS+'" w:cs="'+SANS+'"/>';
+    const now=new Date().toISOString().replace(/\.\d+Z$/,'Z');
     return archive({
-      '[Content_Types].xml':prefix+'<Types xmlns="'+ns+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>',
-      '_rels/.rels':prefix+'<Relationships xmlns="'+pk+'"><Relationship Id="doc" Type="'+rel+'/officeDocument" Target="word/document.xml"/></Relationships>',
-      'word/document.xml':prefix+'<w:document xmlns:w="'+w+'" xmlns:r="'+rel+'"><w:body>'+paragraphs.join('')+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="750" w:right="900" w:bottom="750" w:left="900"/></w:sectPr></w:body></w:document>',
-      'word/styles.xml':prefix+'<w:styles xmlns:w="'+w+'">'+style('Normal',21,'213738',0,40,false)+style('List',21,'213738',0,40,false,'<w:ind w:left="240" w:hanging="240"/>')+style('Title',41,'173B38',0,80,true,'<w:keepNext/>')+style('Heading1',26,accent,180,65,true,'<w:keepNext/>')+style('Heading2',23,'173B38',100,30,true,'<w:keepNext/>')+'</w:styles>',
-      'word/_rels/document.xml.rels':prefix+'<Relationships xmlns="'+pk+'"><Relationship Id="style" Type="'+rel+'/styles" Target="styles.xml"/>'+targets.map((url,i)=>'<Relationship Id="l'+(i+1)+'" Type="'+rel+'/hyperlink" Target="'+xml(url)+'" TargetMode="External"/>').join('')+'</Relationships>'
+      '[Content_Types].xml':prefix+'<Types xmlns="'+ns+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/numbering.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>',
+      '_rels/.rels':prefix+'<Relationships xmlns="'+pk+'"><Relationship Id="doc" Type="'+rel+'/officeDocument" Target="word/document.xml"/><Relationship Id="core" Type="'+pk+'/metadata/core-properties" Target="docProps/core.xml"/></Relationships>',
+      'docProps/core.xml':prefix+'<cp:coreProperties xmlns:cp="'+ns+'package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>'+xml(f.fullName+(letter?' · Cover letter':' · CV'))+'</dc:title><dc:creator>'+xml(f.fullName)+'</dc:creator><cp:lastModifiedBy>'+xml(f.fullName)+'</cp:lastModifiedBy><dcterms:created xsi:type="dcterms:W3CDTF">'+now+'</dcterms:created><dcterms:modified xsi:type="dcterms:W3CDTF">'+now+'</dcterms:modified></cp:coreProperties>',
+      'word/document.xml':prefix+'<w:document xmlns:w="'+w+'" xmlns:r="'+rel+'"><w:body>'+body.join('')+'<w:sectPr><w:pgSz w:w="'+W+'" w:h="'+H+'"/><w:pgMar w:top="'+TOP+'" w:right="'+LR+'" w:bottom="'+BOTTOM+'" w:left="'+LR+'" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>',
+      'word/styles.xml':prefix+'<w:styles xmlns:w="'+w+'"><w:docDefaults><w:rPrDefault><w:rPr>'+font+'<w:color w:val="'+INK+'"/><w:sz w:val="20"/><w:szCs w:val="20"/><w:lang w:val="en-US"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="40" w:line="269" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>'
+        +'<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>'
+        +'<w:style w:type="paragraph" w:styleId="ListBullet"><w:name w:val="List Bullet"/><w:basedOn w:val="Normal"/><w:pPr><w:numPr><w:numId w:val="1"/></w:numPr><w:ind w:left="360" w:hanging="360"/><w:contextualSpacing/></w:pPr></w:style>'
+        +'<w:style w:type="character" w:styleId="Hyperlink"><w:name w:val="Hyperlink"/><w:rPr><w:u w:val="single"/></w:rPr></w:style></w:styles>',
+      'word/numbering.xml':prefix+'<w:numbering xmlns:w="'+w+'"><w:abstractNum w:abstractNumId="0"><w:multiLevelType w:val="singleLevel"/><w:lvl w:ilvl="0"><w:start w:val="1"/><w:numFmt w:val="bullet"/><w:lvlText w:val="•"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="360" w:hanging="360"/></w:pPr><w:rPr>'+font+'</w:rPr></w:lvl></w:abstractNum><w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num></w:numbering>',
+      'word/_rels/document.xml.rels':prefix+'<Relationships xmlns="'+pk+'"><Relationship Id="style" Type="'+rel+'/styles" Target="styles.xml"/><Relationship Id="numbering" Type="'+rel+'/numbering" Target="numbering.xml"/>'+targets.map((url,i)=>'<Relationship Id="l'+(i+1)+'" Type="'+rel+'/hyperlink" Target="'+xml(url)+'" TargetMode="External"/>').join('')+'</Relationships>'
     });
   };
-  window.downloadDocx=()=>{
-    const url=URL.createObjectURL(window.cvDocxBlob()), a=document.createElement('a');
-    a.href=url;a.download=window.cvStudio.fileName()+'.docx';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
+  window.cvDocxBlob=()=>build('cv');
+  window.letterDocxBlob=()=>build('letter');
+  window.downloadDocx=kind=>{
+    const url=URL.createObjectURL(build(kind==='letter'?'letter':'cv')), a=document.createElement('a');
+    a.href=url;a.download=(kind==='letter'?window.cvStudio.letterName():window.cvStudio.fileName())+'.docx';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
   };
 })();
 
