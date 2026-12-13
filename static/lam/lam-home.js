@@ -1485,6 +1485,7 @@ function applyLang(lang) {
   }
 
   // Initial language boot (zero double UI download!)
+  // The small script before <style> in the pages repeats this choice to start the hero screenshots early: keep both in step.
   var saved = ''; try { saved = localStorage.getItem('lam_lang') || ''; } catch (e) {}
   var rawNav = (navigator.language || 'en');
   var nav = /^ar-EG/i.test(rawNav) ? 'ar-EG' : rawNav.slice(0, 2).toLowerCase();
