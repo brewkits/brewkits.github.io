@@ -14,7 +14,7 @@
 
   <url>
     <loc>https://brewkits.dev/lam/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/"/>
@@ -25,7 +25,7 @@
   </url>
   <url>
     <loc>https://brewkits.dev/lam/ja.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/"/>
@@ -36,7 +36,7 @@
   </url>
   <url>
     <loc>https://brewkits.dev/lam/ko.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/"/>
@@ -47,7 +47,7 @@
   </url>
   <url>
     <loc>https://brewkits.dev/lam/zh-tw.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/"/>
@@ -58,7 +58,7 @@
   </url>
   <url>
     <loc>https://brewkits.dev/lam/compare.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/compare.html"/>
@@ -70,7 +70,7 @@
   </url>
   <url>
     <loc>https://brewkits.dev/lam/compare-ja.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/compare.html"/>
@@ -82,7 +82,7 @@
   </url>
   <url>
     <loc>https://brewkits.dev/lam/compare-ko.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/compare.html"/>
@@ -94,7 +94,7 @@
   </url>
   <url>
     <loc>https://brewkits.dev/lam/compare-zh-tw.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/compare.html"/>
@@ -106,7 +106,7 @@
   </url>
   <url>
     <loc>https://brewkits.dev/lam/compare-vi.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/compare.html"/>
@@ -118,7 +118,7 @@
   </url>
   <url>
     <loc>https://brewkits.dev/lam/manual.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -161,7 +161,7 @@
 
   <url>
     <loc>https://brewkits.dev/lam/guides/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/"/>
@@ -173,7 +173,7 @@
   </url>
   <url>
     <loc>https://brewkits.dev/lam/guides/en/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/"/>
@@ -186,7 +186,7 @@
 
   <url>
     <loc>https://brewkits.dev/lam/guides/sai-lech-2-lan-filter-hau-ky.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/the-double-processing-trap.html"/>
@@ -198,7 +198,7 @@
   </url>
   <url>
     <loc>https://brewkits.dev/lam/guides/en/the-double-processing-trap.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/the-double-processing-trap.html"/>
@@ -223,7 +223,7 @@
   </url>
   <url>
     <loc>https://brewkits.dev/lam/guides/en/not-a-filter-ai.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/not-a-filter-ai.html"/>
@@ -248,7 +248,7 @@
   </url>
   <url>
     <loc>https://brewkits.dev/lam/guides/en/true-skin-for-asian-skin.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/true-skin-for-asian-skin.html"/>
@@ -261,7 +261,7 @@
 
   <url>
     <loc>https://brewkits.dev/lam/guides/grain-halation-light-leak.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/grain-halation-light-leak.html"/>
@@ -273,7 +273,7 @@
   </url>
   <url>
     <loc>https://brewkits.dev/lam/guides/en/grain-halation-light-leak.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/grain-halation-light-leak.html"/>
@@ -298,7 +298,7 @@
   </url>
   <url>
     <loc>https://brewkits.dev/lam/guides/en/nine-bodies-nine-eras.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/nine-bodies-nine-eras.html"/>
@@ -311,7 +311,7 @@
 
   <url>
     <loc>https://brewkits.dev/lam/guides/pro-mode-peaking-zebra-log.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/pro-mode-peaking-zebra-log.html"/>
@@ -323,7 +323,7 @@
   </url>
   <url>
     <loc>https://brewkits.dev/lam/guides/en/pro-mode-peaking-zebra-log.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/pro-mode-peaking-zebra-log.html"/>
@@ -348,7 +348,7 @@
   </url>
   <url>
     <loc>https://brewkits.dev/lam/guides/en/five-theme-personas.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/five-theme-personas.html"/>
@@ -361,7 +361,7 @@
 
   <url>
     <loc>https://brewkits.dev/lam/guides/recipe-code-chia-se-look.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/recipe-code-sharing-a-look.html"/>
@@ -373,7 +373,7 @@
   </url>
   <url>
     <loc>https://brewkits.dev/lam/guides/en/recipe-code-sharing-a-look.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/recipe-code-sharing-a-look.html"/>
@@ -411,7 +411,7 @@
 
   <url>
     <loc>https://brewkits.dev/lam/guides/cong-thuc-lightroom-sang-lam.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/lightroom-recipes-to-lam.html"/>
@@ -423,7 +423,7 @@
   </url>
   <url>
     <loc>https://brewkits.dev/lam/guides/en/lightroom-recipes-to-lam.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/lightroom-recipes-to-lam.html"/>
@@ -436,7 +436,7 @@
 
   <url>
     <loc>https://brewkits.dev/lam/guides/toc-do-man-trap-tren-dien-thoai.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/shutter-speed-on-a-phone.html"/>
@@ -448,7 +448,7 @@
   </url>
   <url>
     <loc>https://brewkits.dev/lam/guides/en/shutter-speed-on-a-phone.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/shutter-speed-on-a-phone.html"/>
@@ -462,7 +462,7 @@
   <!-- guides: ja / ko / zh-tw (added 2026-12-05) -->
   <url>
     <loc>https://brewkits.dev/lam/guides/ja/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/"/>
@@ -474,7 +474,7 @@
   </url>
   <url>
     <loc>https://brewkits.dev/lam/guides/ko/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/"/>
@@ -486,7 +486,7 @@
   </url>
   <url>
     <loc>https://brewkits.dev/lam/guides/zh-tw/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/"/>
