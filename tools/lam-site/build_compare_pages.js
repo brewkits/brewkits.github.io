@@ -44,7 +44,7 @@ const NS = { en: 'Not stated on the store page', ja: 'ストアページに記�
 const T = {
   en: {
     title: 'LAM vs Dazz Cam, Huji Cam, VSCO and Blackmagic Camera — how film camera apps work',
-    desc: 'Five camera apps compared on technology and idea: where the film look is made, what the viewfinder shows, video, manual control, LUTs, Log and RAW, and where LAM is heading.',
+    desc: 'LAM and seven other camera apps compared on technology and idea: where the film look is made, what the viewfinder shows, video, manual control, LUTs, Log and RAW.',
     h1: 'LAM vs Dazz Cam, Huji Cam, VSCO and Blackmagic Camera',
     kicker: 'Comparison',
     lead: 'These five apps all touch the "film look", but they are built on different ideas: some decide the colour when you shoot, some after, some leave it for a colourist. This page compares how they work, not how popular they are. We make LAM, so for the other apps we only repeat what their own App Store pages say.',
@@ -78,7 +78,7 @@ const T = {
   },
   ja: {
     title: 'LAM と Dazz Cam・Huji Cam・VSCO・Blackmagic Camera — フィルムカメラアプリのしくみを比較',
-    desc: '5つのカメラアプリを技術と考え方で比較：フィルムの効果をどこで作るか、ファインダーに何が見えるか、動画、マニュアル操作、LUT、Log と RAW、そして LAM の今後。',
+    desc: 'LAM とほかの 7 つのカメラアプリを技術と考え方で比較：フィルムの効果をどこで作るか、ファインダーに何が見えるか、動画、マニュアル操作、LUT、Log と RAW、そして LAM の今後。',
     h1: 'LAM と Dazz Cam・Huji Cam・VSCO・Blackmagic Camera',
     kicker: '比較',
     lead: 'この5つのアプリはどれも「フィルムらしさ」に関わりますが、考え方が違います。撮る瞬間に色を決めるもの、撮ったあとで決めるもの、カラリストに任せるもの。このページでは人気ではなく、しくみを比べます。私たちは LAM の開発元なので、ほかのアプリについては各アプリの App Store ページに書かれていることだけを載せています。',
@@ -112,7 +112,7 @@ const T = {
   },
   ko: {
     title: 'LAM vs Dazz Cam, Huji Cam, VSCO, Blackmagic Camera — 필름카메라 어플은 어떻게 다를까',
-    desc: '카메라 앱 5개를 기술과 철학으로 비교했습니다: 필름 효과를 어디서 만드는지, 뷰파인더에 무엇이 보이는지, 영상, 수동 조작, LUT, Log와 RAW, 그리고 LAM의 앞으로.',
+    desc: 'LAM과 다른 카메라 앱 7개를 기술과 철학으로 비교했습니다: 필름 효과를 어디서 만드는지, 뷰파인더에 무엇이 보이는지, 영상, 수동 조작, LUT, Log와 RAW, 그리고 LAM의 앞으로.',
     h1: 'LAM vs Dazz Cam, Huji Cam, VSCO, Blackmagic Camera',
     kicker: '비교',
     lead: '이 다섯 앱은 모두 "필름 느낌"을 다루지만 생각이 다릅니다. 찍는 순간 색을 정하는 앱, 찍은 뒤에 정하는 앱, 컬러리스트에게 맡기는 앱. 이 페이지는 인기가 아니라 작동 방식을 비교합니다. 저희는 LAM을 만드는 팀이라서, 다른 앱에 대해서는 각 앱의 App Store 페이지에 적힌 내용만 옮겼습니다.',
@@ -146,7 +146,7 @@ const T = {
   },
   'zh-TW': {
     title: 'LAM 與 Dazz Cam、Huji Cam、VSCO、Blackmagic Camera — 底片相機 App 的原理比較',
-    desc: '從技術與理念比較五款相機 App：底片效果在哪裡產生、觀景窗看到什麼、錄影、手動控制、LUT、Log 與 RAW，以及 LAM 的發展方向。',
+    desc: '從技術與理念比較 LAM 與另外七款相機 App：底片效果在哪裡產生、觀景窗看到什麼、錄影、手動控制、LUT、Log 與 RAW，以及 LAM 的發展方向。',
     h1: 'LAM 與 Dazz Cam、Huji Cam、VSCO、Blackmagic Camera',
     kicker: '比較',
     lead: '這五款 App 都和「底片感」有關，但理念不同：有的在按下快門時就決定色彩，有的拍完再決定，有的交給調色師。這一頁比較的是它們怎麼運作，而不是誰比較紅。我們是 LAM 的開發者，因此其他 App 的資訊只照搬它們自己 App Store 頁面上寫的內容。',
@@ -240,7 +240,7 @@ const DATA = {
 NS.vi = 'Trang cửa hàng không ghi';
 T.vi = {
   title: 'LAM so với Dazz Cam, Huji Cam, VSCO và Blackmagic Camera — các app máy ảnh phim hoạt động thế nào',
-  desc: 'So sánh năm app máy ảnh về công nghệ và ý tưởng: màu phim được tạo ở đâu, khung ngắm hiện gì, quay video, chỉnh tay, LUT, Log và RAW, và LAM đang đi về đâu.',
+  desc: 'So sánh LAM với bảy app máy ảnh khác về công nghệ và ý tưởng: màu phim được tạo ở đâu, khung ngắm hiện gì, quay video, chỉnh tay, LUT, Log và RAW, và LAM đang đi về đâu.',
   h1: 'LAM so với Dazz Cam, Huji Cam, VSCO và Blackmagic Camera',
   kicker: 'So sánh',
   lead: 'Cả năm app đều chạm tới "chất phim", nhưng mỗi app dựa trên một ý tưởng khác: có app quyết định màu lúc chụp, có app sau khi chụp, có app để dành cho người chỉnh màu. Trang này so sánh cách chúng hoạt động, không so độ phổ biến. Chúng tôi làm ra LAM, nên với các app khác chúng tôi chỉ nhắc lại những gì trang App Store của chính họ ghi.',
@@ -397,6 +397,7 @@ ${alt}
 <meta property="og:type" content="article">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${BASE}img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="apple-itunes-app" content="app-id=6773256954">
 <link rel="icon" href="icon-1024.png">
 <script src="/lam/read-theme.js"></script>
