@@ -5,6 +5,9 @@
 - `static/cv.html`, the public CV at brewkits.dev/cv, with the PDF and Word files embedded;
 - `static/cv-studio.html`, the CV editor, with `cv.json` as its starting data (`studio.html` here is its source).
 
+The phone number in `profile.phone` goes only into the PDF and Word files. Neither web page shows it, and the
+starting data in CV Studio leaves it empty: type it in CV Studio once and it stays in that browser.
+
 ```
 pip install python-docx        # LibreOffice (soffice) is also needed, for the PDF
 python3 tools/cv/build.py       # from the repo root
@@ -57,5 +60,5 @@ browser (`localStorage`); nothing is sent anywhere.
 CV Studio data saved by the earlier editor (one full copy of the CV per role or company, key `cvstudio.v11:`) is
 not overwritten: on first open it is offered in **Lịch sử phiên bản**, where any of it can be restored.
 
-The older copies `cv-studio/cv.json`, `cv-studio/NguyenTuanViet_CV_Studio.html` and
-`static/r/viet-7e4b92/` are not built from here and were left untouched; they are no longer the source.
+The older copies `cv-studio/cv.json` and `cv-studio/NguyenTuanViet_CV_Studio.html` are not built from here and
+are no longer the source. The old public pages under `/r/viet-7e4b92/` were removed.
