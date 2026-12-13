@@ -28,9 +28,9 @@ const BASE = 'https://brewkits.dev/lam/';
 
 /** Languages that get a static page. code = key in I18N; file = output; tok = ct= suffix; og = og:locale. */
 const PAGES = [
-  { code: 'ja', file: 'ja.html', tok: 'ja', og: 'ja_JP', hreflang: 'ja', compare: 'compare-ja.html', compareLabel: 'アプリ比較' },
-  { code: 'ko', file: 'ko.html', tok: 'ko', og: 'ko_KR', hreflang: 'ko', compare: 'compare-ko.html', compareLabel: '앱 비교' },
-  { code: 'zh-TW', file: 'zh-tw.html', tok: 'tw', og: 'zh_TW', hreflang: 'zh-Hant', compare: 'compare-zh-tw.html', compareLabel: 'App 比較' },
+  { code: 'ja', file: 'ja.html', tok: 'ja', og: 'ja_JP', hreflang: 'ja', compare: 'compare-ja.html', compareLabel: 'アプリ比較', guides: 'guides/ja/' },
+  { code: 'ko', file: 'ko.html', tok: 'ko', og: 'ko_KR', hreflang: 'ko', compare: 'compare-ko.html', compareLabel: '앱 비교', guides: 'guides/ko/' },
+  { code: 'zh-TW', file: 'zh-tw.html', tok: 'tw', og: 'zh_TW', hreflang: 'zh-Hant', compare: 'compare-zh-tw.html', compareLabel: 'App 比較', guides: 'guides/zh-tw/' },
 ];
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -73,6 +73,10 @@ function main() {
     out = out.replace(/<meta name="twitter:description" content="[^"]*">/, `<meta name="twitter:description" content="${escAttr(d.tagMain)}">`);
     out = out.replace(/("@type":"MobileApplication","name":"[^"]*","alternateName":"LAM","url":)"[^"]*"/, `$1${JSON.stringify(url)}`);
     out = out.replace(/("image":"https:\/\/brewkits\.dev\/lam\/img\/og\.jpg","description":)"[^"]*"/, `$1${JSON.stringify(d.tagSub)}`);
+    // Share image of this page (made by build_og_images.py). The JSON-LD app image stays og.jpg.
+    const ogImg = `${BASE}img/og/${p.file.replace(/\.html$/, '.jpg')}`;
+    out = once(out, `<meta property="og:image" content="${BASE}img/og.jpg">`, `<meta property="og:image" content="${ogImg}">`, 'og:image');
+    out = once(out, `<meta name="twitter:image" content="${BASE}img/og.jpg">`, `<meta name="twitter:image" content="${ogImg}">`, 'twitter:image');
 
     // ── body text, readable without JavaScript ──
     let filled = 0;
@@ -88,6 +92,15 @@ function main() {
       `<script>window.LAM_PAGE = ${JSON.stringify(cfg).replace(/</g, '\\u003c')};</script>\n<script src="lam-home.js"></script>`,
       'page settings');
     out = once(out, 'id="footCompareLink" href="compare.html"', `id="footCompareLink" href="${p.compare}"`, 'compare link');
+    // Guide links and the guide list open in this page's language.
+    out = once(out, 'id="navGuidesLink" href="guides/en/"', `id="navGuidesLink" href="${p.guides}"`, 'nav guides link');
+    out = once(out, 'id="footGuidesLink" href="guides/en/"', `id="footGuidesLink" href="${p.guides}"`, 'foot guides link');
+    out = once(out, '<div data-guides-lang="en">', '<div data-guides-lang="en" hidden>', 'guides list en');
+    out = once(out, `<div data-guides-lang="${p.code}" hidden>`, `<div data-guides-lang="${p.code}">`, 'guides list');
+    // The Vietnamese film demo link is for the English/Vietnamese page only.
+    out = once(out, '    <a href="morning-cafe.html" lang="vi">Cà phê trong nắng · Film demo</a>\n', '', 'vi demo link');
+    // Prices are filled in by lam-home.js for the visitor's own store; no USD placeholder on these pages.
+    out = out.replace(/(<(b|span)\b[^>]*\bdata-price="[^"]+"[^>]*>)[^<]*(<\/\2>)/g, '$1$3');
 
     // ── App Store campaign token per page ──
     const tokBefore = (out.match(/ct=website_/g) || []).length;
