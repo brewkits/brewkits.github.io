@@ -396,7 +396,7 @@ ${alt}
 <meta property="og:description" content="${esc(t.desc)}">
 <meta property="og:type" content="article">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${BASE}img/og.jpg">
+<meta property="og:image" content="${BASE}img/og/${p.file.replace(/\.html$/, '.jpg')}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="apple-itunes-app" content="app-id=6773256954">
 <link rel="icon" href="icon-1024.png">
