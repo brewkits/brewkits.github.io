@@ -1,0 +1,34 @@
+LAM · Film Camera & Cinema — fact sheet
+
+Developer:   Brewkits (https://brewkits.dev)
+Website:     https://brewkits.dev/lam/
+Press page:  https://brewkits.dev/lam/press.html
+Contact:     lam@brewkits.dev
+Platforms:   iPhone (iOS 16 or later), Android (Android 11 or later)
+Languages:   28, inside the app
+Version:     1.0.9
+App Store:   https://apps.apple.com/app/id6773256954
+Google Play: https://play.google.com/store/apps/details?id=dev.brewkits.lam
+
+What it is
+LAM turns a phone into a film camera. Colour, grain and glow show live in the
+viewfinder and are saved in every photo and video, so there is nothing to
+export and nothing to edit afterwards. It is not a filter applied after the shot.
+
+In the app
+- 17 camera bodies, 31 films, 49 recipes
+- True Skin: finds every person in the frame and corrects only their skin,
+  tuned for Asian skin tones
+- Pro controls: focus peaking, zebra, false colour, 24 fps LOG
+- Recipe codes to share a look; .cube LUT export for Resolve and Premiere
+
+Price
+Free to download. Pro is a one-time purchase, with no subscription.
+Optional one-time add-ons: Lens Pack, Food Pack, Concert Pack.
+
+Files in this kit
+- lam-icon-1024.png                 app icon
+- lam-share-image-1200x630.jpg      banner
+- screenshots/                      camera, Pro controls, film picker (English UI)
+- photos/                           two scenes, original and with the Gold film
+Screenshots in the other 27 languages: ask lam@brewkits.dev
