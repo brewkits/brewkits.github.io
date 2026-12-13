@@ -1,28 +1,29 @@
 {
   "profile": {
     "fullName": "Nguyen Tuan Viet",
-    "title": "Senior Mobile Developer | Android & Flutter",
+    "title": "Senior / Lead Mobile Engineer · Kotlin Multiplatform · Flutter · Android",
     "email": "vietnguyentuan@gmail.com",
     "phone": "+84 919 335 898",
     "location": "Ho Chi Minh City, Vietnam",
     "linkedin": "https://www.linkedin.com/in/viet-nguyen-tuan/",
     "github": "https://github.com/brewkits",
     "portfolio": "https://brewkits.dev/",
-    "summary": "I build mobile apps with Android, Flutter and Kotlin Multiplatform.",
+    "summary": "Senior mobile engineer with 15+ years across Android, Kotlin Multiplatform and Flutter (3 years), including four roles leading teams of 3–10 engineers. I build shared mobile architecture and SDKs that other teams and partners ship on: a payment SDK integrated by VinApp and Vietjet Air, chat and calling SDKs with end-to-end encryption, and six open-source KMP and Flutter libraries with 400+ GitHub stars. I also built and released LAM, a film camera app on iOS and Android.",
     "coreResponsibilities": "",
     "jobObjective": ""
   },
   "employment": [
     {
       "id": "emp-0a",
-      "role": "Mobile Developer (side project)",
+      "role": "Founder (part-time)",
       "company": "BrewKits",
       "period": "Oct 2025 – Present",
       "location": "Ho Chi Minh City",
       "technologies": "Kotlin Multiplatform, Compose Multiplatform, Flutter, Maven Central, pub.dev",
       "bullets": [
-        "Published mobile libraries for background jobs, permissions (Grant), UI command delivery (KRelay) and rich-text rendering (hyper_render).",
-        "Built KMP-VisionX, a proprietary camera SDK that passes native frame buffers without copying them."
+        "Personal ecosystem of open-source libraries and base projects, built alongside my main roles. Since May 2026, focused on releasing LAM and maintaining BrewKits while looking for my next lead role.",
+        "Created and maintain six open-source Kotlin Multiplatform and Flutter libraries for background work, permissions, UI command delivery and HTML rendering; 400+ GitHub stars, led by kmpworkmanager (220) and Grant (115).",
+        "Built KMP-VisionX, a proprietary camera SDK that passes native frame buffers without copying them, used for LAM's live film preview."
       ]
     },
     {
@@ -33,8 +34,9 @@
       "location": "Ho Chi Minh City",
       "technologies": "Kotlin, Java, Flutter, Kotlin Multiplatform, Fastlane, Firebase Crashlytics",
       "bullets": [
-        "Led a team of four mobile engineers working on a recruitment platform for a Japanese client. Reviewed code and coordinated releases.",
-        "Worked on shared Flutter and Kotlin Multiplatform libraries and designed call-audio capture for company-managed Android devices."
+        "Led a team of four mobile engineers building a recruitment platform for a Japanese client; reviewed code and coordinated releases.",
+        "Worked on shared Flutter and Kotlin Multiplatform libraries and designed call-audio capture for company-managed Android devices.",
+        "Took part in interviewing new team members together with the project manager."
       ]
     },
     {
@@ -45,29 +47,29 @@
       "location": "Ho Chi Minh City",
       "technologies": "Kotlin, Swift, React Native, Flutter, R8",
       "bullets": [
-        "Worked on a payment SDK in Kotlin and Swift. Helped partners, including VinApp and Vietjet Air, integrate it into native, React Native and Flutter apps.",
-        "Developed sign-in, registration, electronic identity verification (eKYC) and home-screen features for Đi HDBank."
+        "Worked on a payment SDK in Kotlin and Swift and helped partners, including VinApp and Vietjet Air, integrate it into native, React Native and Flutter apps.",
+        "Developed sign-in, registration, eKYC and home-screen features for the Đi HDBank app."
       ]
     },
     {
       "id": "client-reader",
       "company": "All Document Reader Tool",
-      "role": "Mobile Developer (concurrent freelance contract)",
+      "role": "Freelance Mobile Developer (part-time)",
       "period": "May 2023 – Oct 2025",
       "location": "Ho Chi Minh City",
       "bullets": [
-        "Built PDF Reader: Ebook & PDF Viewer, Task, To Do & Private Diary, and To-Do List: Smart Task Planner. Monitored document rendering and memory issues with Crashlytics and LeakCanary."
+        "Built PDF Reader, Task, To Do & Private Diary, and To-Do List: Smart Task Planner."
       ],
       "technologies": "Kotlin, Android, Flutter, Crashlytics, LeakCanary"
     },
     {
       "id": "client-tekmedi",
       "company": "Tekmedi",
-      "role": "Mobile Developer (concurrent freelance contract)",
+      "role": "Freelance Mobile Developer (part-time)",
       "period": "Jan 2023 – Mar 2025",
       "location": "Ho Chi Minh City",
       "bullets": [
-        "Developed appointment booking and cashless payments for TEKMEDI and maintained TEK.BTC, a hospital kiosk app for check-in and queue management."
+        "Built appointment booking and cashless payments, and TEK.BTC, a hospital check-in and queue kiosk app."
       ],
       "technologies": "Java, Android, React Native"
     },
@@ -79,7 +81,7 @@
       "location": "Ho Chi Minh City",
       "technologies": "Kotlin, Java, C++, WebSocket, WebRTC, Signal Protocol",
       "bullets": [
-        "Built shared Android messaging components for NetAlo, Hura and Dlink as part of a five-person team. Integrated real-time calling and end-to-end encrypted messaging.",
+        "Built shared messaging components for NetAlo, Hura and Dlink in a five-person core team, including real-time calling (WebRTC) and end-to-end encrypted messaging (Signal Protocol).",
         "Developed and supported chat and calling SDKs for partner integrations, including VNDirect and Grab."
       ]
     },
@@ -91,7 +93,8 @@
       "location": "Ho Chi Minh City",
       "technologies": "Kotlin, Java, C++, JUnit, Espresso",
       "bullets": [
-        "Built live social games for pop.in: It’s Game Night! and the WEtv quiz app We pop Q. Worked with clients on system design and SDK integrations, and with performance engineers to locate bottlenecks."
+        "Built live social games for pop.in (It's Game Night!) and the WEtv quiz app We pop Q.",
+        "Worked with clients on system design and SDK integrations, and with performance engineers to locate bottlenecks."
       ]
     },
     {
@@ -102,8 +105,8 @@
       "location": "Ho Chi Minh City",
       "technologies": "Android, Kotlin, Java, Cordova",
       "bullets": [
-        "Led a three-person Android team and wrote technical specifications with an Australian construction consultancy. Built PURE App for drawings, submittals, defects and project health reporting.",
-        "Developed daily contractor safety checks and maintained leasing, reporting and tenancy coordination in PM&TC."
+        "Led a three-person Android team and wrote technical specifications with an Australian construction consultancy.",
+        "Built PURE App (drawings, submittals, defects, project health) and contractor safety checks; maintained PM&TC for leasing and tenancy coordination."
       ]
     },
     {
@@ -114,9 +117,9 @@
       "location": "Ho Chi Minh City",
       "technologies": "Android OS, Java, C/C++, RDP, Tesseract OCR",
       "bullets": [
-        "Jan 2014 – Jul 2016 · Android Team Leader. Scheduled work for 4–10 engineers, reviewed designs and code, and supported other mobile teams on Honda’s navigation system.",
-        "Customized Android OS and built roughly ten in-car applications, including GPS, AcuraLink, digital radio and the dashboard.",
-        "Nov 2011 – Dec 2013 · Senior Android Developer. Led a four-person R&D team, mentored interns from Vietnam and Japan, and delivered an Android remote desktop client, a Japanese hotel booking app and an OCR prototype for Firefox OS."
+        "Scheduled work for 4–10 engineers, reviewed designs and code, and supported other mobile teams on Honda's in-car navigation system.",
+        "Customized Android OS and built about ten in-car applications, including GPS, AcuraLink, digital radio and the dashboard.",
+        "Led a four-person R&D team, mentored interns from Vietnam and Japan, and delivered an Android remote desktop client, a Japanese hotel booking app and an OCR prototype for Firefox OS."
       ]
     },
     {
@@ -127,52 +130,50 @@
       "location": "Ho Chi Minh City",
       "technologies": "Java, C/C++, Android, Symbian, J2ME, BREW",
       "bullets": [
-        "Ported and debugged mobile games across Android, Symbian, J2ME and BREW devices. Titles included Prince of Persia, Asphalt Urban GT, Dungeon Hunter and Real Soccer 2010."
+        "Ported and debugged games including Prince of Persia, Asphalt Urban GT, Dungeon Hunter and Real Soccer 2010 across Android, Symbian, J2ME and BREW."
       ]
     }
   ],
   "skills": [
     {
       "id": "sk-1",
-      "category": "Languages",
+      "category": "Cross-platform",
       "items": [
-        "Kotlin",
-        "Java",
-        "Swift",
-        "C/C++",
-        "Dart",
-        "TypeScript"
-      ]
-    },
-    {
-      "id": "sk-2",
-      "category": "Android & cross-platform",
-      "items": [
-        "Jetpack Compose",
-        "Flutter",
         "Kotlin Multiplatform",
-        "Coroutines",
-        "Flow",
-        "MVVM",
-        "Hilt",
+        "Compose Multiplatform",
+        "Flutter",
+        "Dart",
         "React Native"
       ]
     },
     {
-      "id": "sk-3",
-      "category": "Data & communication",
+      "id": "sk-2",
+      "category": "Android & iOS",
       "items": [
+        "Kotlin",
+        "Jetpack Compose",
+        "Coroutines",
+        "Flow",
+        "Hilt",
+        "MVVM",
+        "Swift"
+      ]
+    },
+    {
+      "id": "sk-3",
+      "category": "Communication & data",
+      "items": [
+        "WebRTC",
+        "WebSocket",
+        "Signal Protocol",
         "Room",
         "SQLite",
-        "Firebase",
-        "WebSocket",
-        "WebRTC",
-        "Signal Protocol"
+        "Firebase"
       ]
     },
     {
       "id": "sk-4",
-      "category": "Testing & delivery",
+      "category": "Quality & delivery",
       "items": [
         "JUnit",
         "Espresso",
@@ -183,6 +184,31 @@
         "Crashlytics",
         "LeakCanary",
         "R8"
+      ]
+    },
+    {
+      "id": "sk-5",
+      "category": "Languages",
+      "items": [
+        "Kotlin",
+        "Java",
+        "Swift",
+        "Dart",
+        "C/C++",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "sk-6",
+      "category": "Also worked with",
+      "items": [
+        "BLoC",
+        "Riverpod",
+        "Ktor",
+        "Koin",
+        "SwiftUI",
+        "Clean Architecture",
+        "widget and integration tests"
       ]
     }
   ],
@@ -212,7 +238,7 @@
     {
       "id": "pr-lam",
       "name": "LAM · Film Camera & Cinema",
-      "description": "Released an Android and iOS camera app with live film color, grain and halation in the viewfinder and up to 4K video on supported devices.",
+      "description": "Released on iOS and Android: live film color, grain and halation in the viewfinder and up to 4K video on supported devices.",
       "url": "https://brewkits.dev/lam/"
     },
     {
@@ -226,12 +252,18 @@
       "name": "native_workmanager",
       "description": "Maintained a Flutter plugin that runs background tasks using Kotlin on Android and Swift on iOS.",
       "url": "https://pub.dev/packages/native_workmanager"
+    },
+    {
+      "id": "pr-oss",
+      "name": "Open source",
+      "description": "kmpworkmanager (220 stars), Grant (115), hyper_render, native_workmanager (160 pub points), KRelay, flutter_debounce_throttle.",
+      "url": "https://github.com/brewkits"
     }
   ],
   "variants": {
     "senior": {
-      "title": "Senior Mobile Developer | Android & Flutter",
-      "summary": "I build mobile apps with Android, Flutter and Kotlin Multiplatform."
+      "title": "Senior / Lead Mobile Engineer · Kotlin Multiplatform · Flutter · Android",
+      "summary": "Senior mobile engineer with 15+ years across Android, Kotlin Multiplatform and Flutter (3 years), including four roles leading teams of 3–10 engineers. I build shared mobile architecture and SDKs that other teams and partners ship on: a payment SDK integrated by VinApp and Vietjet Air, chat and calling SDKs with end-to-end encryption, and six open-source KMP and Flutter libraries with 400+ GitHub stars. I also built and released LAM, a film camera app on iOS and Android."
     },
     "principal": {
       "title": "Target role: Principal Mobile Engineer | Android, Flutter & SDKs",
