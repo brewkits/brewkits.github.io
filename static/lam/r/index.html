@@ -63,7 +63,7 @@
   .foot{margin-top:34px;color:#6f6f6f;font-size:12px}
   .foot a{color:#9a9a9a}
   .note{max-width:340px;margin:18px auto 0;padding:10px 12px;border:1px solid #3a3320;border-radius:9px;background:#14110a;color:#cfc6ae;font-size:13px;line-height:1.5}
-  .tags{margin-top:10px;font-family:var(--ms);font-size:11px;color:#7a7a7a;letter-spacing:.5px}
+  .recipe-preview{max-width:340px;margin:22px auto}.recipe-preview video{display:block;width:100%;height:auto;border-radius:9px}.recipe-preview figcaption{margin-top:8px;color:#bdbdbd;font-size:13px}.tags{margin-top:10px;font-family:var(--ms);font-size:11px;color:#7a7a7a;letter-spacing:.5px}
 </style>
 </head>
 <body>
@@ -86,6 +86,10 @@
       <a class="btn btn-out" id="storeIos" href="https://apps.apple.com/app/id6773256954?pt=127982276&amp;ct=recipe_share&amp;mt=8"><span class="os">iOS</span>App Store</a>
     </div>
 
+    <figure class="recipe-preview" id="recipePreview" hidden>
+      <video id="previewVideo" controls playsinline muted preload="none" width="800" height="1000" aria-labelledby="previewCaption"></video>
+      <figcaption><span id="previewCaption"></span> · <a href="https://unsplash.com/photos/ArbtK04Dg1s" lang="en">Daniel Dalea / Unsplash</a></figcaption>
+    </figure>
     <p class="note" id="note" role="status" hidden></p>
     <div class="tags">#LamFilm · #ShotOnLam</div>
     <p class="foot" id="foot">
@@ -106,7 +110,7 @@
     var code = (raw || '').toUpperCase().replace(/[^0-9A-Z]/g,'');
     var valid = code.length === 8;
 
-    // Copy. Default = Vietnamese + English (the primary market, unchanged). ja / ko / zh follow the browser language
+    // Vietnamese retains the original bilingual layout. English is the fallback for other markets.
     // (2026-12-02: JP/KR/TW are the paying markets and used to see Vietnamese here).
     var DEF = {
       copied: 'đã copy · copied', nocode: 'Tìm hiểu LAM · Get LAM', nohint: 'get the app',
@@ -114,6 +118,12 @@
       nolaunch: 'Chưa thấy LAM mở? Cài LAM ở dưới rồi mở lại link này, hoặc copy mã và dán vào Cửa hàng công thức.<br>LAM did not open? Install it below, then open this link again, or paste the code into the Recipe Store.'
     };
     var LANGS = {
+      en: { lang:'en', pill:'LAM · Film recipe', title:'Shared film recipe · LAM', h1:'Try this film recipe',
+        sub:'Open the recipe in LAM to use it for a photo or video.', open:'Open in LAM', hint:'Recipe code · tap to copy',
+        copied:'Code copied', nocode:'Explore LAM', nohint:'Get the app',
+        foot:'New to LAM? Install the app, then tap the original link again. You can also paste the code into the Recipe Store.',
+        iab:'If LAM does not open, use the browser menu to open this page in Safari or Chrome, or copy the recipe code into LAM.',
+        nolaunch:'Install LAM and tap the link again, or paste the code into the Recipe Store.' },
       ja: { lang:'ja', pill:'LAM · フィルムレシピ', title:'LAM — シェアされたフィルムレシピ', h1:'フィルムルックがシェアされました',
         sub:'LAMで開くと、このレシピ（フィルム・粒子・トーン・肌）をワンタップで適用できます。', open:'LAMで開く', hint:'レシピコード · タップでコピー',
         copied:'コピーしました', nocode:'LAMについて見る', nohint:'アプリを入手',
@@ -141,7 +151,7 @@
     };
     var nl = (navigator.language || '').toLowerCase();
     var T = nl.indexOf('ja') === 0 ? LANGS.ja : nl.indexOf('ko') === 0 ? LANGS.ko
-          : (/^zh-(tw|hk|hant)/.test(nl) ? LANGS.zhTW : (nl.indexOf('zh') === 0 ? LANGS.zh : null));
+          : (/^zh-(tw|hk|hant)/.test(nl) ? LANGS.zhTW : (nl.indexOf('zh') === 0 ? LANGS.zh : (/^vi(?:-|$)/.test(nl) ? null : LANGS.en)));
     var L = Object.assign({}, DEF, T || {});
     function $(id){ return document.getElementById(id); }
     if (T) {
@@ -153,6 +163,18 @@
     function showNote(html){ note.innerHTML = html; note.hidden = false; }
     if (valid) {
       $('code').textContent = code;
+      // The campaign link predates the move to Tropic 200. LAM resolves both codes to the same built-in recipe.
+      if (code === '1VC6E3PY' || code === '1ZRZW840') {
+        document.title = 'Saigon Noir · LAM';
+        $('h1').textContent = 'Saigon Noir';
+        var previewLabels = { en:'Color preview on a still photo, before and after', vi:'So sánh màu trên cùng một ảnh, trước và sau',
+          ja:'同じ写真で見る色の変化（適用前・適用後）', ko:'같은 사진으로 보는 색감 적용 전후',
+          'zh-TW':'同一張照片套用配方前後的色彩', 'zh-CN':'同一张照片应用配方前后的色彩' };
+        $('previewCaption').textContent = previewLabels[document.documentElement.lang];
+        $('previewVideo').poster = '/lam/r/saigon-noir.webp';
+        $('previewVideo').src = '/lam/r/saigon-noir.mp4';
+        $('recipePreview').hidden = false;
+      }
       if (T) { openBtn.textContent = T.open; $('codehint').textContent = T.hint; }
       openBtn.href = 'lam://recipe/' + code;
       if (window.LamTelemetry) {
