@@ -8,7 +8,7 @@
     "linkedin": "https://www.linkedin.com/in/viet-nguyen-tuan/",
     "github": "https://github.com/brewkits",
     "portfolio": "https://brewkits.dev/",
-    "summary": "Senior mobile engineer across Android, Kotlin Multiplatform and Flutter (3 years), including four roles leading teams of 3–10 engineers. I build shared mobile architecture and SDKs that other teams and partners ship on: a payment SDK integrated by VinApp and Vietjet Air, chat and calling SDKs with end-to-end encryption, and six open-source KMP and Flutter libraries with 400+ GitHub stars. I also built and released LAM, a film camera app on iOS and Android.",
+    "summary": "Senior mobile engineer with 15+ years across Android, Kotlin Multiplatform and Flutter (3 years), including four roles leading teams of 3–10 engineers. I build shared mobile architecture and SDKs that other teams and partners ship on: a payment SDK integrated by VinApp and Vietjet Air, chat and calling SDKs with end-to-end encryption, and six open-source KMP and Flutter libraries with 400+ GitHub stars. I also built and released LAM, a film camera app on iOS and Android.",
     "coreResponsibilities": "",
     "jobObjective": ""
   },
@@ -21,7 +21,7 @@
       "location": "Ho Chi Minh City",
       "technologies": "Kotlin Multiplatform, Compose Multiplatform, Flutter, Maven Central, pub.dev",
       "bullets": [
-        "Personal ecosystem of open-source libraries and base projects, built alongside my main roles.",
+        "Personal ecosystem of open-source libraries and base projects, built alongside my main roles. Since May 2026, focused on releasing LAM and maintaining BrewKits while looking for my next lead role.",
         "Created and maintain six open-source Kotlin Multiplatform and Flutter libraries for background work, permissions, UI command delivery and HTML rendering; 400+ GitHub stars, led by kmpworkmanager (220) and Grant (115).",
         "Built KMP-VisionX, a proprietary camera SDK that passes native frame buffers without copying them, used for LAM's live film preview."
       ]
@@ -35,7 +35,8 @@
       "technologies": "Kotlin, Java, Flutter, Kotlin Multiplatform, Fastlane, Firebase Crashlytics",
       "bullets": [
         "Led a team of four mobile engineers building a recruitment platform for a Japanese client; reviewed code and coordinated releases.",
-        "Worked on shared Flutter and Kotlin Multiplatform libraries and designed call-audio capture for company-managed Android devices."
+        "Worked on shared Flutter and Kotlin Multiplatform libraries and designed call-audio capture for company-managed Android devices.",
+        "Took part in interviewing new team members together with the project manager."
       ]
     },
     {
@@ -196,6 +197,19 @@
         "C/C++",
         "TypeScript"
       ]
+    },
+    {
+      "id": "sk-6",
+      "category": "Also worked with",
+      "items": [
+        "BLoC",
+        "Riverpod",
+        "Ktor",
+        "Koin",
+        "SwiftUI",
+        "Clean Architecture",
+        "widget and integration tests"
+      ]
     }
   ],
   "education": [
@@ -249,7 +263,7 @@
   "variants": {
     "senior": {
       "title": "Senior / Lead Mobile Engineer · Kotlin Multiplatform · Flutter · Android",
-      "summary": "Senior mobile engineer across Android, Kotlin Multiplatform and Flutter (3 years), including four roles leading teams of 3–10 engineers. I build shared mobile architecture and SDKs that other teams and partners ship on: a payment SDK integrated by VinApp and Vietjet Air, chat and calling SDKs with end-to-end encryption, and six open-source KMP and Flutter libraries with 400+ GitHub stars. I also built and released LAM, a film camera app on iOS and Android."
+      "summary": "Senior mobile engineer with 15+ years across Android, Kotlin Multiplatform and Flutter (3 years), including four roles leading teams of 3–10 engineers. I build shared mobile architecture and SDKs that other teams and partners ship on: a payment SDK integrated by VinApp and Vietjet Air, chat and calling SDKs with end-to-end encryption, and six open-source KMP and Flutter libraries with 400+ GitHub stars. I also built and released LAM, a film camera app on iOS and Android."
     },
     "principal": {
       "title": "Target role: Principal Mobile Engineer | Android, Flutter & SDKs",
