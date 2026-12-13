@@ -3,7 +3,11 @@
 > **Since 29/11/2026 `static/lam/index.html` is edited by hand and is the source for three generated pages.**
 > After ANY edit to `index.html` (copy, inline `PRICES`, scripts), run `node tools/lam-site/build_lang_pages.js`
 > from the repo root, or `ja.html` / `ko.html` / `zh-tw.html` silently keep the old version (e.g. the 02/12 price
-> revert). The comparison pages come from `build_compare_pages.js`; refresh its data from the App Store pages and
+> revert). Since 13/12/2026 the landing page's script lives in `static/lam/lam-home.js`, shared by all four pages (each
+> language page only carries a small inline `window.LAM_PAGE`); a change to that file needs no rebuild. As of 13/12/2026
+> `ja.html` / `ko.html` / `zh-tw.html` also hold hand edits the generator does not reproduce (the `guides/ja/` nav link,
+> "supported phones" wording in the Lens Pack text), so read the diff before
+> committing a rebuild. The comparison pages come from `build_compare_pages.js`; refresh its data from the App Store pages and
 > the iTunes lookup API, with the date. `build.py` below is the stale pre-1.0.7 generator: do not run it.
 >
 > **Light / dark on the reading pages (29/11/2026):** guides, manual, privacy, terms, support and the comparison pages load
