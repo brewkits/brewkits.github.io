@@ -31,6 +31,31 @@
 <link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/zh-tw.html">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"LAM · Film Camera & Cinema","alternateName":"LAM","url":"https://brewkits.dev/lam/ja.html","image":"https://brewkits.dev/lam/img/og.jpg","description":"色も粒子もにじみも、ファインダーでリアルタイムに。すべての写真と動画にそのまま保存されます。フィルターではないので、書き出しも編集もいりません。カメラ17台、フィルム31本、レシピ49種。買い切りです。","applicationCategory":"PhotographyApplication","operatingSystem":"iOS 16.0+, Android 11+","author":{"@type":"Organization","name":"Brewkits","url":"https://brewkits.dev"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"Free to download; Pro, Lens Pack, Food Pack and Concert Pack are one-time in-app purchases, no subscription."},"downloadUrl":["https://apps.apple.com/app/id6773256954","https://play.google.com/store/apps/details?id=dev.brewkits.lam"],"inLanguage":["en","vi","zh","zh-TW","ja","ko","th","id","ms","fil","km","lo","de","fr","es","pt","it","nl","sv","pl","tr","ar","ar-EG","fa","uk","ru","hi","my"]}</script>
+<script>
+/* Hero screenshots (13/12/2026): pick the language the page will boot in, the same way lam-home.js does, and start
+   downloading the two phone screenshots now instead of after the big script at the end of the page. Keep ALL_LANGS
+   and the order (?lang=, page language, saved choice, browser language) in step with the boot code in lam-home.js. */
+(function () {
+  var A = ['en','vi','zh','zh-TW','ja','ko','th','id','ms','tl','km','lo','de','fr','es','pt','it','nl','sv','pl','tr','ar','ar-EG','fa','uk','ru','hi','my'];
+  var q = ''; try { q = new URLSearchParams(location.search).get('lang') || ''; } catch (e) {}
+  var page = document.documentElement.lang, l;
+  if (A.indexOf(q) >= 0) l = q;
+  else if (page !== 'en') l = page;
+  else {
+    var saved = ''; try { saved = localStorage.getItem('lam_lang') || ''; } catch (e) {}
+    var raw = navigator.language || 'en';
+    var nav = /^ar-EG/i.test(raw) ? 'ar-EG' : raw.slice(0, 2).toLowerCase();
+    l = A.indexOf(saved) >= 0 ? saved : (A.indexOf(nav) >= 0 ? nav : 'en');
+  }
+  window.LAM_UI_LANG = l;
+  ['fullscreen-iso', 'boutique'].forEach(function (n, i) {
+    var k = document.createElement('link');
+    k.setAttribute('rel', 'preload'); k.setAttribute('as', 'image'); k.setAttribute('href', 'img/ui/' + l + '/' + n + '.webp');
+    if (i === 0) k.setAttribute('fetchpriority', 'high');
+    document.head.appendChild(k);
+  });
+})();
+</script>
 <style>
 
 .app-name{font-family:var(--serif);color:var(--muted);letter-spacing:.08em;font-size:15px;margin:-6px 0 10px}
@@ -975,6 +1000,18 @@ html[dir=rtl] .vf-stage,html[dir=rtl] .btq-phone{direction:ltr}
       <figure class="phone back"><img data-ui="boutique" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="560" height="1092" alt="LAM Boutique layout: camera, film and recipe strip"></figure>
       <figure class="phone front"><img data-ui="fullscreen-iso" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="560" height="1092" alt="LAM full-screen camera with the exposure dock" fetchpriority="high"></figure>
     </div>
+<script>
+/* Show the hero screenshots as soon as the parser gets here (lam-home.js keeps them in step on a language switch). */
+(function () {
+  var l = window.LAM_UI_LANG || 'en';
+  document.querySelectorAll('.hero-phones img[data-ui]').forEach(function (i) {
+    var t = 'img/ui/' + l + '/' + i.getAttribute('data-ui') + '.webp';
+    i.onerror = function () { if (this.src.indexOf('img/ui/en/') === -1) this.src = 'img/ui/en/' + this.getAttribute('data-ui') + '.webp'; };
+    i.setAttribute('data-loaded-src', t);
+    i.src = t;
+  });
+})();
+</script>
   </div>
 </section>
 
