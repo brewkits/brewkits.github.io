@@ -490,8 +490,8 @@
       "name": "Bản chính (brewkits.dev/cv)",
       "title": "Senior / Lead Mobile Engineer · Kotlin Multiplatform · Flutter · Android",
       "summary": "Senior mobile engineer with 15+ years across Android, Kotlin Multiplatform and Flutter (3 years), including four roles leading teams of 3–10 engineers. I build shared mobile architecture and SDKs that other teams and partners ship on: a payment SDK integrated by VinApp and Vietjet Air, chat and calling SDKs with end-to-end encryption, and six open-source KMP and Flutter libraries with 400+ GitHub stars. I also built and released LAM, a film camera app on iOS and Android.",
-      "template": "modern",
-      "theme": "navy",
+      "template": "brewkits",
+      "theme": "brewkits",
       "layout": {
         "order": [
           "summary",
