@@ -9,13 +9,14 @@
  * What: for each language below, write static/lam/<file> from static/lam/index.html with
  *   - the page's own <html lang>, <title>, description, Open Graph, canonical and JSON-LD url/description;
  *   - every [data-i18n] element pre-filled with that language's text (readable without JavaScript);
- *   - that language's dictionary inlined so applyLang() never falls back to English;
- *   - boot language forced to the page language (only an explicit ?lang= overrides it), and re-applied once the
- *     deferred locales-extra.js adds the film / body / lens texts;
+ *   - a small inline window.LAM_PAGE (language, ct token, compare label, that language's dictionary) right before
+ *     the shared lam-home.js, which then never falls back to English, forces the page language at boot (only an
+ *     explicit ?lang= overrides it) and re-applies it once the deferred locales-extra.js adds the film / body / lens texts;
  *   - App Store campaign tokens ct=website_* renamed ct=website_<code>_* so App Store Connect splits them per page.
  * The pages sit next to index.html, so every relative asset path keeps working unchanged.
  *
- * index.html is the single source: edit it, then run `node tools/lam-site/build_lang_pages.js`.
+ * index.html (markup) and lam-home.js (script, since 13/12/2026) are the source: edit them, then run
+ * `node tools/lam-site/build_lang_pages.js`. A change to lam-home.js alone needs no rebuild.
  * (Do not confuse with tools/lam-site/build.py, which is stale and must not be run.)
  */
 'use strict';
@@ -44,7 +45,8 @@ function once(src, from, to, what) {
 
 function main() {
   const src = fs.readFileSync(path.join(LAM, 'index.html'), 'utf8');
-  const i18nLine = src.split('\n').find((l) => l.startsWith('var I18N = '));
+  const js = fs.readFileSync(path.join(LAM, 'lam-home.js'), 'utf8');
+  const i18nLine = js.split('\n').find((l) => l.startsWith('var I18N = '));
   const I18N = JSON.parse(i18nLine.slice('var I18N = '.length).replace(/;\s*$/, ''));
   const sandbox = {};
   new Function('window', fs.readFileSync(path.join(LAM, 'i18n', 'locales-extra.js'), 'utf8'))(sandbox);
@@ -80,21 +82,12 @@ function main() {
       return open + esc(d[key]) + close;
     });
 
-    // ── script: inline this language, force it at boot, re-apply after the deferred bundle hydrates ──
-    out = once(out, "var ALL_LANGS = ", `var LAM_PAGE_LANG = ${JSON.stringify(p.code)};\nvar ALL_LANGS = `, 'ALL_LANGS');
-    out = once(out, '\nwindow.__hydrateLamExtraLocales = function () {',
-      `\nI18N[LAM_PAGE_LANG] = Object.assign({}, I18N.en, ${JSON.stringify(dict)});\nwindow.__hydrateLamExtraLocales = function () {`,
-      'hydrate');
-    // The deferred bundle rebuilds I18N[lang] from its own data; keep this page's extra label after it does.
-    out = once(out, '      I18N[l] = Object.assign({}, I18N.en, window.LAM_EXTRA_I18N[l]);\n',
-      `      I18N[l] = Object.assign({}, I18N.en, window.LAM_EXTRA_I18N[l]);\n      if (l === LAM_PAGE_LANG) I18N[l].footCompare = ${JSON.stringify(p.compareLabel)};\n`,
-      'hydrate label');
+    // ── script: this page's settings for the shared lam-home.js ──
+    const cfg = { lang: p.code, tok: p.tok, compareLabel: p.compareLabel, dict };
+    out = once(out, '<script src="lam-home.js"></script>',
+      `<script>window.LAM_PAGE = ${JSON.stringify(cfg).replace(/</g, '\\u003c')};</script>\n<script src="lam-home.js"></script>`,
+      'page settings');
     out = once(out, 'id="footCompareLink" href="compare.html"', `id="footCompareLink" href="${p.compare}"`, 'compare link');
-    out = once(out,
-      "var initial = (ALL_LANGS.indexOf(q) >= 0 ? q : null) || (ALL_LANGS.indexOf(saved) >= 0 ? saved : null) || (ALL_LANGS.indexOf(nav) >= 0 ? nav : 'en');",
-      "var initial = (ALL_LANGS.indexOf(q) >= 0 ? q : null) || LAM_PAGE_LANG;",
-      'boot');
-    out = once(out, '  applyLang(initial);\n', '  applyLang(initial);\n  window._pendingLang = initial;\n', 'boot apply');
 
     // ── App Store campaign token per page ──
     const tokBefore = (out.match(/ct=website_/g) || []).length;
