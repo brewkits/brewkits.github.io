@@ -98,7 +98,9 @@ function main() {
     out = once(out, '<div data-guides-lang="en">', '<div data-guides-lang="en" hidden>', 'guides list en');
     out = once(out, `<div data-guides-lang="${p.code}" hidden>`, `<div data-guides-lang="${p.code}">`, 'guides list');
     // The Vietnamese film demo link is for the English/Vietnamese page only.
-    out = once(out, '    <a href="morning-cafe.html" lang="vi">Cà phê trong nắng · Film demo</a>\n', '', 'vi demo link');
+    const demoLink = /^ *<a href="morning-cafe\.html"[^>]*>[^<]*<\/a>\n/m;
+    if (!demoLink.test(out)) throw new Error('vi demo link: expected 1 match, found 0');
+    out = out.replace(demoLink, '');
     // Prices are filled in by lam-home.js for the visitor's own store; no USD placeholder on these pages.
     out = out.replace(/(<(b|span)\b[^>]*\bdata-price="[^"]+"[^>]*>)[^<]*(<\/\2>)/g, '$1$3');
 
