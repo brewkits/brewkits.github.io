@@ -152,6 +152,38 @@
       ]
     },
     {
+      "id": "freelance",
+      "role": "Freelance Mobile Developer",
+      "company": "All Document Reader Tool, Tekmedi",
+      "type": "part-time",
+      "period": "Jan 2023 – Oct 2025",
+      "location": "Ho Chi Minh City",
+      "note": "",
+      "technologies": "Kotlin, Java, Android, Flutter, React Native",
+      "tags": [
+        "android",
+        "flutter"
+      ],
+      "bullets": [
+        {
+          "id": "freelance-1",
+          "text": "All Document Reader Tool (May 2023 – Oct 2025): built PDF Reader, Task, To Do & Private Diary, and To-Do List: Smart Task Planner.",
+          "tags": [
+            "android",
+            "flutter"
+          ]
+        },
+        {
+          "id": "freelance-2",
+          "text": "Tekmedi (Jan 2023 – Mar 2025): appointment booking and cashless payments, and TEK.BTC, a hospital check-in and queue kiosk app.",
+          "tags": [
+            "android",
+            "react-native"
+          ]
+        }
+      ]
+    },
+    {
       "id": "netacom",
       "role": "Senior Android Developer, Core & SDK",
       "company": "Netacom",
@@ -305,38 +337,6 @@
           "text": "Ported and debugged games including Prince of Persia, Asphalt Urban GT, Dungeon Hunter and Real Soccer 2010 across Android, Symbian, J2ME and BREW.",
           "tags": [
             "games"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "freelance",
-      "role": "Freelance Mobile Developer",
-      "company": "All Document Reader Tool, Tekmedi",
-      "type": "part-time",
-      "period": "Jan 2023 – Oct 2025",
-      "location": "Ho Chi Minh City",
-      "note": "",
-      "technologies": "Kotlin, Java, Android, Flutter, React Native",
-      "tags": [
-        "android",
-        "flutter"
-      ],
-      "bullets": [
-        {
-          "id": "freelance-1",
-          "text": "All Document Reader Tool (May 2023 – Oct 2025): built PDF Reader, Task, To Do & Private Diary, and To-Do List: Smart Task Planner.",
-          "tags": [
-            "android",
-            "flutter"
-          ]
-        },
-        {
-          "id": "freelance-2",
-          "text": "Tekmedi (Jan 2023 – Mar 2025): appointment booking and cashless payments, and TEK.BTC, a hospital check-in and queue kiosk app.",
-          "tags": [
-            "android",
-            "react-native"
           ]
         }
       ]

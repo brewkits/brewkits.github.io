@@ -67,11 +67,12 @@ def resolve(cv, version):
     return view
 
 
-def contacts(profile):
+def contacts(profile, phone=True):
+    """Contact links. The phone number goes only into the PDF and Word files, not into the web pages (phone=False)."""
     out = []
     if profile.get("email"):
         out.append((profile["email"], "mailto:" + profile["email"]))
-    if profile.get("phone"):
+    if phone and profile.get("phone"):
         out.append((profile["phone"], "tel:" + re.sub(r"[^0-9+]", "", profile["phone"])))
     for key in ["linkedin", "github", "portfolio"]:
         if profile.get(key):
@@ -259,7 +260,7 @@ strong{color:var(--head);font-weight:600}
 
 def build_html(view, pdf_b64, docx_b64):
     prof = view["profile"]
-    links = " ".join(f'<span><a href="{E(u)}">{E(t)}</a></span>' for t, u in contacts(prof))
+    links = " ".join(f'<span><a href="{E(u)}">{E(t)}</a></span>' for t, u in contacts(prof, phone=False))
 
     def employment():
         out = ""
@@ -322,6 +323,9 @@ def build_html(view, pdf_b64, docx_b64):
 def build_studio(cv):
     with open(os.path.join(HERE, "studio.html"), encoding="utf-8") as f:
         source = f.read()
+    # The editor is a public page too, so its starting data leaves out the phone number;
+    # type it in CV Studio once and it stays in that browser.
+    cv = dict(cv, profile=dict(cv["profile"], phone=""))
     seed = json.dumps(cv, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     marker = re.compile(r'(<script id="seed" type="application/json">)(.*?)(</script>)', re.S)
     if not marker.search(source):
