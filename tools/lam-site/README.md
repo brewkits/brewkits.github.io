@@ -4,10 +4,10 @@
 > After ANY edit to `index.html` (copy, inline `PRICES`, scripts), run `node tools/lam-site/build_lang_pages.js`
 > from the repo root, or `ja.html` / `ko.html` / `zh-tw.html` silently keep the old version (e.g. the 02/12 price
 > revert). Since 13/12/2026 the landing page's script lives in `static/lam/lam-home.js`, shared by all four pages (each
-> language page only carries a small inline `window.LAM_PAGE`); a change to that file needs no rebuild. As of 13/12/2026
-> `ja.html` / `ko.html` / `zh-tw.html` also hold hand edits the generator does not reproduce (the `guides/ja/` nav link,
-> "supported phones" wording in the Lens Pack text), so read the diff before
-> committing a rebuild. The comparison pages come from `build_compare_pages.js`; refresh its data from the App Store pages and
+> language page only carries a small inline `window.LAM_PAGE`); a change to that file needs no rebuild. Since 13/12/2026
+> the generator reproduces the language pages exactly (guide links and list in the page's language, no USD price
+> placeholders, no Vietnamese demo link, the page's own share image), so do not hand-edit `ja.html` / `ko.html` /
+> `zh-tw.html`: change `index.html`, `lam-home.js` or `i18n/locales-extra.js` and rebuild. The comparison pages come from `build_compare_pages.js`; refresh its data from the App Store pages and
 > the iTunes lookup API, with the date. `build.py` below is the stale pre-1.0.7 generator: do not run it.
 >
 > **Light / dark on the reading pages (29/11/2026):** guides, manual, privacy, terms, support and the comparison pages load
@@ -38,3 +38,16 @@ Expects `samples/film_sample_*.webp` and `icon-new.png` next to it (copied from 
 contains them under `static/lam/`.
 
 Only describe features that ship ON by default in the release (check `LamReleaseFlags.kt`).
+
+## Share images and Smart App Banner (13/12/2026)
+
+- `python3 tools/lam-site/build_og_images.py` draws a 1200×630 share image for every guide, comparison page, the
+  manual and the ja/ko/zh-tw home pages into `static/lam/img/og/`, and points each page's `og:image` (and
+  `twitter:image`, and a guide's Article JSON-LD) at it. `index.html` keeps the hand-made `img/og.jpg`; legal and
+  support pages keep it too. Re-run after adding a guide or changing a title. `--images` redraws without touching HTML.
+  It needs Pillow, fontTools and brotli. `build_compare_pages.js` and `build_lang_pages.js` already write the new paths.
+- `python3 tools/lam-site/enhance_guides.py --banner` adds Safari's Smart App Banner to every guide page (the full and
+  `--index` runs add it too).
+- Press kit: `static/lam/press.html`, with `static/lam/press/lam-press-kit.zip` and `fact-sheet.txt`, built from site
+  assets. Rebuild the ZIP by hand when the icon, screenshots or facts change.
+

@@ -2,7 +2,8 @@
 """Idempotently add (1) a store call-to-action with per-page campaign tags and (2) Article JSON-LD to every
 LAM guide article under static/lam/guides/. Re-run after regenerating guide pages. Index pages get the call-to-action
 only (since 13/12/2026), with ct=guides-<folder>: `python3 enhance_guides.py --index` touches only them.
-Markers: <!--lam-cta--> ... <!--/lam-cta-->, <!--lam-ld--> ... <!--/lam-ld-->, <!--lam-cta-css--> ... <!--/lam-cta-css-->.
+Every page also gets Safari's Smart App Banner (apple-itunes-app meta); `--banner` adds only that, to all pages.
+Markers: <!--lam-banner--> ... <!--/lam-banner-->, <!--lam-cta--> ... <!--/lam-cta-->, <!--lam-ld--> ... <!--/lam-ld-->, <!--lam-cta-css--> ... <!--/lam-cta-css-->.
 No dates are written: the pages carry none, and inventing datePublished would be fabricated metadata."""
 import glob, html, json, os, re, sys
 
@@ -27,8 +28,21 @@ CSS = """<!--lam-cta-css--><style>
 .lam-cta a:hover{text-decoration:none;opacity:.9}
 </style><!--/lam-cta-css-->"""
 
+BANNER = '<!--lam-banner--><meta name="apple-itunes-app" content="app-id=6773256954"><!--/lam-banner-->'
+
 def strip(s, tag):
     return re.sub(r'<!--%s-->.*?<!--/%s-->\n?' % (tag, tag), '', s, flags=re.S)
+
+def add_banner(s, path):
+    s = strip(s, 'lam-banner')
+    vp = re.search(r'<meta name="viewport"[^>]*>\n', s)
+    assert vp, path
+    return s[:vp.end()] + BANNER + '\n' + s[vp.end():]
+
+def process_banner(path):
+    s = open(path, encoding='utf-8').read()
+    open(path, 'w', encoding='utf-8').write(add_banner(s, path))
+    return 'banner'
 
 def cta_html(lang, ct, ca):
     h, sub, b1, b2 = TXT[lang]
@@ -44,6 +58,7 @@ def process_index(path):
     folder = os.path.basename(os.path.dirname(path))
     folder = 'vi' if folder == 'guides' else folder
     assert s.count('</head>') == 1 and s.count('<hr>\n  <footer>') == 1, path
+    s = add_banner(s, path)
     s = s.replace('</head>', CSS + '\n</head>')
     s = s.replace('<hr>\n  <footer>', cta_html(lang, 'guides-' + folder, 'guides_index_' + folder.replace('-', '_')) + '  <hr>\n  <footer>')
     open(path, 'w', encoding='utf-8').write(s)
@@ -71,6 +86,7 @@ def process(path):
           'publisher': {'@type': 'Organization', 'name': 'Brewkits', 'url': 'https://brewkits.dev'}}
     ldb = '<!--lam-ld--><script type="application/ld+json">%s</script><!--/lam-ld-->\n' % json.dumps(ld, ensure_ascii=False).replace('</', '<\\/')
     assert s.count('</head>') == 1 and s.count('<hr>\n  <footer>') == 1, path
+    s = add_banner(s, path)
     s = s.replace('</head>', CSS + '\n' + ldb + '</head>')
     s = s.replace('<hr>\n  <footer>', cta + '  <hr>\n  <footer>')
     open(path, 'w', encoding='utf-8').write(s)
@@ -78,7 +94,9 @@ def process(path):
 
 res = {}
 for p in sorted(glob.glob(ROOT + '/*.html') + glob.glob(ROOT + '/*/*.html')):
-    if os.path.basename(p) == 'index.html':
+    if '--banner' in sys.argv:
+        r = process_banner(p)
+    elif os.path.basename(p) == 'index.html':
         r = 'index-' + process_index(p)
     elif '--index' in sys.argv:
         continue
