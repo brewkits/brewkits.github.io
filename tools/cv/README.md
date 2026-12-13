@@ -19,8 +19,8 @@ Do not edit `static/cv.html` or `static/cv-studio.html` by hand: the next build 
   projects can carry `tags` (for example `kmp`, `lead`, `sdk`) for quick selection in CV Studio.
 - **Versions** (`versions`). A version keeps only what differs from the master: its `title` and `summary`,
   `template` and `theme`, `layout` (section order and hidden sections), `off` (ids of items or bullets left out),
-  `rewrite` (bullet id → wording used only in this version), the `jd` it was matched against and the date it was
-  `sent` (YYYY-MM-DD).
+  `rewrite` (bullet id → wording used only in this version), the `jd` it was matched against, the date it was
+  `sent` (YYYY-MM-DD) and its cover `letter`.
   Fixing a sentence in the master fixes it in every version. New master items show in every version until a
   version turns them off.
 - Exactly one version has `"publish": true`; that one becomes brewkits.dev/cv.
@@ -38,6 +38,12 @@ Do not edit `static/cv.html` or `static/cv-studio.html` by hand: the next build 
   snapshot of the version as sent, with its JD and date.
 - **ATS thấy gì.** The plain text an applicant tracking system reads, with checks for contact details in the body,
   standard section names, the same date format everywhere, length and bullet length.
+- **Cover letter** (Thư xin việc, or open `cv-studio.html#letter`). Each version can have its own letter: recipient,
+  company, role, date, greeting, body and closing, saved as `letter` in that version. It uses the same header and
+  colour as the CV in the BrewKits 2026 look. **Tạo bản nháp từ CV** builds a starting draft only from sentences
+  already in the CV (the version's summary and the highlights, or with a JD the bullets that name the most JD terms),
+  with `[role]` and `[company]` left to fill in; the rest is for you to write. In the body, an empty line starts a new
+  paragraph and lines starting with `- ` become a list. Print it as PDF, or download it as Word or plain text.
 - **Export.** PDF (print), Word built the same way as the /cv Word file, plain text, Markdown,
   [JSON Resume](https://jsonresume.org/schema) and `cv.json`. A JSON Resume file can also be imported; it replaces
   the data after a confirmation, and the previous data stays in **Lịch sử phiên bản**.

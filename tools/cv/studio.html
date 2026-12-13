@@ -63,6 +63,13 @@
  .paper[data-template="compact"] article+article{margin-top:3pt}
  .paper li{break-inside:avoid}.paper article:has(li){break-inside:auto}.paper h3+.meta{break-after:avoid}
 }
+.paper[data-doc="letter"] .letter{margin-top:1.8rem;max-width:42em}
+.paper[data-doc="letter"] .letter p{margin:0 0 .9em;line-height:1.6}
+.paper[data-doc="letter"] .letter ul{margin:0 0 .9em;padding-left:1.15em}.paper[data-doc="letter"] .letter li{margin:.2em 0;line-height:1.5}
+.paper[data-doc="letter"] .letter p.lead{margin-bottom:.35em}.paper[data-doc="letter"] .ldate{color:#4a5361}.paper[data-doc="letter"] .re{margin-top:1.2em}
+.paper[data-doc="letter"] .closing{margin-top:1.3em}.paper[data-doc="letter"] .letter .sign{margin-top:2em;font-family:Newsreader,"Iowan Old Style",Georgia,serif;font-size:1.2rem;font-weight:600;color:#14181f}
+.paper .empty{color:#8a6d3b;font-style:italic}
+@media print{.paper[data-doc="letter"]{font-size:10.5pt}.paper[data-doc="letter"] .letter{margin-top:16pt;max-width:none}.paper[data-doc="letter"] .letter p{margin:0 0 8pt;line-height:1.45}.paper[data-doc="letter"] .letter p.lead{margin-bottom:3pt}.paper[data-doc="letter"] .letter ul{margin:0 0 8pt}.paper[data-doc="letter"] .letter li{margin:1.5pt 0;line-height:1.4}.paper[data-doc="letter"] .letter .sign{margin-top:20pt;font-size:13pt}.paper .empty{display:none}}
 </style>
 <style>
 .chrome{background:#112e31;color:#f3faf8;padding:16px clamp(18px,3vw,48px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-family:Georgia,serif;font-size:1.65rem;letter-spacing:-.04em}.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
@@ -76,6 +83,7 @@ button,select,input,textarea{font:inherit}button,select{cursor:pointer}button,se
 @media print{.chrome,.panel,.previewTop{display:none!important}.workspace,.preview{display:block;margin:0;padding:0;max-width:none}}
 </style>
 <style>
+.docSwitch{display:inline-flex;border:1px solid #577271;border-radius:8px;overflow:hidden}.toolbar .docSwitch button{border:0;border-radius:0}.toolbar .docSwitch button[aria-pressed="true"]{background:#d0e9dd;color:#103733}
 .toolbar a{color:#d0e9dd;font-size:.95rem}.toolbar a[hidden]{display:none}
 .panelHead select optgroup{font-weight:700}
 .hint{margin:.2rem 0 .7rem}.count{font-size:.88rem;color:#37625e;margin:.2rem 0 .6rem;font-weight:600}
@@ -100,7 +108,7 @@ button,select,input,textarea{font:inherit}button,select{cursor:pointer}button,se
 </style>
 </head>
 <body>
-<header class="chrome"><div class="brand">CV Studio</div><div class="toolbar"><select id="documents" aria-label="Bản ứng tuyển đang mở" style="max-width:100%"></select><button id="duplicate">Tạo bản mới</button><a id="published" href="https://brewkits.dev/cv" target="_blank" rel="noopener">Xem trang /cv</a><button id="print" class="main">In / PDF</button><select id="export" aria-label="Xuất hoặc sao lưu"><option value="">Xuất / Sao lưu…</option><option value="docx">Tải Word (.docx)</option><option value="txt">Tải văn bản ATS (.txt)</option><option value="md">Tải Markdown (.md)</option><option value="jsonresume">Tải JSON Resume (.json)</option><option value="html">Tải CV để chia sẻ (.html)</option><option value="cvjson">Tải cv.json (để dựng trang /cv)</option><option value="json">Sao lưu đầy đủ kèm lịch sử (.json)</option><option value="app">Tải Web App (.html)</option></select></div></header>
+<header class="chrome"><div class="brand">CV Studio</div><div class="toolbar"><span class="docSwitch" role="group" aria-label="Tài liệu"><button id="docCv" type="button" aria-pressed="true">CV</button><button id="docLetter" type="button" aria-pressed="false">Thư xin việc</button></span><select id="documents" aria-label="Bản ứng tuyển đang mở" style="max-width:100%"></select><button id="duplicate">Tạo bản mới</button><a id="published" href="https://brewkits.dev/cv" target="_blank" rel="noopener">Xem trang /cv</a><button id="print" class="main">In / PDF</button><select id="export" aria-label="Xuất hoặc sao lưu"><option value="">Xuất / Sao lưu…</option><option value="docx">Tải Word (.docx)</option><option value="txt">Tải văn bản ATS (.txt)</option><option value="md">Tải Markdown (.md)</option><option value="jsonresume">Tải JSON Resume (.json)</option><option value="html">Tải CV để chia sẻ (.html)</option><option value="letterdocx">Tải thư xin việc Word (.docx)</option><option value="lettertxt">Tải thư xin việc (.txt)</option><option value="cvjson">Tải cv.json (để dựng trang /cv)</option><option value="json">Sao lưu đầy đủ kèm lịch sử (.json)</option><option value="app">Tải Web App (.html)</option></select></div></header>
 <main class="workspace"><aside class="panel"><div class="panelHead"><h2>Biên tập hồ sơ</h2><select id="section" aria-label="Phần cần biên tập"></select></div><div id="form" class="formArea"></div><div class="foot"><button id="jdBtn">Đối chiếu JD</button><button id="designBtn">Mẫu và màu</button><button id="historyBtn">Lịch sử phiên bản</button><button id="import">Nhập tệp JSON</button><button id="atsBtn">ATS thấy gì</button><input type="file" id="file" accept=".json,.md,.markdown,application/json,text/markdown" hidden style="display:none"></div></aside><div class="preview"><div class="previewTop"><h2 class="previewTitle">Bản ứng tuyển</h2><span class="pages" id="pages" role="status" aria-live="polite"></span><span class="status" id="status" role="status" aria-live="polite"></span></div><div id="paper" class="paper" lang="en"></div></div></main>
 <script id="seed" type="application/json">{}</script>
 <script>
@@ -115,6 +123,7 @@ const FIELDS={profile:['fullName','location','email','phone','linkedin','github'
 const ARRAY_FIELDS=['items','tags'],LONG_FIELDS=['text','description','note','technologies','items','summary'];
 const TAG_FILTERED=['highlights','projects'];
 const LABELS={fullName:'Họ tên',location:'Địa điểm',email:'Email',phone:'Điện thoại',linkedin:'LinkedIn',github:'GitHub',portfolio:'Portfolio',title:'Tiêu đề',text:'Nội dung',tags:'Tag · cách nhau bằng dấu phẩy',role:'Chức danh',company:'Công ty',type:'Hình thức (ví dụ part-time)',period:'Thời gian',note:'Ghi chú dưới chức danh',technologies:'Công nghệ',name:'Tên',description:'Mô tả',url:'Liên kết',category:'Nhóm kỹ năng',items:'Kỹ năng · mỗi dòng một mục',degree:'Bằng cấp',school:'Trường',level:'Trình độ',provider:'Đơn vị đào tạo',summary:'Tóm tắt nghề nghiệp'};
+const LETTER_FIELDS=['to','company','address','role','date','greeting','body','closing'];
 const TEMPLATES={brewkits:'BrewKits 2026',classic:'Executive',modern:'Modern',compact:'Compact'};
 const PALETTE={brewkits:['Navy và đồng','22385C'],teal:['Xanh cổ vịt','11615D'],navy:['Xanh hải quân','203C68'],wine:['Đỏ rượu','803451'],ink:['Than chì','303439']};
 const STORE='cvstudio.v12:'+location.pathname,LEGACY='cvstudio.v11:'+location.pathname,HISTORY_LIMIT=40;
@@ -159,6 +168,7 @@ function normalize(raw){
    layout:{order:[...new Set([...order,...Object.keys(SECTIONS)])].filter(k=>Object.hasOwn(SECTIONS,k)),hidden:(Array.isArray(layout.hidden)?layout.hidden:[]).filter(k=>Object.hasOwn(SECTIONS,k))},
    off:[...new Set(strs(v.off,'off'))],rewrite,jd:str(v.jd,'jd')};
   if(/^\d{4}-\d{2}-\d{2}$/.test(v.sent))result.sent=v.sent;
+  if(v.letter&&typeof v.letter==='object'&&!Array.isArray(v.letter)){const l={};for(const k of LETTER_FIELDS)l[k]=str(v.letter[k],'letter.'+k);if(LETTER_FIELDS.some(k=>l[k].trim()))result.letter=l}
   if(v.publish===true)result.publish=true;
   return result;
  });
@@ -268,14 +278,23 @@ function updatePicker(){
  picker.value=currentId;
  $('published').hidden=!ver().publish;
 }
-function paint(){const v=ver();updatePicker();$('paper').dataset.template=v.template;$('paper').style.cssText=presentation();$('published').href=PUBLISHED_URL;$('paper').innerHTML=contentHTML();schedulePages()}
+function docHTML(v=ver()){return doc==='letter'?letterHTML(v):contentHTML(v)}
+function paint(){
+ const v=ver(),paper=$('paper');updatePicker();
+ paper.dataset.template=doc==='letter'?'brewkits':v.template;paper.dataset.doc=doc;paper.style.cssText=presentation();$('published').href=PUBLISHED_URL;paper.innerHTML=docHTML(v);
+ $('docCv').setAttribute('aria-pressed',doc==='cv');$('docLetter').setAttribute('aria-pressed',doc==='letter');
+ document.querySelector('.previewTitle').textContent=doc==='letter'?'Thư xin việc':'Bản ứng tuyển';
+ try{const want=location.pathname+location.search+(doc==='letter'?'#letter':'');if(location.pathname+location.search+location.hash!==want)window.history.replaceState(null,'',want)}catch{}
+ schedulePages();
+}
 function publicHTML(){const v=ver();return '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow, noarchive"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+E(cv.profile.fullName)+' | '+E(v.title)+'</title><style>'+$('cv-style').textContent+'</style></head><body><main class="paper" data-template="'+v.template+'" style="'+presentation()+'">'+contentHTML()+'</main></body></html>'}
 function textCV(){return docText(ver())}
 function wordHTML(){return publicHTML().replace('<main class="paper"','<div class="paper"').replace('</main>','</div>')}
 function fileName(){return ((cv.profile.fullName||'CV').replace(/[^\p{L}\p{N}_-]/gu,'')+'_'+ver().name.replace(/[^\p{L}\p{N}_-]+/gu,'-')+'_CV').replace(/-+_/g,'_')}
+function letterName(){return fileName().replace(/_CV$/,'')+'_Cover-letter'}
 function selectVersion(id){if(!cv.versions.some(v=>v.id===id))return;currentId=id;save();renderForm();paint()}
 function model(v=ver()){return {profile:cv.profile,view:view(v),order:v.layout.order.filter(k=>!v.layout.hidden.includes(k)),title:v.title,summary:v.summary,accent:PALETTE[v.theme][1]}}
-window.cvStudio={publicHTML,text:textCV,markdown:()=>docText(ver(),true),jsonResume:()=>jsonResume(),wordHTML,selectVersion,model,accent:()=>PALETTE[ver().theme][1],template:()=>ver().template,fileName,pages:()=>lastPages};
+window.cvStudio={letterModel:()=>letterModel(),letterText:()=>letterText(),letterHTML:()=>letterHTML(),doc:()=>doc,setDoc:k=>setDoc(k),publicHTML,text:textCV,markdown:()=>docText(ver(),true),jsonResume:()=>jsonResume(),wordHTML,selectVersion,model,accent:()=>PALETTE[ver().theme][1],template:()=>ver().template,fileName,letterName,pages:()=>lastPages};
 
 // ---------- form helpers
 function btn(label,action,disabled=false){const b=document.createElement('button');b.type='button';b.textContent=label;b.disabled=disabled;b.onclick=action;return b}
@@ -293,7 +312,7 @@ function field(form,key,obj,sync){
 }
 function move(arr,i,j){if(j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]];refresh()}
 function refresh(openIndex){save();renderForm(openIndex);paint()}
-function openSection(key){active=key;$('section').value=key;renderForm()}
+function openSection(key){active=key;$('section').value=key;renderForm();paint()}
 function itemLabel(key,x){
  return {employment:()=>values([x.role,x.company].filter(Boolean).join(' · '),x.period),highlights:()=>x.title,projects:()=>x.name,skills:()=>x.category,education:()=>x.degree,languages:()=>x.name,courses:()=>x.name,extra:()=>x.name}[key]()||'Mục chưa đặt tên';
 }
@@ -649,9 +668,7 @@ function atsForm(box){
 
 // ---------- the BrewKits 2026 template (same layout as brewkits.dev/cv)
 function brewkitsHTML(v){
- const f=cv.profile,d=view(v),shown=k=>!v.layout.hidden.includes(k);
- const links=[f.email?'<a href="mailto:'+E(encodeURIComponent(f.email).replace('%40','@'))+'">'+E(f.email)+'</a>':'',f.phone?'<a href="tel:'+E(f.phone.replace(/[^0-9+]/g,''))+'">'+E(f.phone)+'</a>':'',...[f.linkedin,f.github,f.portfolio].filter(Boolean).map(u=>anchor(u))].filter(Boolean);
- const header='<header><div class="namerow"><h1>'+E(f.fullName)+'</h1><div class="bar"></div></div>'+p(v.title,'headline')+'<div class="contact">'+[f.location?E(f.location):'',...links].filter(Boolean).map(x=>'<span>'+x+'</span>').join(' ')+'</div></header>';
+ const f=cv.profile,d=view(v),shown=k=>!v.layout.hidden.includes(k),header=headerHTML(v);
  const bottom=()=>{
   const edu=shown('education')?d.education.map(x=>'<p><strong>'+E(x.degree)+'</strong>'+E([x.school,x.period].filter(Boolean).map(t=>', '+t).join(''))+'</p>').join(''):'';
   const langs=shown('languages')?langLine(d.languages):'',crs=shown('courses')?d.courses.map(x=>'<p><strong>'+E(x.name)+'</strong>'+E([x.provider,x.period].filter(Boolean).map(t=>', '+t).join(''))+'</p>').join(''):'';
@@ -674,6 +691,123 @@ function brewkitsHTML(v){
   body+=blocks[k]();
  }
  return header+body;
+}
+
+// ---------- cover letter
+let doc=location.hash==='#letter'?'letter':'cv';
+const CV_SECTIONS=new Set(['content','headline','layout','ats',...LISTS]);
+const LONG_MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function longDate(iso){const m=String(iso||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?Number(m[3])+' '+LONG_MONTHS[m[2]-1]+' '+m[1]:''}
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+// The letter is only stored once something is typed, so opening it leaves the data as it was.
+function letterOf(v){return v.letter||Object.fromEntries(LETTER_FIELDS.map(k=>[k,'']))}
+const BULLET=/^[-•*]\s+/;
+// Paragraphs are split by an empty line; lines that start with "- " at the end of a paragraph become a list.
+function letterBlocks(body){
+ return String(body||'').split(/\n\s*\n/).map(x=>x.split('\n').map(l=>l.trim()).filter(Boolean)).filter(x=>x.length).map(lines=>{
+  const at=lines.findIndex(l=>BULLET.test(l));
+  return at>=0&&lines.slice(at).every(l=>BULLET.test(l))?{lines:lines.slice(0,at),list:lines.slice(at).map(l=>l.replace(BULLET,''))}:{lines,list:[]};
+ });
+}
+// "Senior engineer with…" reads as a CV line; in a letter it becomes "I am a senior engineer with…".
+function asSentence(text){
+ const t=text.trim();if(!t||/^(I|I'm|I’m|My|As|With|Over|For|After|Since|Having)\b/.test(t))return t;
+ const w=t.split(/\s/)[0];if(w.length>1&&w===w.toUpperCase())return t;
+ return 'I am '+(/^[aeiou]/i.test(t)?'an ':'a ')+t[0].toLowerCase()+t.slice(1);
+}
+function letterModel(v=ver()){
+ const L=v.letter||{},to=[L.to,L.company,...String(L.address||'').split('\n')].map(x=>(x||'').trim()).filter(Boolean);
+ return {profile:cv.profile,title:v.title,accent:PALETTE[v.theme][1],date:longDate(L.date||today()),to,
+  re:L.role?'Application for '+L.role.trim()+(L.company?.trim()?' at '+L.company.trim():''):'',
+  greeting:L.greeting?.trim()||'Dear '+(L.to?.trim()||'Hiring Manager')+',',blocks:letterBlocks(L.body),closing:L.closing?.trim()||'Kind regards,'};
+}
+function headerHTML(v){
+ const f=cv.profile,links=[f.email?'<a href="mailto:'+E(encodeURIComponent(f.email).replace('%40','@'))+'">'+E(f.email)+'</a>':'',f.phone?'<a href="tel:'+E(f.phone.replace(/[^0-9+]/g,''))+'">'+E(f.phone)+'</a>':'',...[f.linkedin,f.github,f.portfolio].filter(Boolean).map(u=>anchor(u))].filter(Boolean);
+ return '<header><div class="namerow"><h1>'+E(f.fullName)+'</h1><div class="bar"></div></div>'+p(v.title,'headline')+'<div class="contact">'+[f.location?E(f.location):'',...links].filter(Boolean).map(x=>'<span>'+x+'</span>').join(' ')+'</div></header>';
+}
+function letterHTML(v=ver()){
+ const m=letterModel(v);
+ const body=m.blocks.length?m.blocks.map(b=>(b.lines.length?'<p'+(b.list.length?' class="lead"':'')+'>'+b.lines.map(E).join('<br>')+'</p>':'')+(b.list.length?'<ul>'+b.list.map(x=>'<li>'+E(x)+'</li>').join('')+'</ul>':'')).join(''):'<p class="empty">Viết nội dung thư ở khung bên trái, hoặc bấm “Tạo bản nháp từ CV”.</p>';
+ return headerHTML(v)+'<section class="letter"><p class="ldate">'+E(m.date)+'</p>'+(m.to.length?'<p class="to">'+m.to.map(E).join('<br>')+'</p>':'')
+  +(m.re?'<p class="re"><strong>'+E(m.re)+'</strong></p>':'')+'<p>'+E(m.greeting)+'</p>'+body+'<p class="closing">'+E(m.closing)+'</p><p class="sign">'+E(cv.profile.fullName)+'</p></section>';
+}
+function letterText(v=ver()){
+ const m=letterModel(v),f=cv.profile,out=[f.fullName];
+ if(m.title)out.push(m.title);
+ out.push([f.location,f.email,f.phone,...[f.linkedin,f.github,f.portfolio].filter(Boolean).map(shortUrl)].filter(Boolean).join(' | '),'',m.date);
+ if(m.to.length)out.push('',...m.to);
+ if(m.re)out.push('',m.re);
+ out.push('',m.greeting);
+ for(const b of m.blocks)out.push('',...b.lines,...b.list.map(x=>'- '+x));
+ out.push('',m.closing,f.fullName);
+ return out.join('\n')+'\n';
+}
+const words=s=>(String(s).match(/[\p{L}\p{N}][\p{L}\p{N}'’.+#-]*/gu)||[]).length;
+// Sentences already in the CV, ranked by how many JD terms each one names.
+function letterPicks(v){
+ const d=view(v),items=[];
+ for(const h of d.highlights)if(h.text)items.push({text:(h.title?h.title+': ':'')+h.text,from:'Điểm nổi bật · '+h.title});
+ for(const e of d.employment)for(const b of e.bullets)items.push({text:b.text,from:[e.role,e.company].filter(Boolean).join(' · ')});
+ for(const x of d.projects)if(x.description)items.push({text:x.name+': '+x.description,from:'Dự án'});
+ const terms=v.jd.trim()?analyse(v).rows.map(r=>r.term):[];
+ return items.map((x,i)=>{const pp=prep(x.text),hit=terms.filter(t=>hasTerm(pp,t)).map(t=>t.name);return {...x,hit,i}})
+  .sort((a,b)=>b.hit.length-a.hit.length||a.i-b.i);
+}
+// A sentence picked from the CV goes at the end of the letter's list, or before its last paragraph.
+function insertPoint(body,text){
+ const paras=String(body||'').trim().split(/\n\s*\n/).filter(x=>x.trim());
+ for(let i=paras.length-1;i>=0;i--)if(paras[i].split('\n').some(l=>BULLET.test(l.trim())))return paras.map((x,k)=>k===i?x.trimEnd()+'\n- '+text:x).join('\n\n');
+ if(paras.length>1)paras.splice(paras.length-1,0,text);else paras.push(text);
+ return paras.join('\n\n');
+}
+function draftLetter(v,L=letterOf(v)){
+ const role=L.role.trim()||'[role]',company=L.company.trim()||'[company]',picks=letterPicks(v);
+ const chosen=(v.jd.trim()?picks.filter(x=>x.hit.length):picks.filter(x=>x.from.startsWith('Điểm nổi bật'))).slice(0,3);
+ const parts=['I am writing to apply for the '+role+' position at '+company+'.'];
+ if(v.summary.trim())parts.push(asSentence(v.summary));
+ if(chosen.length)parts.push('Some of my work that fits this role:\n'+chosen.map(x=>'- '+x.text).join('\n'));
+ parts.push('I would welcome the chance to talk about how I could contribute to '+company+'. Thank you for your time and consideration.');
+ return parts.join('\n\n');
+}
+function letterForm(box){
+ const v=ver(),L=letterOf(v),keep=()=>{v.letter=L;save();paint();update()};
+ box.append(hint('Thư cho bản “'+v.name+'”, dùng chung thông tin liên hệ, màu và JD của bản này. Bản nháp chỉ ghép từ những câu đã có trong CV; phần còn lại do bạn viết.'));
+ const count=div('count'),warn=hint('');
+ const update=()=>{const n=words(L.body),gaps=(L.body.match(/\[[^\]\n]{1,40}\]/g)||[]);count.textContent=n+' từ trong thân thư'+(n?(n<200?' · hơi ngắn':n>420?' · nên gọn lại':' · độ dài vừa'):'');warn.textContent=gaps.length?'Còn chỗ cần điền: '+[...new Set(gaps)].join(', '):'';warn.hidden=!gaps.length};
+ const input=(key,label,o={})=>{
+  const l=document.createElement('label'),cap=document.createElement('span'),i=document.createElement(o.rows?'textarea':'input');
+  l.className='field';cap.textContent=label;if(o.rows)i.rows=o.rows;if(o.type)i.type=o.type;if(o.placeholder)i.placeholder=o.placeholder;i.value=L[key]||'';
+  i.oninput=()=>{L[key]=i.value;keep()};l.append(cap,i);box.append(l);return i;
+ };
+ input('to','Người nhận',{placeholder:'Ví dụ: Ms Lan Nguyen (để trống là Hiring Manager)'});
+ input('company','Công ty');
+ input('address','Địa chỉ công ty (không bắt buộc)',{rows:2});
+ input('role','Vị trí ứng tuyển',{placeholder:'Ví dụ: Senior Mobile Engineer'});
+ input('date','Ngày trên thư (để trống là ngày hôm nay)',{type:'date'}).onchange=e=>{L.date=e.target.value;keep()};
+ input('greeting','Lời chào',{placeholder:'Dear Hiring Manager,'});
+ const body=input('body','Nội dung thư · mỗi đoạn cách nhau một dòng trống, dòng bắt đầu bằng “- ” thành gạch đầu dòng',{rows:14});
+ input('closing','Lời kết',{placeholder:'Kind regards,'});
+ box.append(count,warn);update();
+ box.append(btn('Tạo bản nháp từ CV',()=>{
+  if(L.body.trim()&&!confirm('Thay nội dung thư đang có bằng bản nháp mới? Nội dung hiện tại được giữ trong lịch sử.'))return;
+  if(L.body.trim())history.unshift(snapshot('Trước khi tạo lại thư · '+v.name));
+  L.body=draftLetter(v,L);body.value=L.body;keep();note('Đã tạo bản nháp thư từ CV · nhớ đọc lại và viết theo giọng của bạn');
+ }));
+ box.append(title('Ý trong CV nên nhắc trong thư'));
+ if(!v.jd.trim()){box.append(hint('Dán JD ở mục Đối chiếu JD để xem câu nào trong CV khớp với công việc này.'),btn('Mở Đối chiếu JD',()=>openSection('jd')));return}
+ const picks=letterPicks(v).filter(x=>x.hit.length).slice(0,6);
+ if(!picks.length){box.append(hint('Chưa có câu nào trong bản này nhắc tới từ khóa của JD.'));return}
+ for(const x of picks){
+  const row=div('jdRow'),t=document.createElement('strong'),s=document.createElement('span');
+  t.textContent=x.hit.join(', ');s.className='where';s.textContent=x.from+' · '+x.text;
+  row.append(t,s,btn('Chèn vào thư',()=>{L.body=insertPoint(L.body,x.text);body.value=L.body;keep()}));box.append(row);
+ }
+}
+function setDoc(next,open=true){
+ doc=next;
+ if(open&&doc==='letter'&&active!=='letter')return openSection('letter');
+ if(open&&doc==='cv'&&active==='letter')return openSection('content');
+ paint();
 }
 
 // ---------- A4 pages
@@ -703,7 +837,7 @@ function measureBox(){
 function schedulePages(){clearTimeout(pageTimer);pageTimer=setTimeout(updatePages,150)}
 function updatePages(){
  const v=ver(),m=measureBox(),copy=m.querySelector('.paper'),label=$('pages');
- copy.dataset.template=v.template;copy.style.cssText=presentation(v);copy.innerHTML=contentHTML(v);
+ copy.dataset.template=doc==='letter'?'brewkits':v.template;copy.dataset.doc=doc;copy.style.cssText=presentation(v);copy.innerHTML=docHTML(v);
  const pageH=m.querySelector('.probe').getBoundingClientRect().height,box=copy.getBoundingClientRect();
  if(!pageH||!box.height){lastPages=0;label.textContent='';label.className='pages';return}
  const sel='h2,h3,li,p,dt,dd,.card',items=[...copy.querySelectorAll(sel)],shown=[...$('paper').querySelectorAll(sel)];
@@ -714,12 +848,12 @@ function updatePages(){
  });
  while(box.height>start+pageH+.5){page++;start+=pageH}
  lastPages=page;
- label.textContent='Khoảng '+page+' trang A4'+(page>2?' · nên gọn lại còn 2 trang':'');label.className='pages'+(page>2?' warn':'');
+ const limit=doc==='letter'?1:2;label.textContent='Khoảng '+page+' trang A4'+(page>limit?(doc==='letter'?' · thư nên gọn trong 1 trang':' · nên gọn lại còn 2 trang'):'');label.className='pages'+(page>limit?' warn':'');
 }
 
 function differenceRows(a,b){
  const result=document.createElement('div');
- const pretty={...SECTION_VI,...LABELS,profile:'Thông tin liên hệ',versions:'Bản',bullets:'Ý',off:'Mục tắt',rewrite:'Viết lại',layout:'Bố cục',order:'Thứ tự',hidden:'Mục ẩn',template:'Mẫu',theme:'Màu',jd:'JD',sent:'Ngày gửi',publish:'Bản đăng'};
+ const pretty={...SECTION_VI,...LABELS,profile:'Thông tin liên hệ',versions:'Bản',bullets:'Ý',off:'Mục tắt',rewrite:'Viết lại',layout:'Bố cục',order:'Thứ tự',hidden:'Mục ẩn',template:'Mẫu',theme:'Màu',jd:'JD',sent:'Ngày gửi',publish:'Bản đăng',letter:'Thư xin việc',to:'Người nhận',address:'Địa chỉ',role:'Vị trí',date:'Ngày',greeting:'Lời chào',body:'Nội dung',closing:'Lời kết'};
  function walk(x,y,path=[]){
   if(JSON.stringify(x)===JSON.stringify(y))return;
   if((x&&typeof x==='object')||(y&&typeof y==='object')){
@@ -794,27 +928,31 @@ function listForm(box,openIndex){
 }
 function renderForm(openIndex){
  const box=$('form');box.replaceChildren();
- const forms={content:contentForm,headline:headlineForm,layout:layoutForm,design:designForm,jd:jdForm,ats:atsForm,history:historyForm,profile:profileForm};
+ if(active==='letter')doc='letter';else if(CV_SECTIONS.has(active))doc='cv';
+ const forms={letter:letterForm,content:contentForm,headline:headlineForm,layout:layoutForm,design:designForm,jd:jdForm,ats:atsForm,history:historyForm,profile:profileForm};
  if(forms[active])return forms[active](box);
  listForm(box,openIndex);
 }
 
 // ---------- toolbar and files
-const MENU=[['Bản đang chọn',[['content','Chọn nội dung cho bản này'],['headline','Chức danh và tóm tắt'],['layout','Bố cục'],['design','Mẫu và màu'],['jd','Đối chiếu JD'],['ats','ATS thấy gì']]],
+const MENU=[['Bản đang chọn',[['content','Chọn nội dung cho bản này'],['headline','Chức danh và tóm tắt'],['layout','Bố cục'],['design','Mẫu và màu'],['jd','Đối chiếu JD'],['ats','ATS thấy gì'],['letter','Thư xin việc']]],
  ['Bản gốc · dùng chung',[['profile','Thông tin liên hệ'],...LISTS.map(k=>[k,SECTION_VI[k]])]],['Khác',[['history','Lịch sử phiên bản']]]];
 for(const [group,items] of MENU){const g=document.createElement('optgroup');g.label=group;for(const [k,l] of items)g.append(new Option(l,k));$('section').append(g)}
-$('section').onchange=e=>{active=e.target.value;renderForm()};
+$('section').onchange=e=>{active=e.target.value;renderForm();paint()};
 $('documents').onchange=e=>selectVersion(e.target.value);
 $('duplicate').onclick=()=>{
  const input=prompt('Tên bản mới (ví dụ: FPT – Principal Mobile)');if(!input?.trim())return;
  const name=input.trim();if(cv.versions.some(v=>v.name.toLocaleLowerCase()===name.toLocaleLowerCase())){note('Tên này đã có trong danh sách bản');return}
- const v={...clone(ver()),id:uid('v'),name,jd:''};delete v.publish;cv.versions.push(v);currentId=v.id;openSection('content');refresh();
+ const v={...clone(ver()),id:uid('v'),name,jd:''};delete v.publish;delete v.sent;delete v.letter;cv.versions.push(v);currentId=v.id;openSection('content');refresh();
 };
-$('print').onclick=()=>window.print();
+// The browser names the PDF after the page title.
+$('print').onclick=()=>{const t=document.title;document.title=doc==='letter'?letterName():fileName();window.print();document.title=t};
 function download(name,s,type){const url=URL.createObjectURL(new Blob([s],{type})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}
 function editorHTML(){const doc=new DOMParser().parseFromString(baseSource,'text/html');doc.getElementById('seed').textContent=JSON.stringify(cv).replace(/</g,'\\u003c');for(const id of ['form','paper','section','status','pages','documents'])doc.getElementById(id).replaceChildren();return '<!doctype html>\n'+doc.documentElement.outerHTML}
 $('export').onchange=e=>{const k=e.target.value;e.target.value='';const name=fileName();switch(k){
  case 'docx':window.downloadDocx();break;
+ case 'letterdocx':window.downloadDocx('letter');break;
+ case 'lettertxt':download(letterName()+'.txt',letterText(),'text/plain;charset=utf-8');break;
  case 'txt':download(name+'.txt',textCV(),'text/plain;charset=utf-8');break;
  case 'md':download(name+'.md',docText(ver(),true),'text/markdown;charset=utf-8');break;
  case 'jsonresume':download(name+'_json-resume.json',JSON.stringify(jsonResume(),null,2)+'\n','application/json');break;
@@ -823,6 +961,9 @@ $('export').onchange=e=>{const k=e.target.value;e.target.value='';const name=fil
  case 'json':download(name+'_sao-luu.json',JSON.stringify({...cv,studio:{currentId,history}},null,2),'application/json');break;
  case 'app':download('CV_Studio.html',editorHTML(),'text/html;charset=utf-8');break}};
 $('jdBtn').onclick=()=>openSection('jd');
+$('docCv').onclick=()=>setDoc('cv');
+$('docLetter').onclick=()=>setDoc('letter');
+if(doc==='letter')active='letter';
 $('designBtn').onclick=()=>openSection('design');
 $('historyBtn').onclick=()=>openSection('history');
 $('atsBtn').onclick=()=>openSection('ats');
@@ -885,8 +1026,8 @@ $('section').value=active;renderForm();paint();
     return new Blob([...parts,...directory,end.buffer],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
   }
   // Same layout as the Word file on brewkits.dev/cv (tools/cv/build.py): A4, Cambria name, Calibri text, brass rule under the contact line.
-  window.cvDocxBlob=()=>{
-    const m=window.cvStudio.model(), f=m.profile, d=m.view, accent=m.accent;
+  const build=kind=>{
+    const letter=kind==='letter', m=window.cvStudio.model(), f=m.profile, d=m.view, accent=m.accent;
     const INK='1F252E', MUTED='4A5361', HEAD='14181F', BRASS='A8823A', SERIF='Cambria', SANS='Calibri';
     const W=11906, H=16838, LR=1020, TOP=907, BOTTOM=794, width=W-2*LR;
     const ns='http://schemas.openxmlformats.org/', rel=ns+'officeDocument/2006/relationships';
@@ -911,6 +1052,19 @@ $('section').value=active;renderForm();paint();
     const contacts=[...(f.email?[[f.email,'mailto:'+f.email]]:[]),...(f.phone?[[f.phone,'tel:'+f.phone.replace(/[^0-9+]/g,'')]]:[]),...[f.linkedin,f.github,f.portfolio].filter(Boolean).map(u=>[label(u),u])];
     para([f.location?run(f.location+(contacts.length?' · ':''),{size:9.5,color:MUTED}):'',...contacts.flatMap(([t,u],i)=>[link(t,u),i<contacts.length-1?run(' · ',{size:9.5,color:MUTED}):''])],{after:0,border:true});
 
+    if(letter){
+      const L=window.cvStudio.letterModel(), size=10.5;
+      para([run(L.date,{size,color:MUTED})],{before:16,after:10});
+      L.to.forEach((x,i)=>para([run(x,{size})],{after:i===L.to.length-1?10:0}));
+      if(L.re)para([run(L.re,{size,bold:true,color:HEAD})],{after:10});
+      para([run(L.greeting,{size})],{after:8,line:1.25});
+      for(const b of L.blocks){
+        if(b.lines.length)para(b.lines.flatMap((x,i)=>[i?'<w:r><w:br/></w:r>':'',run(x,{size})]),{after:b.list.length?3:8,line:1.25,keep:!!b.list.length});
+        b.list.forEach((x,i)=>para([run(x,{size})],{style:'ListBullet',list:true,after:i===b.list.length-1?8:2,line:1.2}));
+      }
+      para([run(L.closing,{size})],{before:6,after:24});
+      para([run(f.fullName,{size:13,bold:true,color:HEAD,font:SERIF})],{after:0});
+    }
     const blocks={
       summary(){if(m.summary){heading('Summary');para([run(m.summary,{size:10})])}},
       highlights(){if(d.highlights.length){heading('Highlights');for(const h of d.highlights)para([run(h.title+': ',{size:10,bold:true,color:HEAD}),run(h.text,{size:10})],{after:1})}},
@@ -936,7 +1090,7 @@ $('section').value=active;renderForm();paint();
       extra(){for(const x of d.extra)if(x.name||x.description){heading(x.name||'Additional information');para([run(x.description,{size:10})])}}
     };
     let both=false;
-    for(const k of m.order){
+    if(!letter)for(const k of m.order){
       if(k==='languages'||k==='courses'){if(!both){blocks.langCourses(m.order.includes('languages'),m.order.includes('courses'));both=true}continue}
       blocks[k]();
     }
@@ -948,7 +1102,7 @@ $('section').value=active;renderForm();paint();
     return archive({
       '[Content_Types].xml':prefix+'<Types xmlns="'+ns+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/numbering.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>',
       '_rels/.rels':prefix+'<Relationships xmlns="'+pk+'"><Relationship Id="doc" Type="'+rel+'/officeDocument" Target="word/document.xml"/><Relationship Id="core" Type="'+pk+'/metadata/core-properties" Target="docProps/core.xml"/></Relationships>',
-      'docProps/core.xml':prefix+'<cp:coreProperties xmlns:cp="'+ns+'package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>'+xml(f.fullName+' · CV')+'</dc:title><dc:creator>'+xml(f.fullName)+'</dc:creator><cp:lastModifiedBy>'+xml(f.fullName)+'</cp:lastModifiedBy><dcterms:created xsi:type="dcterms:W3CDTF">'+now+'</dcterms:created><dcterms:modified xsi:type="dcterms:W3CDTF">'+now+'</dcterms:modified></cp:coreProperties>',
+      'docProps/core.xml':prefix+'<cp:coreProperties xmlns:cp="'+ns+'package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>'+xml(f.fullName+(letter?' · Cover letter':' · CV'))+'</dc:title><dc:creator>'+xml(f.fullName)+'</dc:creator><cp:lastModifiedBy>'+xml(f.fullName)+'</cp:lastModifiedBy><dcterms:created xsi:type="dcterms:W3CDTF">'+now+'</dcterms:created><dcterms:modified xsi:type="dcterms:W3CDTF">'+now+'</dcterms:modified></cp:coreProperties>',
       'word/document.xml':prefix+'<w:document xmlns:w="'+w+'" xmlns:r="'+rel+'"><w:body>'+body.join('')+'<w:sectPr><w:pgSz w:w="'+W+'" w:h="'+H+'"/><w:pgMar w:top="'+TOP+'" w:right="'+LR+'" w:bottom="'+BOTTOM+'" w:left="'+LR+'" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>',
       'word/styles.xml':prefix+'<w:styles xmlns:w="'+w+'"><w:docDefaults><w:rPrDefault><w:rPr>'+font+'<w:color w:val="'+INK+'"/><w:sz w:val="20"/><w:szCs w:val="20"/><w:lang w:val="en-US"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="40" w:line="269" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>'
         +'<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>'
@@ -958,9 +1112,11 @@ $('section').value=active;renderForm();paint();
       'word/_rels/document.xml.rels':prefix+'<Relationships xmlns="'+pk+'"><Relationship Id="style" Type="'+rel+'/styles" Target="styles.xml"/><Relationship Id="numbering" Type="'+rel+'/numbering" Target="numbering.xml"/>'+targets.map((url,i)=>'<Relationship Id="l'+(i+1)+'" Type="'+rel+'/hyperlink" Target="'+xml(url)+'" TargetMode="External"/>').join('')+'</Relationships>'
     });
   };
-  window.downloadDocx=()=>{
-    const url=URL.createObjectURL(window.cvDocxBlob()), a=document.createElement('a');
-    a.href=url;a.download=window.cvStudio.fileName()+'.docx';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  window.cvDocxBlob=()=>build('cv');
+  window.letterDocxBlob=()=>build('letter');
+  window.downloadDocx=kind=>{
+    const url=URL.createObjectURL(build(kind==='letter'?'letter':'cv')), a=document.createElement('a');
+    a.href=url;a.download=(kind==='letter'?window.cvStudio.letterName():window.cvStudio.fileName())+'.docx';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
   };
 })();
 
