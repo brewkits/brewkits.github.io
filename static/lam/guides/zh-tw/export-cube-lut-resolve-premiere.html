@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--lam-banner--><meta name="apple-itunes-app" content="app-id=6773256954"><!--/lam-banner-->
-<meta name="robots" content="index,follow">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <title>從 LAM 匯出 .cube LUT — LAM 底片指南</title>
 <meta name="description" content=".cube 是業界標準的 LUT 格式，LAM 可以把任何風格匯出成 .cube 供桌面端使用。.cube 實際上是什麼、何時使用，以及它真正的限制。">
 <link rel="canonical" href="https://brewkits.dev/lam/guides/zh-tw/export-cube-lut-resolve-premiere.html">
@@ -87,6 +87,16 @@
 
   <p class="lead"><code>.cube</code> 是業界標準的 LUT（色彩查找表）格式，大多數專業剪輯軟體都能讀取。LAM 可以把任何風格匯出成 <code>.cube</code> 檔案，包括你自己調整過的風格，也就是說，你在手機上看到的色彩可以直接帶到桌面端，套用在用其他相機拍攝的素材上。</p>
 
+  <!--lam-visual-top-->
+<div class="vblock"><div class="vgrid vgrid-3 crop-32">
+<figure><img src="/lam/img/cafe-films/cine_250d.webp" alt="Cine 250D" loading="eager" decoding="async"><figcaption><b>Cine 250D</b></figcaption></figure>
+<figure><img src="/lam/img/cafe-films/night_500t.webp" alt="Night 500T" loading="eager" decoding="async"><figcaption><b>Night 500T</b></figcaption></figure>
+<figure><img src="/lam/img/cafe-films/velvet_50.webp" alt="Velvet 50" loading="eager" decoding="async"><figcaption><b>Velvet 50</b></figcaption></figure>
+</div>
+<p class="vnote">以上皆為同一張未處理原圖經由 LAM 底片引擎直接演算的真實範例。</p>
+</div>
+<!--/lam-visual-top-->
+
   <div class="flowrow">
     <div class="step"><b>用 LAM 拍攝</b><span>挑一個你喜歡的風格</span></div>
     <div class="arrow">→</div>
@@ -103,6 +113,14 @@
   <div class="card">
     <p><strong>匯出的 LUT 以 17³ 網格取樣的，是 App 內執行的同一套色彩運算。</strong>所以你在桌面端套用的色彩，會和手機上看到的一致，而不會因為兩套獨立的色彩系統算法不同而跑掉。它只帶有色彩：顆粒、光暈與膚色校正無法放進 LUT。</p>
   </div>
+
+  <!--lam-visual-mid-->
+<div class="vblock"><div class="vgrid vgrid-2 crop-32">
+<figure><img src="/lam/img/saigon-rain/source.webp" alt="原始照片 — 雨夜街景原圖" loading="lazy" decoding="async"><figcaption><b>原始照片</b> · 雨夜街景原圖</figcaption></figure>
+<figure><img src="/lam/img/saigon-rain/gold.webp" alt="Gold 200 — LAM Gold — 暖色光暈與底片顆粒" loading="lazy" decoding="async"><figcaption><b>Gold 200</b> · LAM Gold — 暖色光暈與底片顆粒</figcaption></figure>
+</div>
+</div>
+<!--/lam-visual-mid-->
 
   <h2>使用前值得知道的真正限制</h2>
   <p>LUT 只能編碼<strong>色彩對色彩</strong>的效果（純粹的調色）。依賴畫面中<em>位置</em>的效果，例如顆粒、光暈、暗角、特定區域的膚色，都超出色彩對色彩 LUT 能承載的範圍，因為 LUT 不知道像素在畫面中的位置，只知道它的色彩值。換句話說：匯出的 LUT 能忠實重現風格的<em>色彩</em>，但無法重現顆粒或光暈；如果想在桌面端重現這兩層，需要使用剪輯軟體自己的工具。</p>
@@ -121,6 +139,18 @@
   </aside>
 <!--/lam-cta-->
   <hr>
+  <!--lam-honest-->
+<section class="honest-box">
+  <h2>LAM 的實際限制（坦誠說明）</h2>
+  <ul>
+    <li>LAM 核心是底片相機，無法取代具備圖層、消除路人或局部遮罩的桌面修圖軟體。</li>
+    <li>部分低記憶體入門 Android 手機可能不支援取景器即時調色預覽。</li>
+    <li>免費照片帶有 Shot on LAM 標記、免費錄影上限 3 分鐘；一次買斷 Pro（$19.99，無訂閱）即可移除兩項限制。</li>
+    <li>全系列 31 款底片皆為 LAM 原創色彩模型，非第三方底片品牌官方產品。</li>
+  </ul>
+</section>
+<!--/lam-honest-->
+
   <footer>
     <a href="/lam/guides/zh-tw/">← 所有指南</a> · <a href="/lam/guides/en/export-cube-lut-resolve-premiere.html" hreflang="en" lang="en">English</a> · <a href="/lam/guides/xuat-lut-cube-resolve-premiere.html" hreflang="vi" lang="vi">Tiếng Việt</a> · <a href="/lam/guides/ja/export-cube-lut-resolve-premiere.html" hreflang="ja" lang="ja">日本語</a> · <a href="/lam/guides/ko/export-cube-lut-resolve-premiere.html" hreflang="ko" lang="ko">한국어</a> · <a href="/lam/">回到 LAM</a> · <a href="/lam/compare-zh-tw.html">比較相機 App</a>
   </footer>

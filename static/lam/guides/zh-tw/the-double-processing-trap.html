@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--lam-banner--><meta name="apple-itunes-app" content="app-id=6773256954"><!--/lam-banner-->
-<meta name="robots" content="index,follow">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <title>「二次處理」的陷阱：先用預設相機拍，再套濾鏡 — LAM 底片指南</title>
 <meta name="description" content="為什麼用 iPhone 或 Android 預設相機拍攝、事後再套底片預設會造成雙重失真：陰影混濁、皮膚蠟化、亮部死白。LAM 對影像處理管線的分析。">
 <link rel="canonical" href="https://brewkits.dev/lam/guides/zh-tw/the-double-processing-trap.html">
@@ -96,6 +96,15 @@
 
   <p class="lead">想要底片質感的手機攝影者，多半走同一套流程：先用 iPhone 或 Android 預設相機拍下一張「保險」的檔案，再匯入另一款編輯 App，在上面貼一個底片預設。直覺上這似乎很謹慎。但從影像處理管線的角度看，這可能是最具破壞性的路徑，會讓影像承受<strong>雙重失真</strong>。</p>
 
+  <!--lam-visual-top-->
+<div class="vblock"><div class="vgrid vgrid-2 crop-45">
+<figure><img src="/lam/img/morning-cafe/source.webp" alt="原始照片 — 晨間咖啡廳原圖" loading="eager" decoding="async"><figcaption><b>原始照片</b> · 晨間咖啡廳原圖</figcaption></figure>
+<figure><img src="/lam/img/morning-cafe/velvet.webp" alt="Velvet 50 — Velvet 50 單次直出（避免二次處理）" loading="eager" decoding="async"><figcaption><b>Velvet 50</b> · Velvet 50 單次直出（避免二次處理）</figcaption></figure>
+</div>
+<p class="vnote">以上皆為同一張未處理原圖經由 LAM 底片引擎直接演算的真實範例。</p>
+</div>
+<!--/lam-visual-top-->
+
   <div class="flow">
     <div class="flow-col">
       <p class="flow-label">預設相機 + 後製濾鏡</p>
@@ -129,6 +138,15 @@
 
   <h3>第 2 次：把底片曲線硬套在失真的資料上</h3>
   <p>化學底片的核心光學特性是它的感光響應（S 曲線）：深而飽滿的陰影趾部，與柔和漸進的亮部肩部。當你把底片預設貼在預設相機的照片上，底片 LUT 會試圖把手機演算法剛剛人為提亮的色調再拉下來。兩條互相衝突的色調曲線，就在同一個像素矩陣上正面碰撞。</p>
+
+  <!--lam-visual-mid-->
+<div class="vblock"><div class="vgrid vgrid-3 crop-32">
+<figure><img src="/lam/img/cafe-films/source.webp" alt="原始照片" loading="lazy" decoding="async"><figcaption><b>原始照片</b></figcaption></figure>
+<figure><img src="/lam/img/cafe-films/tropic_200.webp" alt="Tropic 200" loading="lazy" decoding="async"><figcaption><b>Tropic 200</b></figcaption></figure>
+<figure><img src="/lam/img/cafe-films/faded_72.webp" alt="Faded 72" loading="lazy" decoding="async"><figcaption><b>Faded 72</b></figcaption></figure>
+</div>
+</div>
+<!--/lam-visual-mid-->
 
   <h2>後製濾鏡的 3 個技術崩壞點</h2>
 
@@ -209,6 +227,18 @@
   </aside>
 <!--/lam-cta-->
   <hr>
+  <!--lam-honest-->
+<section class="honest-box">
+  <h2>LAM 的實際限制（坦誠說明）</h2>
+  <ul>
+    <li>LAM 核心是底片相機，無法取代具備圖層、消除路人或局部遮罩的桌面修圖軟體。</li>
+    <li>部分低記憶體入門 Android 手機可能不支援取景器即時調色預覽。</li>
+    <li>免費照片帶有 Shot on LAM 標記、免費錄影上限 3 分鐘；一次買斷 Pro（$19.99，無訂閱）即可移除兩項限制。</li>
+    <li>全系列 31 款底片皆為 LAM 原創色彩模型，非第三方底片品牌官方產品。</li>
+  </ul>
+</section>
+<!--/lam-honest-->
+
   <footer>
     <a href="/lam/guides/zh-tw/">← 所有指南</a> · <a href="/lam/guides/en/the-double-processing-trap.html" hreflang="en" lang="en">English</a> · <a href="/lam/guides/sai-lech-2-lan-filter-hau-ky.html" hreflang="vi" lang="vi">Tiếng Việt</a> · <a href="/lam/guides/ja/the-double-processing-trap.html" hreflang="ja" lang="ja">日本語</a> · <a href="/lam/guides/ko/the-double-processing-trap.html" hreflang="ko" lang="ko">한국어</a> · <a href="/lam/">回到 LAM</a> · <a href="/lam/compare-zh-tw.html">比較相機 App</a>
   </footer>

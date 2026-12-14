@@ -79,3 +79,35 @@ html[data-theme="light"] .btn.p{background:#7a5a14;color:#fff}
 html[data-theme="light"] .btn.s{border-color:#7a5a14;color:#7a5a14}
 html[data-theme="light"] .cta{border-color:#7a5a14}
 html[data-theme="light"] .kicker,html[data-theme="light"] .kicker a{color:#7a5a14}
+
+/* ── D. Visual proof grids, honest-limits card & index thumbnails for Guides ── */
+.vblock{margin:26px 0 32px}
+.vgrid{display:grid;gap:12px}
+.vgrid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.vgrid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.vgrid-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.vgrid-ui{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));max-width:680px}
+.vgrid figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.vgrid figure img{width:100%;height:auto;display:block;object-fit:cover;background:#111}
+.vgrid.crop-32 figure img{aspect-ratio:3/2}
+.vgrid.crop-45 figure img{aspect-ratio:4/5}
+.vgrid.crop-ui figure img{aspect-ratio:auto;max-height:460px;object-fit:contain;background:#0a0a0a}
+.vgrid figcaption{padding:9px 12px;font-size:13px;line-height:1.4;color:var(--muted);border-top:1px solid var(--line)}
+.vgrid figcaption b{color:var(--fg);font-weight:600;margin-right:4px}
+.vnote{margin:10px 0 0;font-size:13.5px;color:var(--muted)}
+.honest-box{margin:34px 0 24px;padding:18px 22px;border:1px solid var(--line);border-left:3px solid var(--primary);border-radius:12px;background:var(--card)}
+.honest-box h2{margin:0 0 10px;font-size:18px;color:var(--fg)}
+.honest-box ul{margin:0;padding-left:20px}
+.honest-box li{margin:5px 0;font-size:15px}
+.item.has-thumb{display:grid;grid-template-columns:124px minmax(0,1fr);gap:18px;align-items:center}
+.item-thumb{width:124px;height:84px;border-radius:10px;object-fit:cover;display:block;border:1px solid var(--line);background:#111}
+html[data-theme="light"] .vgrid figure img{background:#e7decb}
+html[data-theme="light"] .vgrid.crop-ui figure img{background:#181410}
+html[data-theme="light"] .vgrid figcaption b,html[data-theme="light"] .honest-box h2{color:#1a1510}
+@media (max-width:620px){
+  .vgrid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vgrid-2,.vgrid-4{gap:8px}
+  .vgrid figcaption{padding:7px 9px;font-size:12px}
+  .item.has-thumb{grid-template-columns:92px minmax(0,1fr);gap:12px}
+  .item-thumb{width:92px;height:66px}
+}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--lam-banner--><meta name="apple-itunes-app" content="app-id=6773256954"><!--/lam-banner-->
-<meta name="robots" content="index,follow">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <title>「本物のフィルム」と AI フィルターの違い — LAM フィルムガイド</title>
 <meta name="description" content="AI フィルターはピクセルを描き直します。撮影後のプリセットは、スマホがすでに歪めた写真に2層目のグレーディングを重ねます。LAM はシャッターの瞬間に一度だけグレーディングし、撮る前にそれを見せます。">
 <link rel="canonical" href="https://brewkits.dev/lam/guides/ja/not-a-filter-ai.html">
@@ -90,6 +90,17 @@
 
   <p class="lead">「AI で補正」ボタンを載せるアプリが増えるなか、はっきり問うておく価値があります。アプリが写真を「よくなった」と言うとき、それはセンサーが捉えたピクセルの色を調整し直しているのでしょうか。それとも、生成モデルで画像の一部を描き直しているのでしょうか。二つは似て聞こえますが、同じではありません。</p>
 
+  <!--lam-visual-top-->
+<div class="vblock"><div class="vgrid vgrid-4 crop-32">
+<figure><img src="/lam/img/cafe-films/source.webp" alt="オリジナル — 未処理の元写真" loading="eager" decoding="async"><figcaption><b>オリジナル</b> · 未処理の元写真</figcaption></figure>
+<figure><img src="/lam/img/cafe-films/gold_200.webp" alt="Gold 200" loading="eager" decoding="async"><figcaption><b>Gold 200</b></figcaption></figure>
+<figure><img src="/lam/img/cafe-films/portia_160.webp" alt="Portia 160" loading="eager" decoding="async"><figcaption><b>Portia 160</b></figcaption></figure>
+<figure><img src="/lam/img/cafe-films/mono_125.webp" alt="Mono 125" loading="eager" decoding="async"><figcaption><b>Mono 125</b></figcaption></figure>
+</div>
+<p class="vnote">同じ元画像から LAM のフィルムエンジンで直接現像した実サンプルです。</p>
+</div>
+<!--/lam-visual-top-->
+
   <div class="flow">
     <div class="flow-col">
       <p class="flow-label">AI フィルター</p>
@@ -111,6 +122,14 @@
 
   <h2>AI フィルターが実際にしていること</h2>
   <p>典型的な「AI で補正」フィルターは、写真を、見栄えのよい版を推測するよう学習されたモデルに通します。肌をなめらかにし、ぼやけた部分にディテールを創作し、ときには露出不足だった領域をまるごと作り直します。モデルは、あなたの部屋の光が実際にどうだったかを知りません。何百万枚もの他の写真が「よく」見える姿を知っているだけで、あなたの写真をそこへ寄せようとします。仕上がりは心地よく見えるかもしれませんが、フレーム内のディテールの一部は、レンズが記録したものではなく、モデルが<strong>創作した</strong>ものです。</p>
+
+  <!--lam-visual-mid-->
+<div class="vblock"><div class="vgrid vgrid-2 crop-32">
+<figure><img src="/lam/img/saigon-rain/source.webp" alt="オリジナル — 夜の雨・オリジナル" loading="lazy" decoding="async"><figcaption><b>オリジナル</b> · 夜の雨・オリジナル</figcaption></figure>
+<figure><img src="/lam/img/saigon-rain/silver.webp" alt="Silver 400 — LAM Silver — 階調のみを再グレーディング" loading="lazy" decoding="async"><figcaption><b>Silver 400</b> · LAM Silver — 階調のみを再グレーディング</figcaption></figure>
+</div>
+</div>
+<!--/lam-visual-mid-->
 
   <h2>フィルム調のグレーディングは何が違うのか</h2>
   <p>フィルムエミュレーションのエンジンは、まったく違う原理で動きます。すでに撮影したピクセルの RGB 値に、固定の色変換（多くは 3D ルックアップテーブル（LUT）の形）を適用します。描き直されるピクセルも、推測されるディテールもありません。シャドウは本物のシャドウのデータのままで、エミュレート対象のフィルムのコントラストカーブに沿って写像し直されるだけです。</p>
@@ -189,6 +208,18 @@
   </aside>
 <!--/lam-cta-->
   <hr>
+  <!--lam-honest-->
+<section class="honest-box">
+  <h2>LAM の限界（率直な注意点）</h2>
+  <ul>
+    <li>LAM はフィルムカメラが本質であり、レイヤー編集・不要物消去・部分マスクを備えたデスクトップ現像ソフトの代替ではありません。</li>
+    <li>低RAMのエントリーAndroid機ではファインダーでのライブ色表示が非対応の場合があります。</li>
+    <li>無料写真には小さな Shot on LAM スタンプが入り、無料動画は1クリップ最長3分です（Pro 買い切り $19.99 で解除・サブスクなし）。</li>
+    <li>31種のフィルムは LAM 独自のカラーモデルであり、他社フィルムブランドの公式製品ではありません。</li>
+  </ul>
+</section>
+<!--/lam-honest-->
+
   <footer>
     <a href="/lam/guides/ja/">← ガイド一覧</a> · <a href="/lam/guides/en/not-a-filter-ai.html" hreflang="en" lang="en">English</a> · <a href="/lam/guides/khong-phai-filter-ai.html" hreflang="vi" lang="vi">Tiếng Việt</a> · <a href="/lam/guides/ko/not-a-filter-ai.html" hreflang="ko" lang="ko">한국어</a> · <a href="/lam/guides/zh-tw/not-a-filter-ai.html" hreflang="zh-Hant" lang="zh-TW">繁體中文</a> · <a href="/lam/">LAM に戻る</a> · <a href="/lam/compare-ja.html">カメラアプリを比較</a>
   </footer>

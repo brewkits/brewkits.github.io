@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--lam-banner--><meta name="apple-itunes-app" content="app-id=6773256954"><!--/lam-banner-->
-<meta name="robots" content="index,follow">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <title>顆粒、光暈、漏光 — 什麼才真正像底片 — LAM 底片指南</title>
 <meta name="description" content="三種模擬真實底片物理現象的效果：顆粒、光暈（halation，亮部周圍的暈散）與漏光。各自是什麼，以及如何辨認假的底片風格。">
 <link rel="canonical" href="https://brewkits.dev/lam/guides/zh-tw/grain-halation-light-leak.html">
@@ -88,6 +88,15 @@
 
   <p class="lead">許多「復古」濾鏡只做一件事：降低飽和度，再在整個畫面上蓋一層隨機雜訊。結果看起來舊，卻不像真正的底片，因為底片顆粒在畫面中並不均勻，而且至少還有另外兩種現象是簡單濾鏡從不模擬的：光暈（halation）與漏光。認識這三者，能幫你看出假的底片風格在哪裡破功。</p>
 
+  <!--lam-visual-top-->
+<div class="vblock"><div class="vgrid vgrid-2 crop-32">
+<figure><img src="/lam/img/saigon-rain/source.webp" alt="原始照片 — 雨夜街景原圖" loading="eager" decoding="async"><figcaption><b>原始照片</b> · 雨夜街景原圖</figcaption></figure>
+<figure><img src="/lam/img/saigon-rain/gold.webp" alt="Gold 200 — LAM Gold — 暖色光暈與底片顆粒" loading="eager" decoding="async"><figcaption><b>Gold 200</b> · LAM Gold — 暖色光暈與底片顆粒</figcaption></figure>
+</div>
+<p class="vnote">以上皆為同一張未處理原圖經由 LAM 底片引擎直接演算的真實範例。</p>
+</div>
+<!--/lam-visual-top-->
+
   <div class="diagram">
     <svg viewBox="0 0 720 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三種底片效果：顆粒、光暈、漏光">
       <defs>
@@ -137,6 +146,20 @@
     <p><strong>如何辨認假的底片風格：</strong>看照片最暗與最亮的部分。如果兩邊的「雜訊」看起來一模一樣，很可能只是簡單的雜訊疊加，而不是依實際亮度建模的顆粒。</p>
   </div>
 
+  <!--lam-visual-mid-->
+<div class="vblock"><div class="vgrid vgrid-2 crop-32">
+<figure><img src="/lam/img/guides/halation-crop-before.webp" alt="100% 局部放大 — 原圖" loading="lazy" decoding="async"><figcaption><b>100% 局部放大 — 原圖</b></figcaption></figure>
+<figure><img src="/lam/img/guides/halation-crop-after.webp" alt="100% 局部放大 — 高光光暈與中間調顆粒" loading="lazy" decoding="async"><figcaption><b>100% 局部放大 — 高光光暈與中間調顆粒</b></figcaption></figure>
+</div>
+</div>
+<div class="vblock"><div class="vgrid vgrid-3 crop-32">
+<figure><img src="/lam/img/cafe-films/night_500t.webp" alt="Night 500T" loading="lazy" decoding="async"><figcaption><b>Night 500T</b></figcaption></figure>
+<figure><img src="/lam/img/cafe-films/disposable.webp" alt="Disposable" loading="lazy" decoding="async"><figcaption><b>Disposable</b></figcaption></figure>
+<figure><img src="/lam/img/cafe-films/grit_400.webp" alt="Grit 400" loading="lazy" decoding="async"><figcaption><b>Grit 400</b></figcaption></figure>
+</div>
+</div>
+<!--/lam-visual-mid-->
+
   <h2>2. 光暈（halation）：向外暈開的亮部</h2>
   <p>光暈發生在強光（燈泡、太陽、霓虹燈招牌）穿過底片乳劑，在背層反射，再以柔和光暈的形式向外散射回該光源周圍，通常帶有暖紅或橘色調。這就是為什麼夜晚霓虹招牌的底片照片，每盞燈周圍都有一圈暖色光暈，而典型的數位照片裡，亮點只會死白，完全沒有光暈。</p>
   <p>光暈是一種<em>依賴位置</em>的效果（取決於亮點在畫面中的位置），所以無法用單一的全畫面色彩調整來模擬：它需要確切知道哪些像素是亮的，才能讓正確的像素暈開。</p>
@@ -158,6 +181,18 @@
   </aside>
 <!--/lam-cta-->
   <hr>
+  <!--lam-honest-->
+<section class="honest-box">
+  <h2>LAM 的實際限制（坦誠說明）</h2>
+  <ul>
+    <li>LAM 核心是底片相機，無法取代具備圖層、消除路人或局部遮罩的桌面修圖軟體。</li>
+    <li>部分低記憶體入門 Android 手機可能不支援取景器即時調色預覽。</li>
+    <li>免費照片帶有 Shot on LAM 標記、免費錄影上限 3 分鐘；一次買斷 Pro（$19.99，無訂閱）即可移除兩項限制。</li>
+    <li>全系列 31 款底片皆為 LAM 原創色彩模型，非第三方底片品牌官方產品。</li>
+  </ul>
+</section>
+<!--/lam-honest-->
+
   <footer>
     <a href="/lam/guides/zh-tw/">← 所有指南</a> · <a href="/lam/guides/en/grain-halation-light-leak.html" hreflang="en" lang="en">English</a> · <a href="/lam/guides/grain-halation-light-leak.html" hreflang="vi" lang="vi">Tiếng Việt</a> · <a href="/lam/guides/ja/grain-halation-light-leak.html" hreflang="ja" lang="ja">日本語</a> · <a href="/lam/guides/ko/grain-halation-light-leak.html" hreflang="ko" lang="ko">한국어</a> · <a href="/lam/">回到 LAM</a> · <a href="/lam/compare-zh-tw.html">比較相機 App</a>
   </footer>
