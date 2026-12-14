@@ -43,10 +43,10 @@
       "id": "brewkits",
       "role": "Founder",
       "company": "BrewKits",
-      "type": "part-time",
+      "type": "full-time",
       "period": "Oct 2025 – Present",
       "location": "Ho Chi Minh City",
-      "note": "Personal ecosystem of open-source libraries and base projects, built alongside my main roles. Since May 2026, focused on releasing LAM and maintaining BrewKits while looking for my next lead role.",
+      "note": "My own open-source libraries and apps. Part-time from Oct 2025; full-time since Apr 2026, focused on building LAM.",
       "technologies": "Kotlin Multiplatform, Compose Multiplatform, Flutter, Maven Central, pub.dev",
       "tags": [
         "kmp",
