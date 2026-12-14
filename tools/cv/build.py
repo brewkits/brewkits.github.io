@@ -136,7 +136,9 @@ def build_docx(view, path):
     width = sec.page_width - sec.left_margin - sec.right_margin
     p = para(doc, after=2, line=1.0); run(p, prof["fullName"], 26, True, HEAD, SERIF)
     p = para(doc, after=3); run(p, view["title"], 11.5, True, ACCENT)
-    p = para(doc, after=0); run(p, prof["location"] + " · ", 9.5, color=MUTED)
+    # Location on its own line and the links on the next, so no link breaks across two lines.
+    p = para(doc, after=1); run(p, prof["location"], 9.5, color=MUTED)
+    p = para(doc, after=0)
     links = contacts(prof)
     for i, (t, u) in enumerate(links):
         hyperlink(p, t, u)

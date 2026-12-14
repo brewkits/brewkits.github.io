@@ -55,6 +55,16 @@
       ],
       "bullets": [
         {
+          "id": "brewkits-lam",
+          "text": "Built and released LAM on iOS and Android: live film color, grain and halation in the viewfinder and up to 4K video on supported devices.",
+          "tags": [
+            "camera",
+            "kmp",
+            "android",
+            "ios"
+          ]
+        },
+        {
           "id": "brewkits-1",
           "text": "Created and maintain six open-source Kotlin Multiplatform and Flutter libraries for background work, permissions, UI command delivery and HTML rendering; 400+ GitHub stars, led by kmpworkmanager (220) and Grant (115).",
           "tags": [
@@ -423,7 +433,7 @@
     },
     {
       "id": "sk-languages",
-      "category": "Languages",
+      "category": "Programming languages",
       "items": [
         "Kotlin",
         "Java",
@@ -489,7 +499,7 @@
       "id": "main",
       "name": "Bản chính (brewkits.dev/cv)",
       "title": "Senior / Lead Mobile Engineer · Kotlin Multiplatform · Flutter · Android",
-      "summary": "Senior mobile engineer with 15+ years across Android, Kotlin Multiplatform and Flutter (3 years), including four roles leading teams of 3–10 engineers. I build shared mobile architecture and SDKs that other teams and partners ship on: an onboarding SDK integrated by VinApp and Vietjet Air, chat and calling SDKs with end-to-end encryption, and six open-source KMP and Flutter libraries with 400+ GitHub stars. I also built and released LAM, a film camera app on iOS and Android.",
+      "summary": "Senior mobile engineer with 15+ years of mobile development, including 3 years of Flutter and production work in Kotlin Multiplatform. I build shared mobile architecture and SDKs that other teams and partners ship on, and I have led mobile teams of 3–10 engineers. I also built and released LAM, a film camera app on iOS and Android.",
       "template": "brewkits",
       "theme": "brewkits",
       "layout": {
