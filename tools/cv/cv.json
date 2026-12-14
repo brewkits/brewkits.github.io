@@ -14,7 +14,7 @@
     {
       "id": "hl-sdk",
       "title": "SDKs partners ship on",
-      "text": "Onboarding SDK for VinApp and Vietjet Air; chat and calling SDKs for VNDirect and Grab.",
+      "text": "Onboarding SDK for VinApp and Vietjet Air; chat and calling SDKs for VNDirect.",
       "tags": [
         "sdk"
       ]
@@ -219,7 +219,7 @@
         },
         {
           "id": "netacom-2",
-          "text": "Developed and supported chat and calling SDKs for partner integrations, including VNDirect and Grab.",
+          "text": "Developed and supported chat and calling SDKs for partner integrations, including VNDirect.",
           "tags": [
             "sdk",
             "realtime"
