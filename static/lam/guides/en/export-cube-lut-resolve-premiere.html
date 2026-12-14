@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--lam-banner--><meta name="apple-itunes-app" content="app-id=6773256954"><!--/lam-banner-->
-<meta name="robots" content="index,follow">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <title>Exporting a .cube LUT from LAM — LAM Film Guides</title>
 <meta name="description" content=".cube is the industry-standard LUT format, and LAM can export any look to one for use on a desktop. What .cube actually is, when to use it, and its real limits.">
 <link rel="canonical" href="https://brewkits.dev/lam/guides/en/export-cube-lut-resolve-premiere.html">
@@ -90,6 +90,16 @@
   tuned yourself — to a <code>.cube</code> file, meaning the colour you see on your phone can move
   straight to your desktop and get applied to footage shot on a different camera.</p>
 
+  <!--lam-visual-top-->
+<div class="vblock"><div class="vgrid vgrid-3 crop-32">
+<figure><img src="/lam/img/cafe-films/cine_250d.webp" alt="Cine 250D" loading="eager" decoding="async"><figcaption><b>Cine 250D</b></figcaption></figure>
+<figure><img src="/lam/img/cafe-films/night_500t.webp" alt="Night 500T" loading="eager" decoding="async"><figcaption><b>Night 500T</b></figcaption></figure>
+<figure><img src="/lam/img/cafe-films/velvet_50.webp" alt="Velvet 50" loading="eager" decoding="async"><figcaption><b>Velvet 50</b></figcaption></figure>
+</div>
+<p class="vnote">Real sample renders processed through LAM’s film engine from the same untouched source frame.</p>
+</div>
+<!--/lam-visual-top-->
+
   <div class="flowrow">
     <div class="step"><b>Shoot in LAM</b><span>pick a look you like</span></div>
     <div class="arrow">→</div>
@@ -111,6 +121,14 @@
     you apply on desktop matches what you saw on your phone, instead of drifting because two separate colour systems
     computed it differently. It carries colour only: grain, halation and skin correction cannot live in a LUT.</p>
   </div>
+
+  <!--lam-visual-mid-->
+<div class="vblock"><div class="vgrid vgrid-2 crop-32">
+<figure><img src="/lam/img/saigon-rain/source.webp" alt="Original — Original rain scene" loading="lazy" decoding="async"><figcaption><b>Original</b> · Original rain scene</figcaption></figure>
+<figure><img src="/lam/img/saigon-rain/gold.webp" alt="Gold 200 — LAM Gold grade — warm halation &amp; grain" loading="lazy" decoding="async"><figcaption><b>Gold 200</b> · LAM Gold grade — warm halation &amp; grain</figcaption></figure>
+</div>
+</div>
+<!--/lam-visual-mid-->
 
   <h2>The real limit worth knowing before you use it</h2>
   <p>A LUT can only encode <strong>colour-to-colour</strong> effects (pure colour grade). Effects
@@ -137,6 +155,18 @@
   </aside>
 <!--/lam-cta-->
   <hr>
+  <!--lam-honest-->
+<section class="honest-box">
+  <h2>Where LAM falls short (honest limits)</h2>
+  <ul>
+    <li>LAM is a film camera first — it does not replace desktop retouching tools with layers, object removal, or local masking.</li>
+    <li>Entry-level low-RAM Android phones may not show live film grading in the viewfinder.</li>
+    <li>Free photos include a small Shot on LAM stamp and free video clips cap at 3 minutes; Pro ($19.99 one-time, no subscription) removes both limits.</li>
+    <li>All 31 film looks are LAM’s own color models, not official emulations of third-party film brands.</li>
+  </ul>
+</section>
+<!--/lam-honest-->
+
   <footer>
     <a href="/lam/guides/en/">← All guides</a> · <a href="/lam/guides/xuat-lut-cube-resolve-premiere.html" hreflang="vi" lang="vi">Tiếng Việt</a> · <a href="/lam/guides/ja/export-cube-lut-resolve-premiere.html" hreflang="ja" lang="ja">日本語</a> · <a href="/lam/guides/ko/export-cube-lut-resolve-premiere.html" hreflang="ko" lang="ko">한국어</a> · <a href="/lam/guides/zh-tw/export-cube-lut-resolve-premiere.html" hreflang="zh-Hant" lang="zh-TW">繁體中文</a> · <a href="/lam/">Back to LAM</a> · <a href="/lam/compare.html">Compare camera apps</a>
   </footer>

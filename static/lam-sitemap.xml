@@ -1043,4 +1043,64 @@
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
+  <url>
+    <loc>https://brewkits.dev/lam/guides/en/film-look-visual-guide.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/film-look-visual-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/film-look-visual-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/huong-dan-mau-phim-truc-quan.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/film-look-visual-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/film-look-visual-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/film-look-visual-guide.html"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/guides/huong-dan-mau-phim-truc-quan.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/film-look-visual-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/film-look-visual-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/huong-dan-mau-phim-truc-quan.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/film-look-visual-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/film-look-visual-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/film-look-visual-guide.html"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/guides/ja/film-look-visual-guide.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/film-look-visual-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/film-look-visual-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/huong-dan-mau-phim-truc-quan.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/film-look-visual-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/film-look-visual-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/film-look-visual-guide.html"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/guides/ko/film-look-visual-guide.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/film-look-visual-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/film-look-visual-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/huong-dan-mau-phim-truc-quan.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/film-look-visual-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/film-look-visual-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/film-look-visual-guide.html"/>
+  </url>
+  <url>
+    <loc>https://brewkits.dev/lam/guides/zh-tw/film-look-visual-guide.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brewkits.dev/lam/guides/en/film-look-visual-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brewkits.dev/lam/guides/en/film-look-visual-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://brewkits.dev/lam/guides/huong-dan-mau-phim-truc-quan.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brewkits.dev/lam/guides/ja/film-look-visual-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brewkits.dev/lam/guides/ko/film-look-visual-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brewkits.dev/lam/guides/zh-tw/film-look-visual-guide.html"/>
+  </url>
 </urlset>

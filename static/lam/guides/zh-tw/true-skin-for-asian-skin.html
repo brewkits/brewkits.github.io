@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--lam-banner--><meta name="apple-itunes-app" content="app-id=6773256954"><!--/lam-banner-->
-<meta name="robots" content="index,follow">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <title>為什麼亞洲人的膚色需要專屬調校，而不是預設值 — LAM 底片指南</title>
 <meta name="description" content="預設相機通常以偏向淺膚色的訓練資料調校，導致亞洲人的皮膚在暖色室內光下偏紅或偏灰綠。為你解釋背後的技術原因。">
 <link rel="canonical" href="https://brewkits.dev/lam/guides/zh-tw/true-skin-for-asian-skin.html">
@@ -87,6 +87,15 @@
 
   <p class="lead">如果你曾在暖色燈光的室內拍照，看著臉變成難看的紅色或灰綠色，那不是你的問題，也不是燈光的錯。最可能的原因是，相機的白平衡與色調對應，跑的是一條並非為你的膚色調校的曲線。</p>
 
+  <!--lam-visual-top-->
+<div class="vblock"><div class="vgrid vgrid-2 crop-45">
+<figure><img src="/lam/img/guides/trueskin-before.webp" alt="原始照片 — 人像原圖" loading="eager" decoding="async"><figcaption><b>原始照片</b> · 人像原圖</figcaption></figure>
+<figure><img src="/lam/img/guides/trueskin-after.webp" alt="Tropic 200 — LAM True Skin + Tropic 200" loading="eager" decoding="async"><figcaption><b>Tropic 200</b> · LAM True Skin + Tropic 200</figcaption></figure>
+</div>
+<p class="vnote">以上皆為同一張未處理原圖經由 LAM 底片引擎直接演算的真實範例。</p>
+</div>
+<!--/lam-visual-top-->
+
   <h2>預設相機實際上是以什麼調校的</h2>
   <p>手機上的影像處理演算法（自動白平衡、色調對應）是用一組樣本訓練與驗證的。在全球大多數出貨的裝置上，這組樣本明顯偏向較淺的膚色，並非有意，而是因為過去大部分驗證資料碰巧集中在那裡。結果是，對比曲線與白平衡反應，是針對比真實全球使用者更窄的膚色範圍而最佳化的。</p>
 
@@ -107,6 +116,14 @@
     <p><strong>這是技術問題，不是主觀問題。</strong>相機並不是在「挑選」誰，它只是套用一個針對某一種資料分布調校得最好的校正函數，而那個分布並不符合每一種膚色。同樣的機制既會讓暖光室內照片失真，也會讓逆光照片與斑駁樹蔭下的照片以難以預測的方式失真。</p>
   </div>
 
+  <!--lam-visual-mid-->
+<div class="vblock"><div class="vgrid vgrid-2 crop-45">
+<figure><img src="/lam/img/morning-cafe/source.webp" alt="原始照片 — 晨間咖啡廳原圖" loading="lazy" decoding="async"><figcaption><b>原始照片</b> · 晨間咖啡廳原圖</figcaption></figure>
+<figure><img src="/lam/img/morning-cafe/gold.webp" alt="Gold 200 — Gold 暖色底片調色" loading="lazy" decoding="async"><figcaption><b>Gold 200</b> · Gold 暖色底片調色</figcaption></figure>
+</div>
+</div>
+<!--/lam-visual-mid-->
+
   <h2>LAM 的 True Skin 如何處理</h2>
   <p>與其讓同一個共用的白平衡函數用同樣的方式對待每一種膚色，LAM 的 True Skin 會把畫面中的皮膚區域獨立出來，套用專為亞洲膚色光譜調校的色相/亮度校正，並與套用在畫面其餘部分的整體調色互不影響。實際效果是：背景仍保有你所選底片的完整「性格」，而皮膚維持準確，不會被背景的色偏或環境光牽著走。</p>
 
@@ -123,6 +140,18 @@
   </aside>
 <!--/lam-cta-->
   <hr>
+  <!--lam-honest-->
+<section class="honest-box">
+  <h2>LAM 的實際限制（坦誠說明）</h2>
+  <ul>
+    <li>LAM 核心是底片相機，無法取代具備圖層、消除路人或局部遮罩的桌面修圖軟體。</li>
+    <li>部分低記憶體入門 Android 手機可能不支援取景器即時調色預覽。</li>
+    <li>免費照片帶有 Shot on LAM 標記、免費錄影上限 3 分鐘；一次買斷 Pro（$19.99，無訂閱）即可移除兩項限制。</li>
+    <li>全系列 31 款底片皆為 LAM 原創色彩模型，非第三方底片品牌官方產品。</li>
+  </ul>
+</section>
+<!--/lam-honest-->
+
   <footer>
     <a href="/lam/guides/zh-tw/">← 所有指南</a> · <a href="/lam/guides/en/true-skin-for-asian-skin.html" hreflang="en" lang="en">English</a> · <a href="/lam/guides/true-skin-tong-da-chau-a.html" hreflang="vi" lang="vi">Tiếng Việt</a> · <a href="/lam/guides/ja/true-skin-for-asian-skin.html" hreflang="ja" lang="ja">日本語</a> · <a href="/lam/guides/ko/true-skin-for-asian-skin.html" hreflang="ko" lang="ko">한국어</a> · <a href="/lam/">回到 LAM</a> · <a href="/lam/compare-zh-tw.html">比較相機 App</a>
   </footer>

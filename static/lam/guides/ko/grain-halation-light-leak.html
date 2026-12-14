@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--lam-banner--><meta name="apple-itunes-app" content="app-id=6773256954"><!--/lam-banner-->
-<meta name="robots" content="index,follow">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <title>입자, 헐레이션, 라이트 릭 — 진짜 필름처럼 보이게 하는 것 — LAM 필름 가이드</title>
 <meta name="description" content="실제 필름 소재의 물리 현상을 모델링한 세 가지 효과: 입자, 헐레이션(하이라이트 주변의 번짐), 라이트 릭. 각각이 무엇인지, 가짜 필름 룩을 알아보는 방법까지.">
 <link rel="canonical" href="https://brewkits.dev/lam/guides/ko/grain-halation-light-leak.html">
@@ -88,6 +88,15 @@
 
   <p class="lead">많은 '빈티지' 필터가 하는 일은 딱 하나입니다. 채도를 낮추고 프레임 전체에 무작위 노이즈 레이어를 덮는 것입니다. 오래된 느낌은 나지만 진짜 필름처럼 보이지는 않습니다. 필름 입자는 프레임 전체에서 균일하지 않고, 단순한 필터가 결코 모델링하지 않는 현상이 적어도 두 가지 더 있기 때문입니다. 바로 헐레이션과 라이트 릭입니다. 이 세 가지를 알면 가짜 필름 룩이 어디에서 무너지는지 알아볼 수 있습니다.</p>
 
+  <!--lam-visual-top-->
+<div class="vblock"><div class="vgrid vgrid-2 crop-32">
+<figure><img src="/lam/img/saigon-rain/source.webp" alt="원본 — 비 오는 밤거리 원본" loading="eager" decoding="async"><figcaption><b>원본</b> · 비 오는 밤거리 원본</figcaption></figure>
+<figure><img src="/lam/img/saigon-rain/gold.webp" alt="Gold 200 — LAM Gold — 따뜻한 할레이션과 그레인" loading="eager" decoding="async"><figcaption><b>Gold 200</b> · LAM Gold — 따뜻한 할레이션과 그레인</figcaption></figure>
+</div>
+<p class="vnote">동일한 원본 프레임에서 LAM 필름 엔진으로 직접 현상한 실제 샘플입니다.</p>
+</div>
+<!--/lam-visual-top-->
+
   <div class="diagram">
     <svg viewBox="0 0 720 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="세 가지 필름 효과: 입자, 헐레이션, 라이트 릭">
       <defs>
@@ -137,6 +146,20 @@
     <p><strong>가짜 필름 룩을 알아보는 방법:</strong> 사진에서 가장 어두운 부분과 가장 밝은 부분을 보세요. '노이즈'가 양쪽에서 똑같아 보인다면, 실제 밝기에 맞춰 모델링된 입자가 아니라 단순한 노이즈 오버레이일 가능성이 높습니다.</p>
   </div>
 
+  <!--lam-visual-mid-->
+<div class="vblock"><div class="vgrid vgrid-2 crop-32">
+<figure><img src="/lam/img/guides/halation-crop-before.webp" alt="100% 확대 — 원본" loading="lazy" decoding="async"><figcaption><b>100% 확대 — 원본</b></figcaption></figure>
+<figure><img src="/lam/img/guides/halation-crop-after.webp" alt="100% 확대 — 하이라이트 할레이션 &amp; 그레인" loading="lazy" decoding="async"><figcaption><b>100% 확대 — 하이라이트 할레이션 &amp; 그레인</b></figcaption></figure>
+</div>
+</div>
+<div class="vblock"><div class="vgrid vgrid-3 crop-32">
+<figure><img src="/lam/img/cafe-films/night_500t.webp" alt="Night 500T" loading="lazy" decoding="async"><figcaption><b>Night 500T</b></figcaption></figure>
+<figure><img src="/lam/img/cafe-films/disposable.webp" alt="Disposable" loading="lazy" decoding="async"><figcaption><b>Disposable</b></figcaption></figure>
+<figure><img src="/lam/img/cafe-films/grit_400.webp" alt="Grit 400" loading="lazy" decoding="async"><figcaption><b>Grit 400</b></figcaption></figure>
+</div>
+</div>
+<!--/lam-visual-mid-->
+
   <h2>2. 헐레이션 — 바깥으로 번지는 하이라이트</h2>
   <p>헐레이션은 강한 빛(전구, 태양, 네온사인)이 필름 유제를 통과해 뒷면 층에서 반사되고, 그 광원 주변으로 부드러운 번짐이 되어 바깥으로 다시 흩어질 때 생깁니다. 보통 따뜻한 빨강이나 주황 기운을 띱니다. 그래서 밤의 네온사인을 담은 필름 사진에는 각 불빛 주변에 따뜻한 헤일로가 나타납니다. 일반적인 디지털 사진에서는 밝은 점이 헤일로 없이 그냥 흰색으로 날아가 버립니다.</p>
   <p>헐레이션은 <em>위치에 의존하는</em> 효과(프레임 안의 어디에 밝은 점이 있는지에 달려 있음)이므로, 프레임 전체에 대한 단일 색 조정으로는 모델링할 수 없습니다. 올바른 픽셀을 번지게 하려면 어떤 픽셀이 밝은지 정확히 알아야 합니다.</p>
@@ -158,6 +181,18 @@
   </aside>
 <!--/lam-cta-->
   <hr>
+  <!--lam-honest-->
+<section class="honest-box">
+  <h2>LAM의 한계 (솔직한 안내)</h2>
+  <ul>
+    <li>LAM은 필름 카메라가 본질이며 레이어·개체 제거·부분 마스킹을 제공하는 데스크톱 리터칭 툴을 대체하지 않습니다.</li>
+    <li>저RAM 보급형 안드로이드 기기에서는 실시간 뷰파인더 색보정이 제한될 수 있습니다.</li>
+    <li>무료 사진에는 Shot on LAM 스탬프가 들어가며 무료 영상은 클립당 최대 3분입니다(Pro $19.99 일회성 결제로 해제, 구독 없음).</li>
+    <li>31종 필름은 LAM 자체 컬러 모델이며 타사 필름 브랜드의 공식 제품이 아닙니다.</li>
+  </ul>
+</section>
+<!--/lam-honest-->
+
   <footer>
     <a href="/lam/guides/ko/">← 모든 가이드</a> · <a href="/lam/guides/en/grain-halation-light-leak.html" hreflang="en" lang="en">English</a> · <a href="/lam/guides/grain-halation-light-leak.html" hreflang="vi" lang="vi">Tiếng Việt</a> · <a href="/lam/guides/ja/grain-halation-light-leak.html" hreflang="ja" lang="ja">日本語</a> · <a href="/lam/guides/zh-tw/grain-halation-light-leak.html" hreflang="zh-Hant" lang="zh-TW">繁體中文</a> · <a href="/lam/">LAM으로 돌아가기</a> · <a href="/lam/compare-ko.html">카메라 앱 비교</a>
   </footer>

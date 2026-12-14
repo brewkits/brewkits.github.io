@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--lam-banner--><meta name="apple-itunes-app" content="app-id=6773256954"><!--/lam-banner-->
-<meta name="robots" content="index,follow">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <title>ピーキング、ゼブラ、フォルスカラー、24fps LOG をわかりやすく解説 — LAM フィルムガイド</title>
 <meta name="description" content="本物のシネマカメラから借りた4つのモニタリングツールを、専門用語なしで解説します。そして LOG は何のためにあるのか。">
 <link rel="canonical" href="https://brewkits.dev/lam/guides/ja/pro-mode-peaking-zebra-log.html">
@@ -85,6 +85,14 @@
 
   <p class="lead">この4つはどれも、LAM が考え出したものではなく、本物のシネマカメラから借りたものです。カメラアプリで見かけても実際に何をするのかよくわからなかった方のために、専門用語を使わずに説明します。</p>
 
+  <!--lam-visual-top-->
+<div class="vblock"><div class="vgrid vgrid-2 crop-ui">
+<figure><img src="/lam/img/ui/ja/fullscreen-pro.webp" alt="Pro HUD ファインダー（ピーキング・ゼブラ）" loading="eager" decoding="async"><figcaption><b>Pro HUD ファインダー（ピーキング・ゼブラ）</b></figcaption></figure>
+<figure><img src="/lam/img/ui/ja/fullscreen-iso.webp" alt="マニュアルISO・シャッター速度" loading="eager" decoding="async"><figcaption><b>マニュアルISO・シャッター速度</b></figcaption></figure>
+</div>
+</div>
+<!--/lam-visual-top-->
+
   <div class="diagram">
     <svg viewBox="0 0 720 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ゼブラ、フォルスカラー、そして LOG のコントラストカーブ">
       <defs>
@@ -127,6 +135,14 @@
   <h2>フォーカスピーキング — ピントが合っている場所を縁の色で示す</h2>
   <p>スマホの小さな画面では、目や顔に本当にピントが合っているかを見分けるのは意外と難しいものです。フォーカスピーキングは、フレーム内でエッジのコントラストが最も高い領域、つまり今いちばんシャープな部分を、たいてい赤や黄色の線で縁取り、リアルタイムに更新します。マニュアルフォーカスを動かしながらその輪郭が動くのを見るのが、被写体にピントを合わせられたかを確認する最も速い方法で、あとで再生画面を拡大する必要がありません。</p>
 
+  <!--lam-visual-mid-->
+<div class="vblock"><div class="vgrid vgrid-2 crop-32">
+<figure><img src="/lam/img/guides/body-16mm.webp" alt="16mm シネマ (Cine 250D)" loading="lazy" decoding="async"><figcaption><b>16mm シネマ (Cine 250D)</b></figcaption></figure>
+<figure><img src="/lam/img/guides/body-super8.webp" alt="Super 8 クラシック粒子" loading="lazy" decoding="async"><figcaption><b>Super 8 クラシック粒子</b></figcaption></figure>
+</div>
+</div>
+<!--/lam-visual-mid-->
+
   <h2>ゼブラ — 白飛びするハイライトへの警告の縞模様</h2>
   <p>ゼブラは、選んだ明るさのしきい値（たいてい白飛び寸前に設定）を超えるピクセルのまさにその位置に、動く斜めの縞模様を描きます。プロのカメラマンが数値を読まずに露出を確認する方法です。誰かの顔の上でゼブラの縞が這うように動いているのを見たら、その部分が後処理では取り戻せないディテールを完全に失う前に、今すぐ露出を下げるべきだという合図です。</p>
 
@@ -152,6 +168,18 @@
   </aside>
 <!--/lam-cta-->
   <hr>
+  <!--lam-honest-->
+<section class="honest-box">
+  <h2>LAM の限界（率直な注意点）</h2>
+  <ul>
+    <li>LAM はフィルムカメラが本質であり、レイヤー編集・不要物消去・部分マスクを備えたデスクトップ現像ソフトの代替ではありません。</li>
+    <li>低RAMのエントリーAndroid機ではファインダーでのライブ色表示が非対応の場合があります。</li>
+    <li>無料写真には小さな Shot on LAM スタンプが入り、無料動画は1クリップ最長3分です（Pro 買い切り $19.99 で解除・サブスクなし）。</li>
+    <li>31種のフィルムは LAM 独自のカラーモデルであり、他社フィルムブランドの公式製品ではありません。</li>
+  </ul>
+</section>
+<!--/lam-honest-->
+
   <footer>
     <a href="/lam/guides/ja/">← ガイド一覧</a> · <a href="/lam/guides/en/pro-mode-peaking-zebra-log.html" hreflang="en" lang="en">English</a> · <a href="/lam/guides/pro-mode-peaking-zebra-log.html" hreflang="vi" lang="vi">Tiếng Việt</a> · <a href="/lam/guides/ko/pro-mode-peaking-zebra-log.html" hreflang="ko" lang="ko">한국어</a> · <a href="/lam/guides/zh-tw/pro-mode-peaking-zebra-log.html" hreflang="zh-Hant" lang="zh-TW">繁體中文</a> · <a href="/lam/">LAM に戻る</a> · <a href="/lam/compare-ja.html">カメラアプリを比較</a>
   </footer>

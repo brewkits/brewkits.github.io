@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--lam-banner--><meta name="apple-itunes-app" content="app-id=6773256954"><!--/lam-banner-->
-<meta name="robots" content="index,follow">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <title>Lightroom 修圖配方與 LAM 底片風格 — LAM 底片指南</title>
 <meta name="description" content="為什麼照抄修圖配方的數字不等於複製照片、熱門 Lightroom 配方實際在做什麼，以及哪一種 LAM 風格能在拍攝當下得到同樣的氛圍。">
 <link rel="canonical" href="https://brewkits.dev/lam/guides/zh-tw/lightroom-recipes-to-lam.html">
@@ -96,9 +96,29 @@
 
   <p class="lead">網路上滿是「修圖配方」：曝光 +50、亮部 −80、陰影 +40、色溫 −10……把每個數字都抄下來，很少能得到同一張照片。本指南說明原因、這些配方實際在做什麼，以及哪一種 LAM 風格能在你按下快門的那一刻得到同樣的氛圍。</p>
 
+  <!--lam-visual-top-->
+<div class="vblock"><div class="vgrid vgrid-4 crop-32">
+<figure><img src="/lam/img/cafe-films/source.webp" alt="原始照片 — 未經調色的原始畫面" loading="eager" decoding="async"><figcaption><b>原始照片</b> · 未經調色的原始畫面</figcaption></figure>
+<figure><img src="/lam/img/cafe-films/portia_160.webp" alt="Portia 160" loading="eager" decoding="async"><figcaption><b>Portia 160</b></figcaption></figure>
+<figure><img src="/lam/img/cafe-films/ccd_pink.webp" alt="CCD Pink" loading="eager" decoding="async"><figcaption><b>CCD Pink</b></figcaption></figure>
+<figure><img src="/lam/img/cafe-films/cinema_800.webp" alt="Cinema 800" loading="eager" decoding="async"><figcaption><b>Cinema 800</b></figcaption></figure>
+</div>
+<p class="vnote">以上皆為同一張未處理原圖經由 LAM 底片引擎直接演算的真實範例。</p>
+</div>
+<!--/lam-visual-top-->
+
   <h2>為什麼照抄數字不等於複製照片</h2>
   <p>配方中的每個數字都是<strong>相對的</strong>：它是加在一個起點上的。在 Lightroom 中，起點是作者相機拍出的原始檔案。在濾鏡 App（像 PL1、MT2、YU4 這樣的代碼）中，起點還包含該 App 自己專屬的濾鏡。換了手機、光線或 App，起點就變了，同樣的「亮部 −80」會落在別的地方。</p>
   <p>還有第二個問題：手機預設拍出的照片已經處理過（HDR、銳化、降噪）。在上面再修圖，是對已被擠壓過的資料做第二次處理，請參閱<a href="/lam/guides/zh-tw/the-double-processing-trap.html">二次處理的陷阱</a>。</p>
+
+  <!--lam-visual-mid-->
+<div class="vblock"><div class="vgrid vgrid-3 crop-45">
+<figure><img src="/lam/img/morning-cafe/faded.webp" alt="Faded 72 色調" loading="lazy" decoding="async"><figcaption><b>Faded 72 色調</b></figcaption></figure>
+<figure><img src="/lam/img/morning-cafe/pink.webp" alt="CCD Pink 色調" loading="lazy" decoding="async"><figcaption><b>CCD Pink 色調</b></figcaption></figure>
+<figure><img src="/lam/img/morning-cafe/velvet.webp" alt="Velvet 50" loading="lazy" decoding="async"><figcaption><b>Velvet 50</b></figcaption></figure>
+</div>
+</div>
+<!--/lam-visual-mid-->
 
   <h2>熱門配方實際在做什麼</h2>
   <p>把分享最多的 Lightroom 配方並排來看，幾乎都在重複同一種模式：</p>
@@ -154,6 +174,18 @@
   </aside>
 <!--/lam-cta-->
   <hr>
+  <!--lam-honest-->
+<section class="honest-box">
+  <h2>LAM 的實際限制（坦誠說明）</h2>
+  <ul>
+    <li>LAM 核心是底片相機，無法取代具備圖層、消除路人或局部遮罩的桌面修圖軟體。</li>
+    <li>部分低記憶體入門 Android 手機可能不支援取景器即時調色預覽。</li>
+    <li>免費照片帶有 Shot on LAM 標記、免費錄影上限 3 分鐘；一次買斷 Pro（$19.99，無訂閱）即可移除兩項限制。</li>
+    <li>全系列 31 款底片皆為 LAM 原創色彩模型，非第三方底片品牌官方產品。</li>
+  </ul>
+</section>
+<!--/lam-honest-->
+
   <footer>
     <a href="/lam/guides/zh-tw/">← 所有指南</a> · <a href="/lam/guides/en/lightroom-recipes-to-lam.html" hreflang="en" lang="en">English</a> · <a href="/lam/guides/cong-thuc-lightroom-sang-lam.html" hreflang="vi" lang="vi">Tiếng Việt</a> · <a href="/lam/guides/ja/lightroom-recipes-to-lam.html" hreflang="ja" lang="ja">日本語</a> · <a href="/lam/guides/ko/lightroom-recipes-to-lam.html" hreflang="ko" lang="ko">한국어</a> · <a href="/lam/">回到 LAM</a> · <a href="/lam/compare-zh-tw.html">比較相機 App</a>
   </footer>

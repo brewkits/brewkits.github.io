@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--lam-banner--><meta name="apple-itunes-app" content="app-id=6773256954"><!--/lam-banner-->
-<meta name="robots" content="index,follow">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <title>Vì sao tông da châu Á cần tune riêng — Hướng dẫn LAM Film</title>
 <meta name="description" content="Camera mặc định thường tune trên dữ liệu da sáng, khiến da châu Á dễ ngả đỏ hoặc xám dưới đèn trong nhà. Giải thích lý do kỹ thuật và cách LAM xử lý qua True Skin.">
 <link rel="canonical" href="https://brewkits.dev/lam/guides/true-skin-tong-da-chau-a.html">
@@ -89,6 +89,15 @@
   xanh một cách khó chịu — đó không phải lỗi của bạn hay của ánh sáng. Nhiều khả năng đó là camera
   đang cân bằng trắng và tông màu theo một chuẩn không được tune cho tông da của bạn.</p>
 
+  <!--lam-visual-top-->
+<div class="vblock"><div class="vgrid vgrid-2 crop-45">
+<figure><img src="/lam/img/guides/trueskin-before.webp" alt="Ảnh gốc — Chân dung gốc" loading="eager" decoding="async"><figcaption><b>Ảnh gốc</b> · Chân dung gốc</figcaption></figure>
+<figure><img src="/lam/img/guides/trueskin-after.webp" alt="Tropic 200 — LAM True Skin + Tropic 200" loading="eager" decoding="async"><figcaption><b>Tropic 200</b> · LAM True Skin + Tropic 200</figcaption></figure>
+</div>
+<p class="vnote">Ảnh minh họa xử lý trực tiếp qua bộ máy màu phim của LAM từ cùng một khung hình gốc.</p>
+</div>
+<!--/lam-visual-top-->
+
   <h2>Camera mặc định tune theo dữ liệu nào</h2>
   <p>Thuật toán xử lý ảnh trên điện thoại (auto white balance, tone mapping) được huấn luyện và
   kiểm định trên một bộ ảnh mẫu. Ở phần lớn thiết bị phổ biến toàn cầu, bộ mẫu đó nghiêng nhiều về
@@ -119,6 +128,14 @@
     ảnh chụp ngược nắng hay trong bóng cây bị lệch màu khó đoán.</p>
   </div>
 
+  <!--lam-visual-mid-->
+<div class="vblock"><div class="vgrid vgrid-2 crop-45">
+<figure><img src="/lam/img/morning-cafe/source.webp" alt="Ảnh gốc — Ánh sáng quán cà phê gốc" loading="lazy" decoding="async"><figcaption><b>Ảnh gốc</b> · Ánh sáng quán cà phê gốc</figcaption></figure>
+<figure><img src="/lam/img/morning-cafe/gold.webp" alt="Gold 200 — Màu phim Gold ấm tự nhiên" loading="lazy" decoding="async"><figcaption><b>Gold 200</b> · Màu phim Gold ấm tự nhiên</figcaption></figure>
+</div>
+</div>
+<!--/lam-visual-mid-->
+
   <h2>LAM xử lý bằng True Skin như thế nào</h2>
   <p>Thay vì để một hàm cân bằng trắng chung xử lý mọi loại da giống nhau, True Skin trong LAM tách
   riêng vùng da trong khung hình và áp một đường hiệu chỉnh sắc-độ (hue/luma gate) tune riêng cho
@@ -141,6 +158,18 @@
   </aside>
 <!--/lam-cta-->
   <hr>
+  <!--lam-honest-->
+<section class="honest-box">
+  <h2>Giới hạn thực tế của LAM (nói thẳng)</h2>
+  <ul>
+    <li>LAM là máy ảnh phim trước tiên — không thay thế phần mềm hậu kỳ desktop có layer, xóa vật thể hay mặt nạ cục bộ.</li>
+    <li>Một số máy Android RAM thấp chưa hỗ trợ xem màu phim trực tiếp trên khung ngắm.</li>
+    <li>Ảnh bản miễn phí có dấu Shot on LAM và video miễn phí giới hạn 3 phút/đúp; gói Pro ($19.99 mua một lần, không thuê bao) gỡ cả hai giới hạn này.</li>
+    <li>Cả 31 màu phim là mô hình màu riêng của LAM, không phải sản phẩm hợp tác của hãng phim bên thứ ba.</li>
+  </ul>
+</section>
+<!--/lam-honest-->
+
   <footer>
     <a href="/lam/guides/">← Tất cả hướng dẫn</a> · <a href="/lam/guides/en/true-skin-for-asian-skin.html" hreflang="en" lang="en">English</a> · <a href="/lam/guides/ja/true-skin-for-asian-skin.html" hreflang="ja" lang="ja">日本語</a> · <a href="/lam/guides/ko/true-skin-for-asian-skin.html" hreflang="ko" lang="ko">한국어</a> · <a href="/lam/guides/zh-tw/true-skin-for-asian-skin.html" hreflang="zh-Hant" lang="zh-TW">繁體中文</a> · <a href="/lam/">Về LAM</a> · <a href="/lam/compare-vi.html">So sánh ứng dụng</a>
   </footer>

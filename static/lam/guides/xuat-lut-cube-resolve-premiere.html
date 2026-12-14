@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--lam-banner--><meta name="apple-itunes-app" content="app-id=6773256954"><!--/lam-banner-->
-<meta name="robots" content="index,follow">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <title>Xuất .cube LUT từ LAM vào Resolve/Premiere — Hướng dẫn LAM Film</title>
 <meta name="description" content=".cube là file LUT chuẩn ngành, LAM xuất được từ mọi look để dùng tiếp trên máy tính. Giải thích .cube là gì, khi nào nên dùng, và giới hạn thật của nó.">
 <link rel="canonical" href="https://brewkits.dev/lam/guides/xuat-lut-cube-resolve-premiere.html">
@@ -90,6 +90,16 @@
   ra file <code>.cube</code> — nghĩa là màu bạn thấy trên điện thoại có thể mang thẳng sang máy tính
   để áp lên footage quay bằng máy ảnh khác.</p>
 
+  <!--lam-visual-top-->
+<div class="vblock"><div class="vgrid vgrid-3 crop-32">
+<figure><img src="/lam/img/cafe-films/cine_250d.webp" alt="Cine 250D" loading="eager" decoding="async"><figcaption><b>Cine 250D</b></figcaption></figure>
+<figure><img src="/lam/img/cafe-films/night_500t.webp" alt="Night 500T" loading="eager" decoding="async"><figcaption><b>Night 500T</b></figcaption></figure>
+<figure><img src="/lam/img/cafe-films/velvet_50.webp" alt="Velvet 50" loading="eager" decoding="async"><figcaption><b>Velvet 50</b></figcaption></figure>
+</div>
+<p class="vnote">Ảnh minh họa xử lý trực tiếp qua bộ máy màu phim của LAM từ cùng một khung hình gốc.</p>
+</div>
+<!--/lam-visual-top-->
+
   <div class="flowrow">
     <div class="step"><b>Chụp/quay trên LAM</b><span>chọn 1 look ưa thích</span></div>
     <div class="arrow">→</div>
@@ -111,6 +121,14 @@
     desktop khớp với màu bạn đã thấy trên điện thoại, không lệch do 2 hệ thống tính màu khác nhau. LUT chỉ mang phần màu:
     hạt, halation và chỉnh da không nằm được trong một LUT.</p>
   </div>
+
+  <!--lam-visual-mid-->
+<div class="vblock"><div class="vgrid vgrid-2 crop-32">
+<figure><img src="/lam/img/saigon-rain/source.webp" alt="Ảnh gốc — Ảnh gốc phố mưa đêm" loading="lazy" decoding="async"><figcaption><b>Ảnh gốc</b> · Ảnh gốc phố mưa đêm</figcaption></figure>
+<figure><img src="/lam/img/saigon-rain/gold.webp" alt="Gold 200 — Màu phim Gold — quầng sáng halation &amp; hạt phim" loading="lazy" decoding="async"><figcaption><b>Gold 200</b> · Màu phim Gold — quầng sáng halation &amp; hạt phim</figcaption></figure>
+</div>
+</div>
+<!--/lam-visual-mid-->
 
   <h2>Giới hạn thật cần biết trước khi dùng</h2>
   <p>LUT chỉ mã hoá được các hiệu ứng <strong>màu→màu</strong> (color grade thuần). Các hiệu ứng
@@ -137,6 +155,18 @@
   </aside>
 <!--/lam-cta-->
   <hr>
+  <!--lam-honest-->
+<section class="honest-box">
+  <h2>Giới hạn thực tế của LAM (nói thẳng)</h2>
+  <ul>
+    <li>LAM là máy ảnh phim trước tiên — không thay thế phần mềm hậu kỳ desktop có layer, xóa vật thể hay mặt nạ cục bộ.</li>
+    <li>Một số máy Android RAM thấp chưa hỗ trợ xem màu phim trực tiếp trên khung ngắm.</li>
+    <li>Ảnh bản miễn phí có dấu Shot on LAM và video miễn phí giới hạn 3 phút/đúp; gói Pro ($19.99 mua một lần, không thuê bao) gỡ cả hai giới hạn này.</li>
+    <li>Cả 31 màu phim là mô hình màu riêng của LAM, không phải sản phẩm hợp tác của hãng phim bên thứ ba.</li>
+  </ul>
+</section>
+<!--/lam-honest-->
+
   <footer>
     <a href="/lam/guides/">← Tất cả hướng dẫn</a> · <a href="/lam/guides/en/export-cube-lut-resolve-premiere.html" hreflang="en" lang="en">English</a> · <a href="/lam/guides/ja/export-cube-lut-resolve-premiere.html" hreflang="ja" lang="ja">日本語</a> · <a href="/lam/guides/ko/export-cube-lut-resolve-premiere.html" hreflang="ko" lang="ko">한국어</a> · <a href="/lam/guides/zh-tw/export-cube-lut-resolve-premiere.html" hreflang="zh-Hant" lang="zh-TW">繁體中文</a> · <a href="/lam/">Về LAM</a> · <a href="/lam/compare-vi.html">So sánh ứng dụng</a>
   </footer>
