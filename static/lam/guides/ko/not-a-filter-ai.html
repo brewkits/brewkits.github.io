@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--lam-banner--><meta name="apple-itunes-app" content="app-id=6773256954"><!--/lam-banner-->
-<meta name="robots" content="index,follow">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <title>'진짜 필름'과 AI 필터는 무엇이 다른가 — LAM 필름 가이드</title>
 <meta name="description" content="AI 필터는 픽셀을 다시 그립니다. 촬영 후 프리셋은 휴대폰이 이미 비튼 사진 위에 두 번째 그레이딩 레이어를 쌓습니다. LAM은 셔터 순간에 한 번만 그레이딩하고, 찍기 전에 먼저 보여 줍니다.">
 <link rel="canonical" href="https://brewkits.dev/lam/guides/ko/not-a-filter-ai.html">
@@ -90,6 +90,17 @@
 
   <p class="lead">'AI 보정' 버튼을 넣는 앱이 늘어나는 만큼, 분명하게 물어볼 만합니다. 앱이 사진이 "더 좋아졌다"고 말할 때, 센서가 담은 픽셀의 색을 다시 조정하는 것일까요, 아니면 생성 모델로 이미지의 일부를 다시 그리는 것일까요? 둘은 비슷하게 들리지만 같지 않습니다.</p>
 
+  <!--lam-visual-top-->
+<div class="vblock"><div class="vgrid vgrid-4 crop-32">
+<figure><img src="/lam/img/cafe-films/source.webp" alt="원본 — 보정 전 원본 사진" loading="eager" decoding="async"><figcaption><b>원본</b> · 보정 전 원본 사진</figcaption></figure>
+<figure><img src="/lam/img/cafe-films/gold_200.webp" alt="Gold 200" loading="eager" decoding="async"><figcaption><b>Gold 200</b></figcaption></figure>
+<figure><img src="/lam/img/cafe-films/portia_160.webp" alt="Portia 160" loading="eager" decoding="async"><figcaption><b>Portia 160</b></figcaption></figure>
+<figure><img src="/lam/img/cafe-films/mono_125.webp" alt="Mono 125" loading="eager" decoding="async"><figcaption><b>Mono 125</b></figcaption></figure>
+</div>
+<p class="vnote">동일한 원본 프레임에서 LAM 필름 엔진으로 직접 현상한 실제 샘플입니다.</p>
+</div>
+<!--/lam-visual-top-->
+
   <div class="flow">
     <div class="flow-col">
       <p class="flow-label">AI 필터</p>
@@ -111,6 +122,14 @@
 
   <h2>AI 필터가 실제로 하는 일</h2>
   <p>전형적인 'AI 보정' 필터는 사진을 더 보기 좋은 버전을 추측하도록 학습된 모델에 통과시킵니다. 피부를 매끈하게 하고, 흐릿한 부분에 디테일을 만들어 내고, 때로는 노출이 부족했던 영역을 통째로 복원하기도 합니다. 모델은 여러분의 방에 있던 빛이 실제로 어땠는지 모릅니다. 수백만 장의 다른 사진이 어떤 모습일 때 "좋아" 보이는지만 알고, 여러분의 사진을 그쪽으로 밀어 줄 뿐입니다. 결과는 보기 좋을 수 있지만, 프레임 속 디테일의 일부는 렌즈가 기록한 것이 아니라 모델이 <strong>지어낸</strong> 것입니다.</p>
+
+  <!--lam-visual-mid-->
+<div class="vblock"><div class="vgrid vgrid-2 crop-32">
+<figure><img src="/lam/img/saigon-rain/source.webp" alt="원본 — 비 오는 밤거리 원본" loading="lazy" decoding="async"><figcaption><b>원본</b> · 비 오는 밤거리 원본</figcaption></figure>
+<figure><img src="/lam/img/saigon-rain/silver.webp" alt="Silver 400 — LAM Silver — 픽셀 유지 계조 보정" loading="lazy" decoding="async"><figcaption><b>Silver 400</b> · LAM Silver — 픽셀 유지 계조 보정</figcaption></figure>
+</div>
+</div>
+<!--/lam-visual-mid-->
 
   <h2>필름식 그레이딩은 무엇이 다른가</h2>
   <p>필름 에뮬레이션 엔진은 전혀 다른 원리로 동작합니다. 이미 촬영한 픽셀의 RGB 값에 고정된 색 변환(보통 3D 룩업 테이블(LUT) 형태)을 적용합니다. 다시 그려지는 픽셀도, 추측되는 디테일도 없습니다. 섀도는 여전히 진짜 섀도 데이터이고, 에뮬레이션하는 필름의 대비 곡선을 따라 다시 매핑될 뿐입니다.</p>
@@ -189,6 +208,18 @@
   </aside>
 <!--/lam-cta-->
   <hr>
+  <!--lam-honest-->
+<section class="honest-box">
+  <h2>LAM의 한계 (솔직한 안내)</h2>
+  <ul>
+    <li>LAM은 필름 카메라가 본질이며 레이어·개체 제거·부분 마스킹을 제공하는 데스크톱 리터칭 툴을 대체하지 않습니다.</li>
+    <li>저RAM 보급형 안드로이드 기기에서는 실시간 뷰파인더 색보정이 제한될 수 있습니다.</li>
+    <li>무료 사진에는 Shot on LAM 스탬프가 들어가며 무료 영상은 클립당 최대 3분입니다(Pro $19.99 일회성 결제로 해제, 구독 없음).</li>
+    <li>31종 필름은 LAM 자체 컬러 모델이며 타사 필름 브랜드의 공식 제품이 아닙니다.</li>
+  </ul>
+</section>
+<!--/lam-honest-->
+
   <footer>
     <a href="/lam/guides/ko/">← 모든 가이드</a> · <a href="/lam/guides/en/not-a-filter-ai.html" hreflang="en" lang="en">English</a> · <a href="/lam/guides/khong-phai-filter-ai.html" hreflang="vi" lang="vi">Tiếng Việt</a> · <a href="/lam/guides/ja/not-a-filter-ai.html" hreflang="ja" lang="ja">日本語</a> · <a href="/lam/guides/zh-tw/not-a-filter-ai.html" hreflang="zh-Hant" lang="zh-TW">繁體中文</a> · <a href="/lam/">LAM으로 돌아가기</a> · <a href="/lam/compare-ko.html">카메라 앱 비교</a>
   </footer>

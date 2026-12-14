@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--lam-banner--><meta name="apple-itunes-app" content="app-id=6773256954"><!--/lam-banner-->
-<meta name="robots" content="index,follow">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <title>Bẫy sai lệch hai lần khi áp filter phim — Hướng dẫn LAM Film</title>
 <meta name="description" content="Vì sao chụp bằng camera mặc định rồi áp filter phim ở hậu kỳ gây sai lệch kép: vùng tối đục, da sáp bệt, highlight xỉn. Phân tích từ nhóm làm LAM.">
 <link rel="canonical" href="https://brewkits.dev/lam/guides/sai-lech-2-lan-filter-hau-ky.html">
@@ -100,6 +100,15 @@
   Nhưng dưới góc nhìn kỹ thuật xử lý hình ảnh (imaging pipeline), đây là quy trình phá hủy chất phim
   nặng nề nhất vì tạo ra hiện tượng <strong>sai lệch kép (double distortion)</strong>.</p>
 
+  <!--lam-visual-top-->
+<div class="vblock"><div class="vgrid vgrid-2 crop-45">
+<figure><img src="/lam/img/morning-cafe/source.webp" alt="Ảnh gốc — Ánh sáng quán cà phê gốc" loading="eager" decoding="async"><figcaption><b>Ảnh gốc</b> · Ánh sáng quán cà phê gốc</figcaption></figure>
+<figure><img src="/lam/img/morning-cafe/velvet.webp" alt="Velvet 50 — Áp thẳng Velvet 50 (tránh xử lý 2 lần)" loading="eager" decoding="async"><figcaption><b>Velvet 50</b> · Áp thẳng Velvet 50 (tránh xử lý 2 lần)</figcaption></figure>
+</div>
+<p class="vnote">Ảnh minh họa xử lý trực tiếp qua bộ máy màu phim của LAM từ cùng một khung hình gốc.</p>
+</div>
+<!--/lam-visual-top-->
+
   <div class="flow">
     <div class="flow-col">
       <p class="flow-label">Chụp mặc định + Áp filter sau</p>
@@ -141,6 +150,15 @@
   tối chìm sâu êm ái (deep toe) và vùng sáng nở bung mềm mại (smooth shoulder). Khi bạn dán preset phim
   lên bức ảnh chụp từ camera mặc định, filter phim lại cố tình ép tối những vùng vừa bị thuật toán máy nâng
   sáng. Hai thuật toán tác động ngược chiều nhau trên cùng một bức ảnh tạo ra sự hỗn loạn sắc độ.</p>
+
+  <!--lam-visual-mid-->
+<div class="vblock"><div class="vgrid vgrid-3 crop-32">
+<figure><img src="/lam/img/cafe-films/source.webp" alt="Ảnh gốc" loading="lazy" decoding="async"><figcaption><b>Ảnh gốc</b></figcaption></figure>
+<figure><img src="/lam/img/cafe-films/tropic_200.webp" alt="Tropic 200" loading="lazy" decoding="async"><figcaption><b>Tropic 200</b></figcaption></figure>
+<figure><img src="/lam/img/cafe-films/faded_72.webp" alt="Faded 72" loading="lazy" decoding="async"><figcaption><b>Faded 72</b></figcaption></figure>
+</div>
+</div>
+<!--/lam-visual-mid-->
 
   <h2>3 điểm gãy kỹ thuật không thể cứu vãn</h2>
 
@@ -241,6 +259,18 @@
   </aside>
 <!--/lam-cta-->
   <hr>
+  <!--lam-honest-->
+<section class="honest-box">
+  <h2>Giới hạn thực tế của LAM (nói thẳng)</h2>
+  <ul>
+    <li>LAM là máy ảnh phim trước tiên — không thay thế phần mềm hậu kỳ desktop có layer, xóa vật thể hay mặt nạ cục bộ.</li>
+    <li>Một số máy Android RAM thấp chưa hỗ trợ xem màu phim trực tiếp trên khung ngắm.</li>
+    <li>Ảnh bản miễn phí có dấu Shot on LAM và video miễn phí giới hạn 3 phút/đúp; gói Pro ($19.99 mua một lần, không thuê bao) gỡ cả hai giới hạn này.</li>
+    <li>Cả 31 màu phim là mô hình màu riêng của LAM, không phải sản phẩm hợp tác của hãng phim bên thứ ba.</li>
+  </ul>
+</section>
+<!--/lam-honest-->
+
   <footer>
     <a href="/lam/guides/">← Tất cả hướng dẫn</a> · <a href="/lam/guides/en/the-double-processing-trap.html" hreflang="en" lang="en">English</a> · <a href="/lam/guides/ja/the-double-processing-trap.html" hreflang="ja" lang="ja">日本語</a> · <a href="/lam/guides/ko/the-double-processing-trap.html" hreflang="ko" lang="ko">한국어</a> · <a href="/lam/guides/zh-tw/the-double-processing-trap.html" hreflang="zh-Hant" lang="zh-TW">繁體中文</a> · <a href="/lam/">Về LAM</a> · <a href="/lam/compare-vi.html">So sánh ứng dụng</a>
   </footer>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--lam-banner--><meta name="apple-itunes-app" content="app-id=6773256954"><!--/lam-banner-->
-<meta name="robots" content="index,follow">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <title>LAM에서 .cube LUT 내보내기 — LAM 필름 가이드</title>
 <meta name="description" content=".cube는 업계 표준 LUT 형식이며, LAM은 어떤 룩이든 데스크톱용으로 내보낼 수 있습니다. .cube가 실제로 무엇인지, 언제 쓰는지, 그리고 현실적인 한계를 설명합니다.">
 <link rel="canonical" href="https://brewkits.dev/lam/guides/ko/export-cube-lut-resolve-premiere.html">
@@ -87,6 +87,16 @@
 
   <p class="lead"><code>.cube</code>는 업계 표준 LUT(컬러 룩업 테이블) 형식으로, 대부분의 전문 편집 소프트웨어에서 읽을 수 있습니다. LAM은 직접 조정한 룩을 포함해 어떤 룩이든 <code>.cube</code> 파일로 내보낼 수 있습니다. 즉, 휴대폰에서 보던 색을 그대로 데스크톱으로 가져가 다른 카메라로 찍은 영상에도 적용할 수 있습니다.</p>
 
+  <!--lam-visual-top-->
+<div class="vblock"><div class="vgrid vgrid-3 crop-32">
+<figure><img src="/lam/img/cafe-films/cine_250d.webp" alt="Cine 250D" loading="eager" decoding="async"><figcaption><b>Cine 250D</b></figcaption></figure>
+<figure><img src="/lam/img/cafe-films/night_500t.webp" alt="Night 500T" loading="eager" decoding="async"><figcaption><b>Night 500T</b></figcaption></figure>
+<figure><img src="/lam/img/cafe-films/velvet_50.webp" alt="Velvet 50" loading="eager" decoding="async"><figcaption><b>Velvet 50</b></figcaption></figure>
+</div>
+<p class="vnote">동일한 원본 프레임에서 LAM 필름 엔진으로 직접 현상한 실제 샘플입니다.</p>
+</div>
+<!--/lam-visual-top-->
+
   <div class="flowrow">
     <div class="step"><b>LAM으로 촬영</b><span>마음에 드는 룩 선택</span></div>
     <div class="arrow">→</div>
@@ -103,6 +113,14 @@
   <div class="card">
     <p><strong>내보낸 LUT는 앱이 실행하는 것과 같은 색 연산을</strong> 17³ 격자로 샘플링한 것입니다. 그래서 두 개의 서로 다른 컬러 시스템이 다르게 계산해 어긋나는 대신, 데스크톱에서 적용한 색이 휴대폰에서 본 것과 일치합니다. 담기는 것은 색뿐입니다. 입자, 헐레이션, 피부 보정은 LUT에 담을 수 없습니다.</p>
   </div>
+
+  <!--lam-visual-mid-->
+<div class="vblock"><div class="vgrid vgrid-2 crop-32">
+<figure><img src="/lam/img/saigon-rain/source.webp" alt="원본 — 비 오는 밤거리 원본" loading="lazy" decoding="async"><figcaption><b>원본</b> · 비 오는 밤거리 원본</figcaption></figure>
+<figure><img src="/lam/img/saigon-rain/gold.webp" alt="Gold 200 — LAM Gold — 따뜻한 할레이션과 그레인" loading="lazy" decoding="async"><figcaption><b>Gold 200</b> · LAM Gold — 따뜻한 할레이션과 그레인</figcaption></figure>
+</div>
+</div>
+<!--/lam-visual-mid-->
 
   <h2>사용하기 전에 알아야 할 현실적인 한계</h2>
   <p>LUT가 담을 수 있는 것은 <strong>색에서 색으로</strong> 가는 효과(순수한 컬러 그레이드)뿐입니다. 프레임 안의 <em>위치</em>에 따라 달라지는 효과, 즉 입자, 헐레이션, 비네트, 영역별 피부 톤은 색에서 색으로 가는 LUT가 담을 수 있는 범위 밖에 있습니다. LUT는 픽셀이 프레임의 어디에 있는지는 모르고, 그 픽셀이 어떤 색 값을 갖는지만 알기 때문입니다. 다시 말해, 내보낸 LUT는 룩의 <em>색</em>은 충실히 재현하지만 입자나 헐레이션은 재현하지 못합니다. 이 두 레이어를 데스크톱에서 다시 만들고 싶다면 편집 소프트웨어 자체의 도구가 필요합니다.</p>
@@ -121,6 +139,18 @@
   </aside>
 <!--/lam-cta-->
   <hr>
+  <!--lam-honest-->
+<section class="honest-box">
+  <h2>LAM의 한계 (솔직한 안내)</h2>
+  <ul>
+    <li>LAM은 필름 카메라가 본질이며 레이어·개체 제거·부분 마스킹을 제공하는 데스크톱 리터칭 툴을 대체하지 않습니다.</li>
+    <li>저RAM 보급형 안드로이드 기기에서는 실시간 뷰파인더 색보정이 제한될 수 있습니다.</li>
+    <li>무료 사진에는 Shot on LAM 스탬프가 들어가며 무료 영상은 클립당 최대 3분입니다(Pro $19.99 일회성 결제로 해제, 구독 없음).</li>
+    <li>31종 필름은 LAM 자체 컬러 모델이며 타사 필름 브랜드의 공식 제품이 아닙니다.</li>
+  </ul>
+</section>
+<!--/lam-honest-->
+
   <footer>
     <a href="/lam/guides/ko/">← 모든 가이드</a> · <a href="/lam/guides/en/export-cube-lut-resolve-premiere.html" hreflang="en" lang="en">English</a> · <a href="/lam/guides/xuat-lut-cube-resolve-premiere.html" hreflang="vi" lang="vi">Tiếng Việt</a> · <a href="/lam/guides/ja/export-cube-lut-resolve-premiere.html" hreflang="ja" lang="ja">日本語</a> · <a href="/lam/guides/zh-tw/export-cube-lut-resolve-premiere.html" hreflang="zh-Hant" lang="zh-TW">繁體中文</a> · <a href="/lam/">LAM으로 돌아가기</a> · <a href="/lam/compare-ko.html">카메라 앱 비교</a>
   </footer>

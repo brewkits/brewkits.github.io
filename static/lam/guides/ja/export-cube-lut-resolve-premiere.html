@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--lam-banner--><meta name="apple-itunes-app" content="app-id=6773256954"><!--/lam-banner-->
-<meta name="robots" content="index,follow">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <title>LAM から .cube LUT を書き出す — LAM フィルムガイド</title>
 <meta name="description" content=".cube は業界標準の LUT 形式で、LAM はどのルックでもデスクトップ用に書き出せます。.cube とは実際に何か、いつ使うか、そして本当の限界について。">
 <link rel="canonical" href="https://brewkits.dev/lam/guides/ja/export-cube-lut-resolve-premiere.html">
@@ -87,6 +87,16 @@
 
   <p class="lead"><code>.cube</code> は業界標準の LUT（カラールックアップテーブル）形式で、多くのプロ向け編集ソフトで読み込めます。LAM はどのルックでも、自分で調整したものも含めて <code>.cube</code> ファイルに書き出せます。つまり、スマホで見ている色をそのままデスクトップに持っていき、別のカメラで撮った映像にも適用できます。</p>
 
+  <!--lam-visual-top-->
+<div class="vblock"><div class="vgrid vgrid-3 crop-32">
+<figure><img src="/lam/img/cafe-films/cine_250d.webp" alt="Cine 250D" loading="eager" decoding="async"><figcaption><b>Cine 250D</b></figcaption></figure>
+<figure><img src="/lam/img/cafe-films/night_500t.webp" alt="Night 500T" loading="eager" decoding="async"><figcaption><b>Night 500T</b></figcaption></figure>
+<figure><img src="/lam/img/cafe-films/velvet_50.webp" alt="Velvet 50" loading="eager" decoding="async"><figcaption><b>Velvet 50</b></figcaption></figure>
+</div>
+<p class="vnote">同じ元画像から LAM のフィルムエンジンで直接現像した実サンプルです。</p>
+</div>
+<!--/lam-visual-top-->
+
   <div class="flowrow">
     <div class="step"><b>LAM で撮る</b><span>好きなルックを選ぶ</span></div>
     <div class="arrow">→</div>
@@ -103,6 +113,14 @@
   <div class="card">
     <p><strong>書き出された LUT は、アプリが実行するのと同じ色の計算を</strong>17³ の格子でサンプリングしたものです。そのため、デスクトップで適用した色は、2つの別々のカラーシステムが違う計算をしてずれるのではなく、スマホで見たものと一致します。載るのは色だけです。粒子、ハレーション、肌の補正は LUT には入れられません。</p>
   </div>
+
+  <!--lam-visual-mid-->
+<div class="vblock"><div class="vgrid vgrid-2 crop-32">
+<figure><img src="/lam/img/saigon-rain/source.webp" alt="オリジナル — 夜の雨・オリジナル" loading="lazy" decoding="async"><figcaption><b>オリジナル</b> · 夜の雨・オリジナル</figcaption></figure>
+<figure><img src="/lam/img/saigon-rain/gold.webp" alt="Gold 200 — LAM Gold — 暖かいハレーションと粒子" loading="lazy" decoding="async"><figcaption><b>Gold 200</b> · LAM Gold — 暖かいハレーションと粒子</figcaption></figure>
+</div>
+</div>
+<!--/lam-visual-mid-->
 
   <h2>使う前に知っておくべき本当の限界</h2>
   <p>LUT が表現できるのは<strong>色から色への変換</strong>（純粋なカラーグレード）だけです。フレーム内の<em>位置</em>に依存する効果、つまり粒子、ハレーション、ヴィネット、領域ごとの肌トーンは、色から色への LUT が運べる範囲の外にあります。LUT はピクセルがフレームのどこにあるかを知らず、そのピクセルがどんな色の値を持つかしか知らないからです。言い換えると、書き出された LUT はルックの<em>色</em>を忠実に再現しますが、粒子やハレーションは再現しません。この2つの層をデスクトップで再現したい場合は、編集ソフト自身のツールが必要です。</p>
@@ -121,6 +139,18 @@
   </aside>
 <!--/lam-cta-->
   <hr>
+  <!--lam-honest-->
+<section class="honest-box">
+  <h2>LAM の限界（率直な注意点）</h2>
+  <ul>
+    <li>LAM はフィルムカメラが本質であり、レイヤー編集・不要物消去・部分マスクを備えたデスクトップ現像ソフトの代替ではありません。</li>
+    <li>低RAMのエントリーAndroid機ではファインダーでのライブ色表示が非対応の場合があります。</li>
+    <li>無料写真には小さな Shot on LAM スタンプが入り、無料動画は1クリップ最長3分です（Pro 買い切り $19.99 で解除・サブスクなし）。</li>
+    <li>31種のフィルムは LAM 独自のカラーモデルであり、他社フィルムブランドの公式製品ではありません。</li>
+  </ul>
+</section>
+<!--/lam-honest-->
+
   <footer>
     <a href="/lam/guides/ja/">← ガイド一覧</a> · <a href="/lam/guides/en/export-cube-lut-resolve-premiere.html" hreflang="en" lang="en">English</a> · <a href="/lam/guides/xuat-lut-cube-resolve-premiere.html" hreflang="vi" lang="vi">Tiếng Việt</a> · <a href="/lam/guides/ko/export-cube-lut-resolve-premiere.html" hreflang="ko" lang="ko">한국어</a> · <a href="/lam/guides/zh-tw/export-cube-lut-resolve-premiere.html" hreflang="zh-Hant" lang="zh-TW">繁體中文</a> · <a href="/lam/">LAM に戻る</a> · <a href="/lam/compare-ja.html">カメラアプリを比較</a>
   </footer>

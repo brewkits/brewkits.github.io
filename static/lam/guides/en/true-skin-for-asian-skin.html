@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--lam-banner--><meta name="apple-itunes-app" content="app-id=6773256954"><!--/lam-banner-->
-<meta name="robots" content="index,follow">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <title>Why Asian Skin Tones Need Their Own Tuning — LAM Film Guides</title>
 <meta name="description" content="Default cameras are often tuned on data biased toward lighter skin, which gives red or grey-green casts on Asian skin under warm indoor light. Here is why.">
 <link rel="canonical" href="https://brewkits.dev/lam/guides/en/true-skin-for-asian-skin.html">
@@ -90,6 +90,15 @@
   likely it's the camera's white balance and tone mapping running a curve that wasn't tuned for
   your skin tone.</p>
 
+  <!--lam-visual-top-->
+<div class="vblock"><div class="vgrid vgrid-2 crop-45">
+<figure><img src="/lam/img/guides/trueskin-before.webp" alt="Original — Original portrait" loading="eager" decoding="async"><figcaption><b>Original</b> · Original portrait</figcaption></figure>
+<figure><img src="/lam/img/guides/trueskin-after.webp" alt="Tropic 200 — LAM True Skin + Tropic 200" loading="eager" decoding="async"><figcaption><b>Tropic 200</b> · LAM True Skin + Tropic 200</figcaption></figure>
+</div>
+<p class="vnote">Real sample renders processed through LAM’s film engine from the same untouched source frame.</p>
+</div>
+<!--/lam-visual-top-->
+
   <h2>What default cameras are actually tuned on</h2>
   <p>The image-processing algorithms on a phone (auto white balance, tone mapping) are trained and
   validated against a sample set. On most globally shipped devices, that sample set leans heavily
@@ -120,6 +129,14 @@
     under warm light also skews backlit shots and shots in dappled shade unpredictably.</p>
   </div>
 
+  <!--lam-visual-mid-->
+<div class="vblock"><div class="vgrid vgrid-2 crop-45">
+<figure><img src="/lam/img/morning-cafe/source.webp" alt="Original — Original morning light" loading="lazy" decoding="async"><figcaption><b>Original</b> · Original morning light</figcaption></figure>
+<figure><img src="/lam/img/morning-cafe/gold.webp" alt="Gold 200 — Warm Gold film grade" loading="lazy" decoding="async"><figcaption><b>Gold 200</b> · Warm Gold film grade</figcaption></figure>
+</div>
+</div>
+<!--/lam-visual-mid-->
+
   <h2>How LAM's True Skin handles it</h2>
   <p>Instead of letting one shared white-balance function treat every skin tone the same way, True
   Skin in LAM isolates the skin region within the frame and applies a hue/luma correction tuned
@@ -143,6 +160,18 @@
   </aside>
 <!--/lam-cta-->
   <hr>
+  <!--lam-honest-->
+<section class="honest-box">
+  <h2>Where LAM falls short (honest limits)</h2>
+  <ul>
+    <li>LAM is a film camera first — it does not replace desktop retouching tools with layers, object removal, or local masking.</li>
+    <li>Entry-level low-RAM Android phones may not show live film grading in the viewfinder.</li>
+    <li>Free photos include a small Shot on LAM stamp and free video clips cap at 3 minutes; Pro ($19.99 one-time, no subscription) removes both limits.</li>
+    <li>All 31 film looks are LAM’s own color models, not official emulations of third-party film brands.</li>
+  </ul>
+</section>
+<!--/lam-honest-->
+
   <footer>
     <a href="/lam/guides/en/">← All guides</a> · <a href="/lam/guides/true-skin-tong-da-chau-a.html" hreflang="vi" lang="vi">Tiếng Việt</a> · <a href="/lam/guides/ja/true-skin-for-asian-skin.html" hreflang="ja" lang="ja">日本語</a> · <a href="/lam/guides/ko/true-skin-for-asian-skin.html" hreflang="ko" lang="ko">한국어</a> · <a href="/lam/guides/zh-tw/true-skin-for-asian-skin.html" hreflang="zh-Hant" lang="zh-TW">繁體中文</a> · <a href="/lam/">Back to LAM</a> · <a href="/lam/compare.html">Compare camera apps</a>
   </footer>

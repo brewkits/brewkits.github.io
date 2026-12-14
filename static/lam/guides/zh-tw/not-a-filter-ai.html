@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--lam-banner--><meta name="apple-itunes-app" content="app-id=6773256954"><!--/lam-banner-->
-<meta name="robots" content="index,follow">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <title>「真正的底片」與 AI 濾鏡有何不同 — LAM 底片指南</title>
 <meta name="description" content="AI 濾鏡會重畫像素。拍後預設會在手機已經扭曲過的照片上，再疊一層調色。LAM 在快門當下只調色一次，並在你拍之前先讓你看見。">
 <link rel="canonical" href="https://brewkits.dev/lam/guides/zh-tw/not-a-filter-ai.html">
@@ -90,6 +90,17 @@
 
   <p class="lead">隨著愈來愈多 App 推出「AI 優化」按鈕，這個問題值得直白地問一次：當 App 說你的照片「變好看了」，它是在重新調整感光元件捕捉到的像素色彩，還是在用生成式模型重畫影像的一部分？兩者聽起來很像，但並不一樣。</p>
 
+  <!--lam-visual-top-->
+<div class="vblock"><div class="vgrid vgrid-4 crop-32">
+<figure><img src="/lam/img/cafe-films/source.webp" alt="原始照片 — 未經調色的原始畫面" loading="eager" decoding="async"><figcaption><b>原始照片</b> · 未經調色的原始畫面</figcaption></figure>
+<figure><img src="/lam/img/cafe-films/gold_200.webp" alt="Gold 200" loading="eager" decoding="async"><figcaption><b>Gold 200</b></figcaption></figure>
+<figure><img src="/lam/img/cafe-films/portia_160.webp" alt="Portia 160" loading="eager" decoding="async"><figcaption><b>Portia 160</b></figcaption></figure>
+<figure><img src="/lam/img/cafe-films/mono_125.webp" alt="Mono 125" loading="eager" decoding="async"><figcaption><b>Mono 125</b></figcaption></figure>
+</div>
+<p class="vnote">以上皆為同一張未處理原圖經由 LAM 底片引擎直接演算的真實範例。</p>
+</div>
+<!--/lam-visual-top-->
+
   <div class="flow">
     <div class="flow-col">
       <p class="flow-label">AI 濾鏡</p>
@@ -111,6 +122,14 @@
 
   <h2>AI 濾鏡實際上做了什麼</h2>
   <p>典型的「AI 優化」濾鏡，會把你的照片送進一個被訓練來猜測「更好看版本」的模型：把皮膚磨平、在模糊的地方憑空添加細節，有時甚至重建曝光不足的整片區域。模型並不知道你房間裡的光實際長什麼樣；它只知道數百萬張其他照片什麼樣子算「好看」，然後把你的照片往那個方向推。結果可能討喜，但畫面中有一部分細節是模型<strong>憑空創造</strong>的，不是鏡頭記錄下來的。</p>
+
+  <!--lam-visual-mid-->
+<div class="vblock"><div class="vgrid vgrid-2 crop-32">
+<figure><img src="/lam/img/saigon-rain/source.webp" alt="原始照片 — 雨夜街景原圖" loading="lazy" decoding="async"><figcaption><b>原始照片</b> · 雨夜街景原圖</figcaption></figure>
+<figure><img src="/lam/img/saigon-rain/silver.webp" alt="Silver 400 — LAM Silver — 僅重調階調、保留原細節" loading="lazy" decoding="async"><figcaption><b>Silver 400</b> · LAM Silver — 僅重調階調、保留原細節</figcaption></figure>
+</div>
+</div>
+<!--/lam-visual-mid-->
 
   <h2>底片式調色是怎麼做的</h2>
   <p>底片模擬引擎的原理完全不同：它對你已經拍下的像素 RGB 值，套用一個固定的色彩轉換（通常封裝成 3D 查找表（LUT））。沒有任何像素被重畫，也沒有任何細節被猜測。陰影仍然是真實的陰影資料，只是沿著所模擬底片的對比曲線重新對應。</p>
@@ -189,6 +208,18 @@
   </aside>
 <!--/lam-cta-->
   <hr>
+  <!--lam-honest-->
+<section class="honest-box">
+  <h2>LAM 的實際限制（坦誠說明）</h2>
+  <ul>
+    <li>LAM 核心是底片相機，無法取代具備圖層、消除路人或局部遮罩的桌面修圖軟體。</li>
+    <li>部分低記憶體入門 Android 手機可能不支援取景器即時調色預覽。</li>
+    <li>免費照片帶有 Shot on LAM 標記、免費錄影上限 3 分鐘；一次買斷 Pro（$19.99，無訂閱）即可移除兩項限制。</li>
+    <li>全系列 31 款底片皆為 LAM 原創色彩模型，非第三方底片品牌官方產品。</li>
+  </ul>
+</section>
+<!--/lam-honest-->
+
   <footer>
     <a href="/lam/guides/zh-tw/">← 所有指南</a> · <a href="/lam/guides/en/not-a-filter-ai.html" hreflang="en" lang="en">English</a> · <a href="/lam/guides/khong-phai-filter-ai.html" hreflang="vi" lang="vi">Tiếng Việt</a> · <a href="/lam/guides/ja/not-a-filter-ai.html" hreflang="ja" lang="ja">日本語</a> · <a href="/lam/guides/ko/not-a-filter-ai.html" hreflang="ko" lang="ko">한국어</a> · <a href="/lam/">回到 LAM</a> · <a href="/lam/compare-zh-tw.html">比較相機 App</a>
   </footer>

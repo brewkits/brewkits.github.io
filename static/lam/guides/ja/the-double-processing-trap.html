@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--lam-banner--><meta name="apple-itunes-app" content="app-id=6773256954"><!--/lam-banner-->
-<meta name="robots" content="index,follow">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <title>「二重処理」の罠：標準カメラで撮ってからフィルターをかける — LAM フィルムガイド</title>
 <meta name="description" content="iPhone や Android の標準カメラで撮影し、後からフィルムプリセットをかけると二重に歪む理由。シャドウの濁り、ろう人形のような肌、白飛びしたハイライト。LAM による画像処理パイプラインの分析です。">
 <link rel="canonical" href="https://brewkits.dev/lam/guides/ja/the-double-processing-trap.html">
@@ -96,6 +96,15 @@
 
   <p class="lead">フィルムらしい質感がほしいスマホ写真家の多くは、同じ手順を踏みます。まず iPhone や Android の標準カメラで「無難な」ファイルを撮り、あとから別の編集アプリに取り込んでフィルムプリセットを重ねる。慎重なやり方に思えるかもしれません。しかし画像処理パイプラインの観点では、これは最も破壊的になりうる経路で、画像に<strong>二重の歪み</strong>を与えます。</p>
 
+  <!--lam-visual-top-->
+<div class="vblock"><div class="vgrid vgrid-2 crop-45">
+<figure><img src="/lam/img/morning-cafe/source.webp" alt="オリジナル — 朝のカフェ・オリジナル" loading="eager" decoding="async"><figcaption><b>オリジナル</b> · 朝のカフェ・オリジナル</figcaption></figure>
+<figure><img src="/lam/img/morning-cafe/velvet.webp" alt="Velvet 50 — Velvet 50 直接処理（二重処理なし）" loading="eager" decoding="async"><figcaption><b>Velvet 50</b> · Velvet 50 直接処理（二重処理なし）</figcaption></figure>
+</div>
+<p class="vnote">同じ元画像から LAM のフィルムエンジンで直接現像した実サンプルです。</p>
+</div>
+<!--/lam-visual-top-->
+
   <div class="flow">
     <div class="flow-col">
       <p class="flow-label">標準カメラ + 後がけフィルター</p>
@@ -129,6 +138,15 @@
 
   <h3>第2段階：歪んだデータにフィルムカーブを押しつける</h3>
   <p>化学フィルムの核心的な光学特性は、感光特性（S字カーブ）です。深く豊かなシャドウのつま先と、なだらかで柔らかいハイライトのショルダー。標準カメラの写真にフィルムプリセットを重ねると、フィルム LUT は、スマホのアルゴリズムが人工的に明るくしたばかりのトーンを引き下げようとします。二つの相反するトーンカーブが、同じピクセル行列の上でぶつかり合うのです。</p>
+
+  <!--lam-visual-mid-->
+<div class="vblock"><div class="vgrid vgrid-3 crop-32">
+<figure><img src="/lam/img/cafe-films/source.webp" alt="オリジナル" loading="lazy" decoding="async"><figcaption><b>オリジナル</b></figcaption></figure>
+<figure><img src="/lam/img/cafe-films/tropic_200.webp" alt="Tropic 200" loading="lazy" decoding="async"><figcaption><b>Tropic 200</b></figcaption></figure>
+<figure><img src="/lam/img/cafe-films/faded_72.webp" alt="Faded 72" loading="lazy" decoding="async"><figcaption><b>Faded 72</b></figcaption></figure>
+</div>
+</div>
+<!--/lam-visual-mid-->
 
   <h2>撮影後フィルターで起きる、3つの技術的な破綻</h2>
 
@@ -209,6 +227,18 @@
   </aside>
 <!--/lam-cta-->
   <hr>
+  <!--lam-honest-->
+<section class="honest-box">
+  <h2>LAM の限界（率直な注意点）</h2>
+  <ul>
+    <li>LAM はフィルムカメラが本質であり、レイヤー編集・不要物消去・部分マスクを備えたデスクトップ現像ソフトの代替ではありません。</li>
+    <li>低RAMのエントリーAndroid機ではファインダーでのライブ色表示が非対応の場合があります。</li>
+    <li>無料写真には小さな Shot on LAM スタンプが入り、無料動画は1クリップ最長3分です（Pro 買い切り $19.99 で解除・サブスクなし）。</li>
+    <li>31種のフィルムは LAM 独自のカラーモデルであり、他社フィルムブランドの公式製品ではありません。</li>
+  </ul>
+</section>
+<!--/lam-honest-->
+
   <footer>
     <a href="/lam/guides/ja/">← ガイド一覧</a> · <a href="/lam/guides/en/the-double-processing-trap.html" hreflang="en" lang="en">English</a> · <a href="/lam/guides/sai-lech-2-lan-filter-hau-ky.html" hreflang="vi" lang="vi">Tiếng Việt</a> · <a href="/lam/guides/ko/the-double-processing-trap.html" hreflang="ko" lang="ko">한국어</a> · <a href="/lam/guides/zh-tw/the-double-processing-trap.html" hreflang="zh-Hant" lang="zh-TW">繁體中文</a> · <a href="/lam/">LAM に戻る</a> · <a href="/lam/compare-ja.html">カメラアプリを比較</a>
   </footer>
