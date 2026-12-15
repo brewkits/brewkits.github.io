@@ -35,10 +35,19 @@ Do not edit `static/cv.html` or `static/cv-studio.html` by hand: the next build 
 - **Undo and redo** (Hoàn tác / Làm lại, or Ctrl+Z and Ctrl+Shift+Z outside a text box). Each change is a step, and
   typing in one field counts as one step until you pause. Deleting an item or a bullet no longer asks for
   confirmation, since it can be undone. The undo steps last until the page is closed.
+- **Gõ trực tiếp.** With this switch on, click a bullet, the summary, the title, a highlight, a skill list, a note or
+  the name and type on the preview itself; Enter or a click outside finishes (Shift+Enter adds a line in the summary
+  and project descriptions). Parts made of several fields, such as a job's title line or dates, still open the editor.
+  A bullet rewritten for one version changes only that version's rewrite.
+- **Trang A4.** Shows the CV at A4 width with the print styles, scaled to fit, with − / Vừa / + zoom. The dashed lines
+  mark where pages break. It is on by default on a phone.
+- **Tabs.** Every section is a button in three rows (this version, the master CV, other), instead of a dropdown.
+- **Drag to reorder.** Drag the ⠿ handle of a job, a bullet, any list item or a section in Bố cục, with a mouse or a
+  finger. The Lên / Xuống buttons still work. Moving keeps the item open.
 - **On a phone** the page shows one pane at a time, with a Sửa / Xem trước switch at the top. It opens on the preview;
   tapping a line switches to the editor on that field.
-- Moving an item up or down keeps it open and keeps the button under your finger, and new jobs, education and
-  courses are added at the top, since a CV lists them newest first.
+- New jobs, education and courses are added at the top, since a CV lists them newest first. The Trang A4, zoom and
+  Gõ trực tiếp choices are remembered in the browser.
 - **Templates.** `brewkits` (BrewKits 2026) matches brewkits.dev/cv: navy and brass, serif name, highlights as cards.
   `classic`, `modern` and `compact` are also available. The preview marks where A4 pages break and shows the page
   count, with a note when a version runs past 2 pages. The count is measured by the browser, so it is close to the
