@@ -71,9 +71,18 @@ Do not edit `static/cv.html` or `static/cv-studio.html` by hand: the next build 
 
 ## Editing
 
-Either edit `cv.json` directly, or edit in CV Studio and choose **Tải xuống / Sao lưu → cv.json để dựng trang /cv**, replace
-`tools/cv/cv.json` with the downloaded file, and run the build. CV Studio keeps its working data only in the
-browser (`localStorage`); nothing is sent anywhere.
+Edit in CV Studio and press **Đăng lên /cv**. It copies `cv.json` and opens `tools/cv/cv.json` in GitHub's web
+editor; paste over the old content and commit to `main` while signed in to GitHub. The deploy workflow then
+rebuilds `static/cv.html` and `static/cv-studio.html` from `cv.json` and publishes them, so nothing has to be
+built by hand. CV Studio holds no GitHub token; it only copies text and opens a link. If the phone number is
+empty in CV Studio, the dialog says so, because the PDF and Word files would then go out without it.
+
+The deploy rebuilds the CV pages whenever `cv.json`, `build.py` or `studio.html` is newer than the committed
+`static/cv.html` or `static/cv-studio.html`. It uses LibreOffice with Carlito and Caladea, which have the same
+metrics as Calibri and Cambria, and adds a warning to the run if the PDF is not 2 pages.
+
+Editing `cv.json` directly and running the build locally still works. CV Studio keeps its working data only in
+the browser (`localStorage`); nothing is sent anywhere.
 
 CV Studio data saved by the earlier editor (one full copy of the CV per role or company, key `cvstudio.v11:`) is
 not overwritten: on first open it is offered in **Lịch sử phiên bản**, where any of it can be restored.

@@ -36,6 +36,41 @@ jobs:
       - name: Typecheck
         run: yarn typecheck
 
+      # CV Studio's "Đăng lên /cv" commits only tools/cv/cv.json. When the CV
+      # source is newer than the last generated static/cv.html, rebuild the
+      # CV pages here so the site always shows what cv.json says.
+      - name: Check whether the CV pages need a rebuild
+        id: cv
+        run: |
+          page=$(git log -1 --format=%H -- static/cv.html)
+          studio=$(git log -1 --format=%H -- static/cv-studio.html)
+          if [ -z "$page" ] || [ -z "$studio" ] \
+            || ! git diff --quiet "$page" HEAD -- tools/cv/cv.json tools/cv/build.py \
+            || ! git diff --quiet "$studio" HEAD -- tools/cv/cv.json tools/cv/build.py tools/cv/studio.html; then
+            echo "rebuild=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up Python for the CV build
+        if: steps.cv.outputs.rebuild == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Rebuild the CV pages from cv.json
+        if: steps.cv.outputs.rebuild == 'true'
+        run: |
+          sudo apt-get update -q
+          # Carlito and Caladea have the same metrics as Calibri and Cambria,
+          # so the PDF keeps the page breaks it has when built locally.
+          sudo apt-get install -y -q --no-install-recommends libreoffice-writer fonts-crosextra-carlito fonts-crosextra-caladea
+          python -m pip install -q python-docx==1.2.0
+          out=$(python tools/cv/build.py)
+          echo "$out"
+          pages=$(echo "$out" | sed -n 's/^PDF pages: //p')
+          if [ "$pages" != "2" ]; then
+            echo "::warning title=CV PDF::The CV PDF has $pages pages, not 2. Check brewkits.dev/cv and shorten the CV in CV Studio."
+          fi
+
       - name: Build website
         run: yarn build
 
