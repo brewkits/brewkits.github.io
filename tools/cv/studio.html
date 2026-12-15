@@ -107,6 +107,14 @@ button,select,input,textarea{font:inherit}button,select{cursor:pointer}button,se
 .previewTop{flex-wrap:wrap}.previewTip{font-size:.85rem;color:#4b6462;margin:-4px 0 10px}.undoBar{display:inline-flex;gap:4px}.undoBar button{padding:.3rem .6rem;font-size:.85rem}
 #paper [data-e]{cursor:pointer}#paper .hot{outline:2px dashed #8fbcb3;outline-offset:3px;border-radius:3px}
 .paneSwitch{display:none}
+.tabs{margin-top:10px;display:grid;gap:6px}.tabRow{display:flex;flex-wrap:wrap;gap:5px;align-items:center}.tabGroup{font-size:.74rem;font-weight:700;color:#5b7471;text-transform:uppercase;letter-spacing:.04em;width:100%}
+.tabs button{padding:.3rem .62rem;font-size:.86rem;border-radius:99px}.tabs button[aria-pressed="true"]{background:#17605d;color:#fff;border-color:#17605d}
+.grip{cursor:grab;touch-action:none;border:0;background:transparent;color:#6b8580;padding:.15rem .4rem;font-size:1.05rem;line-height:1;user-select:none}.grip:active{cursor:grabbing}
+.item summary .grip{margin-right:4px}.dragging{opacity:.5}.dropBefore{box-shadow:0 -3px 0 #cf9036}.dropAfter{box-shadow:0 3px 0 #cf9036}
+.viewBar{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center}.viewBar button{padding:.3rem .6rem;font-size:.85rem}.viewBar button[aria-pressed="true"]{background:#17605d;color:#fff;border-color:#17605d}.zoom{display:inline-flex;gap:3px;align-items:center}.zoom[hidden]{display:none}.zoomLabel{font-size:.8rem;color:#4b6462;min-width:3em}
+body.inline #paper [data-t]:hover{background:#fff6dc}#paper .typing{outline:2px solid #cf9036!important;background:#fffbea;cursor:text}
+@media screen{body.a4 .sheet{overflow:auto;background:#e6ecea;border-radius:10px;padding:14px}body.a4 .sheet #paper{width:184mm!important;max-width:none!important;padding:12mm 13mm!important;box-sizing:content-box!important;margin:0!important;transform:scale(var(--z,1));transform-origin:0 0;box-shadow:0 5px 25px #1c3e4226!important}body.a4 .sheet .paper[data-template="brewkits"] .bar{display:block}}
+@media print{.viewBar{display:none!important}.sheet{height:auto!important;padding:0!important;background:none!important;overflow:visible!important}#paper .typing{outline:none!important;background:none}}
 @media(max-width:850px){.paneSwitch{display:flex;position:sticky;top:0;z-index:5;gap:6px;padding:8px 14px;background:#f3f7f6;border-bottom:1px solid var(--line)}.paneSwitch button{flex:1;font-weight:600}.paneSwitch button[aria-pressed="true"]{background:#17605d;color:#fff;border-color:#17605d}body[data-pane="edit"] .preview,body[data-pane="preview"] .panel{display:none}.formArea{max-height:none}.workspace{padding-top:14px}}
 @media print{.paneSwitch,.previewTip{display:none!important}.preview{display:block!important}#paper .hot{outline:none}}
 .atsText{white-space:pre-wrap;font:.78rem/1.45 ui-monospace,Menlo,Consolas,monospace;background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px;max-height:42vh;overflow:auto;margin:.3rem 0}
@@ -115,7 +123,7 @@ button,select,input,textarea{font:inherit}button,select{cursor:pointer}button,se
 <body>
 <header class="chrome"><div class="brand">CV Studio</div><div class="toolbar"><span class="docSwitch" role="group" aria-label="Tài liệu"><button id="docCv" type="button" aria-pressed="true">CV</button><button id="docLetter" type="button" aria-pressed="false">Thư xin việc</button></span><select id="documents" aria-label="Bản ứng tuyển đang mở" style="max-width:100%"></select><button id="duplicate">Tạo bản mới</button><a id="published" href="https://brewkits.dev/cv" target="_blank" rel="noopener">Xem trang /cv</a><button id="print" class="main">In / PDF</button><select id="export" aria-label="Xuất hoặc sao lưu"><option value="">Tải xuống / Sao lưu…</option><optgroup label="CV"><option value="docx">CV dạng Word (.docx)</option><option value="txt">CV dạng văn bản cho ATS (.txt)</option><option value="md">CV dạng Markdown (.md)</option><option value="html">CV để chia sẻ (.html)</option><option value="jsonresume">JSON Resume (.json)</option></optgroup><optgroup label="Thư xin việc"><option value="letterdocx">Thư dạng Word (.docx)</option><option value="lettertxt">Thư dạng văn bản (.txt)</option></optgroup><optgroup label="Sao lưu và trang /cv"><option value="json">Sao lưu đầy đủ kèm lịch sử (.json)</option><option value="cvjson">cv.json để dựng trang /cv</option><option value="app">Bản CV Studio chạy riêng (.html)</option></optgroup></select></div></header>
 <nav class="paneSwitch" aria-label="Chế độ xem trên điện thoại"><button id="paneEdit" type="button" aria-pressed="false">Sửa</button><button id="panePreview" type="button" aria-pressed="true">Xem trước</button></nav>
-<main class="workspace"><aside class="panel"><div class="panelHead"><h2>Biên tập hồ sơ</h2><select id="section" aria-label="Phần cần biên tập"></select></div><div id="form" class="formArea"></div><div class="foot"><button id="jdBtn">Đối chiếu JD</button><button id="designBtn">Mẫu và màu</button><button id="historyBtn">Lịch sử phiên bản</button><button id="import">Nhập tệp JSON</button><button id="atsBtn">ATS thấy gì</button><input type="file" id="file" accept=".json,.md,.markdown,application/json,text/markdown" hidden style="display:none"></div></aside><div class="preview"><div class="previewTop"><h2 class="previewTitle">Bản ứng tuyển</h2><span class="pages" id="pages" role="status" aria-live="polite"></span><span class="undoBar"><button id="undo" type="button" disabled title="Hoàn tác (Ctrl+Z hoặc ⌘Z)">Hoàn tác</button><button id="redo" type="button" disabled title="Làm lại (Ctrl+Shift+Z hoặc ⌘⇧Z)">Làm lại</button></span><span class="status" id="status" role="status" aria-live="polite"></span></div><p class="previewTip">Bấm vào một dòng trong bản xem trước để sửa đúng chỗ đó.</p><div id="paper" class="paper" lang="en"></div></div></main>
+<main class="workspace"><aside class="panel"><div class="panelHead"><h2>Biên tập hồ sơ</h2><select id="section" aria-label="Phần cần biên tập" hidden></select><nav id="tabs" class="tabs" aria-label="Phần cần biên tập"></nav></div><div id="form" class="formArea"></div><div class="foot"><button id="import">Nhập tệp JSON</button><input type="file" id="file" accept=".json,.md,.markdown,application/json,text/markdown" hidden style="display:none"></div></aside><div class="preview"><div class="previewTop"><h2 class="previewTitle">Bản ứng tuyển</h2><span class="pages" id="pages" role="status" aria-live="polite"></span><span class="viewBar"><button id="inline" type="button" aria-pressed="false" title="Bấm vào chữ trên bản xem trước để gõ thẳng">Gõ trực tiếp</button><button id="a4" type="button" aria-pressed="false" title="Xem đúng khổ A4 như khi in">Trang A4</button><span class="zoom" id="zoomBar" hidden><button id="zoomOut" type="button" aria-label="Thu nhỏ">−</button><button id="zoomFit" type="button" title="Vừa khung">Vừa</button><button id="zoomIn" type="button" aria-label="Phóng to">+</button><span id="zoomLabel" class="zoomLabel"></span></span></span><span class="undoBar"><button id="undo" type="button" disabled title="Hoàn tác (Ctrl+Z hoặc ⌘Z)">Hoàn tác</button><button id="redo" type="button" disabled title="Làm lại (Ctrl+Shift+Z hoặc ⌘⇧Z)">Làm lại</button></span><span class="status" id="status" role="status" aria-live="polite"></span></div><p class="previewTip" id="tip">Bấm vào một dòng trong bản xem trước để sửa đúng chỗ đó.</p><div id="sheet" class="sheet"><div id="paper" class="paper" lang="en"></div></div></div></main>
 <script id="seed" type="application/json">{}</script>
 <script>
 'use strict';
@@ -274,6 +282,8 @@ function heading(s){return '<h3>'+E(s)+'</h3>'}
 function p(s,cls='',attr=''){return s?'<p class="'+cls+'"'+attr+'>'+E(s)+'</p>':''}
 // Marks a part of the preview with the editor field it comes from, so a click on it opens that field.
 function ed(key,id='',f=''){return ' data-e="'+E([key,id,f].join(':'))+'"'}
+// Same, for an element whose whole text is that one field, so it can also be typed on in place.
+function tx(key,id='',f=''){return ed(key,id,f)+' data-t'}
 function values(...args){return args.filter(Boolean).join(' · ')}
 function article(body,attr=''){return body?'<article'+attr+'>'+body+'</article>':''}
 const langLine=list=>list.map(l=>l.level?l.name+' ('+l.level+')':l.name).filter(Boolean).join(' · ');
@@ -281,12 +291,12 @@ function contentHTML(v=ver()){
  if(v.template==='brewkits')return brewkitsHTML(v);
  const f=cv.profile,d=view(v);
  const contact=[E(f.location),f.email?'<a href="mailto:'+E(encodeURIComponent(f.email).replace('%40','@'))+'">'+E(f.email)+'</a>':'',f.phone?'<a href="tel:'+E(f.phone.replace(/[^0-9+]/g,''))+'">'+E(f.phone)+'</a>':'',...[f.linkedin,f.github,f.portfolio].filter(Boolean).map(u=>anchor(u))].filter(Boolean).map(x=>'<span>'+x+'</span>').join(' ');
- const header='<header'+ed('profile')+'><h1>'+E(f.fullName)+'</h1>'+p(v.title,'headline',ed('headline','','title'))+'<div class="contact">'+contact+'</div></header>';
+ const header='<header'+ed('profile')+'><h1'+tx('profile','','fullName')+'>'+E(f.fullName)+'</h1>'+p(v.title,'headline',tx('headline','','title'))+'<div class="contact">'+contact+'</div></header>';
  const blocks={
-  summary:()=>p(v.summary,'pre',ed('headline','','summary')),
+  summary:()=>p(v.summary,'pre',tx('headline','','summary')),
   highlights:()=>d.highlights.map(h=>'<p'+ed('highlights',h.id)+'><strong>'+E(h.title)+(h.title?'.':'')+'</strong> '+E(h.text)+'</p>').join(''),
-  employment:()=>d.employment.map(x=>article(heading([x.role,x.company].filter(Boolean).join(' — ')+(x.type?' · '+x.type:''))+p(values(x.period,x.location),'meta')+p(x.note,'meta')+(x.bullets.length?'<ul>'+x.bullets.map(b=>'<li'+ed('employment',x.id,'b:'+b.id)+'>'+E(b.text)+'</li>').join('')+'</ul>':'')+p(x.technologies,'stack',ed('employment',x.id,'technologies')),ed('employment',x.id))).join(''),
-  projects:()=>d.projects.map(x=>article(heading(x.name)+p(x.description,'pre')+(x.url?'<p class="meta">'+anchor(x.url)+'</p>':''),ed('projects',x.id))).join(''),
+  employment:()=>d.employment.map(x=>article(heading([x.role,x.company].filter(Boolean).join(' — ')+(x.type?' · '+x.type:''))+p(values(x.period,x.location),'meta')+p(x.note,'meta',tx('employment',x.id,'note'))+(x.bullets.length?'<ul>'+x.bullets.map(b=>'<li'+tx('employment',x.id,'b:'+b.id)+'>'+E(b.text)+'</li>').join('')+'</ul>':'')+p(x.technologies,'stack',tx('employment',x.id,'technologies')),ed('employment',x.id))).join(''),
+  projects:()=>d.projects.map(x=>article(heading(x.name)+p(x.description,'pre',tx('projects',x.id,'description'))+(x.url?'<p class="meta">'+anchor(x.url)+'</p>':''),ed('projects',x.id))).join(''),
   skills:()=>d.skills.map(x=>'<p'+ed('skills',x.id)+'><strong>'+E(x.category)+':</strong> '+E(x.items.filter(Boolean).join(', '))+'</p>').join(''),
   education:()=>d.education.map(x=>article(heading(x.degree)+p(values(x.school,x.period),'meta'),ed('education',x.id))).join(''),
   languages:()=>p(langLine(d.languages),'',ed('languages',d.languages[0]?.id)),
@@ -312,8 +322,9 @@ function paint(){
  document.querySelector('.previewTitle').textContent=doc==='letter'?'Thư xin việc':'Bản ứng tuyển';
  try{const want=location.pathname+location.search+(doc==='letter'?'#letter':'');if(location.pathname+location.search+location.hash!==want)window.history.replaceState(null,'',want)}catch{}
  schedulePages();
+ if(typeof fitSheet==='function')fitSheet();
 }
-const unmark=html=>html.replace(/ data-e="[^"]*"/g,'');
+const unmark=html=>html.replace(/ data-e="[^"]*"| data-t(?=[ >])/g,'');
 function publicHTML(){const v=ver();return '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow, noarchive"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+E(cv.profile.fullName)+' | '+E(v.title)+'</title><style>'+$('cv-style').textContent+'</style></head><body><main class="paper" data-template="'+v.template+'" style="'+presentation()+'">'+unmark(contentHTML())+'</main></body></html>'}
 function textCV(){return docText(ver())}
 function wordHTML(){return publicHTML().replace('<main class="paper"','<div class="paper"').replace('</main>','</div>')}
@@ -339,13 +350,36 @@ function field(form,key,obj,sync){
  l.append(cap,i);form.append(l);return i;
 }
 function move(arr,i,j,from){
- if(j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]];
+ if(j<0||j>=arr.length||j===i)return;arr.splice(j,0,arr.splice(i,1)[0]);
  const x=arr[j],label=from?.textContent;refresh();
  const el=$('form').querySelector('[data-id="'+CSS.escape(typeof x==='string'?x:x.id)+'"]');if(!el)return;
  el.scrollIntoView?.({block:'nearest'});
  [...el.children].filter(c=>c.classList.contains('actions')).flatMap(a=>[...a.querySelectorAll('button')]).find(b=>b.textContent===label&&!b.disabled)?.focus();
 }
 function refresh(openIndex){save();renderForm(openIndex);paint()}
+// A handle to drag a row to a new place, with a mouse or a finger. The Lên and Xuống buttons still work too.
+function grip(arr,i,row,rows){
+ const h=document.createElement('button');h.type='button';h.className='grip';h.textContent='⠿';h.title='Kéo để đổi chỗ';h.setAttribute('aria-label','Kéo để đổi chỗ');
+ h.onclick=e=>{e.preventDefault();e.stopPropagation()};
+ h.onpointerdown=e=>{
+  if(e.button>0)return;e.preventDefault();e.stopPropagation();try{h.setPointerCapture(e.pointerId)}catch{}
+  const list=rows();let to=i;row.classList.add('dragging');
+  const mark=()=>list.forEach((r,k)=>{r.classList.toggle('dropBefore',k===to&&to<i);r.classList.toggle('dropAfter',k===to&&to>i)});
+  h.onpointermove=ev=>{
+   let k=0;while(k<list.length){const r=list[k].getBoundingClientRect();if(ev.clientY<r.top+r.height/2)break;k++}
+   to=Math.max(0,Math.min(list.length-1,k>i?k-1:k));mark();
+   const sc=$('form'),b=sc.getBoundingClientRect();
+   if(sc.scrollHeight>sc.clientHeight+4){if(ev.clientY<b.top+40)sc.scrollTop-=14;else if(ev.clientY>b.bottom-40)sc.scrollTop+=14}
+   else if(ev.clientY<60)window.scrollBy?.(0,-14);else if(ev.clientY>window.innerHeight-60)window.scrollBy?.(0,14);
+  };
+  const end=ev=>{
+   h.onpointermove=h.onpointerup=h.onpointercancel=null;row.classList.remove('dragging');list.forEach(r=>r.classList.remove('dropBefore','dropAfter'));
+   if(ev.type==='pointerup'&&to!==i){move(arr,i,to);const x=arr[to],el=$('form').querySelector('[data-id="'+CSS.escape(typeof x==='string'?x:x.id)+'"] .grip');el?.focus();note('Đã đổi chỗ · bấm Hoàn tác nếu nhầm')}
+  };
+  h.onpointerup=h.onpointercancel=end;
+ };
+ return h;
+}
 function openSection(key){active=key;$('section').value=key;renderForm();paint()}
 function itemLabel(key,x){
  return {employment:()=>values([x.role,x.company].filter(Boolean).join(' · '),x.period),highlights:()=>x.title,projects:()=>x.name,skills:()=>x.category,education:()=>x.degree,languages:()=>x.name,courses:()=>x.name,extra:()=>x.name}[key]()||'Mục chưa đặt tên';
@@ -418,7 +452,7 @@ function layoutForm(box){
   const row=div('layoutRow'),l=document.createElement('label'),c=document.createElement('input');row.dataset.id=k;l.className='check';c.type='checkbox';c.checked=!v.layout.hidden.includes(k);
   c.onchange=()=>{v.layout.hidden=v.layout.hidden.filter(x=>x!==k);if(!c.checked)v.layout.hidden.push(k);save();paint()};
   l.append(c,SECTION_VI[k]);const a=div('actions');
-  a.append(btn('Lên',e=>move(v.layout.order,i,i-1,e.currentTarget),!i),btn('Xuống',e=>move(v.layout.order,i,i+1,e.currentTarget),i===v.layout.order.length-1));
+  a.append(grip(v.layout.order,i,row,()=>[...box.children].filter(c=>c.classList.contains('layoutRow'))),btn('Lên',e=>move(v.layout.order,i,i-1,e.currentTarget),!i),btn('Xuống',e=>move(v.layout.order,i,i+1,e.currentTarget),i===v.layout.order.length-1));
   row.append(l,a);box.append(row);
  }
 }
@@ -712,11 +746,11 @@ function brewkitsHTML(v){
   return parts.length?'<section class="two">'+parts.join('')+'</section>':'';
  };
  const blocks={
-  summary:()=>v.summary?'<section><h2>Summary</h2>'+p(v.summary,'pre',ed('headline','','summary'))+'</section>':'',
-  highlights:()=>d.highlights.length?'<section class="cards">'+d.highlights.map(h=>'<div class="card"'+ed('highlights',h.id)+'><p class="card-t">'+E(h.title)+'</p><p>'+E(h.text)+'</p></div>').join('')+'</section>':'',
-  employment:()=>d.employment.length?'<section><h2>Experience</h2>'+d.employment.map(e=>'<article'+ed('employment',e.id)+'><div class="row"><h3>'+E(e.role)+(e.role&&e.company?' · ':'')+'<span class="co">'+E(e.company)+'</span>'+(e.type?' <span class="muted">· '+E(e.type)+'</span>':'')+'</h3><p class="date">'+E(e.period)+'</p></div>'+p(e.note,'meta')+(e.bullets.length?'<ul>'+e.bullets.map(b=>'<li'+ed('employment',e.id,'b:'+b.id)+'>'+E(b.text)+'</li>').join('')+'</ul>':'')+p(e.technologies,'stack',ed('employment',e.id,'technologies'))+'</article>').join('')+'</section>':'',
+  summary:()=>v.summary?'<section><h2>Summary</h2>'+p(v.summary,'pre',tx('headline','','summary'))+'</section>':'',
+  highlights:()=>d.highlights.length?'<section class="cards">'+d.highlights.map(h=>'<div class="card"'+ed('highlights',h.id)+'><p class="card-t"'+tx('highlights',h.id,'title')+'>'+E(h.title)+'</p><p'+tx('highlights',h.id,'text')+'>'+E(h.text)+'</p></div>').join('')+'</section>':'',
+  employment:()=>d.employment.length?'<section><h2>Experience</h2>'+d.employment.map(e=>'<article'+ed('employment',e.id)+'><div class="row"><h3>'+E(e.role)+(e.role&&e.company?' · ':'')+'<span class="co">'+E(e.company)+'</span>'+(e.type?' <span class="muted">· '+E(e.type)+'</span>':'')+'</h3><p class="date">'+E(e.period)+'</p></div>'+p(e.note,'meta',tx('employment',e.id,'note'))+(e.bullets.length?'<ul>'+e.bullets.map(b=>'<li'+tx('employment',e.id,'b:'+b.id)+'>'+E(b.text)+'</li>').join('')+'</ul>':'')+p(e.technologies,'stack',tx('employment',e.id,'technologies'))+'</article>').join('')+'</section>':'',
   projects:()=>d.projects.length?'<section><h2>Selected projects</h2>'+d.projects.map(x=>'<p'+ed('projects',x.id)+'><strong>'+E(x.name)+'</strong>'+(x.description?' · '+E(x.description):'')+(x.url?' '+anchor(x.url):'')+'</p>').join('')+'</section>':'',
-  skills:()=>d.skills.length?'<section><h2>Skills</h2><dl>'+d.skills.map(x=>'<dt'+ed('skills',x.id)+'>'+E(x.category)+'</dt><dd'+ed('skills',x.id,'items')+'>'+E(x.items.filter(Boolean).join(', '))+'</dd>').join('')+'</dl></section>':'',
+  skills:()=>d.skills.length?'<section><h2>Skills</h2><dl>'+d.skills.map(x=>'<dt'+ed('skills',x.id)+'>'+E(x.category)+'</dt><dd'+tx('skills',x.id,'items')+'>'+E(x.items.filter(Boolean).join(', '))+'</dd>').join('')+'</dl></section>':'',
   extra:()=>d.extra.map(x=>x.name||x.description?'<section'+ed('extra',x.id)+'><h2>'+E(x.name||'Additional information')+'</h2>'+p(x.description,'pre')+'</section>':'').join('')
  };
  let body='',bottomDone=false;
@@ -757,7 +791,7 @@ function letterModel(v=ver()){
 }
 function headerHTML(v){
  const f=cv.profile,links=[f.email?'<a href="mailto:'+E(encodeURIComponent(f.email).replace('%40','@'))+'">'+E(f.email)+'</a>':'',f.phone?'<a href="tel:'+E(f.phone.replace(/[^0-9+]/g,''))+'">'+E(f.phone)+'</a>':'',...[f.linkedin,f.github,f.portfolio].filter(Boolean).map(u=>anchor(u))].filter(Boolean);
- return '<header'+ed('profile')+'><div class="namerow"><h1>'+E(f.fullName)+'</h1><div class="bar"></div></div>'+p(v.title,'headline',ed('headline','','title'))+'<div class="contact">'+[f.location?E(f.location):'',...links].filter(Boolean).map(x=>'<span>'+x+'</span>').join(' ')+'</div></header>';
+ return '<header'+ed('profile')+'><div class="namerow"><h1'+tx('profile','','fullName')+'>'+E(f.fullName)+'</h1><div class="bar"></div></div>'+p(v.title,'headline',tx('headline','','title'))+'<div class="contact">'+[f.location?E(f.location):'',...links].filter(Boolean).map(x=>'<span>'+x+'</span>').join(' ')+'</div></header>';
 }
 function letterHTML(v=ver()){
  const m=letterModel(v);
@@ -929,10 +963,10 @@ function profileForm(box){
 }
 function bulletsEditor(box,job){
  box.append(title('Các ý','small'));
- job.bullets.forEach((b,i)=>{
+ const holder=box;job.bullets.forEach((b,i)=>{
   const wrap=div('bullet');wrap.dataset.id=b.id;field(wrap,'text',b);field(wrap,'tags',b);
   const a=div('actions');
-  a.append(btn('Lên',e=>move(job.bullets,i,i-1,e.currentTarget),!i),btn('Xuống',e=>move(job.bullets,i,i+1,e.currentTarget),i===job.bullets.length-1),
+  a.append(grip(job.bullets,i,wrap,()=>[...holder.children].filter(c=>c.classList.contains('bullet'))),btn('Lên',e=>move(job.bullets,i,i-1,e.currentTarget),!i),btn('Xuống',e=>move(job.bullets,i,i+1,e.currentTarget),i===job.bullets.length-1),
    btn('Xóa ý',()=>{job.bullets.splice(i,1);prune(new Set([b.id]));refresh(cv.employment.indexOf(job));note('Đã xóa ý · bấm Hoàn tác nếu nhầm')}));
   wrap.append(a);box.append(wrap);
  });
@@ -943,12 +977,13 @@ function listForm(box,openIndex){
  box.append(hint('Phần này dùng chung cho mọi bản. Muốn ẩn ở một bản, dùng “Chọn nội dung cho bản này”.'));
  list.forEach((obj,i)=>{
   const item=document.createElement('details'),s=document.createElement('summary');item.className='item';item.open=i===openIndex;item.dataset.id=item.dataset.fold=obj.id;
-  const updateLabel=()=>s.textContent=itemLabel(active,obj);updateLabel();
+  const label=document.createElement('span');s.append(grip(list,i,item,()=>[...box.children].filter(c=>c.matches('details.item'))),label);
+  const updateLabel=()=>label.textContent=itemLabel(active,obj);updateLabel();
   const inputs=div('fields');keys.forEach(k=>field(inputs,k,obj,updateLabel));
   if(active==='employment')bulletsEditor(inputs,obj);
   const a=div('actions');
   a.append(btn('Lên',e=>move(list,i,i-1,e.currentTarget),!i),btn('Xuống',e=>move(list,i,i+1,e.currentTarget),i===list.length-1),btn('Xóa',()=>{
-   const name=s.textContent;list.splice(i,1);prune(new Set([obj.id,...(obj.bullets||[]).map(b=>b.id)]));refresh();
+   const name=label.textContent;list.splice(i,1);prune(new Set([obj.id,...(obj.bullets||[]).map(b=>b.id)]));refresh();
    note('Đã xóa “'+name+'” · bấm Hoàn tác nếu nhầm');
   }));
   item.append(s,inputs,a);box.append(item);
@@ -973,12 +1008,21 @@ function renderForm(openIndex){
  if(forms[active])forms[active](box);else listForm(box,openIndex);
  for(const x of box.querySelectorAll('details[data-fold]'))if(open.has(x.dataset.fold))x.open=true;
  if(same){box.scrollTop=top;if(window.scrollY!==pageY)window.scrollTo?.(0,pageY)}
+ if(typeof markTab==='function')markTab();
 }
 
 // ---------- toolbar and files
 const MENU=[['Bản đang chọn',[['content','Chọn nội dung cho bản này'],['headline','Chức danh và tóm tắt'],['layout','Bố cục'],['design','Mẫu và màu'],['jd','Đối chiếu JD'],['ats','ATS thấy gì'],['letter','Thư xin việc']]],
  ['Bản gốc · dùng chung',[['profile','Thông tin liên hệ'],...LISTS.map(k=>[k,SECTION_VI[k]])]],['Khác',[['history','Lịch sử phiên bản']]]];
 for(const [group,items] of MENU){const g=document.createElement('optgroup');g.label=group;for(const [k,l] of items)g.append(new Option(l,k));$('section').append(g)}
+// Every section is one tap away, in three labelled rows.
+const SHORT={content:'Nội dung',headline:'Chức danh & tóm tắt',layout:'Bố cục',design:'Mẫu & màu',jd:'Đối chiếu JD',ats:'ATS thấy gì',letter:'Thư xin việc',profile:'Liên hệ',history:'Lịch sử'};
+for(const [group,items] of MENU){
+ const row=div('tabRow'),label=document.createElement('span');label.className='tabGroup';label.textContent=group;row.append(label);
+ for(const [k,l] of items){const b=btn(SHORT[k]||l,()=>openSection(k));b.dataset.k=k;b.title=l;row.append(b)}
+ $('tabs').append(row);
+}
+function markTab(){for(const b of $('tabs').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.k===active)}
 $('section').onchange=e=>{active=e.target.value;renderForm();paint()};
 $('documents').onchange=e=>selectVersion(e.target.value);
 $('duplicate').onclick=()=>{
@@ -1001,13 +1045,9 @@ $('export').onchange=e=>{const k=e.target.value;e.target.value='';const name=fil
  case 'cvjson':download('cv.json',JSON.stringify(cv,null,2)+'\n','application/json');break;
  case 'json':download(name+'_sao-luu.json',JSON.stringify({...cv,studio:{currentId,history}},null,2),'application/json');break;
  case 'app':download('CV_Studio.html',editorHTML(),'text/html;charset=utf-8');break}};
-$('jdBtn').onclick=()=>openSection('jd');
 $('docCv').onclick=()=>setDoc('cv');
 $('docLetter').onclick=()=>setDoc('letter');
 if(doc==='letter')active='letter';
-$('designBtn').onclick=()=>openSection('design');
-$('historyBtn').onclick=()=>openSection('history');
-$('atsBtn').onclick=()=>openSection('ats');
 document.fonts?.ready?.then(schedulePages);
 $('import').onclick=()=>$('file').click();
 $('file').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;try{
@@ -1033,7 +1073,7 @@ function setPane(p){document.body.dataset.pane=p;$('paneEdit').setAttribute('ari
 function reveal(el,focus){if(!el)return;el.scrollIntoView?.({block:'center'});focus?.focus({preventScroll:true})}
 function editTarget(key,id,f=''){
  setPane('edit');
- if(key==='profile'){openSection('profile');const i=$('form').querySelector('input');reveal(i,i);return}
+ if(key==='profile'){openSection('profile');const i=$('form').querySelector('[data-key="'+(f||'fullName')+'"]');reveal(i?.closest('.field'),i);return}
  if(key==='headline'){openSection('headline');const i=$('form').querySelector('[data-key="'+(f||'title')+'"]');reveal(i?.closest('.field'),i);return}
  if(!LISTS.includes(key))return;
  const index=cv[key].findIndex(x=>x.id===id);if(index<0){openSection(key);return}
@@ -1049,8 +1089,38 @@ function editTarget(key,id,f=''){
  const target=bid?item.querySelector('[data-id="'+CSS.escape(bid)+'"] textarea'):f?item.querySelector('[data-key="'+f+'"]'):item.querySelector('input,textarea');
  reveal(target?.closest('.field')||item,target);
 }
+// ---------- typing straight on the preview
+let inline=false;
+function setText(key,id,f,val){
+ const v=ver(),one=f!=='summary'&&f!=='description';if(one)val=val.replace(/\s*\n\s*/g,' ');val=val.replace(/\n+$/,'');
+ if(key==='profile'){cv.profile[f]=val;return}
+ if(key==='headline'){v[f]=val;return}
+ const obj=cv[key]?.find(x=>x.id===id);if(!obj)return;
+ if(f.startsWith('b:')){const bid=f.slice(2);if(v.rewrite[bid]){if(val.trim())v.rewrite[bid]=val;else delete v.rewrite[bid];return}const b=obj.bullets.find(x=>x.id===bid);if(b)b.text=val;return}
+ if(f==='items'){obj.items=val.split(',').map(x=>x.trim()).filter(Boolean);return}
+ if(Object.hasOwn(obj,f))obj[f]=val;
+}
+function beginInline(el,e){
+ if(el.isContentEditable)return;
+ const [key,id,...rest]=el.dataset.e.split(':'),f=rest.join(':'),multi=f==='summary'||f==='description';
+ el.setAttribute('contenteditable','plaintext-only');if(el.contentEditable!=='plaintext-only')el.setAttribute('contenteditable','true');
+ el.classList.add('typing');el.focus();
+ // Put the caret where you clicked.
+ try{const r=document.caretRangeFromPoint?.(e.clientX,e.clientY)||(()=>{const c=document.caretPositionFromPoint?.(e.clientX,e.clientY);if(!c)return null;const r=document.createRange();r.setStart(c.offsetNode,c.offset);return r})();if(r&&el.contains(r.startContainer)){const s=getSelection();s.removeAllRanges();s.addRange(r)}}catch{}
+ el.oninput=()=>{setText(key,id,f,el.innerText??el.textContent);save(el);schedulePages();fitSheet()};
+ el.onkeydown=ev=>{if((ev.key==='Enter'&&!(multi&&ev.shiftKey))||ev.key==='Escape'){ev.preventDefault();el.blur()}};
+ el.addEventListener('blur',()=>{el.removeAttribute('contenteditable');el.classList.remove('typing');el.oninput=el.onkeydown=null;renderForm();note('Đã lưu trên thiết bị')},{once:true});
+ note(multi?'Đang gõ · Shift+Enter để xuống dòng, Enter hoặc bấm ra ngoài để xong':'Đang gõ · Enter hoặc bấm ra ngoài để xong');
+}
+function setInline(on){
+ inline=on;document.body.classList.toggle('inline',on);$('inline').setAttribute('aria-pressed',on);
+ $('tip').textContent=on?'Bấm vào chữ để gõ thẳng lên bản xem trước. Phần nào không gõ được (như tên công ty, ngày tháng) sẽ mở ô sửa bên trái.':'Bấm vào một dòng trong bản xem trước để sửa đúng chỗ đó.';
+ saveView();
+}
 $('paper').addEventListener('click',e=>{
- if(e.target.closest('a')||String(window.getSelection?.()||''))return;
+ if(e.target.closest('a')||e.target.closest('[contenteditable]'))return;
+ if(inline&&doc!=='letter'){const t=e.target.closest('[data-t]');if(t)return beginInline(t,e)}
+ if(String(window.getSelection?.()||''))return;
  if(doc==='letter'){
   if(e.target.closest('header'))return editTarget('profile');
   setPane('edit');if(active!=='letter')openSection('letter');const t=$('form').querySelector('textarea[rows="14"]');reveal(t,t);return;
@@ -1076,8 +1146,38 @@ document.addEventListener('keydown',e=>{
 let titleBeforePrint=null;
 window.addEventListener('beforeprint',()=>{if(titleBeforePrint===null){titleBeforePrint=document.title;document.title=doc==='letter'?letterName():fileName()}});
 window.addEventListener('afterprint',()=>{if(titleBeforePrint!==null){document.title=titleBeforePrint;titleBeforePrint=null}});
+// ---------- A4 page view with zoom
+let a4=false,zoom='fit';
+const ZOOMS=[.4,.5,.6,.75,.9,1,1.25,1.5,2];
+function a4Style(){
+ if($('a4-style'))return;
+ const st=document.createElement('style');st.id='a4-style';
+ st.textContent='@media screen{'+printRules().replace(/#measure /g,'body.a4 .sheet ')+'}';document.head.append(st);
+}
+function fitSheet(){
+ const sheet=$('sheet'),paper=$('paper');
+ if(!a4){sheet.style.height='';paper.style.removeProperty('--z');return}
+ const w=paper.offsetWidth;if(!w)return;
+ const z=zoom==='fit'?Math.min(1,Math.max(.3,(sheet.clientWidth-28)/w)):zoom;
+ paper.style.setProperty('--z',z);sheet.style.height=Math.ceil(paper.offsetHeight*z+28)+'px';$('zoomLabel').textContent=Math.round(z*100)+'%';
+}
+function currentZoom(){return zoom==='fit'?parseFloat($('paper').style.getPropertyValue('--z'))||1:zoom}
+function setA4(on){a4=on;if(on)a4Style();document.body.classList.toggle('a4',on);$('a4').setAttribute('aria-pressed',on);$('zoomBar').hidden=!on;fitSheet();saveView()}
+function saveView(){try{localStorage.setItem('cvstudio.view',JSON.stringify({a4,zoom,inline}))}catch{}}
+$('a4').onclick=()=>setA4(!a4);
+$('inline').onclick=()=>setInline(!inline);
+$('zoomFit').onclick=()=>{zoom='fit';fitSheet();saveView()};
+$('zoomIn').onclick=()=>{const z=currentZoom();zoom=ZOOMS.find(x=>x>z+.01)||ZOOMS[ZOOMS.length-1];fitSheet();saveView()};
+$('zoomOut').onclick=()=>{const z=currentZoom();zoom=[...ZOOMS].reverse().find(x=>x<z-.01)||ZOOMS[0];fitSheet();saveView()};
+window.addEventListener('resize',()=>{clearTimeout(fitSheet.t);fitSheet.t=setTimeout(fitSheet,100)});
+{
+ let saved=null;try{saved=JSON.parse(localStorage.getItem('cvstudio.view'))}catch{}
+ const phone=window.matchMedia?.('(max-width:850px)').matches;
+ if(saved&&typeof saved==='object'){if(ZOOMS.includes(saved.zoom))zoom=saved.zoom;a4=!!saved.a4;inline=!!saved.inline}else a4=!!phone;
+}
 setPane('preview');updateUndo();
-$('section').value=active;renderForm();paint();
+$('section').value=active;renderForm();paint();setInline(inline);setA4(a4);
+document.fonts?.ready?.then(fitSheet);
 </script>
 
 <script>
