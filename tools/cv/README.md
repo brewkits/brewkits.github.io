@@ -30,6 +30,15 @@ Do not edit `static/cv.html` or `static/cv-studio.html` by hand: the next build 
 
 ## What CV Studio does besides editing
 
+- **Click to edit.** Click any line in the preview (a bullet, a job, a skill group, the summary, the name) and the
+  editor opens on that field. A bullet rewritten for one version opens its rewrite for that version.
+- **Undo and redo** (Hoàn tác / Làm lại, or Ctrl+Z and Ctrl+Shift+Z outside a text box). Each change is a step, and
+  typing in one field counts as one step until you pause. Deleting an item or a bullet no longer asks for
+  confirmation, since it can be undone. The undo steps last until the page is closed.
+- **On a phone** the page shows one pane at a time, with a Sửa / Xem trước switch at the top. It opens on the preview;
+  tapping a line switches to the editor on that field.
+- Moving an item up or down keeps it open and keeps the button under your finger, and new jobs, education and
+  courses are added at the top, since a CV lists them newest first.
 - **Templates.** `brewkits` (BrewKits 2026) matches brewkits.dev/cv: navy and brass, serif name, highlights as cards.
   `classic`, `modern` and `compact` are also available. The preview marks where A4 pages break and shows the page
   count, with a note when a version runs past 2 pages. The count is measured by the browser, so it is close to the
@@ -53,7 +62,7 @@ Do not edit `static/cv.html` or `static/cv-studio.html` by hand: the next build 
 
 ## Editing
 
-Either edit `cv.json` directly, or edit in CV Studio and choose **Xuất / Sao lưu → Tải cv.json**, replace
+Either edit `cv.json` directly, or edit in CV Studio and choose **Tải xuống / Sao lưu → cv.json để dựng trang /cv**, replace
 `tools/cv/cv.json` with the downloaded file, and run the build. CV Studio keeps its working data only in the
 browser (`localStorage`); nothing is sent anywhere.
 
