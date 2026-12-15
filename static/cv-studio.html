@@ -104,12 +104,18 @@ button,select,input,textarea{font:inherit}button,select{cursor:pointer}button,se
 .jdRow{margin:.45rem 0;line-height:1.4}.jdRow .where{display:block;font-size:.84rem;color:#4b6462;overflow-wrap:anywhere}.jdRow button{margin-top:4px;font-size:.85rem;padding:.3rem .6rem}
 .chip.miss{background:#f6e7df;color:#7a3a1d}
 .check{padding:7px 0;border-bottom:1px solid #e1e9e7}.check strong{font-weight:600}.check.ok strong{color:#1f6b4f}.check.bad strong{color:#a4471f}.check.info strong{color:#33557a}.check .hint{margin:.2rem 0 0}.check button{margin-top:6px;display:block}
+.previewTop{flex-wrap:wrap}.previewTip{font-size:.85rem;color:#4b6462;margin:-4px 0 10px}.undoBar{display:inline-flex;gap:4px}.undoBar button{padding:.3rem .6rem;font-size:.85rem}
+#paper [data-e]{cursor:pointer}#paper .hot{outline:2px dashed #8fbcb3;outline-offset:3px;border-radius:3px}
+.paneSwitch{display:none}
+@media(max-width:850px){.paneSwitch{display:flex;position:sticky;top:0;z-index:5;gap:6px;padding:8px 14px;background:#f3f7f6;border-bottom:1px solid var(--line)}.paneSwitch button{flex:1;font-weight:600}.paneSwitch button[aria-pressed="true"]{background:#17605d;color:#fff;border-color:#17605d}body[data-pane="edit"] .preview,body[data-pane="preview"] .panel{display:none}.formArea{max-height:none}.workspace{padding-top:14px}}
+@media print{.paneSwitch,.previewTip{display:none!important}.preview{display:block!important}#paper .hot{outline:none}}
 .atsText{white-space:pre-wrap;font:.78rem/1.45 ui-monospace,Menlo,Consolas,monospace;background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px;max-height:42vh;overflow:auto;margin:.3rem 0}
 </style>
 </head>
 <body>
-<header class="chrome"><div class="brand">CV Studio</div><div class="toolbar"><span class="docSwitch" role="group" aria-label="Tài liệu"><button id="docCv" type="button" aria-pressed="true">CV</button><button id="docLetter" type="button" aria-pressed="false">Thư xin việc</button></span><select id="documents" aria-label="Bản ứng tuyển đang mở" style="max-width:100%"></select><button id="duplicate">Tạo bản mới</button><a id="published" href="https://brewkits.dev/cv" target="_blank" rel="noopener">Xem trang /cv</a><button id="print" class="main">In / PDF</button><select id="export" aria-label="Xuất hoặc sao lưu"><option value="">Xuất / Sao lưu…</option><option value="docx">Tải Word (.docx)</option><option value="txt">Tải văn bản ATS (.txt)</option><option value="md">Tải Markdown (.md)</option><option value="jsonresume">Tải JSON Resume (.json)</option><option value="html">Tải CV để chia sẻ (.html)</option><option value="letterdocx">Tải thư xin việc Word (.docx)</option><option value="lettertxt">Tải thư xin việc (.txt)</option><option value="cvjson">Tải cv.json (để dựng trang /cv)</option><option value="json">Sao lưu đầy đủ kèm lịch sử (.json)</option><option value="app">Tải Web App (.html)</option></select></div></header>
-<main class="workspace"><aside class="panel"><div class="panelHead"><h2>Biên tập hồ sơ</h2><select id="section" aria-label="Phần cần biên tập"></select></div><div id="form" class="formArea"></div><div class="foot"><button id="jdBtn">Đối chiếu JD</button><button id="designBtn">Mẫu và màu</button><button id="historyBtn">Lịch sử phiên bản</button><button id="import">Nhập tệp JSON</button><button id="atsBtn">ATS thấy gì</button><input type="file" id="file" accept=".json,.md,.markdown,application/json,text/markdown" hidden style="display:none"></div></aside><div class="preview"><div class="previewTop"><h2 class="previewTitle">Bản ứng tuyển</h2><span class="pages" id="pages" role="status" aria-live="polite"></span><span class="status" id="status" role="status" aria-live="polite"></span></div><div id="paper" class="paper" lang="en"></div></div></main>
+<header class="chrome"><div class="brand">CV Studio</div><div class="toolbar"><span class="docSwitch" role="group" aria-label="Tài liệu"><button id="docCv" type="button" aria-pressed="true">CV</button><button id="docLetter" type="button" aria-pressed="false">Thư xin việc</button></span><select id="documents" aria-label="Bản ứng tuyển đang mở" style="max-width:100%"></select><button id="duplicate">Tạo bản mới</button><a id="published" href="https://brewkits.dev/cv" target="_blank" rel="noopener">Xem trang /cv</a><button id="print" class="main">In / PDF</button><select id="export" aria-label="Xuất hoặc sao lưu"><option value="">Tải xuống / Sao lưu…</option><optgroup label="CV"><option value="docx">CV dạng Word (.docx)</option><option value="txt">CV dạng văn bản cho ATS (.txt)</option><option value="md">CV dạng Markdown (.md)</option><option value="html">CV để chia sẻ (.html)</option><option value="jsonresume">JSON Resume (.json)</option></optgroup><optgroup label="Thư xin việc"><option value="letterdocx">Thư dạng Word (.docx)</option><option value="lettertxt">Thư dạng văn bản (.txt)</option></optgroup><optgroup label="Sao lưu và trang /cv"><option value="json">Sao lưu đầy đủ kèm lịch sử (.json)</option><option value="cvjson">cv.json để dựng trang /cv</option><option value="app">Bản CV Studio chạy riêng (.html)</option></optgroup></select></div></header>
+<nav class="paneSwitch" aria-label="Chế độ xem trên điện thoại"><button id="paneEdit" type="button" aria-pressed="false">Sửa</button><button id="panePreview" type="button" aria-pressed="true">Xem trước</button></nav>
+<main class="workspace"><aside class="panel"><div class="panelHead"><h2>Biên tập hồ sơ</h2><select id="section" aria-label="Phần cần biên tập"></select></div><div id="form" class="formArea"></div><div class="foot"><button id="jdBtn">Đối chiếu JD</button><button id="designBtn">Mẫu và màu</button><button id="historyBtn">Lịch sử phiên bản</button><button id="import">Nhập tệp JSON</button><button id="atsBtn">ATS thấy gì</button><input type="file" id="file" accept=".json,.md,.markdown,application/json,text/markdown" hidden style="display:none"></div></aside><div class="preview"><div class="previewTop"><h2 class="previewTitle">Bản ứng tuyển</h2><span class="pages" id="pages" role="status" aria-live="polite"></span><span class="undoBar"><button id="undo" type="button" disabled title="Hoàn tác (Ctrl+Z hoặc ⌘Z)">Hoàn tác</button><button id="redo" type="button" disabled title="Làm lại (Ctrl+Shift+Z hoặc ⌘⇧Z)">Làm lại</button></span><span class="status" id="status" role="status" aria-live="polite"></span></div><p class="previewTip">Bấm vào một dòng trong bản xem trước để sửa đúng chỗ đó.</p><div id="paper" class="paper" lang="en"></div></div></main>
 <script id="seed" type="application/json">{"format":"brewkits-cv","schema":3,"profile":{"fullName":"Nguyen Tuan Viet","location":"Ho Chi Minh City, Vietnam · Open to remote (UTC+7)","email":"vietnguyentuan@gmail.com","phone":"","linkedin":"https://www.linkedin.com/in/viet-nguyen-tuan/","github":"https://github.com/brewkits","portfolio":"https://brewkits.dev/"},"highlights":[{"id":"hl-sdk","title":"SDKs partners ship on","text":"Onboarding SDK for VinApp and Vietjet Air; chat and calling SDKs for VNDirect.","tags":["sdk"]},{"id":"hl-kmp","title":"KMP and Flutter in production","text":"Six open-source libraries, 400+ GitHub stars (kmpworkmanager 220); KMP-VisionX camera SDK behind LAM.","tags":["kmp","flutter","oss"]},{"id":"hl-lead","title":"Leads teams of 3–10","text":"Planning, code review, releases and mentoring at TechX, NEC and Pure Projects.","tags":["lead"]}],"employment":[{"id":"brewkits","role":"Founder","company":"BrewKits","type":"full-time","period":"Oct 2025 – Present","location":"Ho Chi Minh City","note":"My own open-source libraries and apps. Part-time from Oct 2025; full-time since Apr 2026, focused on building LAM.","technologies":"Kotlin Multiplatform, Compose Multiplatform, CameraX, Flutter, Maven Central, pub.dev","tags":["kmp","flutter","oss"],"bullets":[{"id":"brewkits-lam","text":"Built and released LAM on iOS and Android: live film color, grain and halation in the viewfinder and up to 4K video on supported devices.","tags":["camera","kmp","android","ios"]},{"id":"brewkits-1","text":"Created and maintain six open-source Kotlin Multiplatform and Flutter libraries for background work, permissions, UI command delivery and HTML rendering; 400+ GitHub stars, led by kmpworkmanager (220) and Grant (115).","tags":["kmp","flutter","oss"]},{"id":"brewkits-2","text":"Built KMP-VisionX, a proprietary camera SDK that passes native frame buffers without copying them, used for LAM's live film preview.","tags":["kmp","camera","sdk"]}]},{"id":"techx","role":"Mobile Team Leader","company":"TechX Vietnam","type":"","period":"Jul 2025 – Apr 2026","location":"Ho Chi Minh City","note":"","technologies":"Kotlin, Java, Flutter, Kotlin Multiplatform, Fastlane, Firebase Crashlytics","tags":["lead","flutter","kmp"],"bullets":[{"id":"techx-1","text":"Led a team of four mobile engineers building a recruitment platform for a Japanese client; reviewed code and coordinated releases.","tags":["lead","flutter"]},{"id":"techx-2","text":"Built and led the team's shared Flutter and Kotlin Multiplatform libraries, and researched and owned call-audio capture for company-managed Android devices.","tags":["flutter","kmp","android"]},{"id":"techx-3","text":"Interviewed mobile candidates with the project manager.","tags":["lead","hiring"]}]},{"id":"hdbank","role":"Senior Mobile / Android Developer","company":"HDBank","type":"","period":"Jan 2025 – Jun 2025","location":"Ho Chi Minh City","note":"","technologies":"Kotlin, Swift, React Native, Flutter, R8","tags":["sdk","android","ios"],"bullets":[{"id":"hdbank-1","text":"Implemented an onboarding SDK in Kotlin and Swift and owned its integration into partner systems, including VinApp and Vietjet Air, across native, React Native and Flutter apps.","tags":["sdk","android","ios","onboarding"]},{"id":"hdbank-2","text":"Developed sign-in, registration, eKYC and home-screen features for the Đi HDBank app.","tags":["android","fintech"]}]},{"id":"freelance","role":"Freelance Mobile Developer","company":"All Document Reader Tool, Tekmedi","type":"part-time","period":"Jan 2023 – Oct 2025","location":"Ho Chi Minh City","note":"","technologies":"Kotlin, Java, Android, Flutter, React Native","tags":["android","flutter"],"bullets":[{"id":"freelance-1","text":"All Document Reader Tool (May 2023 – Oct 2025): built PDF Reader, Task, To Do & Private Diary, and To-Do List: Smart Task Planner.","tags":["android","flutter"]},{"id":"freelance-2","text":"Tekmedi (Jan 2023 – Mar 2025): appointment booking and cashless payments, and TEK.BTC, a hospital check-in and queue kiosk app.","tags":["android","react-native"]}]},{"id":"netacom","role":"Senior Android Developer, Core & SDK","company":"Netacom","type":"","period":"Sep 2020 – May 2023","location":"Ho Chi Minh City","note":"","technologies":"Kotlin, Java, C++, WebSocket, WebRTC, Signal Protocol","tags":["sdk","android","realtime"],"bullets":[{"id":"netacom-1","text":"Designed and implemented real-time calling (WebRTC) and end-to-end encrypted messaging (Signal Protocol) in the shared messaging components for NetAlo, Hura and Dlink, as part of a five-person core team.","tags":["android","realtime","security"]},{"id":"netacom-2","text":"Built and supported chat and calling SDKs used in partner apps, including VNDirect.","tags":["sdk","realtime"]}]},{"id":"siliconprime","role":"Senior Android Developer","company":"Silicon Prime Labs","type":"","period":"Nov 2018 – Jul 2020","location":"Ho Chi Minh City","note":"","technologies":"Kotlin, Java, C++, JUnit, Espresso","tags":["android"],"bullets":[{"id":"siliconprime-1","text":"Built live social games for pop.in (It's Game Night!) and the WEtv quiz app We pop Q.","tags":["android","realtime"]},{"id":"siliconprime-2","text":"Worked with clients on system design and SDK integrations, and with performance engineers to locate bottlenecks.","tags":["architecture","performance"]}]},{"id":"pureprojects","role":"Android Team Leader","company":"Pure Projects","type":"","period":"Oct 2016 – Oct 2018","location":"Ho Chi Minh City","note":"","technologies":"Android, Kotlin, Java, Cordova","tags":["lead","android"],"bullets":[{"id":"pureprojects-1","text":"Led a three-person Android team and wrote technical specifications with an Australian construction consultancy.","tags":["lead"]},{"id":"pureprojects-2","text":"Built PURE App (drawings, submittals, defects, project health) and contractor safety checks; maintained PM&TC for leasing and tenancy coordination.","tags":["android"]}]},{"id":"nec","role":"Android Team Leader","company":"NEC Vietnam","type":"","period":"Nov 2011 – Jul 2016","location":"Ho Chi Minh City","note":"Android Team Leader Jan 2014 – Jul 2016 · Senior Android Developer Nov 2011 – Dec 2013","technologies":"Android OS, Java, C/C++","tags":["lead","android"],"bullets":[{"id":"nec-1","text":"Planned work for 4–10 engineers and reviewed designs and code for Honda's in-car navigation system.","tags":["lead","architecture"]},{"id":"nec-2","text":"Customized Android OS and built about ten in-car apps, including GPS, AcuraLink and digital radio.","tags":["android","automotive"]},{"id":"nec-3","text":"Led a four-person R&D team and mentored interns from Vietnam and Japan.","tags":["lead","mentoring","android"]}]},{"id":"gameloft","role":"Mobile Game Developer","company":"Gameloft","type":"","period":"Dec 2008 – Dec 2010","location":"Ho Chi Minh City","note":"","technologies":"Java, C/C++, Android, Symbian, J2ME, BREW","tags":["games"],"bullets":[{"id":"gameloft-1","text":"Ported and debugged games such as Asphalt Urban GT and Prince of Persia across Android, Symbian, J2ME and BREW.","tags":["games"]}]}],"projects":[{"id":"proj-lam","name":"LAM · Film Camera & Cinema","description":"Film camera app for iOS and Android, with its live preview running on KMP-VisionX.","url":"https://brewkits.dev/lam/","tags":["camera","kmp"]},{"id":"proj-oss","name":"Open source","description":"kmpworkmanager (220 stars), Grant (115), hyper_render, native_workmanager (160 pub points), KRelay, flutter_debounce_throttle.","url":"https://github.com/brewkits","tags":["oss","kmp","flutter"]}],"skills":[{"id":"sk-cross-platform","category":"Cross-platform","items":["Kotlin Multiplatform","Compose Multiplatform","Flutter","Dart","React Native"],"tags":[]},{"id":"sk-android-ios","category":"Android & iOS","items":["Kotlin","Jetpack Compose","CameraX","Coroutines","Flow","Hilt","MVVM","Swift"],"tags":[]},{"id":"sk-communication-data","category":"Communication & data","items":["WebRTC","WebSocket","Signal Protocol","Room","SQLite","Firebase"],"tags":[]},{"id":"sk-quality-delivery","category":"Quality & delivery","items":["JUnit","Espresso","Detekt","Kover","GitHub Actions","Fastlane","Crashlytics","LeakCanary","R8"],"tags":[]},{"id":"sk-languages","category":"Programming languages","items":["Kotlin","Java","Swift","Dart","C/C++","TypeScript"],"tags":[]},{"id":"sk-also-worked-with","category":"Also worked with","items":["BLoC","Riverpod","Ktor","Koin","SwiftUI","Clean Architecture","widget and integration tests"],"tags":[]}],"education":[{"id":"edu-1","degree":"Master of Science in Computer Science","school":"Ho Chi Minh City University of Technology","period":"2008 – 2011"},{"id":"edu-2","degree":"Bachelor of Information Technology","school":"Posts and Telecommunications Institute of Technology HCMC","period":"2002 – 2007"}],"languages":[{"id":"lang-vi","name":"Vietnamese","level":"native"},{"id":"lang-en","name":"English","level":"upper-intermediate"}],"courses":[{"id":"course-1","name":"The AI Practitioner Course","provider":"VTC Academy Plus","period":"2019"}],"extra":[],"versions":[{"id":"main","name":"Bản chính (brewkits.dev/cv)","title":"Senior / Lead Mobile Engineer · Kotlin Multiplatform · Flutter · Android","summary":"Senior mobile engineer with 15+ years of mobile development, including 3 years of Flutter and production work in Kotlin Multiplatform. I build shared mobile architecture and SDKs that other teams and partners ship on, and I have led mobile teams of 3–10 engineers. I also built and released LAM, a film camera app on iOS and Android.","template":"brewkits","theme":"brewkits","layout":{"order":["summary","highlights","employment","projects","skills","education","languages","courses","extra"],"hidden":[]},"off":[],"rewrite":{},"jd":"","publish":true},{"id":"principal","name":"Principal Mobile Engineer","title":"Target role: Principal Mobile Engineer | Android, Flutter & SDKs","summary":"I work on mobile SDKs and shared libraries for Android, Flutter and Kotlin Multiplatform.","template":"compact","theme":"teal","layout":{"order":["summary","highlights","employment","projects","skills","education","languages","courses","extra"],"hidden":[]},"off":[],"rewrite":{},"jd":""},{"id":"lead","name":"Mobile Team Lead","title":"Mobile Team Lead | Android & Flutter","summary":"I develop mobile apps and lead teams working with Android and Flutter.","template":"classic","theme":"teal","layout":{"order":["summary","highlights","employment","projects","skills","education","languages","courses","extra"],"hidden":[]},"off":[],"rewrite":{},"jd":""}]}</script>
 <script>
 'use strict';
@@ -121,7 +127,7 @@ const SECTION_VI={summary:'Tóm tắt',highlights:'Điểm nổi bật',employme
 const LISTS=['highlights','employment','projects','skills','education','languages','courses','extra'];
 const FIELDS={profile:['fullName','location','email','phone','linkedin','github','portfolio'],highlights:['title','text','tags'],employment:['role','company','type','period','location','note','technologies','tags'],projects:['name','description','url','tags'],skills:['category','items','tags'],education:['degree','school','period'],languages:['name','level'],courses:['name','provider','period'],extra:['name','description']};
 const ARRAY_FIELDS=['items','tags'],LONG_FIELDS=['text','description','note','technologies','items','summary'];
-const TAG_FILTERED=['highlights','projects'];
+const TAG_FILTERED=['highlights','projects'],NEWEST_FIRST=['employment','education','courses'];
 const LABELS={fullName:'Họ tên',location:'Địa điểm',email:'Email',phone:'Điện thoại',linkedin:'LinkedIn',github:'GitHub',portfolio:'Portfolio',title:'Tiêu đề',text:'Nội dung',tags:'Tag · cách nhau bằng dấu phẩy',role:'Chức danh',company:'Công ty',type:'Hình thức (ví dụ part-time)',period:'Thời gian',note:'Ghi chú dưới chức danh',technologies:'Công nghệ',name:'Tên',description:'Mô tả',url:'Liên kết',category:'Nhóm kỹ năng',items:'Kỹ năng · mỗi dòng một mục',degree:'Bằng cấp',school:'Trường',level:'Trình độ',provider:'Đơn vị đào tạo',summary:'Tóm tắt nghề nghiệp'};
 const LETTER_FIELDS=['to','company','address','role','date','greeting','body','closing'];
 const TEMPLATES={brewkits:'BrewKits 2026',classic:'Executive',modern:'Modern',compact:'Compact'};
@@ -223,7 +229,25 @@ if(!cv){
 }
 if(!cv.versions.some(v=>v.id===currentId))currentId=defaultVersion(cv);
 if(!$('status').textContent)note('Dữ liệu chỉ lưu trên trình duyệt này');
-function save(){
+// ---------- undo and redo
+// Each saved change is a step. Typing in one field counts as one step until you pause, so Hoàn tác undoes a whole edit, not one letter.
+let undoStack=[],redoStack=[],committed=JSON.stringify(cv),committedId=currentId,lastKey=null,lastAt=0;
+const UNDO_LIMIT=60;
+function track(key){
+ const now=JSON.stringify(cv);if(now===committed){committedId=currentId;return}
+ const t=Date.now();
+ if(!(key&&key===lastKey&&t-lastAt<2500)){undoStack.push({cv:committed,currentId:committedId});if(undoStack.length>UNDO_LIMIT)undoStack.shift()}
+ redoStack=[];lastKey=key;lastAt=t;committed=now;committedId=currentId;updateUndo();
+}
+function updateUndo(){const u=$('undo'),r=$('redo');if(u)u.disabled=!undoStack.length;if(r)r.disabled=!redoStack.length}
+function applyState(x,msg){
+ cv=normalize(JSON.parse(x.cv));currentId=cv.versions.some(v=>v.id===x.currentId)?x.currentId:defaultVersion(cv);
+ committed=JSON.stringify(cv);committedId=currentId;lastKey=null;save();renderForm();paint();updateUndo();note(msg);
+}
+function undo(){const prev=undoStack.pop();if(!prev){note('Chưa có thay đổi nào để hoàn tác');return}redoStack.push({cv:committed,currentId});applyState(prev,'Đã hoàn tác · bấm Làm lại nếu muốn quay lại')}
+function redo(){const next=redoStack.pop();if(!next){note('Không có gì để làm lại');return}undoStack.push({cv:committed,currentId});applyState(next,'Đã làm lại')}
+function save(key){
+ track(key);
  if(storeLocked){note('Bản lưu cũ trên máy không đọc được nên chưa ghi đè · tải bản sao JSON để giữ thay đổi');return false}
  try{
   if(localStorage.getItem(STORE)!==lastStored){note('Dữ liệu đã đổi ở tab khác · tải JSON để giữ bản đang mở, rồi tải lại trang');return false}
@@ -247,27 +271,29 @@ function webLink(url){try{const u=new URL(url);if(['https:','http:'].includes(u.
 const shortUrl=u=>u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'');
 function anchor(url,label){return webLink(url)?'<a href="'+E(webLink(url))+'">'+E(label||shortUrl(url))+'</a>':E(label||url)}
 function heading(s){return '<h3>'+E(s)+'</h3>'}
-function p(s,cls=''){return s?'<p class="'+cls+'">'+E(s)+'</p>':''}
+function p(s,cls='',attr=''){return s?'<p class="'+cls+'"'+attr+'>'+E(s)+'</p>':''}
+// Marks a part of the preview with the editor field it comes from, so a click on it opens that field.
+function ed(key,id='',f=''){return ' data-e="'+E([key,id,f].join(':'))+'"'}
 function values(...args){return args.filter(Boolean).join(' · ')}
-function article(body){return body?'<article>'+body+'</article>':''}
+function article(body,attr=''){return body?'<article'+attr+'>'+body+'</article>':''}
 const langLine=list=>list.map(l=>l.level?l.name+' ('+l.level+')':l.name).filter(Boolean).join(' · ');
 function contentHTML(v=ver()){
  if(v.template==='brewkits')return brewkitsHTML(v);
  const f=cv.profile,d=view(v);
  const contact=[E(f.location),f.email?'<a href="mailto:'+E(encodeURIComponent(f.email).replace('%40','@'))+'">'+E(f.email)+'</a>':'',f.phone?'<a href="tel:'+E(f.phone.replace(/[^0-9+]/g,''))+'">'+E(f.phone)+'</a>':'',...[f.linkedin,f.github,f.portfolio].filter(Boolean).map(u=>anchor(u))].filter(Boolean).map(x=>'<span>'+x+'</span>').join(' ');
- const header='<header><h1>'+E(f.fullName)+'</h1>'+p(v.title,'headline')+'<div class="contact">'+contact+'</div></header>';
+ const header='<header'+ed('profile')+'><h1>'+E(f.fullName)+'</h1>'+p(v.title,'headline',ed('headline','','title'))+'<div class="contact">'+contact+'</div></header>';
  const blocks={
-  summary:()=>p(v.summary,'pre'),
-  highlights:()=>d.highlights.map(h=>'<p><strong>'+E(h.title)+(h.title?'.':'')+'</strong> '+E(h.text)+'</p>').join(''),
-  employment:()=>d.employment.map(x=>article(heading([x.role,x.company].filter(Boolean).join(' — ')+(x.type?' · '+x.type:''))+p(values(x.period,x.location),'meta')+p(x.note,'meta')+(x.bullets.length?'<ul>'+x.bullets.map(b=>'<li>'+E(b.text)+'</li>').join('')+'</ul>':'')+p(x.technologies,'stack'))).join(''),
-  projects:()=>d.projects.map(x=>article(heading(x.name)+p(x.description,'pre')+(x.url?'<p class="meta">'+anchor(x.url)+'</p>':''))).join(''),
-  skills:()=>d.skills.map(x=>'<p><strong>'+E(x.category)+':</strong> '+E(x.items.filter(Boolean).join(', '))+'</p>').join(''),
-  education:()=>d.education.map(x=>article(heading(x.degree)+p(values(x.school,x.period),'meta'))).join(''),
-  languages:()=>p(langLine(d.languages)),
-  courses:()=>d.courses.map(x=>article(heading(x.name)+p(values(x.provider,x.period),'meta'))).join('')
+  summary:()=>p(v.summary,'pre',ed('headline','','summary')),
+  highlights:()=>d.highlights.map(h=>'<p'+ed('highlights',h.id)+'><strong>'+E(h.title)+(h.title?'.':'')+'</strong> '+E(h.text)+'</p>').join(''),
+  employment:()=>d.employment.map(x=>article(heading([x.role,x.company].filter(Boolean).join(' — ')+(x.type?' · '+x.type:''))+p(values(x.period,x.location),'meta')+p(x.note,'meta')+(x.bullets.length?'<ul>'+x.bullets.map(b=>'<li'+ed('employment',x.id,'b:'+b.id)+'>'+E(b.text)+'</li>').join('')+'</ul>':'')+p(x.technologies,'stack',ed('employment',x.id,'technologies')),ed('employment',x.id))).join(''),
+  projects:()=>d.projects.map(x=>article(heading(x.name)+p(x.description,'pre')+(x.url?'<p class="meta">'+anchor(x.url)+'</p>':''),ed('projects',x.id))).join(''),
+  skills:()=>d.skills.map(x=>'<p'+ed('skills',x.id)+'><strong>'+E(x.category)+':</strong> '+E(x.items.filter(Boolean).join(', '))+'</p>').join(''),
+  education:()=>d.education.map(x=>article(heading(x.degree)+p(values(x.school,x.period),'meta'),ed('education',x.id))).join(''),
+  languages:()=>p(langLine(d.languages),'',ed('languages',d.languages[0]?.id)),
+  courses:()=>d.courses.map(x=>article(heading(x.name)+p(values(x.provider,x.period),'meta'),ed('courses',x.id))).join('')
  };
  return header+v.layout.order.filter(k=>!v.layout.hidden.includes(k)).map(k=>{
-  if(k==='extra')return d.extra.map(x=>x.name||x.description?'<section><h2>'+E(x.name||SECTIONS.extra)+'</h2>'+p(x.description,'pre')+'</section>':'').join('');
+  if(k==='extra')return d.extra.map(x=>x.name||x.description?'<section'+ed('extra',x.id)+'><h2>'+E(x.name||SECTIONS.extra)+'</h2>'+p(x.description,'pre')+'</section>':'').join('');
   const b=blocks[k]();return b?'<section><h2>'+SECTIONS[k]+'</h2>'+b+'</section>':'';
  }).join('');
 }
@@ -287,7 +313,8 @@ function paint(){
  try{const want=location.pathname+location.search+(doc==='letter'?'#letter':'');if(location.pathname+location.search+location.hash!==want)window.history.replaceState(null,'',want)}catch{}
  schedulePages();
 }
-function publicHTML(){const v=ver();return '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow, noarchive"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+E(cv.profile.fullName)+' | '+E(v.title)+'</title><style>'+$('cv-style').textContent+'</style></head><body><main class="paper" data-template="'+v.template+'" style="'+presentation()+'">'+contentHTML()+'</main></body></html>'}
+const unmark=html=>html.replace(/ data-e="[^"]*"/g,'');
+function publicHTML(){const v=ver();return '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow, noarchive"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+E(cv.profile.fullName)+' | '+E(v.title)+'</title><style>'+$('cv-style').textContent+'</style></head><body><main class="paper" data-template="'+v.template+'" style="'+presentation()+'">'+unmark(contentHTML())+'</main></body></html>'}
 function textCV(){return docText(ver())}
 function wordHTML(){return publicHTML().replace('<main class="paper"','<div class="paper"').replace('</main>','</div>')}
 function fileName(){return ((cv.profile.fullName||'CV').replace(/[^\p{L}\p{N}_-]/gu,'')+'_'+ver().name.replace(/[^\p{L}\p{N}_-]+/gu,'-')+'_CV').replace(/-+_/g,'_')}
@@ -307,10 +334,17 @@ function field(form,key,obj,sync){
  const i=document.createElement(LONG_FIELDS.includes(key)?'textarea':'input');
  i.value=key==='tags'?obj[key].join(', '):key==='items'?obj[key].join('\n'):obj[key];
  if(i.tagName==='TEXTAREA')i.rows=Math.max(2,Math.min(9,Math.ceil(i.value.length/60)+i.value.split('\n').length));
- i.oninput=()=>{obj[key]=key==='tags'?i.value.split(',').map(t=>t.trim().toLowerCase()).filter(Boolean):key==='items'?i.value.split('\n'):i.value;sync?.();save();paint()};
+ i.oninput=()=>{obj[key]=key==='tags'?i.value.split(',').map(t=>t.trim().toLowerCase()).filter(Boolean):key==='items'?i.value.split('\n'):i.value;sync?.();save(i);paint()};
+ i.dataset.key=key;
  l.append(cap,i);form.append(l);return i;
 }
-function move(arr,i,j){if(j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]];refresh()}
+function move(arr,i,j,from){
+ if(j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]];
+ const x=arr[j],label=from?.textContent;refresh();
+ const el=$('form').querySelector('[data-id="'+CSS.escape(typeof x==='string'?x:x.id)+'"]');if(!el)return;
+ el.scrollIntoView?.({block:'nearest'});
+ [...el.children].filter(c=>c.classList.contains('actions')).flatMap(a=>[...a.querySelectorAll('button')]).find(b=>b.textContent===label&&!b.disabled)?.focus();
+}
 function refresh(openIndex){save();renderForm(openIndex);paint()}
 function openSection(key){active=key;$('section').value=key;renderForm();paint()}
 function itemLabel(key,x){
@@ -346,10 +380,10 @@ function contentForm(box){
    const parentOff=v.off.includes(item.id);
    for(const b of item.bullets){
     const r=pick(b.id,v.rewrite[b.id]||b.text,b.tags,updateCount,'sub'+(parentOff?' dim':''));r.dataset.parent=item.id;
-    const d=document.createElement('details');d.className='rewrite';const s=document.createElement('summary');
+    const d=document.createElement('details');d.className='rewrite';d.dataset.fold='rw:'+b.id;const s=document.createElement('summary');
     s.textContent=v.rewrite[b.id]?'Viết lại cho bản này · đã viết lại':'Viết lại cho bản này';
     const t=document.createElement('textarea');t.rows=3;t.value=v.rewrite[b.id]||'';t.placeholder=b.text;t.setAttribute('aria-label','Câu viết lại cho bản này');
-    t.oninput=()=>{if(t.value.trim())v.rewrite[b.id]=t.value;else delete v.rewrite[b.id];r.querySelector('.pickText').textContent=v.rewrite[b.id]||b.text;s.textContent=v.rewrite[b.id]?'Viết lại cho bản này · đã viết lại':'Viết lại cho bản này';save();paint()};
+    t.oninput=()=>{if(t.value.trim())v.rewrite[b.id]=t.value;else delete v.rewrite[b.id];r.querySelector('.pickText').textContent=v.rewrite[b.id]||b.text;s.textContent=v.rewrite[b.id]?'Viết lại cho bản này · đã viết lại':'Viết lại cho bản này';save(t);paint()};
     d.append(s,t);r.querySelector('.pickBody').append(d);box.append(r);
    }
   }
@@ -381,10 +415,10 @@ function headlineForm(box){
 function layoutForm(box){
  const v=ver();box.append(hint('Thứ tự và mục ẩn riêng cho bản “'+v.name+'”.'));
  for(const [i,k] of v.layout.order.entries()){
-  const row=div('layoutRow'),l=document.createElement('label'),c=document.createElement('input');l.className='check';c.type='checkbox';c.checked=!v.layout.hidden.includes(k);
+  const row=div('layoutRow'),l=document.createElement('label'),c=document.createElement('input');row.dataset.id=k;l.className='check';c.type='checkbox';c.checked=!v.layout.hidden.includes(k);
   c.onchange=()=>{v.layout.hidden=v.layout.hidden.filter(x=>x!==k);if(!c.checked)v.layout.hidden.push(k);save();paint()};
   l.append(c,SECTION_VI[k]);const a=div('actions');
-  a.append(btn('Lên',()=>move(v.layout.order,i,i-1),!i),btn('Xuống',()=>move(v.layout.order,i,i+1),i===v.layout.order.length-1));
+  a.append(btn('Lên',e=>move(v.layout.order,i,i-1,e.currentTarget),!i),btn('Xuống',e=>move(v.layout.order,i,i+1,e.currentTarget),i===v.layout.order.length-1));
   row.append(l,a);box.append(row);
  }
 }
@@ -509,7 +543,7 @@ function jdForm(box){
   if(!v.sent){v.sent=new Date().toISOString().slice(0,10);date.value=v.sent}
   history.unshift(snapshot('Đã gửi · '+v.name+' · '+v.sent));if(save())note('Đã lưu nội dung đã gửi kèm JD vào Lịch sử phiên bản');
  });
- let timer;input.oninput=()=>{v.jd=input.value;save();clearTimeout(timer);timer=setTimeout(render,250)};
+ let timer;input.oninput=()=>{v.jd=input.value;save(input);clearTimeout(timer);timer=setTimeout(render,250)};
  box.append(label,sent,keep,hint('Mốc này giữ đúng nội dung bạn gửi cùng JD, để xem lại trước buổi phỏng vấn.'),results);
  function group(name,rows,fill){
   if(!rows.length)return;results.append(title(name+' · '+rows.length));
@@ -670,20 +704,20 @@ function atsForm(box){
 function brewkitsHTML(v){
  const f=cv.profile,d=view(v),shown=k=>!v.layout.hidden.includes(k),header=headerHTML(v);
  const bottom=()=>{
-  const edu=shown('education')?d.education.map(x=>'<p><strong>'+E(x.degree)+'</strong>'+E([x.school,x.period].filter(Boolean).map(t=>', '+t).join(''))+'</p>').join(''):'';
-  const langs=shown('languages')?langLine(d.languages):'',crs=shown('courses')?d.courses.map(x=>'<p><strong>'+E(x.name)+'</strong>'+E([x.provider,x.period].filter(Boolean).map(t=>', '+t).join(''))+'</p>').join(''):'';
+  const edu=shown('education')?d.education.map(x=>'<p'+ed('education',x.id)+'><strong>'+E(x.degree)+'</strong>'+E([x.school,x.period].filter(Boolean).map(t=>', '+t).join(''))+'</p>').join(''):'';
+  const langs=shown('languages')?langLine(d.languages):'',crs=shown('courses')?d.courses.map(x=>'<p'+ed('courses',x.id)+'><strong>'+E(x.name)+'</strong>'+E([x.provider,x.period].filter(Boolean).map(t=>', '+t).join(''))+'</p>').join(''):'';
   const parts=[];
   if(edu)parts.push('<section><h2>Education</h2>'+edu+'</section>');
-  if(langs||crs)parts.push('<section><h2>'+(langs&&crs?'Languages &amp; development':langs?'Languages':'Professional development')+'</h2>'+(langs?'<p>'+E(langs)+'</p>':'')+crs+'</section>');
+  if(langs||crs)parts.push('<section><h2>'+(langs&&crs?'Languages &amp; development':langs?'Languages':'Professional development')+'</h2>'+(langs?'<p'+ed('languages',d.languages[0]?.id)+'>'+E(langs)+'</p>':'')+crs+'</section>');
   return parts.length?'<section class="two">'+parts.join('')+'</section>':'';
  };
  const blocks={
-  summary:()=>v.summary?'<section><h2>Summary</h2>'+p(v.summary,'pre')+'</section>':'',
-  highlights:()=>d.highlights.length?'<section class="cards">'+d.highlights.map(h=>'<div class="card"><p class="card-t">'+E(h.title)+'</p><p>'+E(h.text)+'</p></div>').join('')+'</section>':'',
-  employment:()=>d.employment.length?'<section><h2>Experience</h2>'+d.employment.map(e=>'<article><div class="row"><h3>'+E(e.role)+(e.role&&e.company?' · ':'')+'<span class="co">'+E(e.company)+'</span>'+(e.type?' <span class="muted">· '+E(e.type)+'</span>':'')+'</h3><p class="date">'+E(e.period)+'</p></div>'+p(e.note,'meta')+(e.bullets.length?'<ul>'+e.bullets.map(b=>'<li>'+E(b.text)+'</li>').join('')+'</ul>':'')+p(e.technologies,'stack')+'</article>').join('')+'</section>':'',
-  projects:()=>d.projects.length?'<section><h2>Selected projects</h2>'+d.projects.map(x=>'<p><strong>'+E(x.name)+'</strong>'+(x.description?' · '+E(x.description):'')+(x.url?' '+anchor(x.url):'')+'</p>').join('')+'</section>':'',
-  skills:()=>d.skills.length?'<section><h2>Skills</h2><dl>'+d.skills.map(x=>'<dt>'+E(x.category)+'</dt><dd>'+E(x.items.filter(Boolean).join(', '))+'</dd>').join('')+'</dl></section>':'',
-  extra:()=>d.extra.map(x=>x.name||x.description?'<section><h2>'+E(x.name||'Additional information')+'</h2>'+p(x.description,'pre')+'</section>':'').join('')
+  summary:()=>v.summary?'<section><h2>Summary</h2>'+p(v.summary,'pre',ed('headline','','summary'))+'</section>':'',
+  highlights:()=>d.highlights.length?'<section class="cards">'+d.highlights.map(h=>'<div class="card"'+ed('highlights',h.id)+'><p class="card-t">'+E(h.title)+'</p><p>'+E(h.text)+'</p></div>').join('')+'</section>':'',
+  employment:()=>d.employment.length?'<section><h2>Experience</h2>'+d.employment.map(e=>'<article'+ed('employment',e.id)+'><div class="row"><h3>'+E(e.role)+(e.role&&e.company?' · ':'')+'<span class="co">'+E(e.company)+'</span>'+(e.type?' <span class="muted">· '+E(e.type)+'</span>':'')+'</h3><p class="date">'+E(e.period)+'</p></div>'+p(e.note,'meta')+(e.bullets.length?'<ul>'+e.bullets.map(b=>'<li'+ed('employment',e.id,'b:'+b.id)+'>'+E(b.text)+'</li>').join('')+'</ul>':'')+p(e.technologies,'stack',ed('employment',e.id,'technologies'))+'</article>').join('')+'</section>':'',
+  projects:()=>d.projects.length?'<section><h2>Selected projects</h2>'+d.projects.map(x=>'<p'+ed('projects',x.id)+'><strong>'+E(x.name)+'</strong>'+(x.description?' · '+E(x.description):'')+(x.url?' '+anchor(x.url):'')+'</p>').join('')+'</section>':'',
+  skills:()=>d.skills.length?'<section><h2>Skills</h2><dl>'+d.skills.map(x=>'<dt'+ed('skills',x.id)+'>'+E(x.category)+'</dt><dd'+ed('skills',x.id,'items')+'>'+E(x.items.filter(Boolean).join(', '))+'</dd>').join('')+'</dl></section>':'',
+  extra:()=>d.extra.map(x=>x.name||x.description?'<section'+ed('extra',x.id)+'><h2>'+E(x.name||'Additional information')+'</h2>'+p(x.description,'pre')+'</section>':'').join('')
  };
  let body='',bottomDone=false;
  for(const k of v.layout.order.filter(shown)){
@@ -723,7 +757,7 @@ function letterModel(v=ver()){
 }
 function headerHTML(v){
  const f=cv.profile,links=[f.email?'<a href="mailto:'+E(encodeURIComponent(f.email).replace('%40','@'))+'">'+E(f.email)+'</a>':'',f.phone?'<a href="tel:'+E(f.phone.replace(/[^0-9+]/g,''))+'">'+E(f.phone)+'</a>':'',...[f.linkedin,f.github,f.portfolio].filter(Boolean).map(u=>anchor(u))].filter(Boolean);
- return '<header><div class="namerow"><h1>'+E(f.fullName)+'</h1><div class="bar"></div></div>'+p(v.title,'headline')+'<div class="contact">'+[f.location?E(f.location):'',...links].filter(Boolean).map(x=>'<span>'+x+'</span>').join(' ')+'</div></header>';
+ return '<header'+ed('profile')+'><div class="namerow"><h1>'+E(f.fullName)+'</h1><div class="bar"></div></div>'+p(v.title,'headline',ed('headline','','title'))+'<div class="contact">'+[f.location?E(f.location):'',...links].filter(Boolean).map(x=>'<span>'+x+'</span>').join(' ')+'</div></header>';
 }
 function letterHTML(v=ver()){
  const m=letterModel(v);
@@ -770,14 +804,14 @@ function draftLetter(v,L=letterOf(v)){
  return parts.join('\n\n');
 }
 function letterForm(box){
- const v=ver(),L=letterOf(v),keep=()=>{v.letter=L;save();paint();update()};
+ const v=ver(),L=letterOf(v),keep=k=>{v.letter=L;save(k);paint();update()};
  box.append(hint('Thư cho bản “'+v.name+'”, dùng chung thông tin liên hệ, màu và JD của bản này. Bản nháp chỉ ghép từ những câu đã có trong CV; phần còn lại do bạn viết.'));
  const count=div('count'),warn=hint('');
  const update=()=>{const n=words(L.body),gaps=(L.body.match(/\[[^\]\n]{1,40}\]/g)||[]);count.textContent=n+' từ trong thân thư'+(n?(n<200?' · hơi ngắn':n>420?' · nên gọn lại':' · độ dài vừa'):'');warn.textContent=gaps.length?'Còn chỗ cần điền: '+[...new Set(gaps)].join(', '):'';warn.hidden=!gaps.length};
  const input=(key,label,o={})=>{
   const l=document.createElement('label'),cap=document.createElement('span'),i=document.createElement(o.rows?'textarea':'input');
   l.className='field';cap.textContent=label;if(o.rows)i.rows=o.rows;if(o.type)i.type=o.type;if(o.placeholder)i.placeholder=o.placeholder;i.value=L[key]||'';
-  i.oninput=()=>{L[key]=i.value;keep()};l.append(cap,i);box.append(l);return i;
+  i.oninput=()=>{L[key]=i.value;keep(i)};l.append(cap,i);box.append(l);return i;
  };
  input('to','Người nhận',{placeholder:'Ví dụ: Ms Lan Nguyen (để trống là Hiring Manager)'});
  input('company','Công ty');
@@ -896,42 +930,49 @@ function profileForm(box){
 function bulletsEditor(box,job){
  box.append(title('Các ý','small'));
  job.bullets.forEach((b,i)=>{
-  const wrap=div('bullet');field(wrap,'text',b);field(wrap,'tags',b);
+  const wrap=div('bullet');wrap.dataset.id=b.id;field(wrap,'text',b);field(wrap,'tags',b);
   const a=div('actions');
-  a.append(btn('Lên',()=>{move(job.bullets,i,i-1)},!i),btn('Xuống',()=>move(job.bullets,i,i+1),i===job.bullets.length-1),
-   btn('Xóa ý',()=>{if(!confirm('Xóa ý này khỏi bản gốc và mọi bản?'))return;job.bullets.splice(i,1);prune(new Set([b.id]));refresh(cv.employment.indexOf(job))}));
+  a.append(btn('Lên',e=>move(job.bullets,i,i-1,e.currentTarget),!i),btn('Xuống',e=>move(job.bullets,i,i+1,e.currentTarget),i===job.bullets.length-1),
+   btn('Xóa ý',()=>{job.bullets.splice(i,1);prune(new Set([b.id]));refresh(cv.employment.indexOf(job));note('Đã xóa ý · bấm Hoàn tác nếu nhầm')}));
   wrap.append(a);box.append(wrap);
  });
- box.append(btn('Thêm ý',()=>{job.bullets.push({id:uid('b'),text:'',tags:[]});refresh(cv.employment.indexOf(job))}));
+ box.append(btn('Thêm ý',()=>{const b={id:uid('b'),text:'',tags:[]};job.bullets.push(b);refresh(cv.employment.indexOf(job));$('form').querySelector('[data-id="'+CSS.escape(b.id)+'"] textarea')?.focus()}));
 }
 function listForm(box,openIndex){
  const list=cv[active],keys=FIELDS[active];
  box.append(hint('Phần này dùng chung cho mọi bản. Muốn ẩn ở một bản, dùng “Chọn nội dung cho bản này”.'));
  list.forEach((obj,i)=>{
-  const item=document.createElement('details'),s=document.createElement('summary');item.className='item';item.open=i===openIndex;
+  const item=document.createElement('details'),s=document.createElement('summary');item.className='item';item.open=i===openIndex;item.dataset.id=item.dataset.fold=obj.id;
   const updateLabel=()=>s.textContent=itemLabel(active,obj);updateLabel();
   const inputs=div('fields');keys.forEach(k=>field(inputs,k,obj,updateLabel));
   if(active==='employment')bulletsEditor(inputs,obj);
   const a=div('actions');
-  a.append(btn('Lên',()=>move(list,i,i-1),!i),btn('Xuống',()=>move(list,i,i+1),i===list.length-1),btn('Xóa',()=>{
-   if(!confirm('Xóa “'+s.textContent+'” khỏi bản gốc và mọi bản?'))return;
-   list.splice(i,1);prune(new Set([obj.id,...(obj.bullets||[]).map(b=>b.id)]));refresh();
+  a.append(btn('Lên',e=>move(list,i,i-1,e.currentTarget),!i),btn('Xuống',e=>move(list,i,i+1,e.currentTarget),i===list.length-1),btn('Xóa',()=>{
+   const name=s.textContent;list.splice(i,1);prune(new Set([obj.id,...(obj.bullets||[]).map(b=>b.id)]));refresh();
+   note('Đã xóa “'+name+'” · bấm Hoàn tác nếu nhầm');
   }));
   item.append(s,inputs,a);box.append(item);
  });
- const a=div('actions');
- a.append(btn('Thêm mục',()=>{
+ // Experience, education and courses read newest first, so a new one goes on top.
+ const top=NEWEST_FIRST.includes(active),a=div('actions');
+ a.append(btn(top?'Thêm mục mới ở đầu':'Thêm mục',()=>{
   const obj={id:uid(active)};keys.forEach(k=>obj[k]=ARRAY_FIELDS.includes(k)?[]:'');if(active==='employment')obj.bullets=[];
-  list.push(obj);save();renderForm(list.length-1);paint();$('form').querySelector('details[open] input, details[open] textarea')?.focus();
+  const at=top?0:list.length;list.splice(at,0,obj);refresh(at);
+  const el=$('form').querySelector('[data-id="'+CSS.escape(obj.id)+'"]');el?.scrollIntoView?.({block:'nearest'});el?.querySelector('input,textarea')?.focus();
  }));
- box.append(a);
+ if(top)box.insertBefore(a,box.children[1]||null);else box.append(a);
 }
+let formView='';
 function renderForm(openIndex){
- const box=$('form');box.replaceChildren();
+ // Re-drawing the same section keeps what you had open and where you were, so a change does not throw you back to the top.
+ const box=$('form'),view=active+'|'+currentId,same=view===formView;
+ const open=same?new Set([...box.querySelectorAll('details[open][data-fold]')].map(x=>x.dataset.fold)):new Set(),top=same?box.scrollTop:0,pageY=window.scrollY;
+ box.replaceChildren();formView=view;
  if(active==='letter')doc='letter';else if(CV_SECTIONS.has(active))doc='cv';
  const forms={letter:letterForm,content:contentForm,headline:headlineForm,layout:layoutForm,design:designForm,jd:jdForm,ats:atsForm,history:historyForm,profile:profileForm};
- if(forms[active])return forms[active](box);
- listForm(box,openIndex);
+ if(forms[active])forms[active](box);else listForm(box,openIndex);
+ for(const x of box.querySelectorAll('details[data-fold]'))if(open.has(x.dataset.fold))x.open=true;
+ if(same){box.scrollTop=top;if(window.scrollY!==pageY)window.scrollTo?.(0,pageY)}
 }
 
 // ---------- toolbar and files
@@ -987,6 +1028,55 @@ $('file').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!
  if(!confirm('Tệp '+file.name+' dùng định dạng cũ. Đưa '+entries.length+' mốc vào Lịch sử phiên bản để khôi phục khi cần?'))return;
  history.unshift(...entries);openSection('history');refresh();
 }catch(err){note('Không thể nhập · '+err.message)}};
+// ---------- click on the preview to edit that line
+function setPane(p){document.body.dataset.pane=p;$('paneEdit').setAttribute('aria-pressed',p==='edit');$('panePreview').setAttribute('aria-pressed',p==='preview')}
+function reveal(el,focus){if(!el)return;el.scrollIntoView?.({block:'center'});focus?.focus({preventScroll:true})}
+function editTarget(key,id,f=''){
+ setPane('edit');
+ if(key==='profile'){openSection('profile');const i=$('form').querySelector('input');reveal(i,i);return}
+ if(key==='headline'){openSection('headline');const i=$('form').querySelector('[data-key="'+(f||'title')+'"]');reveal(i?.closest('.field'),i);return}
+ if(!LISTS.includes(key))return;
+ const index=cv[key].findIndex(x=>x.id===id);if(index<0){openSection(key);return}
+ const bid=f.startsWith('b:')?f.slice(2):'';
+ if(bid&&ver().rewrite[bid]){
+  // This line was rewritten for this version only, so its own text is what you see.
+  openSection('content');const row=$('pick-'+bid)?.closest('.pick'),d=row?.querySelector('details');
+  if(d){d.open=true;const t=d.querySelector('textarea');reveal(row,t)}
+  note('Câu này được viết lại riêng cho bản “'+ver().name+'”');return;
+ }
+ active=key;$('section').value=key;renderForm(index);paint();
+ const item=$('form').querySelector('details[data-id="'+CSS.escape(id)+'"]');if(!item)return;item.open=true;
+ const target=bid?item.querySelector('[data-id="'+CSS.escape(bid)+'"] textarea'):f?item.querySelector('[data-key="'+f+'"]'):item.querySelector('input,textarea');
+ reveal(target?.closest('.field')||item,target);
+}
+$('paper').addEventListener('click',e=>{
+ if(e.target.closest('a')||String(window.getSelection?.()||''))return;
+ if(doc==='letter'){
+  if(e.target.closest('header'))return editTarget('profile');
+  setPane('edit');if(active!=='letter')openSection('letter');const t=$('form').querySelector('textarea[rows="14"]');reveal(t,t);return;
+ }
+ const el=e.target.closest('[data-e]');if(!el)return;
+ const [key,id,...rest]=el.dataset.e.split(':');editTarget(key,id,rest.join(':'));
+});
+let hot=null;
+$('paper').addEventListener('mouseover',e=>{const el=e.target.closest('[data-e]');if(el===hot)return;hot?.classList.remove('hot');hot=el;el?.classList.add('hot')});
+$('paper').addEventListener('mouseleave',()=>{hot?.classList.remove('hot');hot=null});
+$('paneEdit').onclick=()=>{setPane('edit');document.querySelector('.workspace').scrollIntoView?.()};
+$('panePreview').onclick=()=>{setPane('preview');document.querySelector('.workspace').scrollIntoView?.()};
+$('undo').onclick=undo;$('redo').onclick=redo;
+document.addEventListener('keydown',e=>{
+ if(!(e.ctrlKey||e.metaKey)||e.altKey)return;
+ const k=e.key.toLowerCase(),typing=e.target.closest?.('input,textarea,select,[contenteditable]');
+ if(k==='s'){e.preventDefault();if(save())note('CV Studio tự lưu sau mỗi thay đổi · đã lưu trên thiết bị');return}
+ // Inside a text box the browser's own undo works on what you are typing.
+ if(typing)return;
+ if(k==='z'&&!e.shiftKey){e.preventDefault();undo()}else if((k==='z'&&e.shiftKey)||k==='y'){e.preventDefault();redo()}
+});
+// Ctrl+P and ⌘P also name the PDF after the CV.
+let titleBeforePrint=null;
+window.addEventListener('beforeprint',()=>{if(titleBeforePrint===null){titleBeforePrint=document.title;document.title=doc==='letter'?letterName():fileName()}});
+window.addEventListener('afterprint',()=>{if(titleBeforePrint!==null){document.title=titleBeforePrint;titleBeforePrint=null}});
+setPane('preview');updateUndo();
 $('section').value=active;renderForm();paint();
 </script>
 
