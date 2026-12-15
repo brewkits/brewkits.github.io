@@ -345,6 +345,8 @@ def main():
         build_docx(view, docx_path)
         subprocess.run(["soffice", "--headless", "--convert-to", "pdf", "--outdir", tmp, docx_path],
                        check=True, capture_output=True, timeout=180)
+        with open(os.path.join(tmp, FILE_BASE + ".pdf"), "rb") as f:
+            pages = len(re.findall(rb"/Type\s*/Page(?!s)", f.read()))
         b64 = lambda name: base64.b64encode(open(os.path.join(tmp, name), "rb").read()).decode()
         page = build_html(view, b64(FILE_BASE + ".pdf"), b64(FILE_BASE + ".docx"))
     with open(os.path.join(ROOT, "static", "cv.html"), "w", encoding="utf-8") as f:
@@ -352,6 +354,7 @@ def main():
     with open(os.path.join(ROOT, "static", "cv-studio.html"), "w", encoding="utf-8") as f:
         f.write(build_studio(cv))
     print("wrote static/cv.html (version: %s) and static/cv-studio.html" % version["id"])
+    print("PDF pages: %d" % pages)
 
 
 if __name__ == "__main__":
