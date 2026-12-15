@@ -77,6 +77,13 @@ rebuilds `static/cv.html` and `static/cv-studio.html` from `cv.json` and publish
 built by hand. CV Studio holds no GitHub token; it only copies text and opens a link. If the phone number is
 empty in CV Studio, the dialog says so, because the PDF and Word files would then go out without it.
 
+Because `cv.json` is public, what CV Studio copies leaves out each version's cover letter, pasted JD and send
+notes; those stay in the browser. Version names are copied, and the dialog lists them. The dialog also compares
+this browser's CV with the one on /cv: if /cv changed since this browser last loaded or sent it (for example
+through a pull request), it warns before you overwrite that and offers **Nạp bản trên web**, which keeps the
+phone number and puts the current data in **Lịch sử phiên bản**. On a phone, downloading `cv.json` and using
+GitHub's upload page is easier than pasting.
+
 The deploy rebuilds the CV pages whenever `cv.json`, `build.py` or `studio.html` is newer than the committed
 `static/cv.html` or `static/cv-studio.html`. It uses LibreOffice with Carlito and Caladea, which have the same
 metrics as Calibri and Cambria, and adds a warning to the run if the PDF is not 2 pages.
