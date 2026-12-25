@@ -989,16 +989,24 @@ function activePromo() {
 
 // Fills every [data-price] from the table of the visitor's platform; during a promo the Pro price shows the sale next to the list price.
 function applyPrices(lang) {
+  var isApple = window.LAM_PLAT === 'apple';
   var tbl = priceTable(), p = tbl[lang] || tbl.en;
   var promo = activePromo();
+  var saleTbl = promo ? ((isApple ? promo.saleApple : promo.salePlay) || promo.sale) : null;
   document.querySelectorAll('[data-price]').forEach(function (el) {
     var key = el.getAttribute('data-price'), list = p[key] || '';
-    var sp = promo && key === 'life' && promo.sale && promo.sale.life && (promo.sale.life[lang] || promo.sale.life.en);
+    var sp = saleTbl && key === 'life' && saleTbl.life && (saleTbl.life[lang] || saleTbl.life.en);
     if (sp) {
+      if (Array.isArray(promo.noStrikeLocales) && promo.noStrikeLocales.indexOf(lang) >= 0) {
+        el.textContent = sp;
+        return;
+      }
       el.textContent = '';
       var s = document.createElement('s'); s.className = 'pold'; s.textContent = list;
-      var n = document.createElement('span'); n.textContent = ' ' + sp;
-      var b = document.createElement('em'); b.className = 'pbadge'; b.textContent = (promo.label || 'Sale') + ' −' + promo.percent + '%';
+      var n = document.createElement('span'); n.textContent = ' ' + sp + ' ';
+      var b = document.createElement('em'); b.className = 'pbadge';
+      var lbl = (promo.labels && promo.labels[lang]) || promo.label || 'Sale';
+      b.textContent = (typeof promo.percent === 'number' && promo.percent > 0) ? (lbl + ' −' + promo.percent + '%') : lbl;
       el.appendChild(s); el.appendChild(n); el.appendChild(b);
     } else { el.textContent = list; }
   });
