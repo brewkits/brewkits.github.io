@@ -6,7 +6,7 @@
  * Rules for editing: no performance or usage numbers without a public source; no hard-coded "latest version"
  * (the registry link is the source of truth); summaries paraphrase the README, they do not extend it.
  */
-export const CHECKED_ON = '2026-12-05';
+export const CHECKED_ON = '2026-12-25';
 /** Public contact address for libraries, security reports and general questions (given by the founder, 05/12/2026). */
 export const CONTACT_EMAIL = 'datacenter111@gmail.com';
 
@@ -38,7 +38,7 @@ export const LIBRARIES: Library[] = [
       'Type-safe permission management for Kotlin Multiplatform on Android, iOS and Browser, usable from ViewModels, with optional Compose dialogs on Android and iOS.',
     repo: 'https://github.com/brewkits/Grant',
     targets: 'grant-core: Android, iOS, JVM, Browser (JS and Wasm). grant-compose and the optional permission modules: Android and iOS only. grant-desktop is a preview.',
-    requirements: 'Android minSdk 26',
+    requirements: 'Android minSdk 26, iOS 13+',
     registry: {label: 'Maven Central: grant-core', url: 'https://central.sonatype.com/artifact/dev.brewkits/grant-core'},
     license: 'Apache-2.0',
     install: {
@@ -47,16 +47,17 @@ export const LIBRARIES: Library[] = [
       note: KMP_NOTE,
     },
     highlights: [
-      'Requests permissions from a ViewModel with a suspending call',
-      'Handles Android process death and iOS Info.plist checks',
-      'Optional Compose Multiplatform rationale and settings dialogs (Android and iOS)',
+      'Requests permissions from a ViewModel with a suspending call and no Activity or Fragment reference',
+      'Opt-in per-permission iOS modules so unused privacy frameworks are never linked; grant-core declares zero <uses-permission> entries',
+      'Handles Android process death (SavedStateHandle), iOS Info.plist checks, and optional Compose Material 3 dialogs',
     ],
   },
   {
     slug: 'kmpworkmanager',
     name: 'kmpworkmanager',
     platform: 'Kotlin Multiplatform',
-    summary: 'Background task scheduling for Kotlin Multiplatform, covering Android WorkManager and iOS background tasks.',
+    summary:
+      'Background task scheduling for Kotlin Multiplatform over Android WorkManager and iOS BGTaskScheduler, including one-off, periodic, exact and crash-resilient chained jobs.',
     repo: 'https://github.com/brewkits/kmpworkmanager',
     targets: 'Android and iOS. No desktop or web target.',
     requirements: 'Android minSdk 26, iOS 15',
@@ -68,10 +69,9 @@ export const LIBRARIES: Library[] = [
       note: KMP_NOTE,
     },
     highlights: [
-      'One API for scheduling work on Android and iOS',
-      'Core artifact has no Ktor dependency; HTTP workers are a separate artifact',
-      'Test helpers ship as a separate artifact, kmpworker-testing',
-      'Migration notes for the v3 change are in the repository',
+      'One API for scheduling one-off, periodic, exact and chained work on Android and iOS',
+      'Task chains persist step progress and resume from the interrupted step across process death',
+      'Core artifact has no Ktor dependency; Ktor 3 HTTP workers, KSP factory codegen (kmpworker-ksp) and test helpers (kmpworker-testing) ship separately',
     ],
   },
   {
@@ -104,7 +104,7 @@ export const LIBRARIES: Library[] = [
       'Background tasks for Flutter that run in native Kotlin and Swift workers without starting the Flutter engine; the README lists 25+ built-in workers.',
     repo: 'https://github.com/brewkits/native_workmanager',
     targets: 'Android and iOS only.',
-    requirements: 'Android 8.0+ (minSdk 26), iOS 14.0+, Flutter 3.44+',
+    requirements: 'Android 8.0+ (minSdk 26), iOS 14.0+, Flutter 3.47+ (Dart 3.6+)',
     registry: {label: 'pub.dev: native_workmanager', url: 'https://pub.dev/packages/native_workmanager'},
     license: 'MIT',
     install: {language: 'bash', code: 'flutter pub add native_workmanager'},
@@ -152,17 +152,17 @@ export const LIBRARIES: Library[] = [
     name: 'hyper_render',
     platform: 'Flutter',
     summary:
-      'A Flutter HTML renderer built on a single custom render object, with CSS float layout, text selection, CJK and furigana support, and a flutter_html compatibility import.',
+      'A Flutter layout engine that renders HTML, Markdown and Quill Delta in a single custom RenderObject, with CSS float layout, text selection, CJK and furigana support, real-time AI/LLM token streaming, and a flutter_html compatibility import.',
     repo: 'https://github.com/brewkits/hyper_render',
     targets: 'Android, iOS, web, macOS, Windows and Linux.',
-    requirements: 'Flutter 3.10+',
+    requirements: 'Flutter 3.10+ (Dart 3.5+)',
     registry: {label: 'pub.dev: hyper_render', url: 'https://pub.dev/packages/hyper_render'},
     license: 'MIT',
     install: {language: 'bash', code: 'flutter pub add hyper_render'},
     highlights: [
-      'Drop-in import path for projects migrating from flutter_html',
-      'CSS float layout and text selection in one render object',
-      'Live web playground linked from the README',
+      'Single-RenderObject CSS float, flexbox, grid, table layout and cross-document text selection with XSS sanitization on by default',
+      'Real-time AI/LLM streaming controller (HyperStreamingController) with transient syntax repair',
+      'Drop-in compatibility import for projects migrating from flutter_html, plus a live web playground',
     ],
   },
 ];
