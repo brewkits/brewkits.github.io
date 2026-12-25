@@ -37,6 +37,9 @@ export default function About(): ReactNode {
           relevant repository so others can see it. To report a vulnerability, see <Link to="/security">Security</Link>.
         </p>
         <p>
+          Author identifier: <a href="https://orcid.org/0009-0009-7570-8672" rel="noopener">ORCID iD 0009-0009-7570-8672</a>.
+        </p>
+        <p>
           You can support the work through <a href="https://www.buymeacoffee.com/brewkits" rel="noopener">Buy Me a Coffee</a> or{' '}
           <a href="https://www.patreon.com/brewkits" rel="noopener">Patreon</a>; see <Link to="/sponsors">Sponsors</Link>.
         </p>
