@@ -1,87 +1,88 @@
-# 🏛️ BrewKits Ecosystem Showcase
-
-Welcome to the official hub of **BrewKits**. We are an elite organization dedicated to publishing high-performance, industrial-grade libraries for **Flutter** and **Kotlin Multiplatform (KMP)**.
-
-[![Website](https://img.shields.io/badge/Documentation-Website-0D47A1?style=for-the-badge&logo=docusaurus)](https://brewkits.github.io)
-[![Organization](https://img.shields.io/badge/Organization-BrewKits-252525?style=for-the-badge&logo=github)](https://github.com/brewkits)
-
----
-
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0D47A1&height=250&section=header&text=BrewKits%20Ecosystem&fontSize=80&animation=fadeIn&fontColor=ffffff" alt="BrewKits Header" />
 
-  <p align="center">
-    <strong>Architecting Industrial-Grade Libraries for Flutter & Kotlin Multiplatform</strong>
-  </p>
+# brewkits.dev
 
-  <p align="center">
-    <img src="https://img.shields.io/badge/Production--Ready-100%25-brightgreen?style=for-the-badge" />
-    <img src="https://img.shields.io/badge/Test--Coverage-≥70%25-orange?style=for-the-badge" />
-    <img src="https://img.shields.io/badge/Architecture-Clean--SOLID-blue?style=for-the-badge" />
-  </p>
+**Official documentation portal for BrewKits open-source libraries and the LAM film camera web experience.**
+
+[![Website](https://img.shields.io/badge/Live_Site-brewkits.dev-111827?style=flat-square)](https://brewkits.dev)
+[![Library Catalog](https://img.shields.io/badge/Catalog-brewkits.dev%2Flibraries-4F46E5?style=flat-square)](https://brewkits.dev/libraries)
+[![LAM Web](https://img.shields.io/badge/LAM_Film_Camera-brewkits.dev%2Flam-D97706?style=flat-square)](https://brewkits.dev/lam/)
+[![Docusaurus](https://img.shields.io/badge/Docusaurus-3.9-059669?style=flat-square&logo=docusaurus&logoColor=white)](https://docusaurus.io)
+
+[Live Website](https://brewkits.dev) &nbsp;·&nbsp; [Library Catalog](https://brewkits.dev/libraries) &nbsp;·&nbsp; [LAM Film Camera](https://brewkits.dev/lam/) &nbsp;·&nbsp; [GitHub Organization](https://github.com/brewkits)
+
 </div>
 
 ---
 
-## 🚀 The Hub of High-Performance Libraries
+## Repository Scope
 
-**BrewKits** is more than just code repositories. It is a curated ecosystem designed to solve the most complex technical challenges in modern mobile development.
+This repository serves two production surfaces under [`https://brewkits.dev`](https://brewkits.dev):
 
-### 📸 1. Media & Vision Kits
-*Hardware optimization, video processing, and real-time camera engines.*
-
-| Library | Tech Stack | Value | Status |
-| :--- | :--- | :--- | :--- |
-| **[brew-vision-core]** | KMP + C++ / OpenCV | Saves 500+ hours of Vision engineering. | 🏗️ Dev |
-| **[brew-camera-pro]** | Flutter + Native Buffer | Optimizes for 0ms latency camera streams. | 🏗️ Dev |
-
-### 🌉 2. Architecture & Bridge Kits
-*Standardized blueprints for unlimited project scalability.*
-
-| Library | Tech Stack | Value | Status |
-| :--- | :--- | :--- | :--- |
-| **[kmp-bridge-factory]** | KMP (Kotlin/Swift) | Absolute Type-safe communication bridge. | 🏗️ Dev |
-| **[flutter-pro-scaffold]** | Flutter Clean Arch | Reduces 30% setup time for new projects. | ✅ Stable |
-
-### 🚀 3. Publishing & Automation Kits
-*Tools for elite developers to publish professional libraries.*
-
-| Library | Tech Stack | Value | Status |
-| :--- | :--- | :--- | :--- |
-| **[brew-publisher]** | GitHub Actions / CI-CD | Auto-publish to pub.dev & Maven Central. | ✅ Stable |
+1. **BrewKits Engineering Portal (`/`, `/libraries`, `/docs`, `/blog`)** — Built with Docusaurus 3 and TypeScript. Hosts technical guides, publishing playbooks, security policies, and the canonical open-source library catalog generated from [`src/data/libraries.ts`](src/data/libraries.ts).
+2. **LAM Film Camera Web Experience (`static/lam/` → `/lam/`)** — Static multilingual product site (28-locale pricing & UI strings, prerendered `ja`/`ko`/`zh-tw` entry points), interactive WebGL 33³ LUT + True Skin v2 film simulator, camera manual, and release manifest (`version.json`).
 
 ---
 
-## 💎 Our Industrial Standards
+## Indexed Open-Source Libraries
 
-Every repository within the **BrewKits** organization must pass rigorous validation from a **Principal Architect**:
+Every library entry in [`src/data/libraries.ts`](src/data/libraries.ts) generates a dedicated route at `/libraries/<slug>` via [`plugins/libraries-routes.ts`](plugins/libraries-routes.ts):
 
-- ⚡ **Zero-Copy Architecture:** Data processing without redundant copying (critical for Vision Engines).
-- 🛡️ **Memory Safety:** Hardened leak detection and management in all KMP implementations.
-- 🧪 **Automated Validation:** Integrated CI/CD ensuring every commit meets QA standards.
-- 📖 **Deep Documentation:** Comprehensive guides available at [brewkits.github.io](https://brewkits.github.io).
+| Library | Ecosystem | Registry | Source |
+| :--- | :--- | :--- | :--- |
+| **kmpworkmanager** | Kotlin Multiplatform | [Maven Central](https://central.sonatype.com/artifact/dev.brewkits/kmpworkmanager) | [brewkits/kmpworkmanager](https://github.com/brewkits/kmpworkmanager) |
+| **Grant** | Kotlin Multiplatform | [Maven Central](https://central.sonatype.com/artifact/dev.brewkits/grant-core) | [brewkits/Grant](https://github.com/brewkits/Grant) |
+| **KRelay** | Kotlin Multiplatform | [Maven Central](https://central.sonatype.com/artifact/dev.brewkits/krelay) | [brewkits/KRelay](https://github.com/brewkits/KRelay) |
+| **hyper_render** | Flutter | [pub.dev](https://pub.dev/packages/hyper_render) | [brewkits/hyper_render](https://github.com/brewkits/hyper_render) |
+| **native_workmanager** | Flutter | [pub.dev](https://pub.dev/packages/native_workmanager) | [brewkits/native_workmanager](https://github.com/brewkits/native_workmanager) |
+| **flutter_debounce_throttle** | Flutter | [pub.dev](https://pub.dev/packages/flutter_debounce_throttle) | [brewkits/flutter_debounce_throttle](https://github.com/brewkits/flutter_debounce_throttle) |
+| **dart_debounce_throttle** | Pure Dart | [pub.dev](https://pub.dev/packages/dart_debounce_throttle) | [brewkits/flutter_debounce_throttle](https://github.com/brewkits/flutter_debounce_throttle/tree/main/packages/dart_debounce_throttle) |
 
 ---
 
-## 📊 Ecosystem Metrics
+## Directory Layout
+
+```text
+.
+├── docs/                       # Engineering & publishing guides (KMP & Flutter)
+├── blog/                       # Technical articles & release notes
+├── plugins/libraries-routes.ts # Dynamic static route generator for /libraries/<slug>
+├── src/
+│   ├── components/             # LibraryGrid, LibraryPage, UI components
+│   ├── data/libraries.ts       # Single source of truth for open-source library metadata
+│   └── pages/                  # Home, /libraries, /about, /security, /contributing
+├── static/
+│   └── lam/                    # LAM Film Camera product site, WebGL simulator & version.json
+└── docusaurus.config.ts        # Site configuration (strict onBrokenLinks: 'throw')
+```
+
+---
+
+## Local Development & Verification
+
+Requirements: **Node.js 20+** and **npm**.
+
+```bash
+# Install dependencies
+npm install
+
+# Start local development server
+npm start
+
+# Type-check TypeScript sources
+npm run typecheck
+
+# Production build (enforces strict broken-link checking across all routes)
+npm run build
+```
+
+---
+
+## Contact & Security
+
+- **General Inquiries:** [datacenter111@gmail.com](mailto:datacenter111@gmail.com)
+- **Vulnerability Disclosure:** [brewkits.dev/security](https://brewkits.dev/security)
 
 <div align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=brewkits&show_icons=true&theme=tokyonight&hide_border=true&title_color=0D47A1" width="48%" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=brewkits&layout=compact&theme=tokyonight&hide_border=true&title_color=0D47A1" width="48%" />
+  <sub>&copy; 2026 BrewKits. Documentation and website source maintained by BrewKits Engineering.</sub>
 </div>
-
----
-
-## 🤝 Connect & Support
-
-We build BrewKits to empower the mobile publishing community. Join us in setting new standards.
-
-- 🌐 **Documentation:** [brewkits.github.io](https://brewkits.github.io)
-- ☕ **Support:** [Sponsor on BuyMeACoffee](https://www.buymeacoffee.com/brewkits)
-- 💼 **Business:** [contact@brewkits.io](mailto:contact@brewkits.io)
-
----
-<p align="center">
-  <i>"Code is temporary. Architecture is forever."</i><br>
-  <b>© 2024 BrewKits Team. Built for the Elite.</b>
-</p>
