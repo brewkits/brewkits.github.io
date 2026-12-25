@@ -6,5 +6,11 @@
   "latestVersionName": "1.1.2",
   "storeUrl": "market://details?id=dev.brewkits.lam",
   "storeUrlIos": "itms-apps://apps.apple.com/app/id6773256954",
-  "latestVersionNameIos": "1.1.1"
+  "latestVersionNameIos": "1.1.1",
+  "promo": {
+    "id": "xmas-2026",
+    "kind": "sale",
+    "start": "2026-12-25T00:00:00Z",
+    "end": "2027-01-02T16:59:59Z"
+  }
 }
