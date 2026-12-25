@@ -1,6 +1,6 @@
 {
   "_readme": "Controls the web banner/price for LAM Pro only (lam_forever_xmas26). Edit enabled/start/end and push; no code change needed. Separate saleApple and salePlay tables match live App Store Connect & Google Play tiers read 2026-12-25. percent is null so no universal % is claimed (VN is -50% per Decree 128/2024; EU/TR locales in noStrikeLocales render the current store price without strikethrough/reduction badge per EU Omnibus Art. 6a).",
-  "enabled": false,
+  "enabled": true,
   "label": "Year-End Offer",
   "percent": null,
   "noStrikeLocales": ["de", "fr", "es", "pt", "it", "nl", "sv", "pl", "tr"],
@@ -25,8 +25,8 @@
     "uk": "Пропозиція кінця року",
     "ru": "Предложение конца года"
   },
-  "start": "2026-12-25T10:45:00+07:00",
-  "end": "2027-01-02T23:59:59+07:00",
+  "start": "2026-12-25T00:00:00Z",
+  "end": "2027-01-02T16:59:59Z",
   "saleApple": {
     "life": {
       "en": "$4.99",
