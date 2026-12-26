@@ -513,7 +513,7 @@
     {
       "id": "main",
       "name": "Bản chính (brewkits.dev/cv)",
-      "title": "Senior / Lead Mobile Engineer · Kotlin Multiplatform · Flutter · Android",
+      "title": "Senior / Lead Mobile Engineer",
       "summary": "Senior mobile engineer with 15+ years of mobile development, including 3 years of Flutter and production work in Kotlin Multiplatform. I build shared mobile architecture and SDKs that other teams and partners ship on, and I have led mobile teams of 3–10 engineers. I also built and released LAM, a film camera app on iOS and Android.",
       "template": "brewkits",
       "theme": "brewkits",
@@ -541,7 +541,7 @@
     {
       "id": "principal",
       "name": "Principal Mobile Engineer",
-      "title": "Target role: Principal Mobile Engineer | Android, Flutter & SDKs",
+      "title": "Principal Mobile Engineer",
       "summary": "I work on mobile SDKs and shared libraries for Android, Flutter and Kotlin Multiplatform.",
       "template": "compact",
       "theme": "teal",
@@ -568,7 +568,7 @@
     {
       "id": "lead",
       "name": "Mobile Team Lead",
-      "title": "Mobile Team Lead | Android & Flutter",
+      "title": "Mobile Team Lead",
       "summary": "I develop mobile apps and lead teams working with Android and Flutter.",
       "template": "classic",
       "theme": "teal",
@@ -595,7 +595,7 @@
     {
       "id": "uplive-android",
       "name": "JD · Uplive Android Developer",
-      "title": "Senior Android Engineer · Kotlin, Jetpack Compose, Audio & Graphics",
+      "title": "Senior Android Engineer",
       "summary": "Android engineer with 15+ years of mobile development, working mainly in Kotlin and Jetpack Compose. I have built real-time calling with WebRTC and OpenGL ES shader pipelines for live camera video, and I built and released LAM, a film camera app on Android and iOS. I started in mobile games at Gameloft, later built live social games, and have led mobile teams of 3–10 engineers.",
       "template": "brewkits",
       "theme": "brewkits",
@@ -617,7 +617,7 @@
         "pureprojects-2"
       ],
       "rewrite": {
-        "brewkits-lam": "Built and released LAM, a film camera app on Android and iOS, with Kotlin, Compose Multiplatform, OpenGL ES shaders and Media3: live film color in the viewfinder and up to 4K video on supported devices.",
+        "brewkits-lam": "Built and released LAM, a film camera app on Android and iOS, with Kotlin, Compose Multiplatform, CameraX, OpenGL ES shaders and MediaCodec: live film color in the viewfinder and up to 4K video on supported devices.",
         "brewkits-2": "Built KMP-VisionX, the camera SDK behind LAM. Its OpenGL ES shaders render each camera frame to the preview and the video encoder without copying pixels through the CPU.",
         "netacom-1": "Built real-time voice and video calling (WebRTC) and end-to-end encrypted messaging (Signal Protocol) in the shared messaging components for NetAlo, Hura and Dlink, as one of a five-person core team."
       },
