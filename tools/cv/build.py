@@ -7,7 +7,7 @@
 Writes
   static/cv.html         the public CV (brewkits.dev/cv) with the PDF and Word files embedded
   static/cv-studio.html  CV Studio, with cv.json as its starting data
-  static/cv-jd/<id>/     PDF and Word for each active JD in prep/registry.json (its cvVersion)
+  static/cv-jd/<id>/     PDF and Word for each cv.json version named "JD ..."
 
 The public page shows the version marked "publish": true in cv.json.
 
@@ -400,37 +400,26 @@ def build_one(cv, version_id):
 # ---------------------------------------------------------------- CVs for the JDs in /prep
 
 JD_DIR = os.path.join(ROOT, "static", "cv-jd")
-REGISTRY = os.path.join(ROOT, "prep", "registry.json")
 
 
 def build_jd_cvs(cv):
-    """One PDF and Word file per active JD in prep/registry.json, from the cv.json version it names.
+    """One PDF and Word file per JD version of cv.json: every version whose name starts with "JD".
 
-    Files go to static/cv-jd/<version id>/. A JD that is no longer active loses its files, so a CV
-    stays downloadable only while you apply there. Versions only change what differs from the master
-    CV, so these files follow every change to the master on the next build.
+    CV Studio names the versions it makes for a job "JD · <company> <role>" (the private prep site
+    hands them over). Files go to static/cv-jd/<version id>/; a version deleted in CV Studio loses
+    its files on the next build. Versions only change what differs from the master CV, so these
+    files follow every change to the master.
     """
-    if not os.path.exists(REGISTRY):
-        return []
-    with open(REGISTRY, encoding="utf-8") as f:
-        registry = json.load(f)
-    versions = {v["id"]: v for v in cv["versions"]}
-    wanted = []
-    for jd in registry.get("jds", []):
-        vid = jd.get("cvVersion")
-        if not vid or jd.get("status", "active") != "active":
-            continue
-        if vid not in versions:
-            sys.exit("prep/registry.json: JD %r names cvVersion %r, which is not in cv.json" % (jd["id"], vid))
-        wanted.append(vid)
+    wanted = [v for v in cv["versions"] if not v.get("publish") and re.match(r"\s*JD\b", v.get("name", ""))]
+    ids = {v["id"] for v in wanted}
     if os.path.isdir(JD_DIR):
         for name in os.listdir(JD_DIR):
-            if name not in wanted:
+            if name not in ids:
                 shutil.rmtree(os.path.join(JD_DIR, name))
     report = []
-    for vid in wanted:
-        pages = render_files(cv, versions[vid], os.path.join(JD_DIR, vid), "%s-%s" % (FILE_BASE, vid))
-        report.append((vid, pages))
+    for v in wanted:
+        pages = render_files(cv, v, os.path.join(JD_DIR, v["id"]), "%s-%s" % (FILE_BASE, v["id"]))
+        report.append((v["id"], pages))
     return report
 
 
