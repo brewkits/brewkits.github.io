@@ -39,28 +39,15 @@ jobs:
       - name: Check the /prep registry against its pages
         run: yarn check:prep
 
-      # CV Studio's "Đăng lên /cv" commits only tools/cv/cv.json. When the CV
-      # source is newer than the last generated static/cv.html, rebuild the
-      # CV pages here so the site always shows what cv.json says.
-      - name: Check whether the CV pages need a rebuild
-        id: cv
-        run: |
-          page=$(git log -1 --format=%H -- static/cv.html)
-          studio=$(git log -1 --format=%H -- static/cv-studio.html)
-          if [ -z "$page" ] || [ -z "$studio" ] \
-            || ! git diff --quiet "$page" HEAD -- tools/cv/cv.json tools/cv/build.py \
-            || ! git diff --quiet "$studio" HEAD -- tools/cv/cv.json tools/cv/build.py tools/cv/studio.html; then
-            echo "rebuild=true" >> "$GITHUB_OUTPUT"
-          fi
-
+      # CV Studio's "Đăng lên /cv" commits only tools/cv/cv.json. Build the CV pages on every
+      # deploy, so brewkits.dev/cv and the per-JD CVs in static/cv-jd/ (not committed) always
+      # follow the current cv.json and the JD statuses in prep/registry.json.
       - name: Set up Python for the CV build
-        if: steps.cv.outputs.rebuild == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Rebuild the CV pages from cv.json
-        if: steps.cv.outputs.rebuild == 'true'
+      - name: Build the CV pages and per-JD CVs from cv.json
         run: |
           sudo apt-get update -q
           # Carlito and Caladea have the same metrics as Calibri and Cambria,
@@ -73,6 +60,11 @@ jobs:
           if [ "$pages" != "2" ]; then
             echo "::warning title=CV PDF::The CV PDF has $pages pages, not 2. Check brewkits.dev/cv and shorten the CV in CV Studio."
           fi
+          echo "$out" | sed -n 's/^wrote static\/cv-jd\/\([^/]*\)\/ (\([0-9]*\) PDF pages)$/\1 \2/p' | while read -r id n; do
+            if [ "$n" != "2" ]; then
+              echo "::warning title=CV for a JD::The CV version $id has $n pages, not 2. Shorten it in CV Studio."
+            fi
+          done
 
       - name: Build website
         run: yarn build

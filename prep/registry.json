@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "updatedAt": "2026-12-26",
-  "$comment": "visibility: public = open source, link freely; own = your own private product, describe without paths; former-employer = describe the work generically, no repo names, paths or client internals.",
+  "$comment": "visibility: public = open source, link freely; own = your own private product, describe without paths; former-employer = describe the work generically, no repo names, paths or client internals. JD status: active = applying (its CV is built for download), done = process finished, withdrawn = no longer applying.",
   "projects": [
     {
       "name": "LAM (KMP-VisionX)",
@@ -146,7 +146,9 @@
         "level": "Mid → Principal",
         "priority": "P0 — Cốt lõi",
         "readMinutes": 10
-      }
+      },
+      "status": "active",
+      "statusUpdatedAt": "2026-12-26"
     }
   ],
   "topics": [

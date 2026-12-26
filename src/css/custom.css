@@ -533,3 +533,55 @@ html[data-prep-page='true'][data-prep-theme='light'] .footer__link-item {
   color: var(--bk-muted);
 }
 .prep-jd-card__gaps li + li { margin-top: 0.15rem; }
+
+/* JD status and per-JD CV */
+.prep-jd-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+}
+.prep-jd-controls__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+.prep-status-btn {
+  border: 1px solid var(--bk-border);
+  background: transparent;
+  color: var(--bk-muted);
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.82rem;
+  cursor: pointer;
+  min-height: 36px;
+}
+.prep-status-btn.is-active {
+  border-color: var(--bk-accent);
+  color: var(--bk-text);
+  font-weight: 600;
+}
+.prep-jd-controls__note {
+  font-size: 0.82rem;
+  color: var(--bk-muted);
+}
+.prep-jd-controls__save {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px dashed var(--bk-accent);
+  border-radius: 10px;
+  font-size: 0.84rem;
+}
+.prep-badge--status.prep-badge--active { border-color: var(--bk-accent); color: var(--bk-accent); }
+.prep-badge--status.prep-badge--done,
+.prep-badge--status.prep-badge--withdrawn { opacity: 0.75; }
+.prep-jd-card--done,
+.prep-jd-card--withdrawn { opacity: 0.72; }
+.prep-dash__cv { margin: 1.25rem 0; }
+.prep-dash__cv p { font-size: 0.92rem; color: var(--bk-muted); }
+@media (max-width: 768px) {
+  .prep-status-btn { min-height: 44px; }
+}

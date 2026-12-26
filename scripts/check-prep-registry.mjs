@@ -19,6 +19,7 @@ const registry = JSON.parse(fs.readFileSync(path.join(PREP, 'registry.json'), 'u
 const PRIORITIES = ['P0 — Cốt lõi', 'P1 — Điểm ăn tiền', 'P2 — Mở rộng'];
 const LEVELS = ['Mid', 'Senior', 'Principal', 'Mid → Principal', 'Senior → Principal'];
 const VISIBILITY = ['public', 'own', 'former-employer'];
+const JD_STATUS = ['active', 'done', 'withdrawn'];
 
 if (registry.schemaVersion !== 2) fail(`schemaVersion must be 2, found ${registry.schemaVersion}`);
 if (!/^\d{4}-\d{2}-\d{2}$/.test(registry.updatedAt ?? '')) fail('updatedAt must be YYYY-MM-DD');
@@ -48,6 +49,8 @@ for (const jd of registry.jds) {
     if (topic && !topic.jds.includes(jd.id)) fail(`topic ${t} is in JD ${jd.id} topicIds but does not list it in jds`);
   }
   if (!Array.isArray(jd.gaps)) warnings.push(`JD ${jd.id}: no gaps list`);
+  if (!JD_STATUS.includes(jd.status)) fail(`JD ${jd.id}: status must be one of ${JD_STATUS.join(', ')}`);
+  if (jd.statusUpdatedAt && !/^\d{4}-\d{2}-\d{2}$/.test(jd.statusUpdatedAt)) fail(`JD ${jd.id}: statusUpdatedAt must be YYYY-MM-DD`);
   if (jd.header) {
     if (!PRIORITIES.includes(jd.header.priority)) fail(`JD ${jd.id}: header.priority is not one of ${PRIORITIES.join(' | ')}`);
     if (!LEVELS.includes(jd.header.level)) fail(`JD ${jd.id}: header.level is not one of ${LEVELS.join(' | ')}`);
@@ -107,13 +110,22 @@ for (const jd of registry.jds) {
   if (!pages.has(jd.docPath)) fail(`JD ${jd.id}: docPath ${jd.docPath} matches no page in prep/`);
 }
 
-// CV version named by a JD: checked only where the private file exists (it is never committed).
+// CV version named by a JD: must be a version in tools/cv/cv.json (or in the git-ignored
+// tools/cv/versions.private.json, which only local builds read).
+const cvJson = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', 'cv', 'cv.json'), 'utf8'));
+const cvIds = new Set(cvJson.versions.map((v) => v.id));
 const privateCv = path.join(ROOT, 'tools', 'cv', 'versions.private.json');
 if (fs.existsSync(privateCv)) {
   const data = JSON.parse(fs.readFileSync(privateCv, 'utf8'));
-  const ids = new Set((data.versions ?? data).map((v) => v.id));
-  for (const jd of registry.jds) {
-    if (jd.cvVersion && !ids.has(jd.cvVersion)) fail(`JD ${jd.id}: cvVersion ${jd.cvVersion} is not in tools/cv/versions.private.json`);
+  for (const v of data.versions ?? data) cvIds.add(v.id);
+}
+for (const jd of registry.jds) {
+  if (!jd.cvVersion) continue;
+  if (!cvIds.has(jd.cvVersion)) fail(`JD ${jd.id}: cvVersion ${jd.cvVersion} is not a version in tools/cv/cv.json`);
+  const v = cvJson.versions.find((x) => x.id === jd.cvVersion);
+  if (v?.publish) fail(`JD ${jd.id}: cvVersion ${jd.cvVersion} is the published /cv version; give the JD its own version`);
+  if (jd.status === 'active' && !cvJson.versions.some((x) => x.id === jd.cvVersion)) {
+    fail(`JD ${jd.id}: an active JD's CV is built on deploy, so its version must be in cv.json, not only in the private file`);
   }
 }
 
