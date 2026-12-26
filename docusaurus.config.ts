@@ -17,11 +17,23 @@ const config: Config = {
   trailingSlash: false,
 
   onBrokenLinks: 'throw',
+
+  // /prep only: apply the saved reading theme and font size before first paint, so the page does not flash dark then light.
+  headTags: [
+    {
+      tagName: 'script',
+      attributes: {},
+      innerHTML: "(function(){try{var p=location.pathname;if(p!=='/prep'&&p.indexOf('/prep/')!==0)return;var d=document.documentElement;d.setAttribute('data-prep-page','true');var t=localStorage.getItem('brewkits_prep_theme_v1');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}d.setAttribute('data-prep-theme',t);var f=localStorage.getItem('brewkits_prep_font_v1');d.setAttribute('data-prep-font',f==='sm'||f==='lg'?f:'md');}catch(e){}})();",
+    },
+  ],
   markdown: {
+    mermaid: true,
     hooks: {
       onBrokenMarkdownLinks: 'warn',
     },
   },
+
+  themes: ['@docusaurus/theme-mermaid'],
 
   // Cấu hình ngôn ngữ (mặc định tiếng Anh)
   i18n: {
@@ -29,7 +41,18 @@ const config: Config = {
     locales: ['en'],
   },
 
-  plugins: ['./plugins/libraries-routes.ts'],
+  plugins: [
+    './plugins/libraries-routes.ts',
+    [
+      '@docusaurus/plugin-content-docs',
+      {
+        id: 'prep',
+        path: 'prep',
+        routeBasePath: 'prep',
+        sidebarPath: './sidebarsPrep.ts',
+      },
+    ],
+  ],
 
   presets: [
     [
@@ -44,9 +67,9 @@ const config: Config = {
         theme: {
           customCss: './src/css/custom.css',
         },
-        // Thin generated pages (tag lists, archive, author index) and the sponsor CTA page stay out of the sitemap.
+        // Thin generated pages (tag lists, archive, author index), sponsor CTA, and private interview prep stay out of the sitemap.
         sitemap: {
-          ignorePatterns: ['/blog/tags/**', '/blog/tags', '/blog/archive', '/blog/authors', '/blog/authors/**', '/sponsors'],
+          ignorePatterns: ['/blog/tags/**', '/blog/tags', '/blog/archive', '/blog/authors', '/blog/authors/**', '/sponsors', '/prep', '/prep/**'],
         },
       } satisfies Preset.Options,
     ],
@@ -134,7 +157,23 @@ const config: Config = {
     prism: {
       theme: prismThemes.dracula, // the site is black in both color modes (src/css/custom.css)
       darkTheme: prismThemes.dracula,
-      additionalLanguages: ['dart', 'yaml'], // Hỗ trợ highlight code Dart/Flutter
+      additionalLanguages: ['dart', 'yaml', 'kotlin', 'java', 'glsl', 'swift', 'groovy', 'bash'],
+    },
+    mermaid: {
+      theme: {light: 'dark', dark: 'dark'},
+      options: {
+        themeVariables: {
+          primaryColor: '#171a1f',
+          primaryTextColor: '#e7e9ee',
+          primaryBorderColor: '#ffc107',
+          lineColor: '#9aa0ab',
+          secondaryColor: '#111317',
+          tertiaryColor: '#23262d',
+          background: '#0b0c0f',
+          mainBkg: '#111317',
+          nodeBorder: '#ffc107',
+        },
+      },
     },
     colorMode: {
       defaultMode: 'dark',
