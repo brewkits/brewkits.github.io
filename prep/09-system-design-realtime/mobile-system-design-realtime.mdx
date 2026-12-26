@@ -1,0 +1,158 @@
+---
+id: mobile-system-design-realtime
+title: "09 · Mobile System Design: Real-Time, WebRTC, NATS, E2EE & Offline Sync"
+sidebar_label: "Mobile System Design & Real-Time"
+sidebar_position: 1
+---
+
+import TopicHeader from '@site/src/components/Prep/TopicHeader';
+import ProjectProof from '@site/src/components/Prep/ProjectProof';
+import InterviewQA from '@site/src/components/Prep/InterviewQA';
+
+<TopicHeader id="mobile-system-design-realtime" />
+
+## 1. Bản chất & Khung trả lời Mobile System Design (45 Phút Chuẩn Principal)
+
+Mọi bài phỏng vấn Mobile System Design (Chat/Call, Music/Video Feed, Offline-First Notes/POS, Real-Time Audio Stream) đều đi qua 5 bước kỷ luật:
+
+```mermaid
+flowchart LR
+    R["1. Làm rõ Yêu cầu (5p)<br/>Scale · Offline · Latency · OS Target"] --> API["2. Protocol & Data Model (10p)<br/>REST/gRPC/WebSocket/WebRTC<br/>Cursor Pagination · Idempotency"]
+    API --> ARCH["3. Client Architecture (15p)<br/>SSOT Room/Drift · Outbox Queue<br/>Media/Cache/State Machine"]
+    ARCH --> EDGE["4. Edge Cases Mobile (10p)<br/>Process Death · Network Switch<br/>Battery/Thermal · Backpressure"]
+    EDGE --> OBS["5. Observability & Rollout (5p)<br/>Crashlytics · SLIs · Feature Flags"]
+```
+
+### 1.1 Kiến trúc Offline-First + Outbox Sync (Không bao giờ mất dữ liệu user)
+1. User tạo/sửa dữ liệu → ghi ngay vào local DB (**Room/Drift**) với `client_id` (UUID), `sync_state = PENDING`, và `X-Idempotency-Key` → **UI phản hồi tức thì (Optimistic UI)**.
+2. **Outbox Worker (WorkManager)** chạy khi có mạng (`NetworkType.CONNECTED`), đẩy từng mutation lên server theo thứ tự, dùng exponential backoff + jitter.
+3. Server xử lý **idempotent** theo `X-Idempotency-Key` (tránh tạo trùng đơn/tin nhắn khi mạng rớt ngay lúc nhận response 200).
+4. **Conflict Resolution:** chọn rõ chiến lược theo nghiệp vụ — *Last-Write-Wins (server timestamp)* cho profile/settings, *Optimistic Locking (`version` / `ETag`)* cho form/đơn hàng, hoặc *CRDT / append-only log* cho ghi chú cộng tác.
+
+### 1.2 Real-Time Audio / Call / Messaging (WebRTC vs WebSocket vs NATS)
+```mermaid
+sequenceDiagram
+    participant A as Client A (Android/iOS)
+    participant SIG as Signaling / NATS / WS
+    participant ICE as STUN / TURN Server
+    participant B as Client B / Media Server (SFU)
+
+    A->>SIG: SDP Offer (codecs: Opus, H.264)
+    SIG->>B: Forward SDP Offer
+    B->>SIG: SDP Answer
+    SIG->>A: Forward SDP Answer
+    A<-->ICE: Gather ICE Candidates (Host / Srflx / Relay)
+    A<==>|"SRTP / UDP (P2P hoặc qua SFU)<br/>JitterBuffer + Opus PLC/FEC + AEC"|B
+```
+
+- **Backpressure cho Live Stream:** khi mạng hoặc thiết bị tiêu thụ chậm hơn tốc độ khung hình/âm thanh đến, **KHÔNG bao giờ dùng buffer vô hạn (`Channel.UNLIMITED`)** cho media real-time (sẽ OOM và trễ tăng dần tới vài chục giây!). Phải dùng ring buffer cố định hoặc `MutableSharedFlow(extraBufferCapacity = N, onBufferOverflow = BufferOverflow.DROP_OLDEST)` để giữ độ trễ ổn định (như trần 80–240 ms).
+- **End-to-End Encryption (Signal Protocol):** dùng **X3DH** (trao đổi khóa bất đồng bộ kể cả khi người nhận offline) + **Double Ratchet** (tự xoay khóa theo từng tin nhắn đảm bảo *Forward Secrecy* và *Post-Compromise Security*). Signal nay dùng **PQXDH** (thêm trao đổi khóa hậu lượng tử) thay X3DH — câu follow-up hay gặp ở mức Principal.
+
+---
+
+## 2. Lịch sử tiến hóa (Evolution Timeline)
+
+```mermaid
+timeline
+    title Tiến hóa Mobile Real-Time & Sync Architecture
+    2010–2016 : HTTP Polling + SQLite thủ công : Ngốn pin/mạng, không real-time, mất dữ liệu khi rớt mạng giữa chừng
+    2017–2020 : WebSocket + FCM + PJSIP/WebRTC P2P : Đẩy tin tức thời, gọi thoại P2P phổ biến nhưng yếu khi gọi nhóm đông
+    2021–2023 : WebRTC SFU + Signal Protocol E2EE + Offline Outbox : Gọi nhóm mượt qua SFU, bảo mật E2EE chuẩn công nghiệp, UI phản hồi tức thì
+    2024–2026 : NATS JetStream + HTTP/3 QUIC + Adaptive Jitter/Opus FEC + Multi-Region Sync : Phân tán độ trễ cực thấp, chịu rớt gói mạnh, chuyển mạng Wi-Fi↔5G liền mạch
+```
+
+---
+
+## 3. Ưu & Nhược điểm (Pros, Cons & Gotchas)
+
+| Thành phần System Design | Ưu điểm | Bẫy Mobile cực hay gặp |
+|---|---|---|
+| **Cursor Pagination vs Offset** | Cursor (`after_cursor`) không bị nhảy/trùng dòng khi có bài mới chèn vào đầu danh sách, query DB O(1) theo index. | Offset (`page=2&limit=20`) bị **trùng item** khi feed cập nhật và cực chậm khi `OFFSET 100000`. |
+| **WebRTC (UDP/SRTP)** | Độ trễ cực thấp (`< 150 ms`), sẵn AEC/AGC/NS, ICE xuyên NAT. | Chi phí **TURN server** cao khi 15–20% user nằm sau symmetric NAT doanh nghiệp/4G; cần xử lý **IP handover** khi chuyển Wi-Fi ↔ 4G! |
+| **NATS Core vs JetStream** | Siêu nhẹ, fan-out pub/sub cực nhanh; JetStream bổ sung persistence & Ack policy. | Dùng sai `AckPolicy` cho live audio (chờ ack lại gói cũ) làm tăng độ trễ → live audio phải đặt **`AckPolicy.None` + `DeliverPolicy.New`**! |
+| **Offline Outbox** | Trải nghiệm mượt 100% không phụ thuộc sóng yếu. | Quên gắn `accountId` vào bảng outbox → user đăng xuất rồi đăng nhập tài khoản khác làm **đẩy nhầm dữ liệu tài khoản cũ lên tài khoản mới**! |
+
+---
+
+## 4. So sánh các ứng viên (Head-to-Head Matrix — Giao thức Real-Time)
+
+| Tiêu chí | `REST + FCM Push` | `SSE (Server-Sent Events)` | `WebSocket` | `NATS / JetStream` | `WebRTC (UDP)` |
+|---|---|---|---|---|---|
+| Chiều giao tiếp | 1 chiều (+ push nền) | Server → Client | 2 chiều (TCP) | Pub/Sub phân tán (TCP) | 2 chiều P2P/SFU (**UDP**) |
+| Độ trễ | Cao | Thấp | Thấp | Rất thấp | **Cực thấp (Real-time A/V)** |
+| Chịu rớt gói (Head-of-line blocking) | Bị TCP chặn | Bị TCP chặn | Bị TCP chặn | Bị TCP chặn | **Không chặn (UDP + PLC/FEC)** |
+| Phù hợp cho | Thông báo, đồng bộ nền | AI token streaming, giá chứng khoán | Chat, trạng thái online, game turn-based | Audio/telemetry bus nội bộ, microservices | Gọi thoại/video, livestream tương tác |
+
+---
+
+## 5. Best Practices & Production Config
+
+- **Network Handover (Wi-Fi ↔ 4G):** đăng ký `ConnectivityManager.NetworkCallback`, gọi `handleIpChange` (SIP) / ICE restart (WebRTC) / reconnect có **exponential backoff + jitter** (tránh **Thundering Herd** khi server vừa khởi động lại làm 100,000 máy cùng reconnect trong 1 giây!).
+- **Heartbeat & Doze Mode:** khi app chạy nền dài hơi cần giữ kết nối (như agent quản lý thiết bị), kết hợp Foreground Service + `AlarmManager.setExactAndAllowWhileIdle` kèm `BroadcastReceiver.goAsync()` + `WakeLock` ngắn có timeout cứng. Exact alarm cần quyền `SCHEDULE_EXACT_ALARM` (Android 12+, mặc định bị từ chối với app mới cài từ Android 14).
+- **Bảo mật đường truyền:** Certificate Pinning theo **SPKI SHA-256** (hỗ trợ xoay chứng chỉ với ít nhất 2 pin: primary + backup, cộng OTA pinning store để tránh "brick" app khi chứng chỉ hết hạn!).
+
+---
+
+## 6. Kinh nghiệm thực tế & Đối chiếu Code dự án của bạn
+
+<ProjectProof
+  items={[
+    {
+      project: 'Netacom — WebRTC Calling & Signal Protocol E2EE (CV Milestone)',
+      category: 'Dự án cty cũ',
+      visibility: 'Sanitized',
+      refPath: 'cv.json:employment[netacom] — Core & SDK team (NetAlo, Hura, Dlink, VNDirect SDK)',
+      problem: 'Xây dựng lõi gọi thoại/video thời gian thực (WebRTC) và nhắn tin mã hóa đầu cuối (Signal Protocol) dùng chung cho nhiều ứng dụng nhắn tin và đóng gói SDK cho đối tác tài chính (VNDirect).',
+      solution: 'Thiết kế các component cốt lõi đa nền tảng (Kotlin/Java/C++/WebSocket/WebRTC/Signal Protocol) quản lý phiên khóa E2EE, luồng signaling, ICE/TURN fallback và giao diện SDK sạch cho app đối tác tích hợp.',
+      impact: 'Chạy thực tế trên nhiều ứng dụng production và đối tác doanh nghiệp lớn tại Việt Nam.',
+    },
+    {
+      project: 'Công ty cũ — Audio streaming độ trễ thấp tới nhiều người nghe',
+      category: 'Dự án cty cũ',
+      visibility: 'Sanitized',
+      refPath: 'Kinh nghiệm ở công ty cũ — chỉ mô tả kiến trúc chung, không kèm tên repo, đường dẫn hay chi tiết nội bộ',
+      problem: 'Truyền âm thanh trực tiếp độ trễ thấp từ thiết bị Android tới nhiều client nghe cùng lúc mà không tích lũy độ trễ hay OOM khi một client mạng chậm.',
+      solution: 'Server Ktor nhận PCM qua TCP có đóng khung ([1B type][4B len][payload], tcpNoDelay), đẩy vào audio bus MutableSharedFlow(extraBufferCapacity = 256, DROP_OLDEST) fan-out ra WebSocket, ring buffer giữ trần độ trễ 80–240 ms; phía Android nhận qua NATS JetStream với AckPolicy.None + DeliverPolicy.New, adaptive JitterBuffer và Opus PLC/FEC.',
+      impact: 'Minh họa trọn vẹn backpressure, framing, jitter buffer và chống mất gói end-to-end.',
+    },
+    {
+      project: 'kmp_base & flutter_base — Account-Scoped Offline Outbox & OTA Pinning',
+      category: 'Base Project',
+      visibility: 'Sanitized',
+      refPath: 'flutter_base · app_database.dart, rest_client.dart · kmp_base · NetworkClient.kt',
+      problem: 'Thiết kế tầng đồng bộ offline và bảo mật mạng chịu tải lỗi (chaos testing) mà không làm rò rỉ outbox giữa 2 tài khoản hoặc brick app khi chứng chỉ TLS xoay vòng.',
+      solution: 'Gắn accountId vào bảng outbox để clearSessionData() không xóa nhầm dữ liệu chờ gửi; bọc CircuitBreaker + Idempotency-Key + DedupInterceptor + PinnedHttpClientAdapter có OTA PinningStore; kiểm chứng bằng bộ chaos mock server tự viết.',
+      impact: 'Sẵn sàng vẽ lại toàn bộ sơ đồ Offline-First + Resilient Networking lên bảng trắng trong mọi buổi phỏng vấn System Design.',
+    }
+  ]}
+/>
+
+---
+
+## 7. Bộ câu hỏi Phỏng vấn Xoáy sâu (Song ngữ EN–VI)
+
+<InterviewQA
+  items={[
+    {
+      level: 'Senior',
+      questionEn: 'Design an offline-first music library / playlist sync feature for Android.',
+      questionVi: 'Thiết kế tính năng đồng bộ thư viện/playlist nhạc hỗ trợ offline-first trên Android.',
+      answer: '1) SSOT là Room (WAL mode) tách bảng tracks, playlists, sync_outbox (gắn accountId + idempotencyKey + retryCount). 2) UI chỉ observe Flow từ Room → thao tác tạo/sắp xếp playlist cập nhật ngay (Optimistic UI). 3) WorkManager UniqueWork (NetworkType.CONNECTED, exponential backoff) đọc outbox đẩy lên server; server chống ghi đúp bằng Idempotency-Key. 4) Tải file audio qua ExoPlayer SimpleCache / WorkManager FGS có kiểm tra dung lượng đĩa và resumable range download (HTTP Range header). 5) Xử lý xung đột bằng version/ETag hoặc LWW tùy nghiệp vụ.',
+      trap: 'Đừng quên hỏi rõ giới hạn dung lượng cache offline (LRU eviction) và quyền tải lại khi user hết gói Pro / đổi tài khoản.'
+    },
+    {
+      level: 'Principal',
+      questionEn: 'How do you handle Wi-Fi to 4G/5G network handover during an active VoIP/WebRTC call without dropping audio?',
+      questionVi: 'Bạn xử lý chuyển mạng Wi-Fi sang 4G/5G ngay giữa cuộc gọi VoIP/WebRTC thế nào để không đứt cuộc gọi?',
+      answer: 'Lắng nghe thay đổi mạng qua ConnectivityManager.NetworkCallback. Với WebRTC: giữ kênh signaling sẵn sàng reconnect nhanh, kích hoạt ICE Restart tạo cặp candidate mới cho interface mạng mới (có TURN TCP/TLS fallback nếu mạng di động chặn UDP). Với PJSIP: gọi mEndpoint.handleIpChange(IpChangeParam) để tái tạo transport và gửi re-INVITE cập nhật SDP. Phía audio buffer duy trì JitterBuffer + Opus PLC/FEC để che mất gói trong 0.5–1.5 giây chuyển giao.',
+      trap: 'Nhắc thêm thực tế Android 14+: quá trình gọi bắt buộc chạy trên Foreground Service type phoneCall|microphone và giữ AudioFocus TRANSIENT_EXCLUSIVE.'
+    },
+    {
+      level: 'Principal',
+      questionEn: 'How do you prevent a Thundering Herd outage and cascading failures from mobile clients when backend recovers from downtime?',
+      questionVi: 'Bạn ngăn hiện tượng Thundering Herd và sập dây chuyền từ hàng trăm nghìn máy mobile khi backend vừa khôi phục sau sự cố như thế nào?',
+      answer: '1) Exponential Backoff kết hợp Full Jitter (ngẫu nhiên hóa thời gian thử lại để giãn tải thay vì mọi máy retry cùng 1 giây). 2) Client-side Circuit Breaker (mở mạch tạm dừng gọi khi tỷ lệ lỗi 5xx vượt ngưỡng, chỉ thăm dò nửa-mở sau cooldown). 3) Tôn trọng header Retry-After khi nhận 429/503. 4) Phân tách lỗi transient 5xx ở endpoint /auth/refresh khỏi 401 thật để không kích hoạt bão re-login hàng loạt (như TokenRefreshTransientException trong kmp_base).',
+      trap: 'Nếu có WebSocket/NATS reconnect, cũng bắt buộc thêm random jitter trước khi mở lại kết nối.'
+    }
+  ]}
+/>

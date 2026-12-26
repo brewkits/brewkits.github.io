@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
 """Build the CV pages from tools/cv/cv.json.
 
-    python3 tools/cv/build.py            # from the repo root
+    python3 tools/cv/build.py                    # from the repo root
+    python3 tools/cv/build.py --version ID       # one version's PDF and Word file, for your own use
 
 Writes
   static/cv.html         the public CV (brewkits.dev/cv) with the PDF and Word files embedded
   static/cv-studio.html  CV Studio, with cv.json as its starting data
 
 The public page shows the version marked "publish": true in cv.json.
+
+With --version, only tools/cv/out/ is written (it is not committed). That build also reads
+tools/cv/versions.private.json when it exists: versions tailored to one job description, kept out
+of git so the public repo does not show where you apply. The normal build never reads that file.
 Needs python-docx (pip install python-docx) and LibreOffice (soffice) for the PDF.
 """
 import base64, html, json, os, re, shutil, subprocess, sys, tempfile
@@ -320,6 +325,59 @@ def build_html(view, pdf_b64, docx_b64):
 """
 
 
+# ---------------------------------------------------------------- one version, local only
+
+PRIVATE_VERSIONS = os.path.join(HERE, "versions.private.json")
+OUT_DIR = os.path.join(HERE, "out")
+
+
+def private_versions(cv):
+    """Versions from versions.private.json; each must have a new id and need no publish flag."""
+    if not os.path.exists(PRIVATE_VERSIONS):
+        return []
+    with open(PRIVATE_VERSIONS, encoding="utf-8") as f:
+        data = json.load(f)
+    versions = data.get("versions", []) if isinstance(data, dict) else data
+    taken = {v["id"] for v in cv["versions"]}
+    known = set()
+    for key in ["highlights", "employment", "projects", "skills", "education", "languages", "courses", "extra"]:
+        for item in cv.get(key, []):
+            known.add(item["id"])
+            known.update(b["id"] for b in item.get("bullets", []))
+    main_layout = next(v for v in cv["versions"] if v.get("publish"))["layout"]
+    for v in versions:
+        if v["id"] in taken:
+            sys.exit("versions.private.json: id %r is already used in cv.json" % v["id"])
+        if v.get("publish"):
+            sys.exit("versions.private.json: %r must not set publish" % v["id"])
+        unknown = (set(v.get("off", [])) | set(v.get("rewrite", {}))) - known
+        if unknown:
+            sys.exit("versions.private.json: %r names ids not in cv.json: %s" % (v["id"], ", ".join(sorted(unknown))))
+        v.setdefault("layout", main_layout)
+        taken.add(v["id"])
+    return versions
+
+
+def build_one(cv, version_id):
+    versions = cv["versions"] + private_versions(cv)
+    match = [v for v in versions if v["id"] == version_id]
+    if not match:
+        sys.exit("no version %r; known: %s" % (version_id, ", ".join(v["id"] for v in versions)))
+    view = resolve(cv, match[0])
+    if not shutil.which("soffice"):
+        sys.exit("LibreOffice (soffice) is needed to make the PDF")
+    os.makedirs(OUT_DIR, exist_ok=True)
+    base = "%s-%s" % (FILE_BASE, version_id)
+    docx_path = os.path.join(OUT_DIR, base + ".docx")
+    build_docx(view, docx_path)
+    subprocess.run(["soffice", "--headless", "--convert-to", "pdf", "--outdir", OUT_DIR, docx_path],
+                   check=True, capture_output=True, timeout=180)
+    with open(os.path.join(OUT_DIR, base + ".pdf"), "rb") as f:
+        pages = len(re.findall(rb"/Type\s*/Page(?!s)", f.read()))
+    print("wrote tools/cv/out/%s.pdf and .docx (version: %s)" % (base, version_id))
+    print("PDF pages: %d" % pages)
+
+
 # ---------------------------------------------------------------- CV Studio
 
 def build_studio(cv):
@@ -337,6 +395,10 @@ def build_studio(cv):
 
 def main():
     cv, version = load(os.path.join(HERE, "cv.json"))
+    if len(sys.argv) == 3 and sys.argv[1] == "--version":
+        return build_one(cv, sys.argv[2])
+    if len(sys.argv) > 1:
+        sys.exit("usage: build.py [--version ID]")
     view = resolve(cv, version)
     if not shutil.which("soffice"):
         sys.exit("LibreOffice (soffice) is needed to make the PDF")

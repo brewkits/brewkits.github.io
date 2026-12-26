@@ -1,0 +1,181 @@
+---
+id: ads-mediation-billing-firebase-sdk
+title: "07 · AdMob, Ad Mediation, Billing, Firebase & SDK Design"
+sidebar_label: "Ads, Mediation, Billing & Firebase"
+sidebar_position: 1
+---
+
+import TopicHeader from '@site/src/components/Prep/TopicHeader';
+import ProjectProof from '@site/src/components/Prep/ProjectProof';
+import InterviewQA from '@site/src/components/Prep/InterviewQA';
+
+<TopicHeader id="ads-billing-firebase-sdk" />
+
+## 1. Bản chất & Cơ chế bên dưới (Under the Hood)
+
+### 1.1 AdMob, UMP Consent & Ad Mediation (Waterfall vs Hybrid Bidding)
+Với các công ty game/app global như **Uplive**, doanh thu đến từ sự kết hợp giữa **IAP** và **Ad Mediation** (AppLovin MAX, ironSource LevelPlay, Meta Audience Network, AdMob). Luồng khởi tạo an toàn bắt buộc tôn trọng thứ tự: **Kiểm tra quyền Ad-Free (Billing) → UMP/GDPR Consent → Async SDK Init → Preload**:
+
+```mermaid
+flowchart LR
+    START["App Start (Sau Frame 1)"] --> BILL["Query Play Billing / RevenueCat<br/>Có gói Ad-Free / Pro?"]
+    BILL -- "Có (Đã mua)" --> SKIP["Bỏ qua toàn bộ Ad SDK<br/>Tiết kiệm RAM/Pin/ANR"]
+    BILL -- "Chưa mua" --> UMP["Google UMP Consent<br/>(GDPR / EEA / IAB TCFv2)"]
+    UMP --> INIT["Async Init Mediation / AdMob<br/>(Background Coroutine)"]
+    INIT --> AUCTION["Hybrid Auction:<br/>In-App Bidding (Real-time)<br/>+ Waterfall dự phòng"]
+    AUCTION --> SHOW["Show với Cooldown +<br/>AtomicBoolean isShowing Guard"]
+    SHOW --> REV["OnPaidEventListener →<br/>Firebase / Adjust / AppsFlyer ROAS"]
+```
+
+- **Waterfall truyền thống:** gọi tuần tự từng Ad Network theo sàn eCPM đặt tay từ cao xuống thấp → độ trễ cao (tăng thời gian chờ, giảm fill rate) và phải chỉnh tay liên tục.
+- **In-App Bidding (Header Bidding):** tất cả network đấu giá song song theo thời gian thực ngay trước khi hiển thị → mạng trả giá cao nhất thắng ngay lập tức. Thực tế các studio lớn chạy **Hybrid** (Bidding làm chủ lực + vài tầng waterfall back-up).
+- **Chống ANR từ Ad SDK (cực quan trọng trên Android):** Ad SDK khởi tạo WebView, đọc disk và load nhiều adapter native — **tuyệt đối không** khởi tạo đồng bộ chặn `Application.onCreate()`, bật cờ tối ưu hóa khởi tạo nền (`OPTIMIZE_INITIALIZATION` / `OPTIMIZE_AD_LOADING`), luôn kiểm tra **TTL của quảng cáo đã preload** (vd App Open Ad thường hết hạn sau **4 giờ**), và **destroy `NativeAd`** khi View detach để chống memory leak nặng!
+
+### 1.2 Google Play Billing & RevenueCat Hardening
+- Mọi giao dịch một lần (non-consumable) hoặc gói đăng ký **bắt buộc phải `acknowledgePurchase()` trong vòng 3 ngày**, nếu không Google Play sẽ **tự động hoàn tiền (auto-refund)**!
+- **Race conditions kinh điển:** người dùng bấm mua 2 lần liên tiếp; Google Play trả `PENDING` (chuyển khoản / cửa hàng tiện lợi); trả lời `CustomerInfo` cũ đến sau câu trả lời mới (`out-of-order`); hoặc khôi phục giao dịch lúc rớt mạng làm mất tạm quyền Pro nếu không có offline grace cache.
+
+### 1.3 Firebase Production Patterns (Analytics, Crashlytics, Remote Config)
+- **Analytics:** thiết kế taxonomy sự kiện gọn (`snake_case`), không đẩy chuỗi tự do làm bùng nổ cardinality; luôn tôn trọng GDPR consent (`analytics_storage = DENIED` mặc định ở EU cho tới khi user đồng ý).
+- **Crashlytics:** bật tự động upload R8 mapping + NDK native symbols (`ndk.debugSymbolLevel = "FULL"`), dùng `setCustomKey` + `log()` breadcrumb, và ghi nhận **non-fatal exceptions** cho lỗi billing/network/fallback.
+- **Remote Config:** luôn có **in-app defaults**, fetch nền & kích hoạt ở **lần mở app kế tiếp** (không block splash screen chờ mạng làm rớt retention!), chỉ dùng real-time listener cho kill-switch khẩn cấp.
+
+---
+
+### 1.4 Đặc thù game: Rewarded, Families policy & Unity bridge
+- **Rewarded ad:** cấp phần thưởng theo **server-side verification (SSV)** callback chứ không chỉ theo callback phía client; giới hạn tần suất (frequency cap) theo phiên/ngày; xử lý callback đến khi Activity đã hủy.
+- **Google Play Families policy:** nếu game có người chơi nhỏ tuổi, chỉ dùng Ad SDK trong danh sách *Families Self-Certified*, bật `tagForChildDirectedTreatment` / `tagForUnderAgeOfConsent`, không thu Advertising ID của trẻ em.
+- **Game viết bằng Unity:** phần Android thường là native plugin (AAR) gọi qua `AndroidJavaClass` / `AndroidJavaProxy`, callback về C# qua `UnitySendMessage` hoặc proxy; chú ý thread của callback, R8 keep rule cho class được gọi bằng reflection, và upload IL2CPP symbols lên Crashlytics.
+- **Play Billing 8:** bỏ `queryPurchaseHistoryAsync`, thêm tự kết nối lại (`enableAutoServiceReconnection`); dùng Play Integrity API để chống gian lận IAP và điểm số.
+
+
+## 2. Lịch sử tiến hóa (Evolution Timeline)
+
+```mermaid
+timeline
+    title Tiến hóa Mobile Monetization & Telemetry
+    2014–2018 : AdMob đơn lẻ + Waterfall thủ công + Fabric Crashlytics : Quản lý eCPM thủ công, Ad SDK hay gây ANR và leak WebView
+    2019–2021 : AppLovin MAX / ironSource + Play Billing 3–4 : Bùng nổ In-App Bidding, Google ép acknowledge giao dịch trong 3 ngày
+    2022–2024 : Google UMP (TCFv2 bắt buộc EU/UK) + RevenueCat + Firebase GA4 : Bắt buộc CMP chứng nhận Google cho GDPR; tập trung đo ROAS ad-impression level (ILRD)
+    2025–2026 : Play Billing 7–8 + Consent Mode v2 (Google dừng Privacy Sandbox 10/2025) : Siết chặt quyền riêng tư (AD_ID, GDPR default-off), tách sạch tầng SDK tích hợp đa framework
+```
+
+---
+
+## 3. Ưu & Nhược điểm (Pros, Cons & Gotchas)
+
+| Thành phần | Ưu điểm | Nhược điểm & Bẫy Production |
+|---|---|---|
+| **Ad Mediation (MAX / ironSource / AdMob)** | Tăng eCPM & fill rate nhờ cạnh tranh đa nguồn; có ILRD (`OnPaidEventListener`) để tối ưu chiến dịch UA. | Phình kích thước APK/AAB (nhiều adapter + native libs), tăng tỷ lệ **ANR WebView/Main thread**, rủi ro hiện đè quảng cáo nếu thiếu `AtomicBoolean` & cooldown. |
+| **UMP / GDPR** | Tuân thủ luật EU/UK, không bị khóa tài khoản AdMob. | Tích hợp sai làm app tải quảng cáo **trước khi** có chuỗi `IABTCF_*` → mất doanh thu toàn thị trường EU hoặc bị Google cảnh báo. |
+| **Remote Config** | Đổi tần suất quảng cáo, A/B test paywall, bật tắt tính năng mà không cần chờ duyệt Store. | **Bẫy nguy hiểm:** `fetchAndActivate()` đồng bộ ngay lúc mở app → màn hình splash đứng 3–5 giây khi mạng yếu; đặt Remote Config vào đường chụp ảnh/offline core làm mất tính ổn định. |
+
+---
+
+## 4. So sánh các ứng viên (Head-to-Head Matrix)
+
+| Tiêu chí | `Google AdMob` (Đơn lẻ) | `AppLovin MAX` | `ironSource (Unity LevelPlay)` |
+|---|---|---|---|
+| Mô hình chính | Mạng quảng cáo + Mediation cơ bản | Mediation mạnh hàng đầu cho casual/hybrid game | Mediation mạnh trong hệ sinh thái Unity / game mobile |
+| Bidding & Tối ưu UA | Tốt, sẵn Google ecosystem | Rất mạnh về kết nối UA (AppLovin AppDiscovery) | Mạnh về A/B testing waterfall & Unity Ads |
+| Độ phức tạp SDK | Gọn nhất | Nặng hơn (nhiều adapter network) | Nặng hơn (nhiều adapter network) |
+| **Trả lời trung thực khi PV Uplive** | **Đã xây thư viện quảng cáo dùng chung cho production** gồm Billing 8 + UMP 3.2 + TCFv2 + Inter/Open/Native/Banner + `OnPaidEventListener`. | Nắm chắc kiến trúc Adapter/Bidding/ILRD/ANR guard; **nói thẳng** thư viện đó hiện bọc AdMob thuần và dễ mở rộng thêm adapter MAX/ironSource nhờ thiết kế abstraction. | Tương tự — trung thực 100%, không chém gió đã tích hợp adapter khi repo chưa có! |
+
+---
+
+## 5. Best Practices & Production Config
+
+### 5.1 Khởi tạo Ad SDK không gây ANR (Manifest Flags + Coroutine Background)
+```xml
+<!-- AndroidManifest.xml: Đẩy init & load ad khỏi Main thread -->
+<meta-data android:name="com.google.android.gms.ads.flag.OPTIMIZE_INITIALIZATION" android:value="true" />
+<meta-data android:name="com.google.android.gms.ads.flag.OPTIMIZE_AD_LOADING" android:value="true" />
+```
+```kotlin
+// Chặn hiện trùng bằng AtomicBoolean + kiểm tra TTL 4 giờ cho App Open Ad
+private val isShowingAd = AtomicBoolean(false)
+private fun isAdFresh(loadedAtMs: Long) = (SystemClock.elapsedRealtime() - loadedAtMs) < TimeUnit.HOURS.toMillis(4)
+```
+
+### 5.2 Remote Config an toàn (Fetch nền, kích hoạt kỳ sau)
+```kotlin
+remoteConfig.setConfigSettingsAsync(remoteConfigSettings {
+    minimumFetchIntervalInSeconds = if (BuildConfig.DEBUG) 0L else 3_600L
+})
+remoteConfig.setDefaultsAsync(R.xml.remote_config_defaults)
+// Kích hoạt bản đã tải từ lần mở trước (0 ms chờ mạng), rồi fetch nền cho lần mở kế tiếp
+remoteConfig.activate().addOnCompleteListener { remoteConfig.fetch() }
+```
+
+---
+
+## 6. Kinh nghiệm thực tế & Đối chiếu Code dự án của bạn
+
+<ProjectProof
+  items={[
+    {
+      project: 'Thư viện quảng cáo dùng chung (dự án cũ) — AdMob + Play Billing 8 + UMP 3.2',
+      category: 'Dự án cty cũ',
+      visibility: 'Sanitized',
+      refPath: 'Kinh nghiệm ở công ty cũ — chỉ mô tả kiến trúc chung, không kèm tên repo, đường dẫn hay chi tiết nội bộ',
+      problem: 'Nhiều app Android cần tích hợp AdMob + Play Billing + GDPR mà không lặp code, không tải quảng cáo cho người đã mua gói bỏ quảng cáo, không leak NativeAd, và theo dõi doanh thu từng impression.',
+      solution: 'Đóng gói thành thư viện Maven: query Play Billing 8 (INAPP + SUBS) trước khi chạy UMP 3.2; đọc chuỗi bit IABTCF_PurposeConsents và IABTCF_VendorConsents (Google vendor 755) để phân biệt consent đủ/một phần/từ chối; theo dõi Activity trên cùng qua ProcessLifecycleOwner + ActivityLifecycleCallbacks; chặn load trùng, cooldown giữa các lần show interstitial, destroy NativeAd khi view detach; OnPaidEventListener gửi doanh thu theo impression.',
+      impact: 'Dùng lại cho nhiều app production. (Lưu ý tự nhìn nhận điểm cải tiến khi PV: bổ sung check TTL 4h cho AppOpen và trừu tượng hóa interface cho MAX/ironSource adapter.)',
+    },
+    {
+      project: 'LAM (KMP-VisionX) — RevenueCat Hardening & GDPR Firebase',
+      category: 'LAM',
+      visibility: 'Sanitized',
+      refPath: 'LAM · RevenueCatBillingManager.kt, AnalyticsConsent.kt, LamFirebaseBridge.swift',
+      problem: 'Thanh toán IAP đa nền tảng gặp lỗi out-of-order CustomerInfo, double-tap restore, kẹt sheet thanh toán, và lỗi crash release trên iOS khi gọi Firebase từ KMP qua performSelector.',
+      solution: 'Xây classifyPurchaseError (tách ALREADY_OWNED -> tự silent syncEntitlements), isStaleCustomerInfo chặn rollback quyền lợi, purchaseMutex/restoreMutex chống bấm đúp, ProEntitlementCache giữ 7 ngày offline grace, không hạ quyền khi restore lỗi mạng; cấu hình Firebase mặc định tắt ở Manifest (analytics_storage=DENIED), cô lập máy không GMS, Upload NDK symbols FULL; fix bug arm64 iOS bằng NSArray trampoline & NSNumber thay Swift Bool.',
+      impact: 'Thanh toán và khôi phục quyền mua ổn định thực tế trên cả Play Store & App Store (bao gồm cả xử lý promo code $0 và sale theo từng vùng).',
+    },
+    {
+      project: 'HDBank & Netacom — Multi-Framework SDK Design (CV Milestone)',
+      category: 'Dự án cty cũ',
+      visibility: 'Sanitized',
+      refPath: 'cv.json:employment[hdbank,netacom] — Onboarding/eKYC SDK (VinApp, Vietjet Air) & Chat/Call SDK (VNDirect)',
+      problem: 'Đóng gói SDK native (Kotlin/Swift) để nhúng vào hệ sinh thái đối tác dùng đủ loại công nghệ (Native, React Native, Flutter) mà không xung đột dependency hay phình dung lượng.',
+      solution: 'Thiết kế public API mặt tiền (facade) tối giản, ẩn toàn bộ DI nội bộ (không ép host app cài Hilt!), khóa API bằng explicitApi / Binary Compatibility Validator, cấu hình consumerProguardFiles chuẩn R8 để đối tác bật minify không gãy SDK.',
+      impact: 'Ship thành công lên các siêu ứng dụng thực tế tại Việt Nam (VinApp, Vietjet Air, VNDirect).',
+    },
+  ]}
+/>
+
+---
+
+## 7. Bộ câu hỏi Phỏng vấn Xoáy sâu (Song ngữ EN–VI)
+
+<InterviewQA
+  items={[
+    {
+      level: 'Senior',
+      questionEn: 'A user watched a rewarded ad but did not get the reward. How do you debug and design this flow?',
+      questionVi: 'Người dùng xem hết rewarded ad nhưng không nhận thưởng. Bạn debug và thiết kế luồng này thế nào?',
+      answer: 'Kiểm theo thứ tự: callback onUserEarnedReward có tới không (log + non-fatal), Activity/Fragment có bị hủy trước khi callback chạy, adapter mediation có đúng version, và SSV callback từ server ad network có tới backend không. Thiết kế đúng: backend cấp thưởng theo SSV (có chữ ký, idempotent theo transaction id), client chỉ hiển thị trạng thái và đồng bộ lại khi mở app.',
+      trap: 'Hỏi thêm: game có trẻ em thì sao? → Families policy: chỉ Ad SDK tự chứng nhận Families, tag child-directed, không dùng Advertising ID.'
+    },
+    {
+      level: 'Mid',
+      questionEn: 'How does In-App Bidding differ from a traditional Ad Mediation Waterfall?',
+      questionVi: 'In-App Bidding khác gì với Waterfall truyền thống trong Ad Mediation?',
+      answer: 'Waterfall gọi tuần tự từng Ad Network theo mức sàn eCPM đặt sẵn từ cao xuống thấp → tốn độ trễ (latency), dễ rớt impression và cần vận hành tinh chỉnh liên tục. In-App Bidding cho tất cả mạng đấu giá đồng thời theo thời gian thực ngay trước khi show, mạng trả giá cao nhất thắng tức thì → tối đa eCPM và giảm latency. Thực tế sản phẩm hay dùng Hybrid (Bidding + waterfall dự phòng).',
+      trap: 'Đừng quên nhắc ILRD (Impression-Level Revenue Data qua OnPaidEventListener / MaxAdRevenueListener) gửi về Firebase/MMP để team UA đo ROAS chính xác.'
+    },
+    {
+      level: 'Senior',
+      questionEn: 'How do you prevent Ad SDKs from causing ANRs, memory leaks, or hurting Day-1 retention?',
+      questionVi: 'Bạn ngăn Ad SDK gây ANR, rò rỉ bộ nhớ hoặc làm tụt Day-1 retention như thế nào?',
+      answer: '1) Chạy Billing check trước → user đã mua Ad-Free thì không init Ad SDK. 2) Chạy UMP consent rồi mới init Ad SDK bất đồng bộ sau frame đầu tiên (bật OPTIMIZE_INITIALIZATION & OPTIMIZE_AD_LOADING). 3) Đặt inter-show cooldown, không chen quảng cáo giữa phiên onboarding/trải nghiệm cốt lõi đầu tiên. 4) Guard hiển thị bằng AtomicBoolean, kiểm tra TTL quảng cáo (AppOpen 4h), và bắt buộc gọi nativeAd.destroy() khi view detach.',
+      trap: 'Nêu thêm thực tế: callback từ Ad SDK không phải lúc nào cũng đảm bảo chạy trên Main thread hay khi Activity còn sống → phải kiểm tra lifecycle trước khi điều hướng hoặc show dialog.'
+    },
+    {
+      level: 'Principal',
+      questionEn: 'What edge cases break Google Play Billing / IAP in production and how do you harden against them?',
+      questionVi: 'Những edge-case nào hay làm hỏng Google Play Billing / IAP trên production và bạn gia cố ra sao?',
+      answer: '1) Quên acknowledge trong 3 ngày → Google tự refund. 2) Giao dịch PENDING (trả tiền tại cửa hàng) → không cấp quyền vội nhưng lưu pending state để đồng bộ lại khi resume. 3) User đổi promo code ở trình duyệt bằng tài khoản Google khác với tài khoản cài app → cần hướng dẫn rõ và tách lỗi ALREADY_OWNED để tự sync. 4) Out-of-order CustomerInfo hoặc lỗi mạng khi Restore → tuyệt đối không hạ cấp quyền đã cache (giữ offline grace TTL, như ProEntitlementCache 7 ngày trong LAM).',
+      trap: 'Cũng cần chặn mock billing rò rỉ vào bản Release bằng compile-time gate + Gradle release check (như checkRevenueCatReleaseKey trong LAM).'
+    }
+  ]}
+/>

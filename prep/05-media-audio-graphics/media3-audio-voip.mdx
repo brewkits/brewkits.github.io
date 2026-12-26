@@ -1,0 +1,186 @@
+---
+id: media3-audio-voip
+title: "05A · Media3 / ExoPlayer, Low-Latency Audio, DSP & VoIP"
+sidebar_label: "Media3, Low-Latency Audio & DSP"
+sidebar_position: 1
+---
+
+import TopicHeader from '@site/src/components/Prep/TopicHeader';
+import ProjectProof from '@site/src/components/Prep/ProjectProof';
+import InterviewQA from '@site/src/components/Prep/InterviewQA';
+
+<TopicHeader id="media3-audio-voip" />
+
+## 1. Bản chất & Cơ chế bên dưới (Under the Hood)
+
+### 1.1 Kiến trúc Media3 (ExoPlayer + `MediaSessionService`)
+Với app nhạc/audio chuyên nghiệp (đúng trọng tâm **Uplive**), **không bao giờ** gắn vòng đời `ExoPlayer` vào `Activity`/`Composable` nếu cần phát nền:
+
+```mermaid
+flowchart LR
+    UI["Compose UI / PlayerScreen"] <-->|"Async ListenableFuture"| MC["MediaController"]
+    MC <-->|"Binder IPC / Same-process"| MS["MediaSessionService<br/>(Foreground Service: mediaPlayback)"]
+    MS --> EXO["ExoPlayer<br/>(AudioFocus + BecomingNoisy)"]
+    EXO --> CACHE["CacheDataSource + SimpleCache (LRU)"]
+    EXO --> AP["Custom AudioProcessor<br/>(Zero-alloc PCM EQ / Pitch / FFT)"]
+    AP --> AT["AudioTrack / AudioFlinger"]
+```
+
+- **Tách điều khiển & động cơ phát:** `MediaSessionService` giữ `ExoPlayer` và tự động đồng bộ thông báo khóa màn hình, Bluetooth media button, Android Auto.
+- **Audio Focus & Becoming Noisy:** cấu hình `AudioAttributes(USAGE_MEDIA, AUDIO_CONTENT_TYPE_MUSIC)` với `handleAudioFocus = true` và `setHandleAudioBecomingNoisy(true)` (rút tai nghe tự pause ngay).
+- **AudioProcessor (DSP trên ExoPlayer):** nhận buffer PCM (`ByteBuffer`) từ decoder trước khi đưa xuống `AudioTrack`. Quy tắc sống còn: **tuyệt đối không allocate object trong `queueInput()`** (tránh GC pause gây tiếng nổ/khựng audio underrun).
+
+### 1.2 Low-Latency Audio cho Rhythm / Music Games (`ExoPlayer` KHÔNG đủ!)
+- `ExoPlayer` tối ưu cho streaming (HLS/DASH/MP3/AAC, độ trễ đầu ra thường 80–250+ ms tùy thiết bị và đường ra loa/tai nghe) — **rất tốt cho nhạc nền**, nhưng **quá trễ cho tiếng gõ nhịp (tap SFX / piano key)**.
+- Với âm thanh tương tác tức thời cần độ trễ `< 20 ms`:
+  - **`SoundPool`:** giải mã sẵn hiệu ứng ngắn (`< 1 MB` PCM) vào RAM → gọi phát tức thì trên Java/Kotlin.
+  - **`Oboe` (C++ wrapper của `AAudio` trên API 27+ / `OpenSL ES` trên máy cũ):** dùng **MMAP exclusive mode** bỏ qua mixer của AudioFlinger, chạy trên callback thread ưu tiên real-time (`SCHED_FIFO`).
+- **Đồng bộ nhạc – hình (Audio-Visual Sync):** không bao giờ tính vị trí nốt nhạc bằng `delay(16)` hay `System.currentTimeMillis()`. Luôn lấy đồng hồ phần cứng từ **`AudioTrack.getTimestamp()` / `ExoPlayer.currentPosition`** kết hợp nội suy theo `System.nanoTime()` để không bị trôi nhịp (drift) khi hệ thống chịu tải nhiệt.
+
+---
+
+### 1.3 Đo & giảm độ trễ cho game nhạc (touch → sound)
+- **Tách 3 phần độ trễ:** input (cảm ứng → app, phụ thuộc tần số lấy mẫu cảm ứng), xử lý (game loop + mixer) và output (buffer audio → loa). Mỗi phần đo riêng.
+- **Công cụ đo:** OboeTester (round-trip latency, glitch test), Perfetto trace cho game loop; với tai nghe Bluetooth cộng thêm 100–250 ms nên cần thanh **audio offset calibration**.
+- **Đường nhanh của Android:** `AudioTrack.PERFORMANCE_MODE_LOW_LATENCY` hoặc Oboe `PerformanceMode::LowLatency` + `SharingMode::Exclusive`; buffer bằng bội số burst (`AudioManager.PROPERTY_OUTPUT_FRAMES_PER_BUFFER`) và đúng sample rate gốc (`PROPERTY_OUTPUT_SAMPLE_RATE`) để tránh resample.
+- **Lập lịch nốt theo đồng hồ audio:** tính thời điểm nốt từ frame position của audio stream (`getTimestamp`), không từ `System.currentTimeMillis()` hay `delay()`; hình ảnh nội suy theo `Choreographer` frame time.
+- **Tải âm thanh ngắn:** decode sẵn sample vào PCM (SoundPool hoặc buffer riêng cho Oboe), giới hạn số sample đồng thời, nén OGG/Opus để giảm dung lượng tải.
+
+
+## 2. Lịch sử tiến hóa (Evolution Timeline)
+
+```mermaid
+timeline
+    title Tiến hóa Android Audio & Media Stack
+    2009–2015 : MediaPlayer + OpenSL ES : MediaPlayer ít tùy biến, state machine cứng nhắc dễ IllegalStateException; OpenSL ES C++ phức tạp
+    2016–2021 : ExoPlayer 2 + MediaCompat + AAudio (API 27) : ExoPlayer 2 thống trị streaming, Google ra mắt Oboe bọc AAudio giảm độ trễ xuống ~10–20 ms
+    2022–2024 : Jetpack Media3 (hợp nhất ExoPlayer + MediaSession) : Một interface Player thống nhất giữa local ExoPlayer và remote MediaController
+    2024–2026 : Android 14–16 Strict FGS & Audio Routing : Bắt buộc FGS type (mediaPlayback/microphone/phoneCall), AudioManager.setCommunicationDevice() thay startBluetoothSco cũ, 16 KB page alignment cho JNI audio (.so)
+```
+
+---
+
+## 3. Ưu & Nhược điểm (Pros, Cons & Gotchas)
+
+| Công nghệ | Ưu điểm | Nhược điểm & Bẫy Production |
+|---|---|---|
+| **Media3 / ExoPlayer** | Hỗ trợ mọi định dạng (Opus, AAC, FLAC, HLS, DASH), caching `SimpleCache`, `AudioProcessor`, đồng bộ `MediaSession`. | Độ trễ quá cao cho phím đàn/tap SFX; quên `release()` giữ nguyên hardware codec gây fail các lần mở sau; sai thread gọi API (mọi lệnh phải gọi trên `applicationLooper`). |
+| **`SoundPool`** | Rất đơn giản cho SFX ngắn, chơi nhiều tiếng đồng thời (`maxStreams`). | Giới hạn dung lượng giải mã (~1 MB/sample); trên một số OEM cũ vẫn có độ trễ lớn hơn Oboe. |
+| **C++ JNI (`Oboe` / `libopus` / `SpeexDSP`)** | Độ trễ cực thấp, zero-GC, xử lý DSP (AEC, RNNoise, AGC, PLC/FEC) chuẩn công nghiệp. | Phải biên dịch 16 KB page-aligned cho Android 15+, quản lý vòng đời native pointer chặt (chống UAF/double-free), khó debug nếu không upload NDK symbols lên Crashlytics. |
+| **`AudioRecord` + `MediaCodec`** | Chủ động hoàn toàn buffer PCM và đồng bộ PTS khi quay/stream. | **Bẫy nhiệt:** CPU throttle làm tràn ring buffer mặc định tối thiểu của OS → mất hàng chục giây âm thanh hoặc lệch A/V sync! |
+
+---
+
+## 4. So sánh các ứng viên (Head-to-Head Matrix)
+
+| Tiêu chí | `Media3 / ExoPlayer` | `SoundPool` | `AudioTrack` / `MediaCodec` | `Oboe (AAudio / OpenSL ES)` |
+|---|---|---|---|---|
+| Độ trễ điển hình | `80–250+ ms` | `20–60 ms` | `30–100 ms` | **`10–20 ms` (MMAP)** |
+| Phù hợp cho | Nhạc nền, podcast, streaming, playlist | Tap SFX, hit sound, piano key ngắn | Custom stream (NATS/WebSocket Opus), A/V muxer | Nhạc cụ ảo, rhythm game chuyên sâu, synth real-time |
+| Ngôn ngữ | Kotlin / Java | Kotlin / Java | Kotlin / Java (+ JNI codec) | C++ (NDK) |
+| Kiểm soát PCM / DSP | Qua `AudioProcessor` | Không | Toàn quyền trên PCM buffer | Toàn quyền (lock-free real-time callback) |
+
+---
+
+## 5. Best Practices & Production Config
+
+### 5.1 Khởi tạo ExoPlayer chuẩn cho App Nhạc (AudioFocus + BecomingNoisy + Cache)
+```kotlin
+val audioAttributes = AudioAttributes.Builder()
+    .setUsage(C.USAGE_MEDIA)
+    .setContentType(C.AUDIO_CONTENT_TYPE_MUSIC)
+    .build()
+
+val player = ExoPlayer.Builder(context)
+    .setMediaSourceFactory(DefaultMediaSourceFactory(cacheDataSourceFactory))
+    .setAudioAttributes(audioAttributes, /* handleAudioFocus = */ true)
+    .setHandleAudioBecomingNoisy(true) // tự pause khi rút tai nghe / ngắt BT
+    .setWakeMode(C.WAKE_MODE_NETWORK)  // giữ CPU + Wi-Fi khi stream lúc tắt màn hình (cần quyền WAKE_LOCK); file local dùng WAKE_MODE_LOCAL
+    .build()
+```
+
+### 5.2 Audio Routing hiện đại trên Android 12+ (API 31+)
+- Thay vì `audioManager.isBluetoothScoOn = true` (deprecated), luôn dùng **`AudioManager.setCommunicationDevice(deviceInfo)`** từ `availableCommunicationDevices` và nhớ gọi `clearCommunicationDevice()` + trả lại `MODE_NORMAL` + `abandonAudioFocusRequest()` khi kết thúc phiên.
+- Với native JNI audio (`.so`), thêm cờ linker **`-Wl,-z,max-page-size=16384`** trong `CMakeLists.txt` để tương thích bắt buộc 16 KB page size trên Android 15+.
+
+---
+
+## 6. Kinh nghiệm thực tế & Đối chiếu Code dự án của bạn
+
+<ProjectProof
+  items={[
+    {
+      project: 'LAM (KMP-VisionX) — 1s Ring, MicClockResync & AudioTailHoldBack',
+      category: 'LAM',
+      visibility: 'Sanitized',
+      refPath: 'LAM · FilteredVideoRecorder.kt, AudioTailHoldBack.kt',
+      problem: 'Khi quay 4K máy nóng bị CPU throttle, kích thước ring buffer tối thiểu của AudioRecord bị tràn gây mất 52–109 giây âm thanh; đồng thời audio vượt trước frame video cuối làm clip bị đơ hình 280–480 ms ở đuôi. Dùng 2 AudioRecord cho meter + recorder lại văng ENOMEM.',
+      solution: 'Gộp 1 AudioRecord duy nhất nuôi cả AAC MediaCodec lẫn AudioMeter (~20 Hz), nâng ring buffer lên 1 giây (48_000 * 2 * 2 bytes), thêm MicClockResync đọc AudioRecord.getTimestamp(TIMEBASE_MONOTONIC) mỗi 500 ms để bù đúng số frame bị rơi vào PTS, và viết AudioTailHoldBack giữ audio bám sau videoHighWaterUs rồi cắt gọn đuôi khi finish().',
+      impact: 'Triệt tiêu hoàn toàn lỗi mất tiếng khi máy nóng 4K và lỗi đứng hình cuối clip.',
+    },
+    {
+      project: 'Công ty cũ — Thu âm cuộc gọi trên thiết bị Android doanh nghiệp (C++ JNI DSP)',
+      category: 'Dự án cty cũ',
+      visibility: 'Sanitized',
+      refPath: 'Kinh nghiệm ở công ty cũ — chỉ mô tả kiến trúc chung, không kèm tên repo, đường dẫn hay chi tiết nội bộ',
+      problem: 'Thu và xử lý giọng nói thời gian thực trên thiết bị Android do doanh nghiệp quản lý (không root): lọc nhiễu nền, cân bằng âm lượng, chuyển mẫu 16↔48 kHz, nén Opus để stream và lưu file để tải lên nền.',
+      solution: 'Pipeline C++ JNI build 16 KB page-aligned gồm resampler, bộ lọc nhiễu, AGC và libopus; stream thời gian thực qua message bus và tải file nền bằng WorkManager.',
+      impact: 'Làm chủ trọn luồng DSP native (C++ JNI), không phụ thuộc hoàn toàn API mức cao của Java/Kotlin.',
+    },
+    {
+      project: 'Công ty cũ — Audio streaming client: Adaptive JitterBuffer & Opus PLC/FEC',
+      category: 'Dự án cty cũ',
+      visibility: 'Sanitized',
+      refPath: 'Kinh nghiệm ở công ty cũ — chỉ mô tả kiến trúc chung, không kèm tên repo, đường dẫn hay chi tiết nội bộ',
+      problem: 'Phát âm thanh trực tiếp qua mạng chập chờn gặp rớt gói, jitter không đều, và đổi cấu hình decoder đột ngột làm chết AudioTrack.',
+      solution: 'Adaptive JitterBuffer (PriorityBlockingQueue) chạy trên thread THREAD_PRIORITY_AUDIO, hai bộ giải mã: libopus qua JNI có PLC (che gói mất) + in-band FEC, và MediaCodec Opus tự tạo lại AudioTrack khi gặp INFO_OUTPUT_FORMAT_CHANGED.',
+      impact: 'Âm thanh mượt khi rớt gói, không nổ tiếng hay crash khi đổi format.',
+    },
+    {
+      project: 'SDK VoIP (dự án cũ) — PJSIP, AudioFocus & FGS Type Android 14',
+      category: 'Dự án cty cũ',
+      visibility: 'Sanitized',
+      refPath: 'Kinh nghiệm ở công ty cũ — chỉ mô tả kiến trúc chung, không kèm tên repo, đường dẫn hay chi tiết nội bộ',
+      problem: 'App VoIP trên Android 14+ bị hệ điều hành chặn bật micro khi nhận cuộc gọi từ push FCM, và dễ xung đột định tuyến loa/tai nghe Bluetooth.',
+      solution: 'Khai báo FGS phoneCall|microphone|dataSync: khởi động bằng dataSync khi đăng ký lại từ push rồi nâng lên microphone khi nhận cuộc gọi; PJSIP 16 kHz + AEC (ecTailLen 200 ms), ưu tiên OPUS→PCMA→PCMU, handleIpChange khi đổi mạng; AUDIOFOCUS_GAIN_TRANSIENT_EXCLUSIVE lúc đổ chuông và AudioManager.setCommunicationDevice() cho API 31+.',
+      impact: 'Chuyển mạng Wi-Fi↔4G mượt và tuân thủ yêu cầu FGS của Android 14+.',
+    }
+  ]}
+/>
+
+---
+
+## 7. Bộ câu hỏi Phỏng vấn Xoáy sâu (Song ngữ EN–VI)
+
+<InterviewQA
+  items={[
+    {
+      level: 'Senior',
+      questionEn: 'How would you measure and reduce touch-to-sound latency in a rhythm game on a mid-range Android phone?',
+      questionVi: 'Bạn đo và giảm độ trễ từ lúc chạm tới lúc nghe tiếng trong game nhịp điệu trên máy Android tầm trung thế nào?',
+      answer: 'Tách 3 phần: input, xử lý, output. Đo output bằng OboeTester (round-trip), đo game loop bằng Perfetto. Giảm: dùng Oboe/AAudio LowLatency + Exclusive, buffer bằng bội số burst theo PROPERTY_OUTPUT_FRAMES_PER_BUFFER, đúng sample rate gốc, decode sẵn sample, không cấp phát trong audio callback. Lập lịch nốt theo đồng hồ audio (frame position) chứ không theo delay(). Cuối cùng cho người chơi tự hiệu chỉnh offset, nhất là khi dùng Bluetooth.',
+      trap: 'Bị hỏi: vì sao không chỉ giảm buffer xuống thật nhỏ? → buffer quá nhỏ gây underrun (rè, mất tiếng) khi máy nóng hoặc tải cao; cần theo dõi underrun count (getXRunCount) và tăng buffer động.'
+    },
+    {
+      level: 'Mid',
+      questionEn: 'Why should ExoPlayer live inside a MediaSessionService instead of a ViewModel or Activity?',
+      questionVi: 'Tại sao nên đặt ExoPlayer bên trong MediaSessionService thay vì ViewModel hay Activity?',
+      answer: 'Vì ViewModel/Activity bị hủy hoặc OS thu hồi khi app xuống nền, còn MediaSessionService là Foreground Service (type mediaPlayback) cho phép nhạc tiếp tục phát khi tắt màn hình, tự động tích hợp nút điều khiển ở màn hình khóa, tai nghe Bluetooth, Android Auto và chia sẻ trạng thái nhất quán qua MediaController.',
+      trap: 'Nhớ nhắc: trên Android 14+, thiếu khai báo foregroundServiceType="mediaPlayback" và quyền FOREGROUND_SERVICE_MEDIA_PLAYBACK sẽ crash ngay khi startForeground().'
+    },
+    {
+      level: 'Senior',
+      questionEn: 'In a music / rhythm game, why is ExoPlayer alone unsuitable for tap sound effects, and how do you keep visual notes synced with music?',
+      questionVi: 'Trong game/app âm nhạc, tại sao chỉ dùng ExoPlayer là không đủ cho âm thanh tap phím, và bạn đồng bộ nốt nhạc với âm thanh thế nào?',
+      answer: 'ExoPlayer có pipeline buffering tối ưu cho streaming (độ trễ đầu ra thường 80–250 ms), bấm phím nghe sẽ bị trễ rõ rệt. Giải pháp chuẩn là dùng ExoPlayer cho track nhạc nền + SoundPool (hoặc Oboe/AAudio MMAP <20 ms) cho tap SFX. Để đồng bộ hình–tiếng không trôi nhịp, bám vào đồng hồ phần cứng của audio pipeline (AudioTimestamp / player.currentPosition nội suy với System.nanoTime()), KHÔNG dùng Coroutine delay() vì delay() bị tích lũy sai số theo frame và CPU throttle.',
+      trap: 'Hỏi thêm về tai nghe Bluetooth (A2DP có độ trễ 100–250 ms): game âm nhạc cần cung cấp thanh Audio Offset Calibration cho user tự chỉnh bù trễ.'
+    },
+    {
+      level: 'Principal',
+      questionEn: 'What causes audio underruns/glitches under heavy CPU/thermal load on Android, and how have you mitigated them in production?',
+      questionVi: 'Nguyên nhân gây audio underrun/mất tiếng khi máy nóng tải nặng trên Android là gì, và bạn đã xử lý thực tế ra sao?',
+      answer: '1) Ring buffer quá nhỏ không chịu nổi lúc CPU bị thermal throttle. 2) Cấp phát object trong vòng lặp audio gây GC pause. 3) Thread đọc/ghi audio chạy ở mức ưu tiên thường bị scheduler đẩy xuống sau UI/GPU. Thực tế trong LAM, mình đã nâng AudioRecord ring buffer lên 1 giây (48kHz*2*2), đọc getTimestamp(TIMEBASE_MONOTONIC) mỗi 500 ms để bù drift vào PTS, và giữ audio phía sau videoHighWaterUs (AudioTailHoldBack); ở dự án audio streaming trước đây dùng thread THREAD_PRIORITY_AUDIO + adaptive JitterBuffer + Opus PLC/FEC.',
+      trap: 'Nhớ nêu thêm quy tắc tránh mở 2 AudioRecord cùng lúc (dễ dính ENOMEM trên nhiều thiết bị Android) — dùng 1 nguồn duy nhất fan-out cho cả encoder lẫn UI level meter.'
+    }
+  ]}
+/>

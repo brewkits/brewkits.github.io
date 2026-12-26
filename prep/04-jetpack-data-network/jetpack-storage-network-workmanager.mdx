@@ -1,0 +1,218 @@
+---
+id: jetpack-storage-network-workmanager
+title: "04 · Navigation, Room, DataStore, Ktor/Retrofit & WorkManager"
+sidebar_label: "Navigation, Room, Network & WorkManager"
+sidebar_position: 1
+---
+
+import TopicHeader from '@site/src/components/Prep/TopicHeader';
+import ProjectProof from '@site/src/components/Prep/ProjectProof';
+import InterviewQA from '@site/src/components/Prep/InterviewQA';
+
+<TopicHeader id="jetpack-storage-network-workmanager" />
+
+## 1. Bản chất & Cơ chế bên dưới (Under the Hood)
+
+### 1.1 Type-Safe Navigation Compose (2.8+)
+Từ Navigation `2.8+`, định tuyến không còn nối chuỗi URL thủ công (`"player/$id"` dễ typo/crash) mà dùng **`@Serializable` object/data class** tích hợp thẳng `kotlinx.serialization`:
+- Tham số route được serialize/deserialize có kiểm tra kiểu lúc compile.
+- **Nguyên tắc vàng:** chỉ truyền **ID hoặc primitive nhỏ** qua route arguments, không truyền cả object đồ sộ; màn hình đích đọc `savedStateHandle.toRoute<PlayerRoute>()` và load dữ liệu từ SSOT (Room/Repository).
+
+### 1.1b Navigation 3 (stable từ cuối 2025)
+- **Back stack thuộc về app:** Navigation 3 bỏ `NavController` sở hữu back stack; app giữ một danh sách key (`rememberNavBackStack(...)`, key là `@Serializable` `NavKey`) và `NavDisplay` vẽ entry tương ứng qua `entryProvider`.
+- **Hợp adaptive layout:** `SceneStrategy` cho phép hiện nhiều entry cùng lúc (list-detail trên màn hình lớn, Android 16 bỏ khóa xoay/resize trên màn ≥ 600dp).
+- **Khi nào giữ Navigation 2.8+:** codebase lớn đã dùng `NavHost`/deep link ổn định; chuyển dần theo từng luồng thay vì viết lại.
+
+### 1.2 Room Database & SQLite WAL + SQLCipher
+- **WAL (Write-Ahead Logging):** mặc định trên Room (API ≥ 16). Reader đọc snapshot cũ trong lúc Writer ghi vào file `-wal` → **đọc và ghi không block lẫn nhau**.
+- **`@Transaction`:** bắt buộc cho `@Relation` (tránh đọc 2 bảng không nhất quán giữa 2 câu SELECT) và batch update nhiều bảng.
+- **Migration an toàn:** xuất schema JSON qua KSP (`room.schemaLocation`) để kiểm thử tự động mọi nâng cấp schema bằng `MigrationTestHelper`. **Cấm** dùng `fallbackToDestructiveMigration()` cho dữ liệu user ở production!
+
+### 1.3 DataStore vs SharedPreferences
+- `SharedPreferences` tải toàn bộ XML vào RAM trên **Main thread** và `apply()` vẫn có thể gây **ANR** khi `Activity.onStop()` chờ `QueuedWork.waitToFinish()` flush xuống đĩa!
+- **DataStore** dùng Coroutines + `Flow` chạy 100% bất đồng bộ trên `Dispatchers.IO`, ghi atomic bằng file tạm + rename, và hỗ trợ `ReplaceFileCorruptionHandler` chống hỏng file đột ngột.
+
+### 1.4 Networking (Ktor / Retrofit) — Single-Flight 401 Refresh & Retry Pipeline
+Thứ tự các interceptor/plugin quyết định sống còn khi có HMAC signing, Idempotency và 401 Token Refresh:
+
+```mermaid
+sequenceDiagram
+    participant C1 as Request A (401)
+    participant C2 as Request B (401)
+    participant M as Auth Mutex (Single-Flight)
+    participant TC as Separate tokenClient
+    participant API as Backend API
+
+    C1->>API: GET /tracks (expired token)
+    C2->>API: GET /profile (expired token)
+    API-->>C1: 401 Unauthorized
+    API-->>C2: 401 Unauthorized
+    C1->>M: lock() — giành quyền refresh
+    C2->>M: chờ lock()
+    M->>TC: POST /auth/refresh (client tách riêng, tránh đệ quy 401!)
+    TC-->>M: 200 OK (new access + refresh token)
+    M-->>C1: unlock() + retry với token mới
+    M-->>C2: thấy token đã đổi → bỏ qua refresh, retry ngay với token mới!
+```
+
+- **Quy tắc thứ tự plugin quan trọng:** **HMAC / Request Signing PHẢI chạy SAU Retry** để mỗi lần retry có `nonce` / `timestamp` mới (tránh bị server từ chối vì replay attack!).
+- **Retry chỉ cho lỗi tạm thời & phương thức Idempotent** (`GET`, `PUT`, `DELETE`, hoặc `POST` có `X-Idempotency-Key`), dùng exponential backoff + jitter.
+
+### 1.5 WorkManager Internals
+- Lưu trạng thái công việc vào **SQLite DB nội bộ** → tồn tại qua app kill và device reboot.
+- Tự chọn backend theo OS: `JobScheduler` (API 23+).
+- **Giới hạn ẩn ít người biết:** `Data` input/output của WorkManager giới hạn cứng **10,240 bytes (10 KB)**! Khi truyền payload lớn hoặc chain nhiều bước qua `OverwritingInputMerger`, rất dễ văng `IllegalStateException` nếu không spill ra file.
+
+---
+
+## 2. Lịch sử tiến hóa (Evolution Timeline)
+
+```mermaid
+timeline
+    title Tiến hóa Storage, Networking & Background trên Android
+    2011–2016 : SQLiteOpenHelper + SharedPreferences + AsyncHttp / IntentService : Viết SQL tay dễ sai runtime, SharedPreferences gây ANR, IntentService bị siết mạnh từ Android 8
+    2017–2020 : Room + Retrofit 2 + OkHttp + WorkManager 1.x : Compile-time SQL verify, WorkManager thống nhất JobScheduler/AlarmManager
+    2021–2023 : Jetpack DataStore + Navigation Compose String Routes : Xóa ANR của SharedPreferences, nhưng Navigation Compose vẫn nối chuỗi dễ lỗi
+    2024–2026 : Room KMP + Type-Safe Navigation 2.8+ + Ktor 3 + WorkManager 2.11+ (FGS API 34/35) : Đa nền tảng KMP, type-safe routes, bắt buộc khai báo FGS type tường minh
+```
+
+---
+
+## 3. Ưu & Nhược điểm (Pros, Cons & Gotchas)
+
+| Thành phần | Ưu điểm | Bẫy Production cần né |
+|---|---|---|
+| **Room** | Kiểm tra SQL lúc compile, hỗ trợ `Flow` reactive, tích hợp SQLCipher mã hóa. | Quên `@Index` trên cột `WHERE`/`JOIN` → full table scan giật UI; quên test migration nâng cấp từ bản cũ cách 2–3 version. |
+| **DataStore** | Không block Main thread, atomic write, an toàn corruption. | Tạo >1 instance `DataStore` trỏ cùng 1 file trong cùng process → **crash `IllegalStateException`**! Phải giữ Singleton duy nhất. |
+| **Ktor Client** | Thuần Kotlin + KMP, cấu hình plugin DSL rõ ràng, hỗ trợ WebSocket & SSE sẵn. | Quên dùng `tokenClient` tách riêng cho `/refresh` → rơi vào vòng lặp vô hạn 401; 5xx ở `/refresh` bị hiểu nhầm thành hết hạn session → **đá nhầm user đăng xuất**! |
+| **WorkManager** | Bền bỉ (guaranteed execution), hỗ trợ constraints (mạng, pin, sạc), chaining/DAG. | **Sai mục đích:** dùng WorkManager cho tác vụ real-time (phát nhạc/cuộc gọi) → bị OS trì hoãn bởi Doze/App Standby Bucket! |
+
+---
+
+## 4. So sánh các ứng viên (Head-to-Head Matrix)
+
+### 4.1 `Ktor Client` vs `Retrofit + OkHttp`
+| Tiêu chí | `Ktor Client` | `Retrofit + OkHttp` |
+|---|---|---|
+| Đa nền tảng (KMP) | **Có** (OkHttp Android / Darwin iOS / CIO) | Không (JVM/Android) |
+| Khai báo API | Kotlin DSL (`client.get(...)`) | Interface Annotation (`@GET`, `@POST`) + Dynamic Proxy |
+| Serializer mặc định | `kotlinx.serialization` | Converter (Moshi / Gson / `kotlinx.serialization`) |
+| Hệ sinh thái & tài liệu Android | Đang rất mạnh | Lâu đời, cực kỳ phổ biến |
+| **Khi nào chọn** | Dự án KMP hoặc full Kotlin (kể cả Ktor backend như JD Uplive nhắc) | App Android thuần có codebase Retrofit sẵn |
+
+### 4.2 Chọn công cụ chạy nền trên Android
+| Nhu cầu thực tế | Công cụ chuẩn | Không được dùng |
+|---|---|---|
+| Tải audio pack, sync analytics, upload file nền (có thể trì hoãn) | **WorkManager** (+ `setExpedited` / `setForeground` nếu cần) | `GlobalScope` / `Service` thường |
+| Phát nhạc liên tục, gọi VoIP, quay/stream trực tiếp | **Foreground Service (`MediaSessionService` / `phoneCall` / `microphone`)** | `WorkManager` |
+| Báo thức chính xác từng giây (Pomodoro, nhắc giờ) | **`AlarmManager.setExactAndAllowWhileIdle`** + xử lý `ACTION_TIME_CHANGED` (cần quyền `SCHEDULE_EXACT_ALARM`: từ Android 14 mặc định bị từ chối với app mới cài, kiểm `canScheduleExactAlarms()` và có đường lùi; chỉ app báo thức/lịch được dùng `USE_EXACT_ALARM`) | `WorkManager` (có thể trễ 15 phút+) |
+
+---
+
+## 5. Best Practices & Production Config
+
+### 5.1 Type-Safe Navigation Compose + Bottom Bar giữ State
+```kotlin
+@Serializable data object DiscoverRoute
+@Serializable data class TrackDetailRoute(val trackId: String)
+
+navController.navigate(DiscoverRoute) {
+    popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+    launchSingleTop = true
+    restoreState = true
+}
+```
+
+### 5.2 WorkManager Production Config (Tránh xếp chồng & đặt giới hạn retry)
+```kotlin
+val request = OneTimeWorkRequestBuilder<SoundPackDownloadWorker>()
+    .setConstraints(
+        Constraints.Builder()
+            .setRequiredNetworkType(NetworkType.CONNECTED)
+            .setRequiresStorageNotLow(true)
+            .build()
+    )
+    .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 30, TimeUnit.SECONDS)
+    .build()
+
+workManager.enqueueUniqueWork(
+    uniqueWorkName = "download_pack_$packId",
+    existingWorkPolicy = ExistingWorkPolicy.KEEP, // không tạo worker trùng nếu đang chạy
+    request = request,
+)
+```
+
+---
+
+## 6. Kinh nghiệm thực tế & Đối chiếu Code dự án của bạn
+
+<ProjectProof
+  items={[
+    {
+      project: 'kmpworkmanager (v3.5.2) — 220★',
+      category: 'BrewKits OSS',
+      visibility: 'OSS Public',
+      refPath: 'kmpworkmanager:kmpworker/src/androidMain/.../NativeTaskScheduler.kt:71-160 + KmpHeavyWorker.kt:67-115',
+      publicUrl: 'https://github.com/brewkits/kmpworkmanager',
+      problem: 'Android WorkManager giới hạn 10 KB Data gây crash ở chuỗi task dài (OverwritingInputMerger), nhiều heavy worker chạy cùng lúc đè mất notification của nhau, còn iOS BGTaskScheduler giới hạn số lượng identifier tĩnh trong Info.plist.',
+      solution: 'Tự động spill payload >8 KB ra file (dọn file mồ côi 1 lần/process bằng AtomicBoolean.getAndSet), phân bổ ngân sách 2 KB input + 6 KB output cho từng hop chain, cấp Notification ID riêng theo từng worker, hỗ trợ API 34/35 FGS types (FGS_MEDIA_PROCESSING = 0x2000), và multiplex iOS qua 1 master dispatcher + binary POSIX FIFO có CRC-32.',
+      impact: '220+ sao GitHub, hơn 200 file test (gồm ChineseROMCompatibilityTest & benchmarks), làm nền tảng trực tiếp cho plugin Flutter native_workmanager (160 pub points).',
+    },
+    {
+      project: 'kmp_base — Ktor 3 + Room KMP + SQLCipher',
+      category: 'Base Project',
+      visibility: 'Sanitized',
+      refPath: 'kmp_base · NetworkClient.kt, SqlCipherDriver.kt',
+      problem: 'Xây tầng network + database bảo mật cấp doanh nghiệp dùng chung cho Android & iOS: chống đệ quy 401, chống mất session khi mạng chập chờn 5xx, chống rò rỉ dữ liệu cục bộ, và thay thế EncryptedSharedPreferences đã deprecated.',
+      solution: 'NetworkClient (Ktor 3.6.0) tách riêng tokenClient, xếp HmacPlugin SAU HttpRequestRetry để retry có nonce mới, ném TokenRefreshTransientException khi 5xx/429 (không đá logout user), dùng AndroidKeystore HMAC-SHA256 + AES-256-GCM AAD thay EncryptedSharedPreferences, và biên dịch SQLCipher C amalgamation với tiền tố ký hiệu kmpsc_* trên iOS tránh đụng libsqlite3.',
+      impact: 'Fail-closed hoàn toàn cho TLS pinning (OkHttp CertificatePinner + Darwin SPKI SHA-256) và fail-fast Room migrations trên production.',
+    },
+    {
+      project: 'App nhắc việc (dự án cũ) & flutter_base — Alarms & Outbox',
+      category: 'Dự án cty cũ',
+      visibility: 'Sanitized',
+      refPath: 'flutter_base: app_database.dart · app nhắc việc: mô tả kiến trúc chung',
+      problem: 'Lịch nhắc bị lệch khi người dùng đổi múi giờ/giờ hệ thống; dữ liệu offline cần đồng bộ an toàn khi mất mạng.',
+      solution: 'App nhắc việc dùng BroadcastReceiver cho ACTION_TIME_CHANGED/TIMEZONE_CHANGED kết hợp goAsync() + coroutine lập lại toàn bộ alarm, kiểm canScheduleExactAlarms() rồi rơi về inexact khi không có quyền, và xử lý ForegroundServiceStartNotAllowedException (API 31+). flutter_base dùng Drift 2.32 (WAL, busy_timeout=5000, sqlite3mc ở chế độ SQLCipher 4) cùng outbox ghi offline.',
+      impact: 'Ổn định trên Android 12–16 và không mất thao tác của người dùng khi rớt mạng.',
+    },
+  ]}
+/>
+
+---
+
+## 7. Bộ câu hỏi Phỏng vấn Xoáy sâu (Song ngữ EN–VI)
+
+
+<InterviewQA
+  items={[
+    {
+      level: 'Senior',
+      questionEn: 'Navigation 2 type-safe routes vs Navigation 3: what changes and when would you migrate?',
+      questionVi: 'Navigation 2 (type-safe) khác Navigation 3 ở đâu và khi nào nên chuyển?',
+      answer: 'Navigation 2.8+ vẫn để NavController sở hữu back stack và graph; route type-safe nhờ @Serializable. Navigation 3 giao back stack cho app (một SnapshotStateList các NavKey), NavDisplay chỉ hiển thị theo entryProvider, nên dễ test, dễ điều khiển back stack phức tạp và hợp layout nhiều pane qua SceneStrategy. Chuyển khi màn hình lớn/adaptive quan trọng hoặc khi back stack tùy biến nhiều; codebase lớn ổn định thì chuyển dần theo luồng.',
+      trap: 'Hỏi tiếp: lưu back stack qua process death thế nào? → rememberNavBackStack lưu các NavKey @Serializable qua saved state, nên key phải nhỏ (chỉ ID), dữ liệu lớn đọc lại từ SSOT.'
+    },
+    {
+      level: 'Mid',
+      questionEn: 'Why did Jetpack DataStore replace SharedPreferences?',
+      questionVi: 'Tại sao Jetpack DataStore ra đời để thay thế SharedPreferences?',
+      answer: 'SharedPreferences parse toàn bộ XML trên Main thread gây giật, apply() vẫn gây ANR lúc Activity onStop() chờ flush đĩa, không báo lỗi I/O rõ ràng, và không có cơ chế atomic an toàn khi crash giữa chừng. DataStore chạy hoàn toàn bất đồng bộ trên Coroutines/Flow, ghi atomic và xử lý file hỏng qua ReplaceFileCorruptionHandler.',
+      trap: 'Nhớ nhắc: chỉ được tạo 1 instance DataStore duy nhất cho mỗi file trong 1 process, nếu không sẽ văng IllegalStateException.'
+    },
+    {
+      level: 'Senior',
+      questionEn: 'How do you design a race-free 401 token refresh flow when 5 API calls fail simultaneously?',
+      questionVi: 'Bạn thiết kế luồng refresh token khi 5 API cùng trả về 401 đồng thời thế nào để không bị race condition?',
+      answer: 'Dùng cơ chế single-flight (Mutex trong Ktor / OkHttp Authenticator / Completer trong Dio). Request đầu tiên vào lock, gọi refresh qua một HttpClient/tokenClient TÁCH BIỆT (tránh tự kích hoạt lại interceptor 401). 4 request còn lại chờ lock mở, so sánh token cũ với token hiện tại — thấy đã được làm mới thì retry ngay mà không gọi lại /refresh. Quan trọng: nếu /refresh trả 5xx/timeout, giữ nguyên session (lỗi tạm thời), chỉ logout khi nhận 401/403 rõ ràng.',
+      trap: 'Nếu có HMAC signing, plugin ký phải chạy SAU plugin retry để bản retry mang timestamp & nonce mới.'
+    },
+    {
+      level: 'Principal',
+      questionEn: 'What are the real-world pitfalls of Android WorkManager on Android 14–16 and Chinese OEMs?',
+      questionVi: 'Những cái bẫy thực tế nào của WorkManager trên Android 14–16 và máy OEM Trung Quốc?',
+      answer: '1) Giới hạn cứng 10 KB cho Data input/output — chuỗi task dùng OverwritingInputMerger dễ vượt ngưỡng nếu không spill payload ra file. 2) Android 14/15 bắt buộc khai báo foregroundServiceType cụ thể (dataSync, mediaProcessing...) và cấm start FGS từ background không hợp lệ (ForegroundServiceStartNotAllowedException). Android 15 còn giới hạn FGS dataSync và mediaProcessing khoảng 6 giờ mỗi 24 giờ: hết hạn hệ thống gọi Service.onTimeout() và service phải stopSelf() ngay, nếu không app crash. 3) OEM Trung Quốc (Xiaomi, Oppo, Vivo) giết process mạnh tay khi bị force-stop hoặc pin hạn chế — cần kiểm tra trạng thái job, idempotent worker, và fallback hợp lý khi app mở lại.',
+      trap: 'Dẫn chứng thẳng từ kmpworkmanager (220★): cơ chế spill >8 KB, cấp notification ID riêng cho mỗi heavy worker, và bộ ChineseROMCompatibilityTest.'
+    }
+  ]}
+/>

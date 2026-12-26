@@ -60,20 +60,23 @@ Every library entry in [`src/data/libraries.ts`](src/data/libraries.ts) generate
 
 ## Local Development & Verification
 
-Requirements: **Node.js 20+** and **npm**.
+Requirements: **Node.js 20+** and **Yarn 1** (the lockfile is `yarn.lock`, the same one CI installs from).
 
 ```bash
 # Install dependencies
-npm install
+yarn install --frozen-lockfile
 
 # Start local development server
-npm start
+yarn start
 
 # Type-check TypeScript sources
-npm run typecheck
+yarn typecheck
+
+# Check prep/registry.json against the /prep pages
+yarn check:prep
 
 # Production build (enforces strict broken-link checking across all routes)
-npm run build
+yarn build
 ```
 
 ---
