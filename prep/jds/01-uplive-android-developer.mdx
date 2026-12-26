@@ -1,0 +1,59 @@
+---
+id: uplive-android-developer
+title: "JD #01: Uplive — Android Developer (HCMC)"
+sidebar_label: "01 · Uplive Android Dev"
+sidebar_position: 1
+---
+
+import TopicHeader from '@site/src/components/Prep/TopicHeader';
+
+<TopicHeader id="jd-uplive-android" />
+
+## 1. Hồ sơ công ty & Quy trình tuyển dụng
+
+- **Công ty:** Uplive (`uplive.zone`), studio game & app âm nhạc tại TP.HCM, quy mô `51–200` nhân sự.
+- **Sản phẩm:** Game & app âm nhạc tương tác trên Google Play (*Rainbow Cats*, *Demon Hop*, *Cyber Rhythm*, *Pop Piano*, *Cat Music Tile*, *Devil Run 2*). Không phải app livestream Asia Innovations Group.
+- **Hình thức:** On-site, có profit sharing và cấp AI coding tools theo JD công bố.
+- **Quy trình tuyển dụng (~30 ngày):**
+
+```mermaid
+flowchart LR
+    S1["1. Get to know us<br/>HR / HM Screening"] --> S2["2. Case Study<br/>Clean Arch + Compose + Tests"]
+    S2 --> S3["3. Technical Interview<br/>Case Study + Deep Android"]
+    S3 --> S4["4. Culture Fit & Offer"]
+```
+
+## 2. Ma trận Ánh xạ JD → Chuyên đề & Bằng chứng Dự án
+
+| Hạng mục trong JD Uplive | Mức độ sẵn sàng | Chuyên đề ôn luyện | Dự án chứng minh thực tế |
+|---|---|---|---|
+| Kotlin, Coroutines, Flow, Serialization | **Mạnh** | [01 · Kotlin, Coroutines, Flow & Serialization](/prep/kotlin-concurrency/coroutines-flow-serialization) | `LAM`, `KRelay`, `kmpworkmanager`, `Grant`, `kmp_base` |
+| Jetpack Compose, State Hoisting, Material 3 | **Mạnh** | [02 · Jetpack Compose Internals](/prep/android-ui-compose/jetpack-compose-internals) | `LAM` (AudioMeter `-290 mW`, infinite animation guard), `kmp_base` |
+| Clean Architecture, MVVM, StateFlow, Sealed State Machine | **Mạnh** | [03 · Clean Architecture, MVVM/MVI & DI](/prep/architecture-di/clean-architecture-mvvm-di) | `kmp_base` (35 module, cặp `:api`/`:impl` + `ArchitectureGuard`), `LAM` (`ModalState`, `CameraState`) |
+| Hilt / Dagger | **Nên ôn nhanh syntax** *(gần đây dùng Koin nhiều hơn)* | [03 · Clean Architecture, MVVM/MVI & DI](/prep/architecture-di/clean-architecture-mvvm-di) | Dự án VoIP ở công ty cũ (Hilt), `kmp_base` & `LAM` (Koin) |
+| Navigation, Room, DataStore, Ktor/Retrofit, WorkManager | **Mạnh** *(ôn thêm Navigation 3)* | [04 · Jetpack Data, Network & WorkManager](/prep/jetpack-data-network/jetpack-storage-network-workmanager) | `kmp_base` (Room KMP + SQLCipher + Ktor), `kmpworkmanager`, `native_workmanager` |
+| **Preferred:** Media3 / ExoPlayer & Core Audio Processing | **Mạnh về audio capture/DSP; ôn thêm đo độ trễ audio cho game nhạc** | [05 · Media3, Low-Latency Audio & VoIP](/prep/media-audio-graphics/media3-audio-voip) | `LAM` (Media3 ExoPlayer `1.11.0`, `AudioRecord` 1s ring + `MicClockResync`), WebRTC calling (Netacom), dự án thu âm cuộc gọi & audio streaming (công ty cũ) |
+| **Preferred:** GLSL Shaders & Advanced Graphics | **Thế mạnh** | [05 · GLSL / AGSL & Zero-Copy GPU](/prep/media-audio-graphics/glsl-agsl-zerocopy-gpu) | `LAM (KMP-VisionX)` (OpenGL ES dual-surface EGL, FP16 Adreno 4K, Mali `0x502`, Metal `CVMetalTextureCache`) |
+| Firebase (Analytics, Crashlytics, Remote Config) + AdMob / Mediation (MAX, Meta, ironSource) | **Mạnh AdMob/UMP/Crashlytics; trung thực phần Mediation** | [07 · Ads, Mediation, Billing & Firebase](/prep/monetization-cloud-sdk/ads-mediation-billing-firebase-sdk) | Thư viện AdMob + UMP + Play Billing dùng chung (dự án cũ), `LAM` (GDPR Analytics + Crashlytics NDK) |
+| Testing (JUnit, MockK, UI Test), R8/ProGuard, KSP | **Mạnh** *(lưu ý: `LAM` không dùng KSP, `kmp_base` có dùng KSP `2.3.12`)* | [08 · Testing, R8, KSP & Performance](/prep/testing-build-perf/testing-r8-ksp-performance) | `kmp_base` (~90 file test + KSP + R8 + Roborazzi + Maestro), `LAM` (R8 `-10.7 MB`, Baseline Profile) |
+| **Next-Gen Workflow:** AI Coding Agents hàng ngày | **Lợi thế lớn** | [10 · AI Coding Agents & Leadership](/prep/leadership-ai-workflow/ai-workflow-leadership-behavioral) | `LAM` (`preflight.sh`, static CI guards), `BrewKits` |
+
+## 3. Câu hỏi nên làm rõ ở vòng 1
+
+1. **Game chạy engine nào (Unity, Cocos hay native)?** Nếu là Unity, phần việc Android thường là native plugin (AAR), SDK quảng cáo và build — ôn thêm mục Unity bridge ở chuyên đề 07.
+2. **Đối tượng người chơi có trẻ em không?** Nếu có, Google Play Families policy chi phối cách chọn Ad SDK và thu thập dữ liệu.
+3. **Phạm vi vị trí:** app nhạc native (Compose + Media3) hay tầng SDK/plugin cho game.
+
+## 4. Chủ đề còn hở so với JD (bổ sung 26/12)
+
+- Đo và giảm độ trễ audio cho game nhạc (touch → sound, OboeTester, `PERFORMANCE_MODE_LOW_LATENCY`): chuyên đề 05A.
+- Rewarded ad server-side verification, frequency cap, Families policy, Unity bridge: chuyên đề 07.
+- Navigation 3, giới hạn exact alarm, giới hạn thời gian FGS từ Android 15: chuyên đề 04.
+
+## 5. Lộ trình ôn 5 ngày trước phỏng vấn
+
+- **Ngày 1:** Trụ cột `01` (Kotlin/Coroutines/Flow/Serialization) + `02` (Compose Internals).
+- **Ngày 2:** Trụ cột `03` (Clean Arch/MVVM/Hilt vs Koin) + `04` (Navigation 2/3, Room, DataStore, Ktor, WorkManager).
+- **Ngày 3:** Trụ cột `05` (Media3/Audio latency/VoIP + GLSL/AGSL) — chuẩn bị câu chuyện **LAM**.
+- **Ngày 4:** Trụ cột `07` (AdMob/Mediation/Rewarded/Firebase/Unity bridge) + `08` (Testing/R8/KSP/Perf).
+- **Ngày 5:** Trụ cột `10` (AI Workflow + STAR) + chuẩn bị template repo cho Case Study.

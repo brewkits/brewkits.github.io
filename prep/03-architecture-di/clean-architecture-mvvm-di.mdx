@@ -1,0 +1,215 @@
+---
+id: clean-architecture-mvvm-di
+title: "03 · Clean Architecture, MVVM/MVI State Machines & DI"
+sidebar_label: "Clean Arch, MVVM/MVI & DI"
+sidebar_position: 1
+---
+
+import TopicHeader from '@site/src/components/Prep/TopicHeader';
+import ProjectProof from '@site/src/components/Prep/ProjectProof';
+import InterviewQA from '@site/src/components/Prep/InterviewQA';
+
+<TopicHeader id="clean-arch-mvvm-di" />
+
+## 1. Bản chất & Cơ chế bên dưới (Under the Hood)
+
+### 1.1 Dependency Rule trong Clean Architecture & Multi-Module `:api` / `:impl`
+Quy tắc duy nhất không được phá vỡ: **mũi tên phụ thuộc chỉ được hướng vào tầng `Domain` thuần Kotlin** (không `import android.*`, không `Room @Entity`, không `Retrofit`/`Ktor`). Khi scale lên team lớn (10–40 module), tách từng feature thành **`:feature:x:api`** (chứa route, interface public, model gọn) và **`:feature:x:impl`** (chứa UI, ViewModel, RepositoryImpl) giúp Gradle tránh build lại dây chuyền và khóa chặt không cho feature này gọi chéo nội bộ feature kia.
+
+```mermaid
+flowchart TB
+    subgraph Presentation["Presentation Layer (:feature:x:impl)"]
+        UI["Compose Screen (Stateless)"] -- "UiAction / Intent" --> VM["ViewModel<br/>StateFlow&lt;SealedUiState&gt;"]
+        VM -- "Immutable UiState" --> UI
+    end
+    subgraph Domain["Domain Layer (:feature:x:api / Pure Kotlin)"]
+        UC["UseCase (chỉ khi có logic phức tạp/tái dùng)"]
+        REPO_IF["Repository Interface"]
+        MODEL["Domain Entity"]
+    end
+    subgraph Data["Data Layer (:core:data / :feature:x:impl)"]
+        REPO["RepositoryImpl (SSOT)"]
+        LOCAL["Room DAO / DataStore"]
+        REMOTE["Ktor / Retrofit DataSource"]
+    end
+    VM --> UC
+    UC --> REPO_IF
+    REPO -. "implements" .-> REPO_IF
+    REPO --> LOCAL
+    REPO --> REMOTE
+```
+
+### 1.2 Sealed Class/Interface State Machine (Loại bỏ Impossible States)
+- **Anti-pattern phổ biến:** đặt rời rạc `isLoading: Boolean`, `error: String?`, `data: List<Song>?` trong cùng 1 data class → sinh ra `2^3 = 8` tổ hợp, trong đó có những trạng thái vô lý (`isLoading = true` đồng thời `error != null`).
+- **Chuẩn hiện đại:** dùng **`sealed interface`** kết hợp `StateFlow` và `_state.update { ... }` (CAS atomic update) để compiler ép xử lý đủ mọi trạng thái hợp lệ.
+
+### 1.3 Cơ chế Dependency Injection: Compile-Time (Hilt/Dagger) vs Runtime (Koin)
+- **Dagger / Hilt:** dùng **KSP/KAPT** phân tích đồ thị phụ thuộc **ngay lúc compile** → sinh ra mã Factory/Component thuần Java/Kotlin. Nếu thiếu binding hoặc có **cyclic dependency**, app **fail ngay lúc build**, runtime gần như 0 reflection overhead.
+- **Koin:** **Service Locator / DSL runtime** (hoặc dùng Koin Annotations KSP để kiểm tra sớm). Khởi tạo cực nhanh ở build time, hỗ trợ **KMP (Android + iOS + Desktop + Web)** toàn diện, nhưng nếu viết DSL tay quên khai báo dependency thì chỉ phát hiện khi test (`checkModules()`) hoặc lúc chạy tới màn hình đó.
+
+---
+
+## 2. Lịch sử tiến hóa (Evolution Timeline)
+
+```mermaid
+timeline
+    title Tiến hóa Kiến trúc & DI trên Android
+    2010–2015 : God Activity (MVC) : Activity vừa gọi mạng, vừa parse JSON, vừa vẽ UI — không thể viết unit test
+    2015–2018 : MVP + Dagger 2 thủ công : Test được Presenter nhưng dính boilerplate Contract interface & leak View ref khi xoay màn hình
+    2019–2022 : MVVM + ViewModel + Hilt : Google chuẩn hóa Jetpack ViewModel + Hilt giảm 70% boilerplate Dagger 2
+    2023–2026 : MVI / UDF + Sealed State Machine + Multi-Module (api / impl) + KMP (Koin/Metro) : Ép kiến trúc bằng Gradle/Lint guard, state bất biến, chia sẻ Domain/Data đa nền tảng
+```
+
+---
+
+## 3. Ưu & Nhược điểm (Pros, Cons & Gotchas)
+
+| Mô hình / Công cụ | Ưu điểm | Nhược điểm & Bẫy Production |
+|---|---|---|
+| **Clean Architecture** | Tách biệt nghiệp vụ khỏi framework; domain test trên JVM chạy tính bằng ms; dễ đổi Room/Retrofit sang Ktor/SQLDelight. | **Over-engineering:** tạo `GetUserUseCase` rỗng chỉ bọc 1 dòng gọi `repo.getUser()` và map qua 4 lớp DTO cho một màn hình CRUD đơn giản. |
+| **MVVM + UDF / MVI** | Luồng dữ liệu 1 chiều dễ truy vết bug; sealed state loại trừ impossible states. | Đọc `_state.value` rồi gán lại thay vì `_state.update { ... }` → mất cập nhật khi 2 coroutine chạy song song (race condition). |
+| **Hilt** | Chuẩn hóa scope Android (`@Singleton`, `@ViewModelScoped`, `@ActivityRetainedScoped`), an toàn lúc compile. | **Không chạy trên KMP/iOS**; build time chậm hơn khi graph rất lớn; dễ quên `dagger.Lazy<T>` cho dependency nặng làm chậm cold start. |
+| **Koin** | Thuần Kotlin/KMP, syntax ngắn gọn, không phụ thuộc annotation processor ở bản core. | Lỗi thiếu binding có thể lọt tới runtime nếu CI không chạy `verify()` / `checkModules()`. |
+
+---
+
+## 4. So sánh các ứng viên (Head-to-Head Matrix)
+
+### 4.1 MVVM vs MVI vs UDF
+| Tiêu chí | MVVM cổ điển | MVI chặt chẽ | MVVM + UDF (Khuyến nghị Google) |
+|---|---|---|---|
+| Số nguồn State | Thường nhiều `StateFlow`/`LiveData` rời | **1 `UiState` duy nhất** | 1 `UiState` (tách riêng high-freq stream như sensor/audio) |
+| Đầu vào từ UI | Gọi hàm trực tiếp trên ViewModel | Đóng gói mọi hành động thành `sealed Intent` | `onAction(UiAction)` hoặc hàm tường minh |
+| Quản lý race condition | Tự xử lý từng hàm | Hàng đợi Intent tuần tự + Reducer thuần | `_state.update {}` + `Mutex`/single-flight cho lệnh nhạy cảm |
+| Phù hợp nhất | App vừa/nhỏ | Camera, Player, Payment, State machine phức tạp | Hầu hết màn hình production Android |
+
+### 4.2 Hilt vs Dagger 2 vs Koin
+| Tiêu chí | Hilt | Dagger 2 thuần | Koin |
+|---|---|---|---|
+| Kiểm tra đồ thị | Compile-time (KSP) | Compile-time (KSP/KAPT) | Runtime (hoặc KSP Annotations + `verify()`) |
+| Hỗ trợ KMP (Android + iOS) | Không | Không | **Có (chuẩn KMP)** |
+| Tốc độ build incremental | Trung bình | Chậm nếu nhiều subcomponent | **Nhanh** |
+| Boilerplate Android | Thấp (`@HiltViewModel`, `@AndroidEntryPoint`) | Cao | Rất thấp |
+| **Chọn cho Uplive (Android Native)** | **Ưu tiên số 1 (đúng JD)** | Khi xây SDK không ép app host dùng Hilt | Khi chia sẻ code KMP |
+
+---
+
+## 5. Best Practices & Production Config
+
+### 5.1 Hilt chuẩn Production (`@Binds` thay `@Provides`, Inject `Dispatcher` + `dagger.Lazy`)
+```kotlin
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class RepositoryModule {
+    // @Binds là abstract -> Hilt KHÔNG sinh thêm Factory object thừa như @Provides
+    @Binds
+    @Singleton
+    abstract fun bindAudioRepository(impl: DefaultAudioRepository): AudioRepository
+}
+
+@Module
+@InstallIn(SingletonComponent::class)
+object CoroutineModule {
+    @IoDispatcher @Provides fun provideIo(): CoroutineDispatcher = Dispatchers.IO
+    @DefaultDispatcher @Provides fun provideDefault(): CoroutineDispatcher = Dispatchers.Default
+}
+
+@HiltViewModel
+class StudioViewModel @Inject constructor(
+    private val repo: AudioRepository,
+    private val heavyExporter: dagger.Lazy<AudioExporter>, // chỉ khởi tạo khi user thực sự bấm Export!
+    @IoDispatcher private val ioDispatcher: CoroutineDispatcher,
+) : ViewModel()
+```
+
+### 5.2 Offline-First Single Source of Truth (SSOT)
+```kotlin
+override fun observeLibrary(): Flow<List<Song>> = songDao.observeAll().map { it.toDomain() }
+
+override suspend fun refreshLibrary(): Result<Unit> = safeSuspendCall {
+    val remoteDtos = api.fetchSongs()
+    database.withTransaction { // atomic: UI không bao giờ thấy trạng thái xóa sạch giữa chừng
+        songDao.replaceAll(remoteDtos.map { it.toEntity() })
+    }
+}
+```
+> Bản Room KMP (common code) không có `withTransaction`; dùng `database.useWriterConnection { it.immediateTransaction { /* DAO calls */ } }`.
+
+### 5.3 Khi nào dùng / KHÔNG dùng
+- **Dùng `UseCase`** khi cần kết hợp ≥2 repository, chứa quy tắc nghiệp vụ dùng lại ở nhiều ViewModel (vd `SyncOfflineTracksUseCase`, `ValidateEntitlementUseCase`).
+- **Không** để ViewModel giữ tham chiếu `Activity` / `Context` / `View` (dùng `Application` context hoặc truyền Resource ID / domain enum lên UI).
+
+---
+
+## 6. Kinh nghiệm thực tế & Đối chiếu Code dự án của bạn
+
+<ProjectProof
+  items={[
+    {
+      project: 'kmp_base — 35 Module + ArchitectureGuard',
+      category: 'Base Project',
+      visibility: 'Sanitized',
+      refPath: 'kmp_base · build.gradle.kts, Di.kt, BaseMviViewModel.kt',
+      problem: 'Khi dự án mở rộng lên 8 feature và mini-app, dev rất dễ import chéo :feature:a:impl vào :feature:b:impl hoặc kéo :feature vào :core, gây phình build time và kiến trúc spaghetti.',
+      solution: 'Tách triệt để cặp :api / :impl cho 8 feature + 1 mini-app + 1 module :feature:di-aggregator duy nhất gom :impl; viết Gradle ArchitectureGuard kiểm tra ngay ở config-time (chặn :core -> :feature, :api -> :impl, :impl -> :impl). Đẩy khởi tạo DB/worker nặng ra khỏi Main thread trên app_scope.',
+      impact: 'Khóa ranh giới Clean Architecture tự động trên CI thay vì phụ thuộc nhắc miệng khi code review.',
+    },
+    {
+      project: 'LAM (KMP-VisionX) — MVI Coordinator & ModalState',
+      category: 'LAM',
+      visibility: 'Sanitized',
+      refPath: 'LAM · CameraViewModel.kt, ModalState.kt, CameraState.kt',
+      problem: 'Màn hình camera cực kỳ phức tạp với ~40 luồng xử lý (capture, film, photobooth, thermal, billing, 7 loại dialog). Nếu dồn hết vào 1 God ViewModel với 7 cờ Boolean dialog sẽ không thể bảo trì và hay đụng dialog.',
+      solution: 'Biến CameraViewModel thành coordinator mỏng ủy quyền cho ~40 handler chuyên trách; gộp 7 cờ dialog thành 1 sealed ModalState duy nhất; mô hình hóa vòng đời phần cứng SDK bằng sealed state machine CameraState (Idle -> Starting -> Running <-> Paused / Stopping / Error).',
+      impact: 'Loại bỏ hoàn toàn bug chồng chéo modal và giúp test từng handler độc lập.',
+    },
+    {
+      project: 'Công ty cũ & app nhắc việc — Hilt và App Startup + Koin',
+      category: 'Dự án cty cũ',
+      visibility: 'Sanitized',
+      refPath: 'Kinh nghiệm ở công ty cũ — chỉ mô tả kiến trúc chung, không kèm tên repo, đường dẫn hay chi tiết nội bộ',
+      problem: 'Triển khai DI sạch cả trên app Android native dùng Hilt (service chạy nền, repository) lẫn app đa module có thứ tự khởi tạo nghiêm ngặt (Logger phải lên trước DI và WorkManager).',
+      solution: 'Dùng Hilt cho vòng đời service/repository ở app native; dùng AndroidX App Startup khai báo KoinInitializer phụ thuộc LoggerInitializer và gắn workManagerFactory() ở app đa module.',
+      impact: 'Không crash do khởi tạo sai thứ tự khi app được đánh thức từ background hoặc BroadcastReceiver.',
+    },
+    {
+      project: 'flutter_base (v1.0.0) — Custom Analyzer Lint Enforcing Clean Arch',
+      category: 'Base Project',
+      visibility: 'Sanitized',
+      refPath: 'flutter_base · flutter_base_lints, enforce_architecture.dart, di.dart',
+      problem: 'Tách pluggable integrations (Firebase, Security, Sentry) khỏi core và ngăn feature gọi thẳng Dio bỏ qua repository.',
+      solution: 'Xây hơn 25 package (Dart Pub Workspace + Melos) + custom Dart analyzer plugin flutter_base_lints (NoCrossFeatureImport, NoDirectDioInFeature) + setupHeadlessDI() riêng cho background isolate.',
+      impact: 'Cùng một tư duy kiến trúc Clean Architecture được áp dụng xuyên suốt cả Android/KMP lẫn Flutter.',
+    },
+  ]}
+/>
+
+---
+
+## 7. Bộ câu hỏi Phỏng vấn Xoáy sâu (Song ngữ EN–VI)
+
+<InterviewQA
+  items={[
+    {
+      level: 'Mid',
+      questionEn: 'What is the difference between @Binds and @Provides in Hilt/Dagger, and when do you use each?',
+      questionVi: 'Khác nhau giữa @Binds và @Provides trong Hilt/Dagger là gì, khi nào dùng cái nào?',
+      answer: '@Binds dùng cho hàm abstract ánh xạ interface -> implementation đã có @Inject constructor; Dagger KHÔNG tạo thêm class Factory/module instance nên giảm bytecode và nhanh hơn. @Provides dùng khi bạn không thể gắn @Inject vào constructor (ví dụ class thư viện bên thứ 3 như OkHttpClient, Retrofit, RoomDatabase, hoặc cần logic cấu hình builder).',
+      trap: 'Nếu đặt hàm @Provides vào object Module (thay vì class) hoặc companion object với @JvmStatic, Dagger không phải khởi tạo module instance lúc runtime.'
+    },
+    {
+      level: 'Senior',
+      questionEn: 'How do you handle Process Death in MVVM/MVI without exceeding Android Binder transaction limits?',
+      questionVi: 'Bạn xử lý Process Death trong MVVM/MVI thế nào để không dính lỗi TransactionTooLargeException?',
+      answer: 'KHÔNG lưu toàn bộ danh sách dữ liệu lớn vào SavedStateHandle / Bundle (giới hạn chia sẻ toàn process chỉ ~1 MB). Chỉ lưu khóa định danh nhỏ (trackId, tabIndex, searchQuery, filter enum) vào SavedStateHandle, còn dữ liệu thật khôi phục từ Room/SSOT. Nếu bắt buộc serialize partial state, cần áp trần dung lượng (ví dụ kmp_base cảnh báo ở 10 KB, chặn trần ở 50 KB và pre-encode ở Dispatchers.Default để không gây jank lúc onSaveInstanceState).',
+      trap: 'Nhắc thêm cách test Process Death thực tế: adb shell am kill <package> khi app đang ở background, rồi mở lại từ Recents.'
+    },
+    {
+      level: 'Principal',
+      questionEn: 'How do you prevent Clean Architecture degradation in a fast-moving product team of 10+ engineers?',
+      questionVi: 'Làm sao bạn ngăn Clean Architecture bị thoái hóa trong một team sản phẩm chạy nhanh có hơn 10 kỹ sư?',
+      answer: 'Không chỉ trông chờ vào code review thủ công. Phải tự động hóa luật kiến trúc bằng công cụ: (1) Tách module :api và :impl để compiler chặn truy cập chéo nội bộ. (2) Viết Gradle check (như ArchitectureGuard trong kmp_base) hoặc custom Detekt/Lint rules chặn import sai tầng ngay khi build. (3) Bật Binary Compatibility Validator (apiCheck) cho module public/core để không vô tình phá hợp đồng giữa các team.',
+      trap: 'Đồng thời phải thực tế (pragmatic): tránh bắt buộc UseCase rỗng vô nghĩa làm chậm velocity của team.'
+    }
+  ]}
+/>

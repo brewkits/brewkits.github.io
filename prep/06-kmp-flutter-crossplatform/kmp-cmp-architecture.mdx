@@ -1,0 +1,145 @@
+---
+id: kmp-cmp-architecture
+title: "06A · Kotlin Multiplatform & Compose Multiplatform Internals"
+sidebar_label: "KMP & Compose Multiplatform"
+sidebar_position: 1
+---
+
+import TopicHeader from '@site/src/components/Prep/TopicHeader';
+import ProjectProof from '@site/src/components/Prep/ProjectProof';
+import InterviewQA from '@site/src/components/Prep/InterviewQA';
+
+<TopicHeader id="kmp-cmp-architecture" />
+
+## 1. Bản chất & Cơ chế bên dưới (Under the Hood)
+
+### 1.1 Cơ chế biên dịch Đa mục tiêu của KMP
+Không giống Flutter (tự vẽ toàn bộ pixel qua Skia/Impeller trên VM Dart riêng) hay React Native (JS engine + bridge/JSI), **KMP biên dịch thẳng xuống mã đích gốc của từng nền tảng**:
+- **Android:** JVM Bytecode → DEX (chạy trên ART).
+- **iOS:** Kotlin/Native → LLVM IR → mã máy `arm64` đóng gói thành **`.framework` / `.xcframework`** (giao tiếp trực tiếp với Objective-C/Swift, gọi thẳng Metal, AVFoundation, CoreLocation, POSIX C!).
+
+```mermaid
+flowchart TB
+    COMMON["commonMain (Pure Kotlin)<br/>Domain · StateFlow · Ktor · Room KMP · Compose MP"]
+    COMMON --> AND["androidMain (JVM/ART)<br/>CameraX · WorkManager · Keystore · OpenGL ES"]
+    COMMON --> IOS["iosMain (Kotlin/Native → LLVM arm64)<br/>AVFoundation · BGTaskScheduler · Keychain · Metal"]
+    AND --> APK["Android App / AAR"]
+    IOS --> SKIE["SKIE (Sealed → Swift Enum,<br/>Flow → AsyncSequence)"]
+    SKIE --> XCF["Static XCFramework → SwiftUI / iOS App"]
+```
+
+### 1.2 Những cái bẫy Sâu nhất của Kotlin/Native trên iOS (Ít người đụng tới)
+1. **Không có ARC tự động cho CoreFoundation `+1` objects:** Mọi object trả về từ `CVMetalTextureCacheCreate`, `CVPixelBufferRetain`, `CFRelease` phải giải phóng tường minh trong `release()`, nếu không sẽ **leak VRAM/RAM không thể thu hồi**.
+2. **Symbol Collision giữa SQLCipher & `libsqlite3` hệ thống trên iOS:** Nếu link SQLCipher mà không đổi tiền tố hàm C, iOS dynamic linker có thể gọi nhầm `sqlite3_*` của hệ điều hành khiến DB không mã hóa hoặc hỏng dữ liệu!
+3. **Apple App Review Static Framework Linkage Rejection:** Nếu 1 static framework chứa code tham chiếu `CoreLocation` / `AVFoundation` / `Photos` (dù app không dùng), Apple quét `LC_LINKER_OPTION` / symbol table và **từ chối duyệt vì thiếu chuỗi `Info.plist` usage description**!
+4. **Swift/ObjC Interop & Unhandled Exceptions:** Ngoại lệ Kotlin không được bắt trong coroutine iOS sẽ rơi vào `UnhandledExceptionHook` và **kill app ngay lập tức** (khác Android có thể log hoặc tách theo scope). Và khi gọi ObjC `performSelector` trên bản Release arm64, truyền `Swift Bool` thay vì `NSNumber` có thể đọc sai byte thấp của con trỏ!
+
+---
+
+## 2. Lịch sử tiến hóa (Evolution Timeline)
+
+```mermaid
+timeline
+    title Tiến hóa Kotlin Multiplatform (KMP)
+    2018–2021 : Kotlin/Native Strict Memory Model (freeze()) : Phải đóng băng mọi object chia sẻ giữa các thread — trải nghiệm dev cực kỳ đau khổ
+    2022–2023 : K/N New Memory Manager + KMP Stable (Kotlin 1.9.20) : Bỏ hoàn toàn freeze(), GC tracing mới, chia sẻ logic ổn định cho production
+    2024–2025 : Compose Multiplatform iOS Stable + Room KMP + SKIE : Chia sẻ cả UI Compose lẫn SQLite/Room, Swift gọi Flow/Sealed tự nhiên qua SKIE
+    2025–2026 : AGP 9 (com.android.kotlin.multiplatform.library) + Kotlin 2.3–2.5 : Tách plugin thư viện Android-KMP mới, klib ABI validation, CMS GC mặc định cho iOS mượt
+```
+
+---
+
+## 3. Ưu & Nhược điểm (Pros, Cons & Gotchas)
+
+| Khía cạnh | Ưu điểm | Nhược điểm & Bẫy Production |
+|---|---|---|
+| **Chia sẻ Logic (KMP)** | Chia sẻ 70–90% Domain/Data/Networking/State Machine; giữ 100% hiệu năng native & truy cập tức thì API mới của Android/iOS. | Thời gian link static framework iOS nặng; debug stacktrace Kotlin/Native phức tạp hơn JVM; cần Mac/macOS runner trên CI. |
+| **Chia sẻ UI (Compose MP)** | Viết 1 lần giao diện đồng bộ cả 2 OS (rất hợp app đặc thù như Camera HUD của LAM). | AGP 9 `com.android.kotlin.multiplatform.library` **chưa có `externalNativeBuild`** → phải tách companion module `com.android.library` riêng cho C++/CMake `.so`. |
+| **iOS Interop** | Có **SKIE** biến `sealed class` thành Swift `enum` và `Flow` thành `AsyncSequence`. | Tên hàm test có dấu cách trong backtick (`fun \`my test\`()`) chạy tốt trên JVM nhưng **lỗi biên dịch trên Kotlin/Native**! |
+
+---
+
+## 4. So sánh các ứng viên (Head-to-Head Matrix)
+
+| Tiêu chí | `KMP (Shared Logic + Native UI)` | `Compose Multiplatform (CMP)` | `Flutter` | `React Native` |
+|---|---|---|---|---|
+| Tái sử dụng code | 60–80% (logic) | 85–95% (logic + UI) | 90–98% | 85–95% |
+| Tích hợp vào app Native sẵn có | **Số 1 (dần dần từng module)** | Tốt | Trung bình (Flutter Engine overhead) | Khá |
+| Truy cập Camera/GPU/Audio native | **Trực tiếp (Zero-copy, không qua channel)** | **Trực tiếp** | Qua MethodChannel/FFI | Qua JSI/TurboModule |
+| Tốc độ Hot Reload UI | Tùy UI từng OS | Đang cải thiện | **Số 1 (Stateful Hot Reload)** | Tốt (Fast Refresh) |
+
+---
+
+## 5. Best Practices & Production Config
+
+- **Luôn bật `-Xexplicit-api=warning` (hoặc `explicitApi()`)** + **Binary Compatibility Validator (`apiCheck` / klib dumps)** (hoặc ABI validation dựng sẵn trong Kotlin Gradle Plugin từ 2.2, đang thử nghiệm) cho mọi module thư viện KMP.
+- **GC của Kotlin/Native nay mặc định là CMS** (đánh dấu chạy song song với app, pause ngắn) nên không cần bật thêm; nếu gặp sự cố có thể quay về `kotlin.native.binary.gc=pmcs` trong `gradle.properties`.
+- **Cô lập framework nhạy cảm quyền riêng tư của Apple** thành các module opt-in riêng và kiểm chứng nhị phân trên CI bằng `nm -u`, `strings`, `otool -l` (tìm `LC_LINKER_OPTION`).
+- **Tách pure logic ra Gradle `includeBuild`** không dính plugin Android (như `apps/lam/filmcore`) để chạy hàng nghìn JVM unit test trong vài giây không cần Android SDK.
+
+---
+
+## 6. Kinh nghiệm thực tế & Đối chiếu Code dự án của bạn
+
+<ProjectProof
+  items={[
+    {
+      project: 'kmp_base (35 Module) — SKIE + SQLCipher C Prefixing',
+      category: 'Base Project',
+      visibility: 'Sanitized',
+      refPath: 'kmp_base · MultiplatformLibraryConventionPlugin.kt, build.gradle.kts',
+      problem: 'Kết hợp AGP 8.13 + Kotlin 2.3.20 + CMP 1.11.1 + Room KMP 2.8.5 (chuẩn bị lên AGP 9) đồng thời mã hóa SQLite an toàn trên iOS mà không xung đột symbol với libsqlite3 hệ thống.',
+      solution: 'Gom cấu hình vào convention plugin trong build-logic, dùng SKIE 0.10.14 cho iOS; biên dịch SQLCipher C amalgamation đi kèm với -DSQLCIPHER_CRYPTO_CC và đổi tiền tố toàn bộ symbol thành kmpsc_* cùng SqlCipherDriver.kt riêng.',
+      impact: 'Khung KMP chuẩn doanh nghiệp với khoảng 90 file test Kotlin + 2 file test Swift, 0 xung đột linker trên iOS.',
+    },
+    {
+      project: 'LAM (KMP-VisionX) — AGP 9 Native Companion & Pure JVM filmcore',
+      category: 'LAM',
+      visibility: 'Sanitized',
+      refPath: 'LAM · settings.gradle.kts, kmp-zerocopy-native/build.gradle.kts, shared/build.gradle.kts',
+      problem: 'AGP 9 bỏ externalNativeBuild khỏi plugin KMP library mới; đồng thời build full 17 module quá chậm mỗi lần sửa UI LAM, và Linux CI bị lỗi khi gọi xcode-select.',
+      solution: 'Tạo profile visionx.profile (lam/sdk/full) cắt từ 17 xuống 7 module; tách C++/CMake ra companion module com.android.library merge transitive jniLibs; tách filmcore sang includeBuild pure JVM; bọc xcode-select -p sau kiểm tra hostIsMac; thêm script check-testname-illegal.sh chặn tên test vi phạm K/N.',
+      impact: 'Vừa tận dụng AGP 9.5 + CMP 1.11.1, vừa giữ tốc độ build nhanh và xanh 100% trên cả macOS lẫn Ubuntu CI.',
+    },
+    {
+      project: 'Grant (v3.0.2) — iOS Privacy Framework Isolation & Linkage Audit',
+      category: 'BrewKits OSS',
+      visibility: 'OSS Public',
+      refPath: 'Grant:scripts/check-ios-linkage.sh:1-80 + PlatformGrantDelegate.ios.kt:33-46',
+      publicUrl: 'https://github.com/brewkits/Grant',
+      problem: 'App tích hợp thư viện xin quyền KMP bị Apple từ chối duyệt vì static framework link thừa CoreLocation/Contacts/Photos dù app không dùng các quyền đó.',
+      solution: 'Tách 13 opt-in module đăng ký qua IosPermissionHandlerRegistry, và viết check-ios-linkage.sh chạy nm -u, strings, otool -l kiểm tra bản release framework ngay trên CI.',
+      impact: 'Chặn đứng lỗi Apple App Review ngay ở tầng CI thay vì đợi bị reject trên App Store Connect.',
+    },
+  ]}
+/>
+
+---
+
+## 7. Bộ câu hỏi Phỏng vấn Xoáy sâu (Song ngữ EN–VI)
+
+<InterviewQA
+  items={[
+    {
+      level: 'Mid',
+      questionEn: 'When should you use expect/actual vs an interface injected via DI in KMP?',
+      questionVi: 'Khi nào nên dùng expect/actual và khi nào nên dùng interface + DI trong KMP?',
+      answer: 'Chỉ dùng expect/actual cho các hàm tiện ích nhỏ, factory/builder hoặc nền tảng đơn giản không cần mock phức tạp. Với các thành phần nghiệp vụ (Repository, BillingManager, CameraController, SecureStorage), ưu tiên khai báo interface trong commonMain rồi implement riêng ở androidMain/iosMain và bind qua DI (Koin) → dễ viết Fake test trong commonTest và linh hoạt thay thế implementation.',
+      trap: 'Tránh lạm dụng expect class cồng kềnh làm gãy khả năng viết unit test trên JVM commonTest.'
+    },
+    {
+      level: 'Senior',
+      questionEn: 'What breaks most often when shipping Kotlin Multiplatform code to iOS in production?',
+      questionVi: 'Những lỗi nào hay gãy nhất khi đưa code KMP lên production iOS?',
+      answer: '1) Exception không được bắt trong coroutine làm K/N kill app qua UnhandledExceptionHook (cần SupervisorJob + CEH). 2) Leak CoreFoundation/Metal +1 objects do K/N không ARC-manage CF refs (phải gọi CFRelease tường minh). 3) Apple App Review từ chối do static framework link thừa privacy SDKs (phải tách module opt-in & check bằng otool -l / nm -u). 4) Xung đột symbol C (như SQLCipher vs libsqlite3) nếu không prefix symbol.',
+      trap: 'Nhắc thêm về SKIE giúp Swift dùng sealed class & Flow tự nhiên mà không cần tự viết wrapper thủ công.'
+    },
+    {
+      level: 'Principal',
+      questionEn: 'How would you decide between KMP, Compose Multiplatform, and Flutter for a new cross-platform mobile product?',
+      questionVi: 'Bạn chọn giữa KMP, Compose Multiplatform và Flutter như thế nào cho một sản phẩm mobile đa nền tảng mới?',
+      answer: 'Chọn KMP (shared logic) nếu đã có 2 app Native lớn hoặc cần UI chuẩn HIG iOS/Material Android tuyệt đối. Chọn Compose Multiplatform nếu đội ngũ mạnh Kotlin và app cần truy cập sâu vào phần cứng zero-copy (Camera/Metal/OpenGL/Audio) với UI đồng nhất (như LAM). Chọn Flutter nếu xây app mới 0→1 thiên về tốc độ giao diện, nhiều animation tùy biến phức tạp, cần Hot Reload nhanh và ít phụ thuộc vào xử lý frame camera/GPU native (hoặc tách phần nặng sang native plugin như native_workmanager).',
+      trap: 'Luôn trả lời theo góc độ đội ngũ, bài toán phần cứng (camera/audio/SDK) và chi phí duy trì 3 năm — tuyệt đối không thiên vị công nghệ kiểu fanboy.'
+    }
+  ]}
+/>

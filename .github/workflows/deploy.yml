@@ -36,6 +36,9 @@ jobs:
       - name: Typecheck
         run: yarn typecheck
 
+      - name: Check the /prep registry against its pages
+        run: yarn check:prep
+
       # CV Studio's "Đăng lên /cv" commits only tools/cv/cv.json. When the CV
       # source is newer than the last generated static/cv.html, rebuild the
       # CV pages here so the site always shows what cv.json says.

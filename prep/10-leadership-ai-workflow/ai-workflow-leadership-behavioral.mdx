@@ -1,0 +1,148 @@
+---
+id: ai-workflow-leadership-behavioral
+title: "10 · Next-Gen AI Coding Agents Workflow & Principal Leadership"
+sidebar_label: "AI Agents Workflow & Leadership"
+sidebar_position: 1
+---
+
+import TopicHeader from '@site/src/components/Prep/TopicHeader';
+import ProjectProof from '@site/src/components/Prep/ProjectProof';
+import InterviewQA from '@site/src/components/Prep/InterviewQA';
+
+<TopicHeader id="ai-workflow-leadership" />
+
+## 1. Bản chất & Cơ chế bên dưới (Under the Hood)
+
+### 1.1 Next-Gen AI Coding Workflow (Tại sao Uplive đưa thẳng vào Technical Essentials?)
+Rất nhiều công ty hiện đại (đặc biệt product studio chạy tốc độ cao như **Uplive**) không tìm người "gõ tay nhanh hơn" hay "vibe-coding copy-paste mù quáng", mà tìm kỹ sư biết **điều phối AI Coding Agents (Claude Code, Antigravity, GitHub Copilot) để nhân 3–5× tốc độ ra tính năng NHƯNG vẫn khóa chặt chất lượng production**.
+
+```mermaid
+flowchart LR
+    CTX["1. Context-First<br/>Đọc code + contract + spec<br/>(Cấm đoán/ảo giác)"] --> PLAN["2. Decompose & Plan<br/>Chia nhỏ task + Acceptance Criteria"]
+    PLAN --> GEN["3. Agent Execution<br/>Parallel subagents / targeted edits"]
+    GEN --> VERIFY["4. Zero-Trust Verification<br/>Diff review + Unit/Snapshot Tests<br/>+ Static Guards + R8 Build"]
+    VERIFY --> PROD["5. Device Benchmark & Telemetry<br/>Perfetto · Thermal · Crashlytics"]
+    PROD -. "Học từ bug thật →<br/>Thêm Rule & CI Guard" .-> CTX
+```
+
+- **Sự khác biệt giữa Junior dùng AI vs Principal dùng AI:**
+  - *Junior:* ném cả bài toán mờ mịt vào AI → nhận 600 dòng code compile được → merge → dính memory leak, nuốt `CancellationException`, giữ `Mutex` lúc I/O, hoặc lộ key/vi phạm bản quyền!
+  - *Principal:* đóng vai **Architect + Reviewer** — viết sẵn **repo guardrails** (rules, custom Detekt/Lint, shell scripts chặn anti-pattern, unit/property test), giao task nhỏ có bằng chứng rõ, và **tự đọc diff ở các điểm chí mạng** (concurrency, lifecycle, GPU/native memory, billing/security).
+
+---
+
+## 2. Lịch sử tiến hóa (Evolution Timeline)
+
+```mermaid
+timeline
+    title Tiến hóa Quy trình Phát triển Phần mềm Mobile
+    2010–2018 : Manual Coding + StackOverflow : Viết tay toàn bộ boilerplate, review chủ yếu bằng mắt
+    2019–2022 : Static Analysis & CI/CD (Detekt, Fastlane, GitHub Actions) : Tự động hóa format, test và phát hành lên Store
+    2023–2024 : Autocomplete AI (Copilot Tab) : Tăng tốc gõ từng hàm đơn lẻ nhưng chưa hiểu ngữ cảnh toàn repo
+    2025–2026 : Agentic Engineering (Claude Code, Multi-Agent Workflows + Repo Guardrails) : AI đọc cả codebase, chạy test/build và sửa lỗi theo vòng phản hồi; năng lực cốt lõi chuyển sang Architecture, Verification & Product Ownership
+```
+
+---
+
+## 3. Ưu & Nhược điểm (Pros, Cons & Gotchas)
+
+| Khía cạnh | Ưu điểm | Rủi ro & Cách chặn |
+|---|---|---|
+| **AI Coding Agents** | Tăng tốc vượt bậc phần boilerplate, viết unit/property test dày (hàng trăm test cases), tra cứu API/migration nhanh, refactor đa module nhất quán. | **Ảo giác API / số liệu:** AI dễ bịa hàm không tồn tại hoặc làm đẹp báo cáo. → Khóa bằng nguyên tắc *Evidence-Driven* (`file:line`, chạy compiler + test thật). |
+| **Vibe-Coding không kiểm soát** | Demo nhanh trong 1 giờ. | Nợ kỹ thuật bùng nổ, lỗi tinh vi về concurrency (`@Volatile` check-then-act, `runCatching` nuốt `CancellationException`), phình APK. → Biến mỗi bug từng gặp thành **1 static check script chạy ở pre-commit / CI**! |
+
+---
+
+## 4. So sánh các ứng viên (Head-to-Head Matrix — Phong cách làm việc)
+
+| Tiêu chí | Vibe-Coder dùng AI | Kỹ sư Truyền thống (không dùng AI) | **Agentic Engineer có kỷ luật** |
+|---|---|---|---|
+| Tốc độ ship MVP & Refactor | Rất nhanh | Chậm | **Rất nhanh** |
+| Độ an toàn Concurrency / Memory / R8 | **Thấp (nguy hiểm)** | Cao | **Rất cao (Review + Static Guards + Device Benchmark)** |
+| Độ phủ Test | Thường bỏ qua hoặc test giả | Tốn nhiều thời gian viết tay | **>=70% thực chất** (Fake, Turbine, Kotest property, Roborazzi) |
+| Khả năng nhân bản cho cả team | Không (mỗi người 1 kiểu) | Trung bình | **Cao** (chuẩn hóa `rules`, `preflight.sh`, convention plugins) |
+
+---
+
+## 5. Best Practices & Production Config (Bộ STAR Stories từ Sự nghiệp Thật)
+
+### 5.1 Công thức trả lời Behavioral (STAR + Metrics thật từ `cv.json` & repo)
+1. **Product Ownership & Deep Debugging (`LAM` — 0 → Production iOS & Android):**
+   - *Situation:* Xây app camera phim real-time (`LAM`) trên KMP + Compose Multiplatform; khi quay 4K máy nóng gặp cùng lúc 3 lỗi nặng: lệch màu/texel 4K trên Adreno 740/750, tràn buffer mất tiếng `52–109s`, và CPU burn `76–81%` lúc idle.
+   - *Action:* Không đoán mò — viết device test cô lập từng lớp (chứng minh phép cộng UV bằng FP16 `mediump` lấy sai `46.7%` số texel ở nửa phải khung 1920 px và `73.3%` ở 3840 px trên Adreno, mở rộng `AudioRecord` ring lên 1s + `MicClockResync`, tắt tween 80 ms trên AudioMeter tiết kiệm `~290 mW`, viết `check-infinite-animations.sh` khóa vĩnh viễn ở CI).
+   - *Result:* Bản production `1.1.1` lên cả hai store (nêu tỷ lệ crash-free từ Crashlytics kèm số phiên khi kể), chạy mượt 4K zero-copy và đổi màu phim trực tiếp giữa lúc đang quay.
+2. **SDK Architecture & Cross-Company Integration (`HDBank` & `Netacom`):**
+   - *Situation:* Xây Onboarding/eKYC SDK (Kotlin + Swift) nhúng vào app đối tác lớn (VinApp, Vietjet Air) và Chat/Calling SDK (WebRTC + Signal Protocol) cho VNDirect trên đủ nền tảng (Native, React Native, Flutter).
+   - *Action:* Tách API mặt tiền gọn, cô lập DI nội bộ tránh đụng dependency với host app, áp quy chuẩn R8 consumer rules và quy trình tích hợp rõ ràng với team đối tác.
+   - *Result:* SDK được tích hợp vào app của đối tác (VinApp, Vietjet Air, VNDirect).
+3. **Team Leadership & Mentoring (`TechX`, `NEC Vietnam`, `Pure Projects`):**
+   - *Situation:* Dẫn dắt team 3–10 kỹ sư Mobile (TechX: 4 người làm nền tảng tuyển dụng Nhật; NEC: 4–10 người làm hệ thống Honda in-car navigation & R&D).
+   - *Action:* Chuẩn hóa base architecture (`flutter_base`, `kmp_base`), thiết lập code review checklists, phỏng vấn tuyển dụng cùng PM, và chuyển tri thức thành thư viện dùng chung thay vì để mỗi dự án tự vá lỗi lặp lại.
+   - *Result:* Giảm lỗi lặp lại giữa các dự án, tăng tốc độ onboarding thành viên mới và giữ nhịp phát hành ổn định.
+
+---
+
+## 6. Kinh nghiệm thực tế & Đối chiếu Code dự án của bạn
+
+<ProjectProof
+  items={[
+    {
+      project: 'LAM (KMP-VisionX) — Agentic Guardrails & Preflight Gates',
+      category: 'LAM',
+      visibility: 'Sanitized',
+      refPath: 'LAM · lefthook.yml, preflight.sh, check-{cancellation-swallowed, enqueue-blocking, infinite-animations, architecture-invariants, claims}.sh',
+      problem: 'Khi dùng AI coding agents tăng tốc phát triển solo/team nhỏ trên codebase đa nền tảng phức tạp (Android + iOS + C++ + Store copy), rủi ro lớn nhất là AI vô tình tạo ra lỗi hồi quy tinh vi (nuốt CancellationException, blocking trong IntentDispatcher, infinite animation đốt CPU, hoặc sai claim marketing).',
+      solution: 'Biến mọi bài học đắt giá thành cổng kiểm tra tự động chạy trong lefthook & preflight.sh: check-cancellation-swallowed.sh, check-enqueue-blocking.sh, check-infinite-animations.sh, check-architecture-invariants.sh, check-claims.sh, Detekt, Kover và apiCheck.',
+      impact: 'Khai thác tối đa tốc độ của AI agents mà vẫn giữ chuẩn kỷ luật công nghiệp của một Principal Architect.',
+    },
+    {
+      project: 'BrewKits Ecosystem — Open-Source Stewardship & Documentation',
+      category: 'BrewKits OSS',
+      visibility: 'OSS Public',
+      refPath: 'https://github.com/brewkits (6 thư viện OSS, 400+ GitHub stars, brewkits.dev)',
+      publicUrl: 'https://github.com/brewkits',
+      problem: 'Duy trì uy tín kỹ thuật công khai với cộng đồng lập trình viên toàn cầu đòi hỏi API sạch, benchmark trung thực (không bịa số) và tài liệu dễ dùng.',
+      solution: 'Gỡ bỏ toàn bộ số liệu ước lượng chưa đo đa thiết bị (như mục benchmark trong native_workmanager), chạy CI đa nền tảng + SBOM + Binary Compatibility Validator + Kover trên từng bản phát hành.',
+      impact: 'Minh chứng sống động nhất về chuẩn mực engineering & product ownership trước bất kỳ Hiring Manager nào.',
+    },
+    {
+      project: 'Lộ trình 15+ năm Leadership & System Ownership (NEC · Pure · Silicon Prime · Gameloft)',
+      category: 'Dự án cty cũ',
+      visibility: 'Sanitized',
+      refPath: 'cv.json:employment[nec,pureprojects,siliconprime,gameloft,techx]',
+      problem: 'Các vòng Culture Fit / Principal thường kiểm tra chiều sâu lịch sử dẫn dắt đội ngũ, làm việc với khách hàng quốc tế (Nhật, Úc, Mỹ) và tối ưu hiệu năng đa nền tảng từ OS tới game.',
+      solution: 'Chuỗi bằng chứng liền mạch từ CV: Gameloft (port & debug Asphalt Urban GT / Prince of Persia trên Android/Symbian/J2ME/BREW) → NEC Vietnam (Lead 4–10 kỹ sư, tùy biến Android OS & ~10 app cho hệ thống dẫn đường xe Honda + lead R&D & mentor thực tập sinh VN–Nhật) → Pure Projects (Lead 3 kỹ sư, viết tech spec với khách hàng Úc) → Silicon Prime Labs (live social game pop.in & We pop Q, tối ưu bottleneck cùng team performance) → TechX Vietnam (Mobile Team Lead 4 kỹ sư, tuyển dụng cùng PM).',
+      impact: 'Kết nối trực tiếp nền tảng game/OS/realtime 15+ năm với bài toán music game & app global của Uplive (và mọi vị trí Principal/Lead tương lai).',
+    },
+  ]}
+/>
+
+---
+
+## 7. Bộ câu hỏi Phỏng vấn Xoáy sâu (Song ngữ EN–VI)
+
+<InterviewQA
+  items={[
+    {
+      level: 'Mid',
+      questionEn: 'How do you use AI coding tools like Claude Code or GitHub Copilot in your daily Android workflow?',
+      questionVi: 'Bạn sử dụng các công cụ AI như Claude Code hay GitHub Copilot thế nào trong công việc Android hàng ngày?',
+      answer: 'Mình dùng AI theo quy trình 4 bước: (1) Đọc mã nguồn & contract hiện tại trước để cấp đúng ngữ cảnh, không cho AI đoán; (2) Chia task nhỏ kèm tiêu chí nghiệm thu rõ; (3) Để AI tăng tốc viết boilerplate, migration và bộ unit/edge-case test dày; (4) Luôn tự review từng dòng diff ở các điểm nhạy cảm (concurrency, lifecycle, memory, R8) và chạy test + build release xác minh trước khi commit.',
+      trap: 'Tránh trả lời chung chung "em dùng Copilot gợi ý code". Hãy nhấn mạnh cách bạn PHÁT HIỆN và CHẶN lỗi của AI bằng static checks và unit tests.'
+    },
+    {
+      level: 'Senior',
+      questionEn: 'Tell me about a brutal production bug you owned end-to-end — how did you find the root cause and prevent it from ever happening again?',
+      questionVi: 'Hãy kể về một lỗi production khó nhằn bạn tự chịu trách nhiệm từ đầu tới cuối — bạn tìm nguyên nhân gốc và ngăn nó tái diễn ra sao?',
+      answer: 'Kể 1 trong 3 case thật từ LAM: (a) Adreno 740/750 FP16 mediump làm hỏng 4K UV → viết device test đo định lượng, khóa highp cho UV; (b) CPU throttle quay 4K gây tràn AudioRecord ring mất tiếng → mở ring 1s + MicClockResync monotonic + AudioTailHoldBack; hoặc (c) Ungated infinite animation đốt 81% CPU lúc idle → viết script CI chặn vĩnh viễn mọi call site thiếu điều kiện pause.',
+      trap: 'Chốt câu chuyện luôn phải có vế "ngăn tái diễn ở cấp hệ thống" (test tự động / lint rule / CI gate), không chỉ "em đã sửa xong dòng đó".'
+    },
+    {
+      level: 'Principal',
+      questionEn: 'You have 15+ years of experience and run your own apps/OSS — why are you interested in an Android Developer role here, and how do you balance speed vs architecture?',
+      questionVi: 'Với kinh nghiệm hơn 15 năm và tự làm app/OSS riêng, tại sao bạn quan tâm vị trí này, và bạn cân bằng tốc độ ship với kiến trúc sạch ra sao?',
+      answer: '1) Về động lực: bị thu hút bởi bài toán thực tế có độ sâu kỹ thuật (audio/media hiệu năng cao, shader/graphics, sản phẩm global quy mô triệu user) và môi trường product-first có chia sẻ giá trị theo hiệu quả sản phẩm. 2) Về cân bằng tốc độ–kiến trúc: dùng nguyên tắc "khóa chặt ranh giới khó đảo ngược" (module boundary, state machine, concurrency/memory safety, data migration) và "giữ đơn giản những chỗ dễ sửa" (không over-engineer UseCase rỗng hay abstraction quá sớm khi tính năng đang A/B test).',
+      trap: 'Tránh tạo cảm giác "overqualified rồi sẽ chán bỏ sớm" — thể hiện rõ bạn vẫn thích trực tiếp viết code sâu (hands-on) đồng thời sẵn sàng nâng tầm kỹ thuật cho cả team.'
+    }
+  ]}
+/>

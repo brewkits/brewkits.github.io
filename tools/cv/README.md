@@ -69,6 +69,21 @@ Do not edit `static/cv.html` or `static/cv-studio.html` by hand: the next build 
   [JSON Resume](https://jsonresume.org/schema) and `cv.json`. A JSON Resume file can also be imported; it replaces
   the data after a confirmation, and the previous data stays in **Lịch sử phiên bản**.
 
+## A CV for one job description
+
+A version tailored to one job description shows where you apply, and `cv.json` is public. Keep such versions in
+`tools/cv/versions.private.json` instead. Git ignores that file and `tools/cv/out/`, and the normal build never reads
+them, so neither brewkits.dev/cv nor CV Studio shows them.
+
+```
+python3 tools/cv/build.py --version uplive-android   # writes tools/cv/out/Nguyen-Tuan-Viet-CV-uplive-android.pdf and .docx
+```
+
+The file holds `{"versions": [...]}` in the same shape as the versions in `cv.json` (`title`, `summary`, `off`,
+`rewrite`, `jd`, and an optional `layout`, which defaults to the published version's). Ids must be new, `publish` is not
+allowed, and every id in `off` or `rewrite` must exist in `cv.json`, so a renamed bullet stops the build instead of
+leaving an old sentence in. The `/prep` registry names the version a JD uses in `jds[].cvVersion`.
+
 ## Editing
 
 Edit in CV Studio and press **Đăng lên /cv**. It copies `cv.json` and opens `tools/cv/cv.json` in GitHub's web
