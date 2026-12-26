@@ -71,19 +71,20 @@ Do not edit `static/cv.html` or `static/cv-studio.html` by hand: the next build 
 
 ## A CV for one job description
 
-A version tailored to one job description shows where you apply, and `cv.json` is public. Keep such versions in
-`tools/cv/versions.private.json` instead. Git ignores that file and `tools/cv/out/`, and the normal build never reads
-them, so neither brewkits.dev/cv nor CV Studio shows them.
+Each JD in `/prep` (`prep/registry.json`) can name a version of `cv.json` in `jds[].cvVersion`. Like any version,
+it keeps only what differs from the master CV, so a fix to the master changes every JD's CV too.
 
-```
-python3 tools/cv/build.py --version uplive-android   # writes tools/cv/out/Nguyen-Tuan-Viet-CV-uplive-android.pdf and .docx
-```
+- On every deploy, `build.py` also writes a PDF and a Word file for each JD whose `status` is `active`, to
+  `static/cv-jd/<version id>/` (not committed). The `/prep` dashboard and the JD's own page link to them.
+- A JD marked `done` or `withdrawn` gets no files on the next deploy, so its CV stops being downloadable.
+- The status buttons on `/prep` change the status in that browser at once; **Chép & mở GitHub** copies the
+  updated `prep/registry.json` and opens it in GitHub's editor, the same way CV Studio's **Đăng lên /cv** does.
+- These files are public like `/cv`: anyone with the link can download them, and `cv.json` shows the version names.
 
-The file holds `{"versions": [...]}` in the same shape as the versions in `cv.json` (`title`, `summary`, `off`,
-`rewrite`, `jd`, and an optional `layout`, which defaults to the published version's). A private version can also
-add items to a skill group for its own build with `addSkills` (`{"sk-android-ios": ["Media3"]}`). Ids must be new, `publish` is not
-allowed, and every id in `off` or `rewrite` must exist in `cv.json`, so a renamed bullet stops the build instead of
-leaving an old sentence in. The `/prep` registry names the version a JD uses in `jds[].cvVersion`.
+A version you want to keep out of the public repo can still go in `tools/cv/versions.private.json` (git-ignored) and be
+built with `python3 tools/cv/build.py --version ID` into `tools/cv/out/`. That file holds `{"versions": [...]}` in
+the same shape, may add skill items with `addSkills`, and every id it names must exist in `cv.json`. A JD that is
+`active` must use a version in `cv.json`, because the deploy cannot see the private file.
 
 ## Editing
 

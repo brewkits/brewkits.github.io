@@ -2,6 +2,7 @@ import React, {useEffect, useState} from 'react';
 import Head from '@docusaurus/Head';
 import PrepThemeBar from './PrepThemeBar';
 import registry from '@site/prep/registry.json';
+import JdControls from './JdControls';
 
 export const MASTERY_STORAGE_KEY = 'brewkits_prep_mastery_v1';
 
@@ -41,6 +42,9 @@ interface HeaderData {
 interface RegistryJdLite {
   id: string;
   shortName: string;
+  status?: string;
+  statusUpdatedAt?: string;
+  cvVersion?: string | null;
   header?: {stacks: string[]; level: string; priority: string; readMinutes: number};
 }
 
@@ -104,6 +108,7 @@ export default function TopicHeader({id, ...overrides}: TopicHeaderProps): React
   const level = overrides.level ?? fromRegistry?.level ?? 'Senior → Principal';
   const priority = overrides.priority ?? fromRegistry?.priority ?? 'P0 — Cốt lõi';
   const readMinutes = overrides.readMinutes ?? fromRegistry?.readMinutes ?? 15;
+  const pageJd = registryJds.find((j) => `jd-${j.id}` === id);
   const [mastered, setMastered] = useState(false);
 
   useEffect(() => {
@@ -154,6 +159,7 @@ export default function TopicHeader({id, ...overrides}: TopicHeaderProps): React
           {mastered ? '✓ Đã nắm vững' : '○ Đánh dấu đã thuộc'}
         </button>
       </div>
+      {pageJd && <JdControls jd={pageJd} />}
     </>
   );
 }

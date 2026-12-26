@@ -3,6 +3,8 @@ import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
 import {readMastery, writeMastery, type MasteryState} from './TopicHeader';
 import PrepThemeBar from './PrepThemeBar';
+import JdControls, {useJdStatusOverrides} from './JdControls';
+import {JD_STATUS_LABEL, effectiveStatus} from './jdStatus';
 import registry from '@site/prep/registry.json';
 
 interface RegistryJD {
@@ -16,6 +18,8 @@ interface RegistryJD {
   shortName: string;
   cvVersion?: string | null;
   gaps?: string[];
+  status?: string;
+  statusUpdatedAt?: string;
 }
 
 interface RegistryTopic {
@@ -41,6 +45,12 @@ export default function PrepDashboard(): React.ReactElement {
   const [selectedJd, setSelectedJd] = useState<string>('ALL');
   const [selectedStack, setSelectedStack] = useState<string>('ALL');
   const [query, setQuery] = useState('');
+  const {overrides} = useJdStatusOverrides();
+  const orderedJds = useMemo(
+    () => [...jds].sort((a, b) => Number(effectiveStatus(b, overrides) === 'active') - Number(effectiveStatus(a, overrides) === 'active')),
+    [overrides],
+  );
+  const activeJds = jds.filter((jd) => effectiveStatus(jd, overrides) === 'active').length;
 
   useEffect(() => {
     setMastery(readMastery());
@@ -92,8 +102,10 @@ export default function PrepDashboard(): React.ReactElement {
               <span className="prep-stat__lbl">Chuyên đề chuyên sâu</span>
             </div>
             <div className="prep-stat">
-              <span className="prep-stat__val">{jds.length}</span>
-              <span className="prep-stat__lbl">JD đã nạp</span>
+              <span className="prep-stat__val">
+                {activeJds}/{jds.length}
+              </span>
+              <span className="prep-stat__lbl">JD đang ứng tuyển</span>
             </div>
             <div className="prep-stat">
               <span className="prep-stat__val">
@@ -108,33 +120,49 @@ export default function PrepDashboard(): React.ReactElement {
           </div>
         </div>
 
+        <section className="prep-dash__cv">
+          <h2>CV</h2>
+          <p>
+            Một nguồn duy nhất là <code>tools/cv/cv.json</code>. Mỗi JD dùng một phiên bản chỉ ghi phần khác với CV chung
+            (tiêu đề, tóm tắt, ý bật/tắt, câu viết lại), nên sửa CV chung là mọi bản theo JD đổi theo ở lần deploy sau. File
+            PDF và Word của từng JD chỉ được build khi JD đang ở trạng thái <strong>Đang ứng tuyển</strong>.
+          </p>
+          <div className="prep-jd-card__actions">
+            <a className="prep-mini-btn prep-mini-btn--primary" href="/cv">
+              CV chung (/cv)
+            </a>
+            <a className="prep-mini-btn" href="/cv-studio.html">
+              Sửa trong CV Studio
+            </a>
+          </div>
+        </section>
+
         <section className="prep-dash__jds">
           <h2>Kho JD đã nạp (Incremental Roadmap)</h2>
           <div className="prep-jd-grid">
-            {jds.map((jd) => {
+            {orderedJds.map((jd) => {
               const jdTopics = topics.filter((t) => jd.topicIds.includes(t.id));
               const jdDone = jdTopics.filter((t) => mastery[t.id]).length;
+              const status = effectiveStatus(jd, overrides);
               return (
-                <div key={jd.id} className="prep-jd-card">
+                <div key={jd.id} className={`prep-jd-card prep-jd-card--${status}`}>
                   <div className="prep-jd-card__head">
                     <strong>
                       {jd.company} — {jd.role}
                     </strong>
-                    <span className="prep-badge prep-badge--jd">{jd.addedAt}</span>
+                    <span className={`prep-badge prep-badge--status prep-badge--${status}`}>{JD_STATUS_LABEL[status]}</span>
                   </div>
-                  <div className="prep-jd-card__sub">{jd.location}</div>
-                  {jd.gaps && jd.gaps.length > 0 && (
+                  <div className="prep-jd-card__sub">
+                    {jd.location} · nạp {jd.addedAt}
+                  </div>
+                  {status === 'active' && jd.gaps && jd.gaps.length > 0 && (
                     <ul className="prep-jd-card__gaps">
                       {jd.gaps.map((g) => (
                         <li key={g}>{g}</li>
                       ))}
                     </ul>
                   )}
-                  {jd.cvVersion && (
-                    <div className="prep-jd-card__sub">
-                      CV cho JD này: bản <code>{jd.cvVersion}</code> (file riêng, không nằm trong repo)
-                    </div>
-                  )}
+                  <JdControls jd={jd} />
                   <div className="prep-jd-card__foot">
                     <span>
                       Độ phủ: <strong>{jdTopics.length}</strong> bài · Đã thuộc{' '}

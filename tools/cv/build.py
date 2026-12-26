@@ -7,6 +7,7 @@
 Writes
   static/cv.html         the public CV (brewkits.dev/cv) with the PDF and Word files embedded
   static/cv-studio.html  CV Studio, with cv.json as its starting data
+  static/cv-jd/<id>/     PDF and Word for each active JD in prep/registry.json (its cvVersion)
 
 The public page shows the version marked "publish": true in cv.json.
 
@@ -371,24 +372,66 @@ def with_added_skills(cv, version):
     return dict(cv, skills=skills)
 
 
+def render_files(cv, version, out_dir, base):
+    """Write base.docx and base.pdf for one version into out_dir; returns the PDF page count."""
+    view = resolve(with_added_skills(cv, version), version)
+    if not shutil.which("soffice"):
+        sys.exit("LibreOffice (soffice) is needed to make the PDF")
+    os.makedirs(out_dir, exist_ok=True)
+    docx_path = os.path.join(out_dir, base + ".docx")
+    build_docx(view, docx_path)
+    subprocess.run(["soffice", "--headless", "--convert-to", "pdf", "--outdir", out_dir, docx_path],
+                   check=True, capture_output=True, timeout=180)
+    with open(os.path.join(out_dir, base + ".pdf"), "rb") as f:
+        return len(re.findall(rb"/Type\s*/Page(?!s)", f.read()))
+
+
 def build_one(cv, version_id):
     versions = cv["versions"] + private_versions(cv)
     match = [v for v in versions if v["id"] == version_id]
     if not match:
         sys.exit("no version %r; known: %s" % (version_id, ", ".join(v["id"] for v in versions)))
-    view = resolve(with_added_skills(cv, match[0]), match[0])
-    if not shutil.which("soffice"):
-        sys.exit("LibreOffice (soffice) is needed to make the PDF")
-    os.makedirs(OUT_DIR, exist_ok=True)
     base = "%s-%s" % (FILE_BASE, version_id)
-    docx_path = os.path.join(OUT_DIR, base + ".docx")
-    build_docx(view, docx_path)
-    subprocess.run(["soffice", "--headless", "--convert-to", "pdf", "--outdir", OUT_DIR, docx_path],
-                   check=True, capture_output=True, timeout=180)
-    with open(os.path.join(OUT_DIR, base + ".pdf"), "rb") as f:
-        pages = len(re.findall(rb"/Type\s*/Page(?!s)", f.read()))
+    pages = render_files(cv, match[0], OUT_DIR, base)
     print("wrote tools/cv/out/%s.pdf and .docx (version: %s)" % (base, version_id))
     print("PDF pages: %d" % pages)
+
+
+# ---------------------------------------------------------------- CVs for the JDs in /prep
+
+JD_DIR = os.path.join(ROOT, "static", "cv-jd")
+REGISTRY = os.path.join(ROOT, "prep", "registry.json")
+
+
+def build_jd_cvs(cv):
+    """One PDF and Word file per active JD in prep/registry.json, from the cv.json version it names.
+
+    Files go to static/cv-jd/<version id>/. A JD that is no longer active loses its files, so a CV
+    stays downloadable only while you apply there. Versions only change what differs from the master
+    CV, so these files follow every change to the master on the next build.
+    """
+    if not os.path.exists(REGISTRY):
+        return []
+    with open(REGISTRY, encoding="utf-8") as f:
+        registry = json.load(f)
+    versions = {v["id"]: v for v in cv["versions"]}
+    wanted = []
+    for jd in registry.get("jds", []):
+        vid = jd.get("cvVersion")
+        if not vid or jd.get("status", "active") != "active":
+            continue
+        if vid not in versions:
+            sys.exit("prep/registry.json: JD %r names cvVersion %r, which is not in cv.json" % (jd["id"], vid))
+        wanted.append(vid)
+    if os.path.isdir(JD_DIR):
+        for name in os.listdir(JD_DIR):
+            if name not in wanted:
+                shutil.rmtree(os.path.join(JD_DIR, name))
+    report = []
+    for vid in wanted:
+        pages = render_files(cv, versions[vid], os.path.join(JD_DIR, vid), "%s-%s" % (FILE_BASE, vid))
+        report.append((vid, pages))
+    return report
 
 
 # ---------------------------------------------------------------- CV Studio
@@ -430,6 +473,8 @@ def main():
         f.write(build_studio(cv))
     print("wrote static/cv.html (version: %s) and static/cv-studio.html" % version["id"])
     print("PDF pages: %d" % pages)
+    for vid, jd_pages in build_jd_cvs(cv):
+        print("wrote static/cv-jd/%s/ (%d PDF pages)" % (vid, jd_pages))
 
 
 if __name__ == "__main__":

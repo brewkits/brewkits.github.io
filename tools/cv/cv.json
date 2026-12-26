@@ -404,6 +404,20 @@
       "tags": []
     },
     {
+      "id": "sk-media-graphics",
+      "category": "Media & graphics",
+      "items": [
+        "Media3",
+        "OpenGL ES / GLSL",
+        "MediaCodec",
+        "AudioRecord",
+        "Metal"
+      ],
+      "tags": [
+        "media"
+      ]
+    },
+    {
       "id": "sk-communication-data",
       "category": "Communication & data",
       "items": [
@@ -517,7 +531,9 @@
         ],
         "hidden": []
       },
-      "off": [],
+      "off": [
+        "sk-media-graphics"
+      ],
       "rewrite": {},
       "jd": "",
       "publish": true
@@ -543,7 +559,9 @@
         ],
         "hidden": []
       },
-      "off": [],
+      "off": [
+        "sk-media-graphics"
+      ],
       "rewrite": {},
       "jd": ""
     },
@@ -568,8 +586,41 @@
         ],
         "hidden": []
       },
-      "off": [],
+      "off": [
+        "sk-media-graphics"
+      ],
       "rewrite": {},
+      "jd": ""
+    },
+    {
+      "id": "uplive-android",
+      "name": "JD · Uplive Android Developer",
+      "title": "Senior Android Engineer · Kotlin, Jetpack Compose, Audio & Graphics",
+      "summary": "Android engineer with 15+ years of mobile development, working mainly in Kotlin and Jetpack Compose. I have built real-time calling with WebRTC and OpenGL ES shader pipelines for live camera video, and I built and released LAM, a film camera app on Android and iOS. I started in mobile games at Gameloft, later built live social games, and have led mobile teams of 3–10 engineers.",
+      "template": "brewkits",
+      "theme": "brewkits",
+      "layout": {
+        "order": [
+          "summary",
+          "highlights",
+          "employment",
+          "projects",
+          "skills",
+          "education",
+          "languages",
+          "courses",
+          "extra"
+        ],
+        "hidden": []
+      },
+      "off": [
+        "pureprojects-2"
+      ],
+      "rewrite": {
+        "brewkits-lam": "Built and released LAM, a film camera app on Android and iOS, with Kotlin, Compose Multiplatform, OpenGL ES shaders and Media3: live film color in the viewfinder and up to 4K video on supported devices.",
+        "brewkits-2": "Built KMP-VisionX, the camera SDK behind LAM. Its OpenGL ES shaders render each camera frame to the preview and the video encoder without copying pixels through the CPU.",
+        "netacom-1": "Built real-time voice and video calling (WebRTC) and end-to-end encrypted messaging (Signal Protocol) in the shared messaging components for NetAlo, Hura and Dlink, as one of a five-person core team."
+      },
       "jd": ""
     }
   ]
