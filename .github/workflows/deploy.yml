@@ -36,12 +36,9 @@ jobs:
       - name: Typecheck
         run: yarn typecheck
 
-      - name: Check the /prep registry against its pages
-        run: yarn check:prep
-
       # CV Studio's "Đăng lên /cv" commits only tools/cv/cv.json. Build the CV pages on every
       # deploy, so brewkits.dev/cv and the per-JD CVs in static/cv-jd/ (not committed) always
-      # follow the current cv.json and the JD statuses in prep/registry.json.
+      # follow the current cv.json (every version named "JD ..." gets its own PDF and Word).
       - name: Set up Python for the CV build
         uses: actions/setup-python@v5
         with:

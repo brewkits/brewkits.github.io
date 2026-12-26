@@ -18,14 +18,6 @@ const config: Config = {
 
   onBrokenLinks: 'throw',
 
-  // /prep only: apply the saved reading theme and font size before first paint, so the page does not flash dark then light.
-  headTags: [
-    {
-      tagName: 'script',
-      attributes: {},
-      innerHTML: "(function(){try{var p=location.pathname;if(p!=='/prep'&&p.indexOf('/prep/')!==0)return;var d=document.documentElement;d.setAttribute('data-prep-page','true');var t=localStorage.getItem('brewkits_prep_theme_v1');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}d.setAttribute('data-prep-theme',t);var f=localStorage.getItem('brewkits_prep_font_v1');d.setAttribute('data-prep-font',f==='sm'||f==='lg'?f:'md');}catch(e){}})();",
-    },
-  ],
   markdown: {
     mermaid: true,
     hooks: {
@@ -43,15 +35,6 @@ const config: Config = {
 
   plugins: [
     './plugins/libraries-routes.ts',
-    [
-      '@docusaurus/plugin-content-docs',
-      {
-        id: 'prep',
-        path: 'prep',
-        routeBasePath: 'prep',
-        sidebarPath: './sidebarsPrep.ts',
-      },
-    ],
   ],
 
   presets: [
@@ -67,9 +50,9 @@ const config: Config = {
         theme: {
           customCss: './src/css/custom.css',
         },
-        // Thin generated pages (tag lists, archive, author index), sponsor CTA, and private interview prep stay out of the sitemap.
+        // Thin generated pages (tag lists, archive, author index) and the sponsor CTA stay out of the sitemap.
         sitemap: {
-          ignorePatterns: ['/blog/tags/**', '/blog/tags', '/blog/archive', '/blog/authors', '/blog/authors/**', '/sponsors', '/prep', '/prep/**'],
+          ignorePatterns: ['/blog/tags/**', '/blog/tags', '/blog/archive', '/blog/authors', '/blog/authors/**', '/sponsors'],
         },
       } satisfies Preset.Options,
     ],
