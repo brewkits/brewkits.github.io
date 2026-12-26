@@ -119,6 +119,7 @@
         "jetpack-storage-network-workmanager",
         "media3-audio-voip",
         "glsl-agsl-zerocopy-gpu",
+        "rhythm-game-audio-sync",
         "ads-billing-firebase-sdk",
         "testing-r8-ksp-perf",
         "ai-workflow-leadership"
@@ -126,9 +127,9 @@
       "shortName": "Uplive Android Dev",
       "cvVersion": "uplive-android",
       "gaps": [
-        "Đo và giảm độ trễ audio cho game nhạc (touch → sound)",
-        "Rewarded SSV, frequency cap, Families policy, Unity bridge",
-        "Navigation 3, exact alarm, giới hạn FGS từ Android 15",
+        "Chưa có game nhạc thương mại: ôn 05C và kể bằng câu chuyện LAM",
+        "Rewarded SSV, frequency cap, Families policy (chuyên đề 07)",
+        "Navigation 3, exact alarm, giới hạn FGS từ Android 15 (chuyên đề 04)",
         "Hỏi HR: game chạy engine nào (Unity hay native)?"
       ],
       "header": {
@@ -139,7 +140,8 @@
           "Media3",
           "GLSL",
           "Ads",
-          "AI Workflow"
+          "AI Workflow",
+          "Unity"
         ],
         "level": "Mid → Principal",
         "priority": "P0 — Cốt lõi",
@@ -288,6 +290,28 @@
       "status": "deep",
       "level": "Senior → Principal",
       "readMinutes": 18
+    },
+    {
+      "id": "rhythm-game-audio-sync",
+      "title": "Game nhạc trên Android: đồng hồ audio, chấm điểm chạm & Unity bridge",
+      "pillar": "05 · Media, Audio & Graphics",
+      "path": "/prep/media-audio-graphics/rhythm-game-audio-sync",
+      "jds": [
+        "uplive-android"
+      ],
+      "stacks": [
+        "Media & GPU",
+        "Android",
+        "Unity"
+      ],
+      "projects": [
+        "LAM (KMP-VisionX)",
+        "Gameloft"
+      ],
+      "priority": "P1 — Điểm ăn tiền",
+      "status": "deep",
+      "level": "Senior → Principal",
+      "readMinutes": 15
     },
     {
       "id": "kmp-cmp-architecture",
