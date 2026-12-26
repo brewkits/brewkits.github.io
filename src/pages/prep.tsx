@@ -13,7 +13,7 @@ export default function PrepMoved(): React.ReactElement {
         <h1>Trang kiến thức phỏng vấn đã chuyển</h1>
         <p>
           Trang này giờ là trang riêng, cần đăng nhập:{' '}
-          <a href="https://brewkits-prep.pages.dev/prep">brewkits-prep.pages.dev</a>. CV vẫn ở <a href="/cv">brewkits.dev/cv</a>.
+          <a href="https://prep.brewkits.dev/prep">prep.brewkits.dev</a>. CV vẫn ở <a href="/cv">brewkits.dev/cv</a>.
         </p>
       </main>
     </Layout>

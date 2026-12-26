@@ -74,7 +74,7 @@ Do not edit `static/cv.html` or `static/cv-studio.html` by hand: the next build 
 A job gets its own version of `cv.json`. Like any version, it keeps only what differs from the master CV, so a fix to
 the master changes every JD's CV too.
 
-- The private prep site (repo `brewkits/brewkits-prep`) reads a pasted JD and opens CV Studio with a version for it:
+- The private prep site (repo `brewkits/brewkits-prep`, served at https://prep.brewkits.dev) reads a pasted JD and opens CV Studio with a version for it:
   `cv-studio.html#jd=...` carries the version id (`jd-...`), its name (`JD · <company> <role>`), a title, the items to
   switch on and the JD text. The part after `#` never reaches a server, and the JD stays in that browser.
 - On every deploy, `build.py` writes a PDF and a Word file for each version whose name starts with `JD`, to
