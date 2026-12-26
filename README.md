@@ -72,9 +72,6 @@ yarn start
 # Type-check TypeScript sources
 yarn typecheck
 
-# Check prep/registry.json against the /prep pages
-yarn check:prep
-
 # Production build (enforces strict broken-link checking across all routes)
 yarn build
 ```
