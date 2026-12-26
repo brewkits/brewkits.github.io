@@ -71,20 +71,21 @@ Do not edit `static/cv.html` or `static/cv-studio.html` by hand: the next build 
 
 ## A CV for one job description
 
-Each JD in `/prep` (`prep/registry.json`) can name a version of `cv.json` in `jds[].cvVersion`. Like any version,
-it keeps only what differs from the master CV, so a fix to the master changes every JD's CV too.
+A job gets its own version of `cv.json`. Like any version, it keeps only what differs from the master CV, so a fix to
+the master changes every JD's CV too.
 
-- On every deploy, `build.py` also writes a PDF and a Word file for each JD whose `status` is `active`, to
-  `static/cv-jd/<version id>/` (not committed). The `/prep` dashboard and the JD's own page link to them.
-- A JD marked `done` or `withdrawn` gets no files on the next deploy, so its CV stops being downloadable.
-- The status buttons on `/prep` change the status in that browser at once; **Chép & mở GitHub** copies the
-  updated `prep/registry.json` and opens it in GitHub's editor, the same way CV Studio's **Đăng lên /cv** does.
+- The private prep site (repo `brewkits/brewkits-prep`) reads a pasted JD and opens CV Studio with a version for it:
+  `cv-studio.html#jd=...` carries the version id (`jd-...`), its name (`JD · <company> <role>`), a title, the items to
+  switch on and the JD text. The part after `#` never reaches a server, and the JD stays in that browser.
+- On every deploy, `build.py` writes a PDF and a Word file for each version whose name starts with `JD`, to
+  `static/cv-jd/<version id>/` (not committed). The prep site links to them while the JD is active.
+- Delete a version in CV Studio when you stop applying; its files go away on the next deploy.
 - These files are public like `/cv`: anyone with the link can download them, and `cv.json` shows the version names.
 
 A version you want to keep out of the public repo can still go in `tools/cv/versions.private.json` (git-ignored) and be
 built with `python3 tools/cv/build.py --version ID` into `tools/cv/out/`. That file holds `{"versions": [...]}` in
-the same shape, may add skill items with `addSkills`, and every id it names must exist in `cv.json`. A JD that is
-`active` must use a version in `cv.json`, because the deploy cannot see the private file.
+the same shape, may add skill items with `addSkills`, and every id it names must exist in `cv.json`. The deploy cannot see
+that file, so a CV you want downloadable must be a version in `cv.json`.
 
 ## Editing
 

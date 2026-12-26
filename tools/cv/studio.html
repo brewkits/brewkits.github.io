@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8"><meta name="robots" content="noindex, nofollow, noarchive"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CV Studio · Nguyễn Tuấn Việt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap">
+<script>try{var u=localStorage.getItem('cvstudio.ui');document.documentElement.dataset.ui=u==='dark'||u==='light'?u:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.ui='light'}</script>
 <style id="cv-style">
 :root{color-scheme:light;--ink:#142c33;--accent:#11615d;--line:#c9d6d3;font-family:"DM Sans","Helvetica Neue",Arial,sans-serif;color:var(--ink);background:#edf2f1}
 *{box-sizing:border-box}body{margin:0}a{color:#075852;overflow-wrap:anywhere}.paper{background:white;color:#162e34;max-width:860px;margin:auto;padding:clamp(24px,5vw,68px);box-shadow:0 5px 35px #1c3e4210;overflow-wrap:anywhere}
@@ -119,9 +122,46 @@ body.inline #paper [data-t]:hover{background:#fff6dc}#paper .typing{outline:2px 
 @media print{.paneSwitch,.previewTip{display:none!important}.preview{display:block!important}#paper .hot{outline:none}}
 .atsText{white-space:pre-wrap;font:.78rem/1.45 ui-monospace,Menlo,Consolas,monospace;background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px;max-height:42vh;overflow:auto;margin:.3rem 0}
 </style>
+<style id="ui-theme">
+/* Editor look shared with the prep site: warm paper or dark, one teal accent, one gold highlight. The CV paper keeps its own colours. */
+:root{--ui-bg:#f7f5f0;--ui-surface:#fff;--ui-surface-2:#f0ece4;--ui-border:#e3ddd1;--ui-border-strong:#cdc5b5;--ui-text:#1f252e;--ui-muted:#5b6472;--ui-accent:#11615d;--ui-accent-hover:#0b4a47;--ui-on-accent:#fff;--ui-gold:#a8823a;--ui-shadow:0 6px 20px rgba(20,24,31,.08)}
+:root[data-ui="dark"]{color-scheme:dark;--ui-bg:#0f1214;--ui-surface:#161a1d;--ui-surface-2:#1d2226;--ui-border:#2a3035;--ui-border-strong:#3b434a;--ui-text:#e3e7ea;--ui-muted:#9aa3ab;--ui-accent:#5cc0b0;--ui-accent-hover:#86d6c9;--ui-on-accent:#0a1917;--ui-gold:#d4a64a;--ui-shadow:0 6px 20px rgba(0,0,0,.35)}
+@media screen{
+:root{font-family:Inter,"Helvetica Neue",Arial,system-ui,sans-serif;background:var(--ui-bg);color:var(--ui-text)}
+body{background:var(--ui-bg);color:var(--ui-text)}
+a{color:var(--ui-accent)}:focus-visible{outline-color:var(--ui-gold)}
+.chrome{background:var(--ui-surface);color:var(--ui-text);border-bottom:1px solid var(--ui-border);position:sticky;top:0;z-index:20}
+.brand{font-family:Newsreader,"Iowan Old Style",Georgia,serif;font-weight:600;font-size:1.5rem;letter-spacing:-.01em;display:flex;align-items:center;gap:.6rem}
+.brand::before{content:"";width:28px;height:3px;background:var(--ui-gold);display:inline-block}
+button,select,.fileButton{border:1px solid var(--ui-border-strong);border-radius:9px;background:var(--ui-surface);color:var(--ui-text);min-height:36px}
+button:hover{filter:none;border-color:var(--ui-accent)}
+.toolbar button,.toolbar select{background:var(--ui-surface);border-color:var(--ui-border-strong);color:var(--ui-text)}
+.toolbar .main,.publishSteps .main{background:var(--ui-accent);border-color:var(--ui-accent);color:var(--ui-on-accent)}
+.toolbar .main:hover{background:var(--ui-accent-hover)}
+.toolbar a{color:var(--ui-accent);font-weight:600}
+.docSwitch{border-color:var(--ui-border-strong)}.toolbar .docSwitch button[aria-pressed="true"],.tabs button[aria-pressed="true"],.viewBar button[aria-pressed="true"],.paneSwitch button[aria-pressed="true"]{background:var(--ui-accent);border-color:var(--ui-accent);color:var(--ui-on-accent)}
+.panel{background:var(--ui-surface);border-color:var(--ui-border);box-shadow:var(--ui-shadow)}
+.panelHead,.foot,.item,.check{border-color:var(--ui-border)}
+.panelHead h2,.previewTitle,.publishDlg h2{font-family:Newsreader,"Iowan Old Style",Georgia,serif;font-weight:600;letter-spacing:-.01em}
+.field>span,.small,.hint,.status,.count,.pages,.previewTip,.zoomLabel,.jdRow .where,.publishVersion,.publishNote,.tabGroup{color:var(--ui-muted)}
+input,textarea{background:var(--ui-surface);color:var(--ui-text);border-color:var(--ui-border-strong);border-radius:9px}
+input:focus,textarea:focus{outline:none;border-color:var(--ui-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--ui-accent) 18%,transparent)}
+.designChoices label,.tagbar label{background:var(--ui-surface);border-color:var(--ui-border)}
+.designChoices label:has(:checked){border-color:var(--ui-accent);background:color-mix(in srgb,var(--ui-accent) 10%,var(--ui-surface))}
+.designChoices input,.pick>input,.tagbar input{accent-color:var(--ui-accent)}
+.chip{background:var(--ui-surface-2);color:var(--ui-text)}.groupTitle{color:var(--ui-gold);text-transform:uppercase;letter-spacing:.06em;font-size:.78rem}
+.bullet{border-left-color:var(--ui-border)}.grip{color:var(--ui-muted)}
+.paneSwitch{background:var(--ui-bg);border-color:var(--ui-border)}
+body.a4 .sheet{background:var(--ui-surface-2)}
+.publishDlg{background:var(--ui-surface);color:var(--ui-text);border-color:var(--ui-border)}
+.linkish{color:var(--ui-accent)}.atsText{background:var(--ui-surface);color:var(--ui-text);border-color:var(--ui-border)}
+.preview{min-width:0}
+.jdNote{margin:0 0 12px;padding:.65rem .85rem;border:1px dashed var(--ui-accent);border-radius:10px;font-size:.9rem}
+}
+</style>
 </head>
 <body>
-<header class="chrome"><div class="brand">CV Studio</div><div class="toolbar"><span class="docSwitch" role="group" aria-label="Tài liệu"><button id="docCv" type="button" aria-pressed="true">CV</button><button id="docLetter" type="button" aria-pressed="false">Thư xin việc</button></span><select id="documents" aria-label="Bản ứng tuyển đang mở" style="max-width:100%"></select><button id="duplicate">Tạo bản mới</button><button id="publish" type="button" title="Đưa bản CV này lên brewkits.dev/cv">Đăng lên /cv</button><a id="published" href="https://brewkits.dev/cv" target="_blank" rel="noopener">Xem trang /cv</a><button id="print" class="main">In / PDF</button><select id="export" aria-label="Xuất hoặc sao lưu"><option value="">Tải xuống / Sao lưu…</option><optgroup label="CV"><option value="docx">CV dạng Word (.docx)</option><option value="txt">CV dạng văn bản cho ATS (.txt)</option><option value="md">CV dạng Markdown (.md)</option><option value="html">CV để chia sẻ (.html)</option><option value="jsonresume">JSON Resume (.json)</option></optgroup><optgroup label="Thư xin việc"><option value="letterdocx">Thư dạng Word (.docx)</option><option value="lettertxt">Thư dạng văn bản (.txt)</option></optgroup><optgroup label="Sao lưu và trang /cv"><option value="json">Sao lưu đầy đủ kèm lịch sử (.json)</option><option value="cvjson">cv.json để dựng trang /cv</option><option value="app">Bản CV Studio chạy riêng (.html)</option></optgroup></select></div></header>
+<header class="chrome"><div class="brand">CV Studio</div><div class="toolbar"><a id="prepLink" href="https://brewkits-prep.pages.dev/prep" target="_blank" rel="noopener" title="Trang kiến thức phỏng vấn (cần đăng nhập)">Kiến thức phỏng vấn</a><button id="uiTheme" type="button" aria-label="Đổi nền sáng hoặc tối">Nền tối</button><span class="docSwitch" role="group" aria-label="Tài liệu"><button id="docCv" type="button" aria-pressed="true">CV</button><button id="docLetter" type="button" aria-pressed="false">Thư xin việc</button></span><select id="documents" aria-label="Bản ứng tuyển đang mở" style="max-width:100%"></select><button id="duplicate">Tạo bản mới</button><button id="publish" type="button" title="Đưa bản CV này lên brewkits.dev/cv">Đăng lên /cv</button><a id="published" href="https://brewkits.dev/cv" target="_blank" rel="noopener">Xem trang /cv</a><button id="print" class="main">In / PDF</button><select id="export" aria-label="Xuất hoặc sao lưu"><option value="">Tải xuống / Sao lưu…</option><optgroup label="CV"><option value="docx">CV dạng Word (.docx)</option><option value="txt">CV dạng văn bản cho ATS (.txt)</option><option value="md">CV dạng Markdown (.md)</option><option value="html">CV để chia sẻ (.html)</option><option value="jsonresume">JSON Resume (.json)</option></optgroup><optgroup label="Thư xin việc"><option value="letterdocx">Thư dạng Word (.docx)</option><option value="lettertxt">Thư dạng văn bản (.txt)</option></optgroup><optgroup label="Sao lưu và trang /cv"><option value="json">Sao lưu đầy đủ kèm lịch sử (.json)</option><option value="cvjson">cv.json để dựng trang /cv</option><option value="app">Bản CV Studio chạy riêng (.html)</option></optgroup></select></div></header>
 <nav class="paneSwitch" aria-label="Chế độ xem trên điện thoại"><button id="paneEdit" type="button" aria-pressed="false">Sửa</button><button id="panePreview" type="button" aria-pressed="true">Xem trước</button></nav>
 <main class="workspace"><aside class="panel"><div class="panelHead"><h2>Biên tập hồ sơ</h2><select id="section" aria-label="Phần cần biên tập" hidden></select><nav id="tabs" class="tabs" aria-label="Phần cần biên tập"></nav></div><div id="form" class="formArea"></div><div class="foot"><button id="import">Nhập tệp JSON</button><input type="file" id="file" accept=".json,.md,.markdown,application/json,text/markdown" hidden style="display:none"></div></aside><div class="preview"><div class="previewTop"><h2 class="previewTitle">Bản ứng tuyển</h2><span class="pages" id="pages" role="status" aria-live="polite"></span><span class="viewBar"><button id="inline" type="button" aria-pressed="false" title="Bấm vào chữ trên bản xem trước để gõ thẳng">Gõ trực tiếp</button><button id="a4" type="button" aria-pressed="false" title="Xem đúng khổ A4 như khi in">Trang A4</button><span class="zoom" id="zoomBar" hidden><button id="zoomOut" type="button" aria-label="Thu nhỏ">−</button><button id="zoomFit" type="button" title="Vừa khung">Vừa</button><button id="zoomIn" type="button" aria-label="Phóng to">+</button><span id="zoomLabel" class="zoomLabel"></span></span></span><span class="undoBar"><button id="undo" type="button" disabled title="Hoàn tác (Ctrl+Z hoặc ⌘Z)">Hoàn tác</button><button id="redo" type="button" disabled title="Làm lại (Ctrl+Shift+Z hoặc ⌘⇧Z)">Làm lại</button></span><span class="status" id="status" role="status" aria-live="polite"></span></div><p class="previewTip" id="tip">Bấm vào một dòng trong bản xem trước để sửa đúng chỗ đó.</p><div id="sheet" class="sheet"><div id="paper" class="paper" lang="en"></div></div></div></main><dialog id="publishDlg" class="publishDlg" aria-labelledby="publishHead"><form method="dialog"><h2 id="publishHead">Đăng CV lên brewkits.dev/cv</h2><p id="publishVersion" class="publishVersion"></p><div id="publishSync" class="publishWarn" hidden><p id="publishSyncText"></p><button id="publishReload" type="button">Nạp bản trên web</button></div><p id="publishSame" class="publishVersion" hidden>Bản trong trình duyệt này giống hệt bản đang trên /cv, chưa có gì mới để đăng.</p><p id="publishWarn" class="publishWarn" hidden>Số điện thoại đang trống, nên bản PDF và Word trên /cv sẽ không có số điện thoại. Điền ở tab Liên hệ trước khi chép nếu muốn giữ.</p><ol class="publishSteps"><li><button id="publishCopy" type="button" class="main">Chép cv.json</button> <span id="publishCopied" class="publishOk" role="status" aria-live="polite"></span></li><li><a id="publishOpen" href="https://github.com/brewkits/brewkits.github.io/edit/main/tools/cv/cv.json" target="_blank" rel="noopener">Mở cv.json trên GitHub</a> và đăng nhập nếu được hỏi.</li><li>Chọn hết nội dung cũ, dán đè bằng nội dung vừa chép, rồi bấm <b>Commit changes</b> và giữ lựa chọn commit thẳng vào <b>main</b>.</li></ol><p class="publishNote"><b>Trên điện thoại, dễ hơn:</b> <button id="publishDownload2" type="button" class="linkish">tải cv.json</button>, rồi <a id="publishUpload" href="https://github.com/brewkits/brewkits.github.io/upload/main/tools/cv" target="_blank" rel="noopener">tải tệp lên GitHub</a> và bấm Commit changes. Tên tệp phải đúng là cv.json, nếu máy đổi thành “cv (1).json” thì hãy đổi lại.</p><p class="publishNote" id="publishPublic"></p><p class="publishNote">Vài phút sau, trang /cv cùng bản PDF và Word tự được dựng lại từ cv.json. Nếu không chép được, bạn có thể <button id="publishDownload" type="button" class="linkish">tải cv.json</button> rồi mở tệp, chép nội dung.</p><div class="publishFoot"><button value="close">Đóng</button></div></form></dialog>
 <script id="seed" type="application/json">{}</script>
@@ -1201,6 +1241,36 @@ window.addEventListener('resize',()=>{clearTimeout(fitSheet.t);fitSheet.t=setTim
  let saved=null;try{saved=JSON.parse(localStorage.getItem('cvstudio.view'))}catch{}
  const phone=window.matchMedia?.('(max-width:850px)').matches;
  if(saved&&typeof saved==='object'){if(ZOOMS.includes(saved.zoom))zoom=saved.zoom;a4=!!saved.a4;inline=!!saved.inline}else a4=!!phone;
+}
+// ---------- a JD handed over from the prep site: #jd=<base64url of {v,id,name,title,on,jd}>
+// The fragment never reaches a server. The JD stays in this browser; publishing strips it as usual.
+{
+ const m=/^#jd=([A-Za-z0-9_-]{8,60000})$/.exec(location.hash);
+ if(m){
+  try{
+   const bin=atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),x=JSON.parse(new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0))));
+   const id=typeof x.id==='string'&&/^jd-[a-z0-9-]{2,57}$/.test(x.id)?x.id:null,text=s=>typeof s==='string'?s.trim():'';
+   if(!id)throw Error('id');
+   const known=new Set([...LISTS.flatMap(k=>cv[k].map(i=>i.id)),...cv.employment.flatMap(e=>e.bullets.map(b=>b.id))]);
+   let v=cv.versions.find(y=>y.id===id);const fresh=!v;
+   if(fresh){
+    history.unshift(snapshot('Trước khi tạo bản từ JD'));
+    const base=cv.versions.find(y=>y.publish)||cv.versions[0];
+    v={...clone(base),id,name:text(x.name).slice(0,80)||'JD mới',title:text(x.title).slice(0,140)||base.title,jd:text(x.jd).slice(0,40000)};
+    delete v.publish;delete v.sent;delete v.letter;
+    for(const o of Array.isArray(x.on)?x.on:[])if(typeof o==='string'&&known.has(o))setOn(v,o,true);
+    cv.versions.push(v);
+   }else if(!v.jd.trim())v.jd=text(x.jd).slice(0,40000);
+   currentId=id;active='jd';save();
+   note(fresh?'Đã tạo bản “'+v.name+'” từ JD · xem Đối chiếu JD, chỉnh rồi Đăng lên /cv':'Bản “'+v.name+'” đã có · mở lại để chỉnh');
+  }catch{note('Không đọc được JD gửi sang từ trang kiến thức')}
+  try{window.history.replaceState(null,'',location.pathname+location.search)}catch{}
+ }
+}
+// ---------- light or dark editor
+{
+ const b=$('uiTheme'),paint=()=>{b.textContent=document.documentElement.dataset.ui==='dark'?'Nền sáng':'Nền tối'};paint();
+ b.onclick=()=>{const next=document.documentElement.dataset.ui==='dark'?'light':'dark';document.documentElement.dataset.ui=next;try{localStorage.setItem('cvstudio.ui',next)}catch{};paint()};
 }
 setPane('preview');updateUndo();
 $('section').value=active;renderForm();paint();setInline(inline);setA4(a4);
