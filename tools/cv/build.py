@@ -358,12 +358,25 @@ def private_versions(cv):
     return versions
 
 
+def with_added_skills(cv, version):
+    """A private version may add items to skill groups ("addSkills": {group id: [items]}), for this build only."""
+    extra = version.get("addSkills") or {}
+    if not extra:
+        return cv
+    groups = {g["id"] for g in cv.get("skills", [])}
+    unknown = set(extra) - groups
+    if unknown:
+        sys.exit("version %r: addSkills names unknown skill groups: %s" % (version["id"], ", ".join(sorted(unknown))))
+    skills = [dict(g, items=g["items"] + [i for i in extra.get(g["id"], []) if i not in g["items"]]) for g in cv["skills"]]
+    return dict(cv, skills=skills)
+
+
 def build_one(cv, version_id):
     versions = cv["versions"] + private_versions(cv)
     match = [v for v in versions if v["id"] == version_id]
     if not match:
         sys.exit("no version %r; known: %s" % (version_id, ", ".join(v["id"] for v in versions)))
-    view = resolve(cv, match[0])
+    view = resolve(with_added_skills(cv, match[0]), match[0])
     if not shutil.which("soffice"):
         sys.exit("LibreOffice (soffice) is needed to make the PDF")
     os.makedirs(OUT_DIR, exist_ok=True)

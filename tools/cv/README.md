@@ -80,7 +80,8 @@ python3 tools/cv/build.py --version uplive-android   # writes tools/cv/out/Nguye
 ```
 
 The file holds `{"versions": [...]}` in the same shape as the versions in `cv.json` (`title`, `summary`, `off`,
-`rewrite`, `jd`, and an optional `layout`, which defaults to the published version's). Ids must be new, `publish` is not
+`rewrite`, `jd`, and an optional `layout`, which defaults to the published version's). A private version can also
+add items to a skill group for its own build with `addSkills` (`{"sk-android-ios": ["Media3"]}`). Ids must be new, `publish` is not
 allowed, and every id in `off` or `rewrite` must exist in `cv.json`, so a renamed bullet stops the build instead of
 leaving an old sentence in. The `/prep` registry names the version a JD uses in `jds[].cvVersion`.
 

@@ -1,0 +1,197 @@
+---
+id: rhythm-game-audio-sync
+title: "05C · Game nhạc trên Android: đồng hồ audio, chấm điểm chạm & Unity bridge"
+sidebar_label: "Game nhạc: đồng bộ nhịp & Unity"
+sidebar_position: 3
+---
+
+import TopicHeader from '@site/src/components/Prep/TopicHeader';
+import ProjectProof from '@site/src/components/Prep/ProjectProof';
+import InterviewQA from '@site/src/components/Prep/InterviewQA';
+
+<TopicHeader id="rhythm-game-audio-sync" />
+
+> Trang này đi sâu hơn mục 1.2–1.3 của chuyên đề 05A, cho đúng dạng game của Uplive (chạm ô theo nhạc, nhảy theo nhịp). Mình **chưa ship game nhạc thương mại**, nên câu chuyện thực tế dựa trên bài toán đồng bộ đồng hồ audio trong LAM và kinh nghiệm port game ở Gameloft. Nói rõ điều này khi bị hỏi.
+
+## 1. Bản chất & Cơ chế bên dưới (Under the Hood)
+
+### 1.1 Đồng hồ audio là nguồn sự thật duy nhất
+Một game nhạc có 3 đồng hồ chạy lệch nhau:
+
+| Đồng hồ | API | Đặc điểm |
+|---|---|---|
+| **Audio** | `AudioTrack.getTimestamp(AudioTimestamp)` (API 19), Oboe `AudioStream::getTimestamp(CLOCK_MONOTONIC)` | Cho biết frame số bao nhiêu **đang phát ra loa** ở thời điểm `nanoTime` nào. Đây là thứ người chơi nghe thấy. |
+| **Khung hình** | `Choreographer.FrameCallback.doFrame(frameTimeNanos)` | Thời điểm vsync, cùng gốc `System.nanoTime()`. Dùng để vẽ nốt đúng vị trí. |
+| **Chạm** | `MotionEvent.getEventTime()` (ms, gốc `SystemClock.uptimeMillis()`), `getEventTimeNanos()` từ API 34 | Thời điểm ngón tay chạm, sớm hơn lúc event tới app vài ms. |
+
+**Quy tắc:** mọi phép tính "bây giờ đang ở giây thứ mấy của bài" đều quy về **vị trí bài hát theo đồng hồ audio**. Không dùng `System.currentTimeMillis()`, `delay()` hay đếm frame để suy ra vị trí bài: các cách này trôi dần khi máy nóng, khi GC hoặc khi audio bị underrun.
+
+```mermaid
+flowchart LR
+    AT["AudioTrack / Oboe<br/>getTimestamp()"] -->|"framePosition + nanoTime"| SP["SongClock<br/>vị trí bài (ms)"]
+    CH["Choreographer<br/>frameTimeNanos"] -->|"hỏi vị trí tại vsync"| SP
+    SP --> RENDER["Vẽ nốt<br/>y = (noteTime − songPos) × tốc độ"]
+    TOUCH["MotionEvent<br/>eventTime"] -->|"quy về vị trí bài"| JUDGE["Chấm điểm<br/>Perfect / Great / Miss"]
+    SP --> JUDGE
+    CAL["Offset hiệu chỉnh<br/>(người chơi)"] --> JUDGE
+```
+
+### 1.2 Tính vị trí bài hát từ timestamp
+- `getTimestamp()` trả `false` hoặc chưa cập nhật trong khoảng đầu sau khi `play()`. Lúc đó tạm dùng `getPlaybackHeadPosition()` rồi chuyển sang timestamp khi có.
+- Không cần gọi `getTimestamp()` mỗi frame. Gọi định kỳ (dày hơn lúc mới bắt đầu, sau đó thưa ra; tài liệu A/V sync của Amazon Fire TV gợi ý khoảng 10 giây một lần khi đã ổn định), giữa hai lần thì **ngoại suy** bằng sample rate.
+- Gọi lại ngay khi **đổi tuyến âm thanh** (cắm tai nghe, bật Bluetooth): độ trễ đầu ra đổi hẳn.
+
+### 1.3 Chấm điểm chạm và hiệu chỉnh độ trễ
+- **Thời điểm chạm theo vị trí bài:** `hitSongMs = songPosAt(eventTimeNs) − inputOffsetMs`. So với thời điểm nốt trong beatmap để ra độ lệch.
+- **Cửa sổ chấm điểm** là lựa chọn thiết kế, ví dụ Perfect ±40 ms, Great ±80 ms, Good ±120 ms, ngoài ra là Miss. Nới cửa sổ cho máy có độ trễ cao thay vì bắt người chơi chịu thiệt.
+- **Hai loại offset:** *audio offset* (loa/tai nghe phát trễ bao nhiêu so với timestamp) và *input offset* (cảm ứng tới app trễ bao nhiêu). Màn hiệu chỉnh "chạm theo tiếng tick" đo tổng của cả hai; màn "nhìn chớp sáng" tách riêng phần hình.
+- **Bluetooth:** độ trễ A2DP thường cỡ vài trăm ms và khác nhau theo tai nghe. Lưu offset **theo từng thiết bị đầu ra** (`AudioDeviceInfo` từ `AudioManager.getDevices()` / `AudioDeviceCallback`) để không bắt người chơi hiệu chỉnh lại mỗi lần đổi tai nghe.
+
+### 1.4 Unity trong app Android (nếu game của Uplive chạy Unity)
+- **Unity as a Library:** project Unity xuất ra module `unityLibrary` (runtime + dữ liệu) và một `launcher` mỏng. App Android gắn `unityLibrary` qua `settings.gradle`, mở Unity bằng `Intent` tới activity của Unity (`UnityPlayerGameActivity` dựa trên `GameActivity`, hoặc entry point dạng Activity).
+- **Giới hạn chính thức:** chỉ render toàn màn hình, chỉ **một** instance runtime, không tách thành dynamic feature module (Play Feature Delivery), plugin bên thứ ba có thể phải sửa. `Application.Unload` giữ runtime trong bộ nhớ; `Application.Quit` **kết thúc process** đang chạy Unity.
+- **Gọi qua lại:** Kotlin → C# bằng `UnityPlayer.UnitySendMessage("GameObject", "Method", "payload")` (chỉ truyền chuỗi, chạy ở frame kế tiếp); C# → Kotlin bằng `AndroidJavaClass` / `AndroidJavaObject`, callback bằng `AndroidJavaProxy`. Gói payload thành JSON có version, không truyền object lớn mỗi frame.
+- **Âm thanh trong Unity:** chỉnh *DSP Buffer Size* (Best latency) trong Audio settings và đo lại bằng thiết bị thật; phần native (quảng cáo, billing, đăng nhập) đi qua plugin Android, chạy ngoài thread game.
+
+---
+
+## 2. Lịch sử tiến hóa (Evolution Timeline)
+
+```mermaid
+timeline
+    title Âm thanh độ trễ thấp cho game trên Android
+    2010–2016 : OpenSL ES (NDK) : API C khó dùng, độ trễ khác nhau rất xa giữa các hãng máy
+    2017–2018 : AAudio (Android 8.0) và Oboe : MMAP exclusive trên máy hỗ trợ, Oboe bọc AAudio và lùi về OpenSL ES cho máy cũ
+    2019–2023 : OboeTester và Quirks : Đo round-trip latency, glitch test; Oboe xử lý lỗi riêng của từng thiết bị
+    2024–2026 : GameActivity và Unity 6 : Unity chọn được entry point GameActivity; Unity as a Library dùng UnityPlayerForGameActivity
+```
+
+---
+
+## 3. Ưu & Nhược điểm (Pros, Cons & Gotchas)
+
+| Cách làm | Ưu điểm | Nhược điểm & Bẫy Production |
+|---|---|---|
+| **Vị trí bài theo `getTimestamp`** | Khớp với thứ người chơi nghe, không trôi khi máy nóng. | Không có giá trị ngay sau `play()`; phải xử lý đổi tuyến âm thanh và lúc pause/seek. |
+| **Vị trí bài theo `System.nanoTime()` từ lúc bấm play** | Đơn giản, mượt. | Trôi dần sau underrun hoặc khi audio bắt đầu trễ hơn dự kiến; lệch cả bài nếu lúc bắt đầu sai vài chục ms. |
+| **`player.currentPosition` của ExoPlayer** | Có sẵn khi phát nhạc nền bằng Media3. | Độ phân giải thấp, cập nhật theo chu kỳ; phải nội suy và vẫn cần offset đầu ra. |
+| **Unity as a Library** | Tái dùng game Unity trong app native, giữ phần native cho billing, ads, đăng nhập. | Toàn màn hình, một instance, `Quit` giết process; app nặng thêm vài chục MB. |
+
+---
+
+## 4. So sánh các ứng viên (Head-to-Head Matrix)
+
+| Tiêu chí | Native Kotlin + Oboe | Unity (C#) | Unity as a Library trong app native |
+|---|---|---|---|
+| Độ trễ âm thanh | Thấp nhất nếu cấu hình đúng | Phụ thuộc DSP buffer và backend | Như Unity |
+| Tốc độ làm màn chơi, hiệu ứng | Chậm hơn, tự viết | Nhanh, có editor | Nhanh cho phần game |
+| Kích thước APK | Nhỏ | Lớn hơn | Lớn nhất |
+| Việc của Android dev | Toàn bộ | Plugin native, build, SDK bên thứ ba | Cầu nối Kotlin ↔ C#, vòng đời, Gradle |
+
+---
+
+## 5. Best Practices & Production Config
+
+### 5.1 `SongClock` từ `AudioTrack.getTimestamp`
+```kotlin
+class SongClock(private val track: AudioTrack, private val sampleRate: Int) {
+    private val ts = AudioTimestamp()
+    private var anchorFrames = 0L
+    private var anchorNs = 0L
+    private var hasAnchor = false
+
+    /** Gọi định kỳ (dày lúc đầu, thưa dần) và ngay sau khi đổi tuyến âm thanh. */
+    fun refresh() {
+        if (track.getTimestamp(ts)) {
+            anchorFrames = ts.framePosition
+            anchorNs = ts.nanoTime
+            hasAnchor = true
+        }
+    }
+
+    /** Vị trí bài (ms) đang phát ra loa tại thời điểm nowNs, cùng gốc System.nanoTime(). */
+    fun positionMs(nowNs: Long): Double {
+        if (!hasAnchor) return track.playbackHeadPosition * 1000.0 / sampleRate // lúc mới play()
+        val frames = anchorFrames + (nowNs - anchorNs) * sampleRate / 1e9
+        return frames * 1000.0 / sampleRate
+    }
+}
+```
+
+### 5.2 Chấm một lần chạm
+```kotlin
+fun judge(event: MotionEvent, clock: SongClock, note: Note, offsets: Offsets): Judgement {
+    // eventTime là ms theo SystemClock.uptimeMillis(); đổi sang ns cùng gốc với System.nanoTime().
+    val eventNs = if (Build.VERSION.SDK_INT >= 34) event.eventTimeNanos else event.eventTime * 1_000_000L
+    val hitMs = clock.positionMs(eventNs) - offsets.audioMs - offsets.inputMs
+    val delta = abs(hitMs - note.timeMs)
+    return when {
+        delta <= 40 -> Judgement.Perfect
+        delta <= 80 -> Judgement.Great
+        delta <= 120 -> Judgement.Good
+        else -> Judgement.Miss
+    }
+}
+```
+
+### 5.3 Checklist trước khi release
+1. Đo round-trip latency bằng OboeTester trên 3 nhóm máy (flagship, tầm trung, giá rẻ) và trên tai nghe Bluetooth.
+2. Có màn hiệu chỉnh offset, lưu theo thiết bị đầu ra.
+3. Pause khi mất audio focus, khi có cuộc gọi, khi rút tai nghe (`ACTION_AUDIO_BECOMING_NOISY`); tiếp tục bằng cách seek về đúng vị trí theo đồng hồ audio.
+4. Không cấp phát trong vòng lặp game và audio callback; theo dõi underrun (`AudioTrack.getUnderrunCount()` từ API 24, Oboe `getXRunCount()`).
+5. Game cho trẻ em: kiểm tra chính sách Families của Google Play cho quảng cáo và dữ liệu (xem chuyên đề 07).
+
+---
+
+## 6. Kinh nghiệm thực tế & Đối chiếu Code dự án của bạn
+
+<ProjectProof
+  items={[
+    {
+      project: 'LAM (KMP-VisionX) — Bám đồng hồ audio khi quay video',
+      category: 'LAM',
+      visibility: 'Sanitized',
+      refPath: 'LAM · MicClockResync',
+      problem: 'Khi quay video lâu và máy nóng, AudioRecord bị rơi frame nên tiếng lệch dần so với hình nếu chỉ đếm số byte đã đọc để tính thời gian.',
+      solution: 'Đọc AudioRecord.getTimestamp(TIMEBASE_MONOTONIC) mỗi 500 ms để biết frame nào được thu ở thời điểm nào, rồi bù đúng số frame bị rơi vào PTS của audio thay vì tin vào số byte đã đọc.',
+      impact: 'Cùng một nguyên tắc với game nhạc: lấy timestamp của phần cứng audio làm nguồn sự thật, ngoại suy giữa hai lần đọc, không tin vào bộ đếm của app.',
+    },
+  ]}
+/>
+
+---
+
+## 7. Bộ câu hỏi Phỏng vấn Xoáy sâu (Song ngữ EN–VI)
+
+<InterviewQA
+  items={[
+    {
+      level: 'Mid',
+      questionEn: 'How do you know which part of the song the player is hearing right now?',
+      questionVi: 'Làm sao biết người chơi đang nghe tới đoạn nào của bài hát ngay lúc này?',
+      answer: 'Dùng timestamp của audio output: AudioTrack.getTimestamp hoặc Oboe getTimestamp trả về frame đang phát ra loa và thời điểm (nanoTime). Vị trí bài = frame đó cộng phần ngoại suy (now − nanoTime) × sampleRate, đổi ra ms. Không dùng thời gian hệ thống tính từ lúc bấm play, vì sẽ trôi khi có underrun.',
+      trap: 'Ngay sau play() timestamp chưa có: tạm dùng getPlaybackHeadPosition rồi chuyển sang timestamp.'
+    },
+    {
+      level: 'Senior',
+      questionEn: 'Players with Bluetooth headphones say every tap is judged late. What do you do?',
+      questionVi: 'Người chơi dùng tai nghe Bluetooth phàn nàn lần chạm nào cũng bị chấm trễ. Bạn làm gì?',
+      answer: 'A2DP thêm độ trễ đầu ra cỡ vài trăm ms, khác nhau theo tai nghe. Thêm màn hiệu chỉnh (chạm theo tiếng tick) để đo offset, trừ offset đó khi chấm điểm, và lưu theo từng thiết bị đầu ra qua AudioDeviceInfo, tự áp lại khi AudioDeviceCallback báo đổi thiết bị. Có thể gợi ý dùng loa ngoài hoặc tai nghe dây khi phát hiện Bluetooth.',
+      trap: 'Đừng chỉ dời nốt trên màn hình: nếu dời hình theo audio offset thì phải tách riêng input offset, nếu không sẽ bù hai lần.'
+    },
+    {
+      level: 'Senior',
+      questionEn: 'Our games are built in Unity. What does an Android developer own in that setup?',
+      questionVi: 'Game của công ty viết bằng Unity. Android developer phụ trách những gì?',
+      answer: 'Phần native quanh game: plugin Android cho billing, quảng cáo, đăng nhập, thông báo; cầu nối Kotlin ↔ C# (UnitySendMessage, AndroidJavaProxy); cấu hình Gradle, R8, 16 KB page size cho thư viện .so; GameActivity hoặc Unity as a Library nếu nhúng vào app native; đo hiệu năng, ANR, crash native bằng Android tooling; tuân thủ chính sách Google Play (Families, target API).',
+      trap: 'Nêu giới hạn của Unity as a Library: chỉ toàn màn hình, một instance, Application.Quit kết thúc process.'
+    },
+    {
+      level: 'Principal',
+      questionEn: 'Design the timing system for a tap-to-the-beat game that must feel fair on a 150 USD phone.',
+      questionVi: 'Thiết kế hệ thống thời gian cho game chạm theo nhịp sao cho công bằng cả trên máy 150 USD.',
+      answer: 'Một SongClock lấy từ audio timestamp làm nguồn sự thật; render đọc vị trí bài tại thời điểm vsync; chấm điểm theo eventTime của MotionEvent quy về vị trí bài, trừ offset đã hiệu chỉnh. Audio: Oboe LowLatency + Exclusive, sample rate gốc, buffer 2 burst và tăng khi có underrun. Cửa sổ chấm điểm nới theo độ trễ đo được của máy. Đo bằng OboeTester và telemetry (phân bố độ lệch chạm theo model máy) để chỉnh cửa sổ và offset mặc định.',
+      trap: 'Bị hỏi về đo lường: gửi histogram độ lệch chạm (không gửi từng lần chạm) theo model máy, so sánh trước và sau khi đổi buffer.'
+    }
+  ]}
+/>
