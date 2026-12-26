@@ -109,7 +109,7 @@ function SavePanel(): React.ReactElement {
   return (
     <div className="prep-jd-controls__save">
       <span>
-        Trạng thái mới mới chỉ lưu trong trình duyệt này. Để lưu cho mọi nơi, bấm nút dưới: trang sẽ chép
+        Thay đổi này mới chỉ lưu trong trình duyệt này. Để lưu cho mọi nơi, bấm nút dưới: trang sẽ chép
         <code> prep/registry.json </code>
         đã đổi và mở trình sửa của GitHub; dán đè nội dung cũ rồi commit vào <code>main</code>.
       </span>
