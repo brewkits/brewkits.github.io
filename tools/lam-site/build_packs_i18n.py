@@ -1,4 +1,4 @@
-"""Builds static/lam/i18n/packs.js — the Food Pack and Concert Pack sections of the landing page — from the APP's own
+"""Builds static/lam/i18n/packs.js — the Booth, Food and Concert Pack sections of the landing page — from the APP's own
 strings (KMP-VisionX apps/lam/shared/.../ui/i18n), so the site says exactly what the in-app showcase sheets say, in all
 28 languages, with the same Japan/Taiwan photo-only variant (ConcertFilmingPolicy). Re-run after the app copy changes:
 
@@ -17,7 +17,11 @@ KEYS = ["featureFoodPack","featureFoodPackSubShare","foodPackToolsHeading","food
  "followChip","concertToolFollowBenefit","stageBacktrackChip","concertToolBacktrackBenefit","stageChip",
  "concertToolStageBenefit","concertToolStagePhotoBenefit","concertToolStageBenefitPhoto","concertToolBoardName","concertToolBoardBenefit",
  "concertToolRollName","concertToolRollBenefit","shareFrameTicket","concertToolTicketBenefit","concertPackNotInPro","concertPackFooter",
- "stageFilmingSettingSub","foodPackSeeAll","concertPackSeeAll"]
+ "stageFilmingSettingSub","foodPackSeeAll","concertPackSeeAll",
+ # Booth Pack (28/12/2026): the same rows, in the same order, as boothPackTools() in ui/paywall/BoothPackTool.kt.
+ "boothPackSub","boothPackSeeAll","boothPackToolsHeading","stripMotionMake","boothLiveBenefit","boothSampler","boothSamplerBenefit",
+ "boothSixName","boothSixBenefit","boothParty","boothPartyBenefit","boothPositiveBenefit","nightMode","faceLight",
+ "boothNightBenefit","boothPrint","boothPrintsBenefit","stripLookLabel","boothPaperBenefit"]
 STR = r'"((?:[^"\\]|\\.)*)"'
 def parse(text):
     out = {}

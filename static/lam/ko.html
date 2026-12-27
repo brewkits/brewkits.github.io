@@ -1297,8 +1297,21 @@ html[dir=rtl] .vf-stage,html[dir=rtl] .btq-phone{direction:ltr}
   </div>
 </section>
 
-<!-- FOOD PACK + CONCERT PACK (28/11). Copy is the app's own showcase-sheet strings in all 28 languages, generated into
+<!-- BOOTH PACK (28/12) + FOOD PACK + CONCERT PACK (28/11). Copy is the app's own showcase-sheet strings in all 28 languages, generated into
      i18n/packs.js by tools/lam-site/build_packs_i18n.py; ja / zh-TW get the app's photo-only Concert variant. -->
+<section class="sec pk-sec" id="boothpack">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="kicker"><span data-pk="boothBadge"></span> · <span data-price="booth"></span></span>
+      <h2 class="gold sm" data-pk="boothPackName"></h2>
+      <p class="sub" data-pk="boothPackSub"></p>
+    </div>
+    <h3 class="pk-h rv" id="booth-count"></h3>
+    <div class="lgrid rv" id="booth-tools"></div>
+    <p class="lenses-foot rv" data-pk="concertPackNotInPro"></p>
+  </div>
+</section>
+
 <section class="sec pk-sec" id="foodpack">
   <div class="wrap">
     <div class="head rv">
@@ -1454,7 +1467,7 @@ html[dir=rtl] .vf-stage,html[dir=rtl] .btq-phone{direction:ltr}
       <div class="ptier"><div class="pname" data-i18n="prLensName">Lens Pack</div><div class="pprice"><span data-price="lens"></span><span class="pper" data-i18n="prOnce">한 번</span></div><div class="pdesc" data-i18n="prLensDesc">8종 광학 필터(블랙 미스트·아나모픽 영상 실시간 적용). 한 번 결제; Pro에 포함되지 않음.</div></div>
       <div class="ptier"><div class="pname" data-i18n="prFoodName">Food Pack</div><div class="pprice"><span data-price="food"></span><span class="pper" data-i18n="prOnce">한 번</span></div><div class="pdesc" data-i18n="prFoodDesc">식당 화이트밸런스 고정, 탑다운 그리드, 슬로 모션, 음식 레시피 7종, 리뷰 카드 및 9:16 식사 롤. 한 번 결제; Pro 미포함.</div><a class="pdesc-more" href="#foodpack" data-pk="foodPackSeeAll"></a></div>
       <div class="ptier"><div class="pname" data-i18n="prConcertName">Concert Pack</div><div class="pprice"><span data-price="concert"></span><span class="pper" data-i18n="prOnce">한 번</span></div><div class="pdesc" data-i18n="prConcertDesc">무대 모드(−1.5 EV 조명 노출 고정, 무대 룩 4종), 10초 되감기, 솔로 팔로우, 응원 보드, 공연별 롤 및 티켓 공유 프레임. 한 번 결제; Pro 미포함.</div><a class="pdesc-more" href="#concertpack" id="concert-seeall"></a></div>
-      <div class="ptier"><div class="pname" data-i18n="prBoothName">Booth Pack</div><div class="pprice"><span data-price="booth"></span><span class="pper" data-i18n="prOnce">한 번</span></div><div class="pdesc" data-i18n="prBoothDesc">1장에 4필름, 6종 용지, 6장 촬영 후 4장 선택, 팝아트, GIF, 300 dpi 진(Zine) 내보내기, Party Roll. 일회성 추가 팩(Pro 미포함).</div></div>
+      <div class="ptier"><div class="pname" data-i18n="prBoothName">Booth Pack</div><div class="pprice"><span data-price="booth"></span><span class="pper" data-i18n="prOnce">한 번</span></div><div class="pdesc" data-i18n="prBoothDesc">1장에 4필름, 6종 용지, 6장 촬영 후 4장 선택, 팝아트, GIF, 300 dpi 진(Zine) 내보내기, Party Roll. 일회성 추가 팩(Pro 미포함).</div><a class="pdesc-more" href="#boothpack" data-pk="boothPackSeeAll"></a></div>
     </div>
     <p class="note" data-i18n="prPacks">Lens Pack, Food Pack, Concert Pack, Booth Pack은 독립된 일회성 추가 팩입니다. 필요한 팩만 구매할 수 있으며 Pro가 없어도 됩니다.</p>
     <p class="note" data-i18n="ccyNote">가격은 지역 스토어의 대략적인 가격대입니다 — 정확한 현지 가격은 결제 시 표시됩니다. 계정 불필요 · 광고 없음 · 동의 시에만 통계.</p>

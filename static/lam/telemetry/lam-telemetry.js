@@ -272,7 +272,7 @@
       if (raw.charAt(0) === '#') {
         var target = cleanToken(raw.slice(1), 32) || 'top';
         var from = a.closest('#stickyNav') ? 'nav' : (a.closest('section[id]') ? cleanToken(a.closest('section[id]').id, 24) : 'page');
-        if (target === 'foodpack' || target === 'concertpack') updateContext(null, 'pack_' + target.replace('pack', ''));
+        if (target === 'boothpack' || target === 'foodpack' || target === 'concertpack') updateContext(null, 'pack_' + target.replace('pack', ''));
         track('web_nav_click', { target: target, from: from });
         return;
       }
