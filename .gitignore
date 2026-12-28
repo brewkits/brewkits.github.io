@@ -19,7 +19,6 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .idea/
-.claude/
 
 # CV versions tailored to one job description and their local builds (see tools/cv/README.md)
 /tools/cv/versions.private.json
