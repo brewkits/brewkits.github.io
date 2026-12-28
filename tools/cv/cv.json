@@ -614,7 +614,7 @@
       "id": "uplive-android",
       "name": "JD · Uplive Android Developer",
       "title": "Senior Android Engineer",
-      "summary": "Android engineer with 15+ years of mobile development, working mainly in Kotlin and Jetpack Compose. I have built real-time calling with WebRTC and OpenGL ES shader pipelines for live camera video, and I built and released LAM, a film camera app on Android and iOS. I started in mobile games at Gameloft, later built live social games, and have led mobile teams of 3–10 engineers.",
+      "summary": "Android engineer with 15+ years of mobile development, working mainly in Kotlin and Jetpack Compose. I built and released LAM, a film camera app on Android and iOS, with OpenGL ES shaders for live film color, and I have built real-time calling with WebRTC. I work every day with AI coding agents behind tests and CI checks. I started in mobile games at Gameloft, later built live social games, and have led mobile teams of 3–10 engineers.",
       "template": "brewkits",
       "theme": "brewkits",
       "layout": {
@@ -632,13 +632,14 @@
         "hidden": []
       },
       "off": [
-        "pureprojects-2",
-        "sk-android-platform"
+        "pureprojects-2"
       ],
       "rewrite": {
         "brewkits-lam": "Built and released LAM, a film camera app on Android and iOS, with Kotlin, Compose Multiplatform, CameraX, OpenGL ES shaders and MediaCodec: live film color in the viewfinder and up to 4K video on supported devices.",
         "brewkits-2": "Built KMP-VisionX, the camera SDK behind LAM. Its OpenGL ES shaders render each camera frame to the preview and the video encoder without copying pixels through the CPU.",
-        "netacom-1": "Built real-time voice and video calling (WebRTC) and end-to-end encrypted messaging (Signal Protocol) in the shared messaging components for NetAlo, Hura and Dlink, as one of a five-person core team."
+        "netacom-1": "Built real-time voice and video calling (WebRTC) and end-to-end encrypted messaging (Signal Protocol) in the shared messaging components for NetAlo, Hura and Dlink, as one of a five-person core team.",
+        "brewkits-1": "Created and maintain six open-source Kotlin Multiplatform and Flutter libraries (400+ GitHub stars, led by kmpworkmanager 220 and Grant 115), built with AI coding agents behind unit tests, static checks and CI gates.",
+        "freelance-2": "Tekmedi (Jan 2023 – Mar 2025): appointment booking and cashless payments, and TEK.BTC, a hospital check-in and queue kiosk app that prints tickets."
       },
       "jd": ""
     },
