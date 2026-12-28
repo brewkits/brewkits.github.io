@@ -5,6 +5,9 @@ on:
     branches:
       - main
   workflow_dispatch:
+  # The CV source is in another repo, which cannot start this workflow: look for a change.
+  schedule:
+    - cron: '7,37 * * * *'
 
 permissions:
   contents: read
@@ -16,7 +19,26 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  changed:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    outputs:
+      cv: ${{ steps.cv.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: brewkits/brewkits-prep
+          ssh-key: ${{ secrets.CV_SOURCE_KEY }}
+          persist-credentials: false
+          sparse-checkout: cv
+      - id: cv
+        run: |
+          live=$(curl -fsS --retry 3 https://brewkits.dev/cv-rev.txt || echo unknown)
+          if [ "$live" = "$(git rev-parse HEAD:cv)" ]; then echo "changed=false"; else echo "changed=true"; fi | tee -a "$GITHUB_OUTPUT"
+
   build:
+    needs: changed
+    if: ${{ !cancelled() && (github.event_name != 'schedule' || needs.changed.outputs.cv == 'true') }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -36,40 +58,49 @@ jobs:
       - name: Typecheck
         run: yarn typecheck
 
-      # CV Studio's "Đăng lên /cv" commits only tools/cv/cv.json. Build the CV pages on every
-      # deploy, so brewkits.dev/cv and the per-JD CVs in static/cv-jd/ (not committed) always
-      # follow the current cv.json (every version named "JD ..." gets its own PDF and Word).
+      # The CV pages (/cv, /cv-studio.html, /cv-jd/) are built from a private repo and
+      # committed nowhere here. This log is public: build.py prints no names.
+      - name: Check out the CV source
+        uses: actions/checkout@v4
+        with:
+          repository: brewkits/brewkits-prep
+          ssh-key: ${{ secrets.CV_SOURCE_KEY }}
+          persist-credentials: false
+          path: .cv-src
+          sparse-checkout: cv
+
       - name: Set up Python for the CV build
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Build the CV pages and per-JD CVs from cv.json
+      - name: Build the CV pages
         run: |
           sudo apt-get update -q
           # Carlito and Caladea have the same metrics as Calibri and Cambria,
           # so the PDF keeps the page breaks it has when built locally.
           sudo apt-get install -y -q --no-install-recommends libreoffice-writer fonts-crosextra-carlito fonts-crosextra-caladea
           python -m pip install -q python-docx==1.2.0
-          out=$(python tools/cv/build.py)
+          out=$(CV_OUT=static python .cv-src/cv/build.py)
           echo "$out"
-          pages=$(echo "$out" | sed -n 's/^PDF pages: //p')
-          if [ "$pages" != "2" ]; then
-            echo "::warning title=CV PDF::The CV PDF has $pages pages, not 2. Check brewkits.dev/cv and shorten the CV in CV Studio."
-          fi
-          echo "$out" | sed -n 's/^wrote static\/cv-jd\/\([^/]*\)\/ (\([0-9]*\) PDF pages)$/\1 \2/p' | while read -r id n; do
-            if [ "$n" != "2" ]; then
-              echo "::warning title=CV for a JD::The CV version $id has $n pages, not 2. Shorten it in CV Studio."
-            fi
-          done
+          echo "$out" | grep -q '^PDF pages: 2$' || echo "::warning title=CV PDF::The CV PDF is not 2 pages."
+          echo "$out" | grep -q 'not 2 pages: 0$' || echo "::warning title=CV PDF::Another version's PDF is not 2 pages."
+          git -C .cv-src rev-parse HEAD:cv > static/cv-rev.txt
 
       - name: Build website
         run: yarn build
 
+      # As actions/upload-pages-artifact does, without listing every file in the public log.
+      - name: Pack the site
+        run: tar --dereference --hard-dereference -cf "$RUNNER_TEMP/artifact.tar" -C build .
+
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
-          path: build
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
 
   deploy:
     environment:
@@ -77,7 +108,19 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     needs: build
+    if: ${{ !cancelled() && needs.build.result == 'success' && github.ref == 'refs/heads/main' }}
+    permissions:
+      pages: write
+      id-token: write
+      actions: write
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Remove the artifact, which anyone could download
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" -q '.artifacts[].id' |
+            while read -r id; do gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$id"; done

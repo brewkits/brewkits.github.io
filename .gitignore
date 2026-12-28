@@ -20,8 +20,9 @@ yarn-debug.log*
 yarn-error.log*
 .idea/
 
-# CV versions tailored to one job description and their local builds (see tools/cv/README.md)
-/tools/cv/versions.private.json
-/tools/cv/out/
-/prep/.denylist.local
+# Built on deploy from a private repo (see .github/workflows/deploy.yml)
+/.cv-src/
+/static/cv.html
+/static/cv-studio.html
 /static/cv-jd/
+/static/cv-rev.txt
