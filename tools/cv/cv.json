@@ -418,6 +418,21 @@
       ]
     },
     {
+      "id": "sk-android-platform",
+      "category": "Android platform & AI",
+      "items": [
+        "Jetpack ViewModel",
+        "WorkManager",
+        "KSP",
+        "Baseline Profiles",
+        "AI coding agents"
+      ],
+      "tags": [
+        "android",
+        "ai"
+      ]
+    },
+    {
       "id": "sk-communication-data",
       "category": "Communication & data",
       "items": [
@@ -532,7 +547,8 @@
         "hidden": []
       },
       "off": [
-        "sk-media-graphics"
+        "sk-media-graphics",
+        "sk-android-platform"
       ],
       "rewrite": {},
       "jd": "",
@@ -560,7 +576,8 @@
         "hidden": []
       },
       "off": [
-        "sk-media-graphics"
+        "sk-media-graphics",
+        "sk-android-platform"
       ],
       "rewrite": {},
       "jd": ""
@@ -587,7 +604,8 @@
         "hidden": []
       },
       "off": [
-        "sk-media-graphics"
+        "sk-media-graphics",
+        "sk-android-platform"
       ],
       "rewrite": {},
       "jd": ""
@@ -614,12 +632,46 @@
         "hidden": []
       },
       "off": [
-        "pureprojects-2"
+        "pureprojects-2",
+        "sk-android-platform"
       ],
       "rewrite": {
         "brewkits-lam": "Built and released LAM, a film camera app on Android and iOS, with Kotlin, Compose Multiplatform, CameraX, OpenGL ES shaders and MediaCodec: live film color in the viewfinder and up to 4K video on supported devices.",
         "brewkits-2": "Built KMP-VisionX, the camera SDK behind LAM. Its OpenGL ES shaders render each camera frame to the preview and the video encoder without copying pixels through the CPU.",
         "netacom-1": "Built real-time voice and video calling (WebRTC) and end-to-end encrypted messaging (Signal Protocol) in the shared messaging components for NetAlo, Hura and Dlink, as one of a five-person core team."
+      },
+      "jd": ""
+    },
+    {
+      "id": "epos-android",
+      "name": "JD · EPOS Android Software Engineer (Senior)",
+      "title": "Senior Android Engineer",
+      "summary": "Android engineer with 15+ years of mobile development in Java and Kotlin, from customizing Android OS for Honda's in-car navigation to messaging and banking SDKs that partner apps ship on. I build with Jetpack and coroutines, tune startup, app size and CPU on real devices, and work every day with AI coding agents behind tests and CI checks. I also have 3 years of Flutter, built and released LAM, a film camera app on Android and iOS, and have led and mentored mobile teams of 3–10 engineers.",
+      "template": "brewkits",
+      "theme": "brewkits",
+      "layout": {
+        "order": [
+          "summary",
+          "highlights",
+          "employment",
+          "projects",
+          "skills",
+          "education",
+          "languages",
+          "courses",
+          "extra"
+        ],
+        "hidden": []
+      },
+      "off": [
+        "sk-media-graphics",
+        "pureprojects-2"
+      ],
+      "rewrite": {
+        "brewkits-lam": "Built and released LAM, a film camera app on Android and iOS, with Kotlin, Compose Multiplatform, CameraX and OpenGL ES; tuned startup, app size and idle CPU with R8, Baseline Profiles and device tests on Adreno and Mali GPUs.",
+        "brewkits-1": "Created and maintain six open-source Kotlin Multiplatform and Flutter libraries (400+ GitHub stars, led by kmpworkmanager 220 and Grant 115), built with AI coding agents behind unit tests, static checks and CI gates.",
+        "nec-2": "Customized Android OS and built about ten in-car apps on embedded head-unit hardware, including GPS, AcuraLink and digital radio.",
+        "gameloft-1": "Ported and debugged games such as Asphalt Urban GT and Prince of Persia across Android, Symbian, J2ME and BREW, within the tight memory limits of low-end phones."
       },
       "jd": ""
     }
