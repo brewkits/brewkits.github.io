@@ -4,6 +4,7 @@ import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
 import LibraryGrid from '@site/src/components/LibraryGrid';
+import TemplateGrid from '@site/src/components/TemplateGrid';
 import {LIBRARIES} from '@site/src/data/libraries';
 
 import styles from './index.module.css';
@@ -106,6 +107,20 @@ function Libraries() {
   );
 }
 
+function Templates() {
+  return (
+    <section className={styles.section} style={{paddingTop: 0}}>
+      <div className="container">
+        <div className={styles.sectionHead}>
+          <Heading as="h2">Starter templates</Heading>
+          <p>Repositories to start a new app from. Each README says what is implemented, what is tested and what is not.</p>
+        </div>
+        <TemplateGrid />
+      </div>
+    </section>
+  );
+}
+
 function App() {
   return (
     <section className={styles.section} style={{paddingTop: 0}}>
@@ -146,6 +161,7 @@ export default function Home(): ReactNode {
       <Hero />
       <main>
         <Libraries />
+        <Templates />
         <App />
       </main>
     </Layout>

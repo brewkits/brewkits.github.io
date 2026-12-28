@@ -3,7 +3,9 @@ import Head from '@docusaurus/Head';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
 import LibraryGrid from '@site/src/components/LibraryGrid';
+import TemplateGrid from '@site/src/components/TemplateGrid';
 import {CHECKED_ON, LIBRARIES} from '@site/src/data/libraries';
+import {TEMPLATES_CHECKED_ON} from '@site/src/data/templates';
 
 export default function Libraries(): ReactNode {
   const ld = {
@@ -27,6 +29,10 @@ export default function Libraries(): ReactNode {
         </p>
         <LibraryGrid bento />
         <p style={{marginTop: '2rem', fontSize: '.85rem', opacity: 0.8}}>Facts read from the repositories on {CHECKED_ON}.</p>
+        <Heading as="h2" id="templates" style={{marginTop: '3rem'}}>Starter templates</Heading>
+        <p>Repositories to start a new app from. Each README says what is implemented, what is tested and what is not.</p>
+        <TemplateGrid />
+        <p style={{marginTop: '2rem', fontSize: '.85rem', opacity: 0.8}}>Facts read from the repositories on {TEMPLATES_CHECKED_ON}.</p>
       </main>
     </Layout>
   );
