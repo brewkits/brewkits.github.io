@@ -614,7 +614,7 @@
       "id": "uplive-android",
       "name": "JD · Uplive Android Developer",
       "title": "Senior Android Engineer",
-      "summary": "Android engineer with 15+ years of mobile development, working mainly in Kotlin and Jetpack Compose. I built and released LAM, a film camera app on Android and iOS, with OpenGL ES shaders for live film color, and I have built real-time calling with WebRTC. I work every day with AI coding agents behind tests and CI checks. I started in mobile games at Gameloft, later built live social games, and have led mobile teams of 3–10 engineers.",
+      "summary": "Android engineer with 15+ years in mobile, working mainly in Kotlin and Jetpack Compose. I take apps from first build to store release and keep them stable after launch, most recently LAM, my own camera app on Android and iOS. I have shipped apps with ads and in-app purchases, I use AI coding agents every day, and I have led and mentored mobile teams.",
       "template": "brewkits",
       "theme": "brewkits",
       "layout": {
@@ -632,14 +632,20 @@
         "hidden": []
       },
       "off": [
-        "pureprojects-2"
+        "pureprojects-2",
+        "sk-media-graphics",
+        "sk-android-platform",
+        "sk-also-worked-with"
       ],
       "rewrite": {
-        "brewkits-lam": "Built and released LAM, a film camera app on Android and iOS, with Kotlin, Compose Multiplatform, CameraX, OpenGL ES shaders and MediaCodec: live film color in the viewfinder and up to 4K video on supported devices.",
-        "brewkits-2": "Built KMP-VisionX, the camera SDK behind LAM. Its OpenGL ES shaders render each camera frame to the preview and the video encoder without copying pixels through the CPU.",
-        "netacom-1": "Built real-time voice and video calling (WebRTC) and end-to-end encrypted messaging (Signal Protocol) in the shared messaging components for NetAlo, Hura and Dlink, as one of a five-person core team.",
-        "brewkits-1": "Created and maintain six open-source Kotlin Multiplatform and Flutter libraries (400+ GitHub stars, led by kmpworkmanager 220 and Grant 115), built with AI coding agents behind unit tests, static checks and CI gates.",
-        "freelance-2": "Tekmedi (Jan 2023 – Mar 2025): appointment booking and cashless payments, and TEK.BTC, a hospital check-in and queue kiosk app that prints tickets."
+        "brewkits-lam": "Built and released LAM, a film camera app on Android and iOS, on my own: product, code, store releases and in-app purchases.",
+        "brewkits-1": "Maintain six open-source Kotlin Multiplatform and Flutter libraries with 400+ GitHub stars, built with AI coding agents and automated tests.",
+        "brewkits-2": "Built the shared camera engine behind LAM, used on both Android and iOS.",
+        "techx-2": "Built and maintained the team's shared Flutter and Kotlin Multiplatform libraries.",
+        "hdbank-1": "Built an onboarding SDK in Kotlin and Swift and supported its integration into partner apps such as VinApp and Vietjet Air.",
+        "freelance-2": "Tekmedi (Jan 2023 – Mar 2025): appointment booking and cashless payments, and a hospital check-in kiosk app.",
+        "netacom-1": "Built voice and video calling and encrypted messaging in shared components used by three messaging apps, as one of a five-person core team.",
+        "nec-2": "Customized Android and built about ten in-car apps, including GPS and digital radio."
       },
       "jd": ""
     },
