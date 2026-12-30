@@ -77,6 +77,26 @@
 .lam-cta a:hover{text-decoration:none;opacity:.9}
 </style><!--/lam-cta-css-->
 <!--lam-ld--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "LAM 的五種主題個性實際改變了什麼", "description": "Noir、Sakura、Chrome、Luna、Jade：五種介面改變的不只是按鈕顏色，還有版面、字體，以及相機的預設行為，各自為不同類型的拍攝者而設計。", "inLanguage": "zh-TW", "url": "https://brewkits.dev/lam/guides/zh-tw/five-theme-personas.html", "mainEntityOfPage": "https://brewkits.dev/lam/guides/zh-tw/five-theme-personas.html", "image": "https://brewkits.dev/lam/img/og/guides-zh-tw-five-theme-personas.jpg", "author": {"@type": "Organization", "name": "Brewkits", "url": "https://brewkits.dev"}, "publisher": {"@type": "Organization", "name": "Brewkits", "url": "https://brewkits.dev"}}</script><!--/lam-ld-->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-X3NRT6H6P1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-X3NRT6H6P1');
+  document.addEventListener('click', function(e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var h = a.href || '';
+    if (h.indexOf('apps.apple.com/app/id6773256954') !== -1 || h.indexOf('play.google.com/store/apps/details?id=dev.brewkits.lam') !== -1) {
+      gtag('event', 'store_cta_click', {
+        store: h.indexOf('apps.apple.com') !== -1 ? 'app_store' : 'google_play',
+        link_url: h,
+        page_path: location.pathname
+      });
+    }
+  });
+</script>
 </head>
 <body>
 <div class="wrap">

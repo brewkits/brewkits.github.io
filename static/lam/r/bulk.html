@@ -66,6 +66,26 @@
   .foot a{color:#9a9a9a}
   .note{max-width:340px;margin:18px auto 0;padding:10px 12px;border:1px solid #3a3320;border-radius:9px;background:#14110a;color:#cfc6ae;font-size:13px;line-height:1.5}
 </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-X3NRT6H6P1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-X3NRT6H6P1');
+  document.addEventListener('click', function(e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var h = a.href || '';
+    if (h.indexOf('apps.apple.com/app/id6773256954') !== -1 || h.indexOf('play.google.com/store/apps/details?id=dev.brewkits.lam') !== -1) {
+      gtag('event', 'store_cta_click', {
+        store: h.indexOf('apps.apple.com') !== -1 ? 'app_store' : 'google_play',
+        link_url: h,
+        page_path: location.pathname
+      });
+    }
+  });
+</script>
 </head>
 <body>
   <div class="wrap">
