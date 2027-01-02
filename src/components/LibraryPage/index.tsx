@@ -54,6 +54,8 @@ export default function LibraryPage(): ReactNode {
           <div><dt>Targets</dt><dd>{lib.targets}</dd></div>
           {lib.requirements && <div><dt>Requirements</dt><dd>{lib.requirements}</dd></div>}
           <div><dt>License</dt><dd>{lib.license}</dd></div>
+          {lib.docsUrl && <div><dt>Documentation</dt><dd><a href={lib.docsUrl} rel="noopener">{lib.docsUrl.replace(/^https?:\/\//, '')}</a></dd></div>}
+          {lib.apiUrl && <div><dt>API Reference</dt><dd><a href={lib.apiUrl} rel="noopener">Dokka KDoc</a></dd></div>}
           <div><dt>Source</dt><dd><a href={lib.repo} rel="noopener">GitHub</a></dd></div>
           <div><dt>Current version</dt><dd><a href={lib.registry.url} rel="noopener">{lib.registry.label}</a></dd></div>
         </dl>

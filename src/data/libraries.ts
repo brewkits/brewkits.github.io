@@ -6,7 +6,7 @@
  * Rules for editing: no performance or usage numbers without a public source; no hard-coded "latest version"
  * (the registry link is the source of truth); summaries paraphrase the README, they do not extend it.
  */
-export const CHECKED_ON = '2026-12-25';
+export const CHECKED_ON = '2027-01-02';
 /** Public contact address for libraries, security reports and general questions (given by the founder, 05/12/2026). */
 export const CONTACT_EMAIL = 'datacenter111@gmail.com';
 
@@ -16,6 +16,10 @@ export type Library = {
   platform: 'Flutter' | 'Dart' | 'Kotlin Multiplatform';
   summary: string;
   repo: string;
+  /** Optional dedicated documentation portal URL (e.g. kmpworkmanager.brewkits.dev). */
+  docsUrl?: string;
+  /** Optional hosted API reference URL (e.g. Dokka HTML). */
+  apiUrl?: string;
   /** Package registry page (pub.dev or Maven Central) where the current version is shown. */
   registry: {label: string; url: string};
   license: 'MIT' | 'Apache-2.0';
@@ -59,19 +63,22 @@ export const LIBRARIES: Library[] = [
     summary:
       'Background task scheduling for Kotlin Multiplatform over Android WorkManager and iOS BGTaskScheduler, including one-off, periodic, exact and crash-resilient chained jobs.',
     repo: 'https://github.com/brewkits/kmpworkmanager',
+    docsUrl: 'https://kmpworkmanager.brewkits.dev',
+    apiUrl: 'https://kmpworkmanager.brewkits.dev/api/',
     targets: 'Android and iOS. No desktop or web target.',
-    requirements: 'Android minSdk 26, iOS 15',
+    requirements: 'Android minSdk 26 (compileSdk 35+), iOS 15+',
     registry: {label: 'Maven Central: kmpworkmanager', url: 'https://central.sonatype.com/artifact/dev.brewkits/kmpworkmanager'},
     license: 'Apache-2.0',
     install: {
       language: 'kotlin',
-      code: 'commonMain.dependencies {\n    implementation("dev.brewkits:kmpworkmanager:<version>")\n    // Optional, Ktor 3 HTTP workers:\n    implementation("dev.brewkits:kmpworkmanager-http:<version>")\n}',
+      code: 'commonMain.dependencies {\n    implementation("dev.brewkits:kmpworkmanager:<version>")\n    implementation("dev.brewkits:kmpworker-annotations:<version>") // optional: @Worker KSP\n    // Optional, Ktor 3 HTTP workers:\n    implementation("dev.brewkits:kmpworkmanager-http:<version>")\n}',
       note: KMP_NOTE,
     },
     highlights: [
-      'One API for scheduling one-off, periodic, exact and chained work on Android and iOS',
-      'Task chains persist step progress and resume from the interrupted step across process death',
-      'Core artifact has no Ktor dependency; Ktor 3 HTTP workers, KSP factory codegen (kmpworker-ksp) and test helpers (kmpworker-testing) ship separately',
+      'Featured in the official Kotlin Multiplatform documentation (Background tasks)',
+      'One API for scheduling one-off, periodic, exact and chained work on Android (WorkManager 2.10.5) and iOS (2-ID Master Dispatcher + BGTaskScheduler)',
+      'Task chains persist step progress in a CRC32-verified binary queue with adaptive iOS time-budget guards and resume from the interrupted step across process death',
+      'Core artifact has zero Ktor and zero DI dependencies; Ktor 3 HTTP workers (SSRF guard, HMAC-SHA256, 401 refresh, SPKI TLS pinning), KSP factory codegen (kmpworker-ksp) and test helpers (kmpworker-testing) ship separately',
     ],
   },
   {
